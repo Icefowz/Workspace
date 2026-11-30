@@ -12,311 +12,9 @@
 </head>
 <body>
 <!-- ===== Shared header (copied from index.html) ===== -->
-<header id="dgmHeader" class="dg-wd-nav" data-dg-wd-nav data-dg-locale="el" data-theme="light">
-  <div class="dg-wd-nav__bar">
-
-    <nav class="dg-hd__l" aria-label="Κύριο μενού">
-      <a class="dg-hd__a" href="index.html"><span data-en="Home">Αρχική</span></a>
-      <button class="dg-hd__a dg-hd__svc" type="button" aria-expanded="false" aria-controls="dgHdDrop" data-dg-hd-svc><span data-en="Services">Υπηρεσίες</span><i aria-hidden="true"></i></button>
-      <a class="dg-hd__a" href="https://digiglowmedia.gr/works/" data-dg-page-link="works"><span data-en="Our projects">Τα Project μας</span></a>
-      <a class="dg-hd__a" href="https://digiglowmedia.gr/blog/" data-dg-page-link="blog">Blog</a>
-    </nav>
-
-    <a
-      class="dg-wd-nav__brand"
-      href="https://digiglowmedia.gr/"
-      aria-label="DigiGlow Media — Αρχική"
-    >
-      <img class="dg-wd-nav__logo" src="assets/brand/digiglow-header-logo.webp" alt="DigiGlow Media" width="240" height="135" decoding="async" />
-
-      <span class="dg-wd-nav__divider" aria-hidden="true"></span>
-
-      <span class="dg-wd-nav__context" data-dg-page-context>Αρχική</span>
-    </a>
-
-    <nav class="dg-hd__r" aria-label="Μενού και γλώσσα">
-      <a class="dg-hd__a" href="https://digiglowmedia.gr/about/" data-dg-page-link="about"><span data-en="About us">Σχετικά</span></a>
-      <a class="dg-hd__a" href="contact.html" data-dg-page-contact><span data-en="Contact">Επικοινωνία</span></a>
-      <span class="dg-hd__lang"><b data-dg-hd-cur>EL</b><span aria-hidden="true">|</span><a href="https://digiglowmedia.gr/en/" data-dg-hd-alt hreflang="en" lang="en">EN</a></span>
-    </nav>
-    <div class="dg-svc dg-hd__drop" id="dgHdDrop" data-dg-hd-drop></div>
-
-    <nav class="dg-wd-nav__actions" aria-label="Κύριες επιλογές">
-      <a class="dg-wd-nav__contact" href="contact.html" data-dg-page-contact>
-        <span>ΕΠΙΚΟΙΝΩΝΙΑ</span>
-        <svg class="dg-wd-icon-arrow" viewBox="0 0 20 20" aria-hidden="true">
-          <path d="M5 15L15 5M8 5H15V12"/>
-        </svg>
-      </a>
-
-      <a
-        class="dg-wd-nav__language"
-        href="https://digiglowmedia.gr/service-reels-en/"
-        hreflang="en"
-        rel="alternate"
-        lang="el"
-        aria-label="Δείτε τη σελίδα στα Αγγλικά"
-        title="English"
-        data-dg-language-switch="en"
-      >
-        <svg class="dg-wd-nav__language-flag" viewBox="0 0 60 40" aria-hidden="true" focusable="false">
-          <svg viewBox="0 0 60 30" width="60" height="40" preserveAspectRatio="none">
-            <path fill="#012169" d="M0 0h60v30H0z"/>
-            <path stroke="#fff" stroke-width="6" d="m0 0 60 30M60 0 0 30"/>
-            <path fill="#c8102e" d="M0 0v2l26 13h4L0 0zm60 0h-4L30 13v2L60 0zM0 30h4l26-13v-2L0 30zm60 0v-2L34 15h-4l30 15z"/>
-            <path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/>
-            <path stroke="#c8102e" stroke-width="6" d="M30 0v30M0 15h60"/>
-          </svg>
-        </svg>
-        <span class="dg-wd-nav__language-code" lang="en" aria-hidden="true">EN</span>
-      </a>
-
-      <button
-        class="dg-wd-nav__menu-button"
-        type="button"
-        aria-expanded="false"
-        aria-controls="dg-wd-menu-panel"
-        data-dg-wd-menu-toggle
-      >
-        <span class="dg-wd-nav__menu-label">ΜΕΝΟΥ</span>
-
-        <span class="dg-wd-nav__menu-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 18" role="presentation">
-            <path class="dg-burger-line dg-burger-line--1" d="M2 3H22"/>
-            <path class="dg-burger-line dg-burger-line--2" d="M5 9H22"/>
-            <path class="dg-burger-line dg-burger-line--3" d="M9 15H22"/>
-          </svg>
-        </span>
-      </button>
-    </nav>
-
-    <div class="dg-wd-nav__progress" aria-hidden="true">
-      <span></span>
-    </div>
-  </div>
-
-  <div
-    class="dg-wd-menu"
-    id="dg-wd-menu-panel"
-    data-dg-wd-menu
-    aria-hidden="true"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Μενού ιστοτόπου"
-    inert
-  >
-    <div class="dg-wd-menu__ambient" aria-hidden="true"></div>
-
-    <div class="dg-wd-menu__top">
-      <button
-        class="dg-wd-menu__close"
-        type="button"
-        aria-label="Κλείσιμο μενού"
-        data-dg-wd-menu-close
-      >
-        <span>ΚΛΕΙΣΙΜΟ</span>
-        <svg viewBox="0 0 20 20" aria-hidden="true">
-          <path d="M4 4l12 12M16 4L4 16"/>
-        </svg>
-      </button>
-
-      <a
-        class="dg-wd-menu__brand"
-        href="https://digiglowmedia.gr/"
-        aria-label="DigiGlow Media — Αρχική"
-      >
-        <img class="dg-wd-menu__logo" src="assets/brand/digiglow-header-logo.webp" alt="DigiGlow Media" width="240" height="135" decoding="async" />
-      </a>
-    </div>
-
-    <div class="dg-wd-menu__content">
-      <div class="dg-wd-menu__nav-wrap">
-
-        <nav class="dg-wd-menu__nav" aria-label="Πλοήγηση ιστοτόπου">
-          <a href="https://digiglowmedia.gr/" data-dg-page-link="home">
-            <span class="dg-wd-menu__name">Αρχική</span>
-          </a>
-
-          <div class="dg-svc" data-dg-svc>
-            <button class="dg-svc__btn" type="button" aria-expanded="false" aria-controls="dgSvcMenu" data-dg-svc-btn>
-              <span class="dg-wd-menu__name" data-en="Services">Υπηρεσίες</span>
-              <span class="dg-svc__chev" aria-hidden="true"></span>
-            </button>
-            <div class="dg-svc__panel" id="dgSvcMenu">
-              <div class="dg-mega">
-                <div class="dg-mega__grid">
-                <section class="dg-mega__cat" style="--i:0;--c:#ff0785">
-                  <div class="dg-mega__head">
-                    <a class="dg-mega__title" href="https://digiglowmedia.gr/service-web-development/" data-dg-page-link="wd"><span data-en="Web Development">Web Development</span></a>
-                    <button class="dg-mega__tog" type="button" aria-expanded="false" aria-controls="dgMega-wd" aria-label="Υπηρεσίες: Web Development" data-en-label="Services: Web Development"></button>
-                  </div>
-                  <div class="dg-mega__list" id="dgMega-wd">
-                    <ul>
-                      <li><a href="web-development.html" data-dg-svc-link="wd-sites"><span data-en="Websites &amp; Eshops">Κατασκευή Ιστοσελίδων &amp; Eshops</span></a></li>
-                      <li><a href="service-web-development-ux-ui-design.html" data-dg-svc-link="wd-ux"><span data-en="UX/UI Design">UX/UI Design</span></a></li>
-                      <li><a href="service-web-development-support-maintenance.html" data-dg-svc-link="wd-support"><span data-en="Technical Support &amp; Maintenance">Τεχνική Υποστήριξη &amp; Συντήρηση</span></a></li>
-                    </ul>
-                  </div>
-                </section>
-                <section class="dg-mega__cat" style="--i:1;--c:#91b76b">
-                  <div class="dg-mega__head">
-                    <a class="dg-mega__title" href="https://digiglowmedia.gr/service-digital-marketing/" data-dg-page-link="dm"><span data-en="Digital Marketing">Digital Marketing</span></a>
-                    <button class="dg-mega__tog" type="button" aria-expanded="false" aria-controls="dgMega-dm" aria-label="Υπηρεσίες: Digital Marketing" data-en-label="Services: Digital Marketing"></button>
-                  </div>
-                  <div class="dg-mega__list" id="dgMega-dm">
-                    <ul>
-                      <li><a href="reels.html" data-dg-svc-link="reels"><span data-en="Social Media Management">Social Media Management</span></a></li>
-                      <li><a href="service-digital-marketing-google-meta-ads.html" data-dg-svc-link="dm-ads"><span data-en="Google/Meta Ads">Google/Meta Ads</span></a></li>
-                      <li><a href="service-digital-marketing-seo.html" data-dg-svc-link="dm-seo"><span data-en="SEO">SEO</span></a></li>
-                      <li><a href="service-digital-marketing-email-marketing.html" data-dg-svc-link="dm-email"><span data-en="Email Marketing">Email Marketing</span></a></li>
-                    </ul>
-                  </div>
-                </section>
-                <section class="dg-mega__cat" style="--i:2;--c:#4fb3d9">
-                  <div class="dg-mega__head">
-                    <a class="dg-mega__title" href="https://digiglowmedia.gr/service-event-management/" data-dg-page-link="events"><span data-en="Event Management">Event Management</span></a>
-                    <button class="dg-mega__tog" type="button" aria-expanded="false" aria-controls="dgMega-events" aria-label="Υπηρεσίες: Event Management" data-en-label="Services: Event Management"></button>
-                  </div>
-                  <div class="dg-mega__list" id="dgMega-events">
-                    <ul>
-                      <li><a href="service-event-management-conferences-exhibitions.html" data-dg-svc-link="events-conf"><span data-en="Conferences &amp; Exhibitions">Διοργάνωση Συνεδρίων &amp; Εκθέσεων</span></a></li>
-                      <li><a href="service-event-management-photo-video-coverage.html" data-dg-svc-link="events-media"><span data-en="Photo &amp; Video Coverage">Φωτογραφική &amp; Βιντεοσκοπική Κάλυψη</span></a></li>
-                      <li><a href="service-event-management-sponsorship-management.html" data-dg-svc-link="events-sponsor"><span data-en="Sponsorship Management">Sponsorship Management</span></a></li>
-                    </ul>
-                  </div>
-                </section>
-                <section class="dg-mega__cat" style="--i:3;--c:#ff0785">
-                  <div class="dg-mega__head">
-                    <a class="dg-mega__title" href="https://digiglowmedia.gr/service-pr-communication/" data-dg-page-link="pr"><span data-en="PR &amp; Communication">PR &amp; Communication</span></a>
-                    <button class="dg-mega__tog" type="button" aria-expanded="false" aria-controls="dgMega-pr" aria-label="Υπηρεσίες: PR &amp; Communication" data-en-label="Services: PR &amp; Communication"></button>
-                  </div>
-                  <div class="dg-mega__list" id="dgMega-pr">
-                    <ul>
-                      <li><a href="service-pr-communication-communication-strategy.html" data-dg-svc-link="pr-strategy"><span data-en="Communication Strategy">Στρατηγική Επικοινωνία</span></a></li>
-                      <li><a href="service-pr-communication-media-relations.html" data-dg-svc-link="pr-media"><span data-en="Media Relations">Media Relations</span></a></li>
-                    </ul>
-                  </div>
-                </section>
-                <section class="dg-mega__cat" style="--i:4;--c:#e8e06a">
-                  <div class="dg-mega__head">
-                    <a class="dg-mega__title" href="https://digiglowmedia.gr/service-business-marketing-strategy/" data-dg-page-link="strategy"><span data-en="Business &amp; Marketing Strategy">Business &amp; Marketing Strategy</span></a>
-                    <button class="dg-mega__tog" type="button" aria-expanded="false" aria-controls="dgMega-strategy" aria-label="Υπηρεσίες: Business &amp; Marketing Strategy" data-en-label="Services: Business &amp; Marketing Strategy"></button>
-                  </div>
-                  <div class="dg-mega__list" id="dgMega-strategy">
-                    <ul>
-                      <li><a href="service-business-marketing-strategy-business-strategy.html" data-dg-svc-link="strategy-business"><span data-en="Business Strategy">Business Strategy</span></a></li>
-                      <li><a href="service-business-marketing-strategy-marketing-growth-strategy.html" data-dg-svc-link="strategy-marketing"><span data-en="Marketing &amp; Growth Strategy">Στρατηγική Marketing &amp; Ανάπτυξης</span></a></li>
-                      <li><a href="service-business-marketing-strategy-market-competitor-research.html" data-dg-svc-link="strategy-research"><span data-en="Market &amp; Competitor Research">Έρευνα Αγοράς &amp; Ανταγωνισμού</span></a></li>
-                    </ul>
-                  </div>
-                </section>
-                <section class="dg-mega__cat" style="--i:5;--c:#91b76b">
-                  <div class="dg-mega__head">
-                    <a class="dg-mega__title" href="https://digiglowmedia.gr/service-branding/" data-dg-page-link="branding"><span data-en="Branding &amp; Design">Branding &amp; Design</span></a>
-                    <button class="dg-mega__tog" type="button" aria-expanded="false" aria-controls="dgMega-branding" aria-label="Υπηρεσίες: Branding &amp; Design" data-en-label="Services: Branding &amp; Design"></button>
-                  </div>
-                  <div class="dg-mega__list" id="dgMega-branding">
-                    <ul>
-                      <li><a href="service-branding-corporate-identity.html" data-dg-svc-link="branding-identity"><span data-en="Corporate Identity">Δημιουργία Εταιρικής Ταυτότητας</span></a></li>
-                      <li><a href="service-branding-brand-strategy.html" data-dg-svc-link="branding-strategy"><span data-en="Brand Strategy">Brand Strategy</span></a></li>
-                      <li><a href="service-branding-graphic-design.html" data-dg-svc-link="branding-graphic"><span data-en="Graphic Design">Graphic Design</span></a></li>
-                    </ul>
-                  </div>
-                </section>
-                <section class="dg-mega__cat" style="--i:6;--c:#4fb3d9">
-                  <div class="dg-mega__head">
-                    <a class="dg-mega__title" href="https://digiglowmedia.gr/service-offline-advertising/" data-dg-page-link="offline"><span data-en="Offline Advertising">Offline Advertising</span></a>
-                    <button class="dg-mega__tog" type="button" aria-expanded="false" aria-controls="dgMega-offline" aria-label="Υπηρεσίες: Offline Advertising" data-en-label="Services: Offline Advertising"></button>
-                  </div>
-                  <div class="dg-mega__list" id="dgMega-offline">
-                    <ul>
-                      <li><a href="service-offline-advertising-tv-radio-advertising.html" data-dg-svc-link="offline-tv"><span data-en="TV &amp; Radio Advertising">Τηλεοπτική &amp; Ραδιοφωνική Διαφήμιση</span></a></li>
-                      <li><a href="service-offline-advertising-outdoor-transit-advertising.html" data-dg-svc-link="offline-outdoor"><span data-en="Outdoor &amp; Transit Advertising">Υπαίθρια Διαφήμιση &amp; Μέσα Μεταφοράς</span></a></li>
-                      <li><a href="service-offline-advertising-media-planning-buying.html" data-dg-svc-link="offline-media"><span data-en="Media Planning &amp; Buying">Σχεδιασμός &amp; Αγορά Διαφημιστικού Χώρου</span></a></li>
-                      <li><a href="service-offline-advertising-promotions-brand-activations.html" data-dg-svc-link="offline-promo"><span data-en="Promotions &amp; Brand Activations">Προωθητικές Ενέργειες &amp; Brand Activations</span></a></li>
-                    </ul>
-                  </div>
-                </section>
-                <section class="dg-mega__cat" style="--i:7;--c:#e8e06a">
-                  <div class="dg-mega__head">
-                    <a class="dg-mega__title" href="https://digiglowmedia.gr/service-film-production/" data-dg-page-link="film"><span data-en="Film Production">Film Production</span></a>
-                    <button class="dg-mega__tog" type="button" aria-expanded="false" aria-controls="dgMega-film" aria-label="Υπηρεσίες: Film Production" data-en-label="Services: Film Production"></button>
-                  </div>
-                  <div class="dg-mega__list" id="dgMega-film">
-                    <ul>
-                      <li><a href="service-film-production-commercial-spots.html" data-dg-svc-link="film-spots"><span data-en="Commercial Spots">Παραγωγή Διαφημιστικών Spots</span></a></li>
-                      <li><a href="service-film-production-corporate-product-videos.html" data-dg-svc-link="film-corporate"><span data-en="Corporate &amp; Product Videos">Εταιρικά Βίντεο &amp; Παρουσιάσεις Προϊόντων</span></a></li>
-                      <li><a href="service-film-production-exhibition-conference-videos.html" data-dg-svc-link="film-exhibitions"><span data-en="Videos for Exhibitions &amp; Conferences">Βίντεο για Εκθέσεις &amp; Συνέδρια</span></a></li>
-                      <li><a href="reels.html" data-dg-svc-link="reels"><span data-en="Social Media Content Production">Παραγωγή Περιεχομένου για Social Media</span></a></li>
-                    </ul>
-                  </div>
-                </section>
-                  <div class="dg-mega__cta" style="--i:8">
-                    <p class="dg-mega__cta-t" data-en="Not sure where to start?">Δεν ξέρετε από πού να ξεκινήσετε;</p>
-                    <p class="dg-mega__cta-p" data-en="A short call with our team and we suggest the right plan for you">Μια σύντομη κλήση με την ομάδα μας και σας προτείνουμε το σωστό πλάνο</p>
-                    <a class="dg-mega__cta-tel" href="tel:+302316070788" aria-label="Καλέστε μας στο +30 231 607 0788" data-en-label="Call us at +30 231 607 0788"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.6 3.5 8.4 7.4 6.9 8.6c.9 1.9 2.4 3.5 4.4 4.4l1.2-1.5 3.9 1.8-.5 2.6c-.1.6-.6 1-1.2 1C8.4 16.8 3.2 11.6 3.1 5.3c0-.6.4-1.1 1-1.2z"/></svg><span>+30 231 607 0788</span></a>
-                    <a class="dg-mega__cta-b" href="contact.html" data-dg-page-contact><span data-en="Let’s talk">Ας μιλήσουμε</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M8 5H15V12"/></svg></a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <a href="https://digiglowmedia.gr/works/" data-dg-page-link="works">
-            <span class="dg-wd-menu__name">Τα Project μας</span>
-          </a>
-
-          <a href="https://digiglowmedia.gr/blog/" data-dg-page-link="blog">
-            <span class="dg-wd-menu__name">Blog</span>
-          </a>
-
-          <a href="https://digiglowmedia.gr/about/" data-dg-page-link="about">
-            <span class="dg-wd-menu__name" data-en="About us">Σχετικά με εμάς</span>
-          </a>
-
-          <a href="contact.html" data-dg-page-contact>
-            <span class="dg-wd-menu__name">Επικοινωνία</span>
-          </a>
-        </nav>
-      </div>
-
-      <aside class="dg-wd-menu__aside">
-        <div class="dg-wd-menu__aside-glow" aria-hidden="true"></div>
-
-        <div class="dg-wd-menu__aside-copy">
-          <h2>
-            Οτι χρειάζεται η επιχείρησή σου
-            <em>για να ξεχωρίσει</em>
-          </h2>
-
-          <p>
-            Στρατηγική, δημιουργικότητα και τεχνολογία ενώνονται για να
-            μετατρέψουμε τους στόχους της επιχείρησής σου σε αποτέλεσμα
-          </p>
-
-          <a class="dg-wd-menu__cta" href="contact.html" data-dg-page-contact>
-            Let’s make it glow
-            <span class="dg-wd-menu__cta-arrow" aria-hidden="true">
-              <svg viewBox="0 0 20 20" role="presentation">
-                <path d="M5 15L15 5M8 5H15V12"/>
-              </svg>
-            </span>
-          </a>
-        </div>
-
-        <div class="dg-wd-menu__contact-data">
-          <a href="mailto:digi@digiglowmedia.gr">
-            digi@digiglowmedia.gr
-          </a>
-
-          <span>Λεωφόρος Νίκης 1 · Θεσσαλονίκη</span>
-        </div>
-      </aside>
-    </div>
-
-  </div>
-</header>
 <style>
+/* header styles arrived: show the header (hidden in <head> so it never flashes unstyled) */
+#dgmHeader { visibility: visible; }
 .dg-wd-nav, .dg-wd-nav *, .dg-wd-nav *::before, .dg-wd-nav *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 .dg-wd-nav,
 .dg-wd-nav :where(a, button, h1, h2, h3, h4, h5, h6, p, span) { font-family: "Manrope", sans-serif; }
@@ -1628,6 +1326,310 @@ body.dg-wd-menu-open::before {
   .dg-wd-nav, .dg-wd-nav *, .dg-wd-nav *::before, .dg-wd-nav *::after, body.dg-wd-menu-open::before { scroll-behavior: auto; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 </style>
+<header id="dgmHeader" class="dg-wd-nav" data-dg-wd-nav data-dg-locale="el" data-theme="light">
+  <div class="dg-wd-nav__bar">
+
+    <nav class="dg-hd__l" aria-label="Κύριο μενού">
+      <a class="dg-hd__a" href="index.html"><span data-en="Home">Αρχική</span></a>
+      <button class="dg-hd__a dg-hd__svc" type="button" aria-expanded="false" aria-controls="dgHdDrop" data-dg-hd-svc><span data-en="Services">Υπηρεσίες</span><i aria-hidden="true"></i></button>
+      <a class="dg-hd__a" href="https://digiglowmedia.gr/works/" data-dg-page-link="works"><span data-en="Our projects">Τα Project μας</span></a>
+      <a class="dg-hd__a" href="https://digiglowmedia.gr/blog/" data-dg-page-link="blog">Blog</a>
+    </nav>
+
+    <a
+      class="dg-wd-nav__brand"
+      href="https://digiglowmedia.gr/"
+      aria-label="DigiGlow Media — Αρχική"
+    >
+      <img class="dg-wd-nav__logo" src="assets/brand/digiglow-header-logo.webp" alt="DigiGlow Media" width="240" height="135" decoding="async" />
+
+      <span class="dg-wd-nav__divider" aria-hidden="true"></span>
+
+      <span class="dg-wd-nav__context" data-dg-page-context>Αρχική</span>
+    </a>
+
+    <nav class="dg-hd__r" aria-label="Μενού και γλώσσα">
+      <a class="dg-hd__a" href="https://digiglowmedia.gr/about/" data-dg-page-link="about"><span data-en="About us">Σχετικά</span></a>
+      <a class="dg-hd__a" href="contact.html" data-dg-page-contact><span data-en="Contact">Επικοινωνία</span></a>
+      <span class="dg-hd__lang"><b data-dg-hd-cur>EL</b><span aria-hidden="true">|</span><a href="https://digiglowmedia.gr/en/" data-dg-hd-alt hreflang="en" lang="en">EN</a></span>
+    </nav>
+    <div class="dg-svc dg-hd__drop" id="dgHdDrop" data-dg-hd-drop></div>
+
+    <nav class="dg-wd-nav__actions" aria-label="Κύριες επιλογές">
+      <a class="dg-wd-nav__contact" href="contact.html" data-dg-page-contact>
+        <span>ΕΠΙΚΟΙΝΩΝΙΑ</span>
+        <svg class="dg-wd-icon-arrow" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M5 15L15 5M8 5H15V12"/>
+        </svg>
+      </a>
+
+      <a
+        class="dg-wd-nav__language"
+        href="https://digiglowmedia.gr/service-reels-en/"
+        hreflang="en"
+        rel="alternate"
+        lang="el"
+        aria-label="Δείτε τη σελίδα στα Αγγλικά"
+        title="English"
+        data-dg-language-switch="en"
+      >
+        <svg class="dg-wd-nav__language-flag" viewBox="0 0 60 40" aria-hidden="true" focusable="false">
+          <svg viewBox="0 0 60 30" width="60" height="40" preserveAspectRatio="none">
+            <path fill="#012169" d="M0 0h60v30H0z"/>
+            <path stroke="#fff" stroke-width="6" d="m0 0 60 30M60 0 0 30"/>
+            <path fill="#c8102e" d="M0 0v2l26 13h4L0 0zm60 0h-4L30 13v2L60 0zM0 30h4l26-13v-2L0 30zm60 0v-2L34 15h-4l30 15z"/>
+            <path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/>
+            <path stroke="#c8102e" stroke-width="6" d="M30 0v30M0 15h60"/>
+          </svg>
+        </svg>
+        <span class="dg-wd-nav__language-code" lang="en" aria-hidden="true">EN</span>
+      </a>
+
+      <button
+        class="dg-wd-nav__menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="dg-wd-menu-panel"
+        data-dg-wd-menu-toggle
+      >
+        <span class="dg-wd-nav__menu-label">ΜΕΝΟΥ</span>
+
+        <span class="dg-wd-nav__menu-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 18" role="presentation">
+            <path class="dg-burger-line dg-burger-line--1" d="M2 3H22"/>
+            <path class="dg-burger-line dg-burger-line--2" d="M5 9H22"/>
+            <path class="dg-burger-line dg-burger-line--3" d="M9 15H22"/>
+          </svg>
+        </span>
+      </button>
+    </nav>
+
+    <div class="dg-wd-nav__progress" aria-hidden="true">
+      <span></span>
+    </div>
+  </div>
+
+  <div
+    class="dg-wd-menu"
+    id="dg-wd-menu-panel"
+    data-dg-wd-menu
+    aria-hidden="true"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Μενού ιστοτόπου"
+    inert
+  >
+    <div class="dg-wd-menu__ambient" aria-hidden="true"></div>
+
+    <div class="dg-wd-menu__top">
+      <button
+        class="dg-wd-menu__close"
+        type="button"
+        aria-label="Κλείσιμο μενού"
+        data-dg-wd-menu-close
+      >
+        <span>ΚΛΕΙΣΙΜΟ</span>
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M4 4l12 12M16 4L4 16"/>
+        </svg>
+      </button>
+
+      <a
+        class="dg-wd-menu__brand"
+        href="https://digiglowmedia.gr/"
+        aria-label="DigiGlow Media — Αρχική"
+      >
+        <img class="dg-wd-menu__logo" src="assets/brand/digiglow-header-logo.webp" alt="DigiGlow Media" width="240" height="135" decoding="async" />
+      </a>
+    </div>
+
+    <div class="dg-wd-menu__content">
+      <div class="dg-wd-menu__nav-wrap">
+
+        <nav class="dg-wd-menu__nav" aria-label="Πλοήγηση ιστοτόπου">
+          <a href="https://digiglowmedia.gr/" data-dg-page-link="home">
+            <span class="dg-wd-menu__name">Αρχική</span>
+          </a>
+
+          <div class="dg-svc" data-dg-svc>
+            <button class="dg-svc__btn" type="button" aria-expanded="false" aria-controls="dgSvcMenu" data-dg-svc-btn>
+              <span class="dg-wd-menu__name" data-en="Services">Υπηρεσίες</span>
+              <span class="dg-svc__chev" aria-hidden="true"></span>
+            </button>
+            <div class="dg-svc__panel" id="dgSvcMenu">
+              <div class="dg-mega">
+                <div class="dg-mega__grid">
+                <section class="dg-mega__cat" style="--i:0;--c:#ff0785">
+                  <div class="dg-mega__head">
+                    <a class="dg-mega__title" href="https://digiglowmedia.gr/service-web-development/" data-dg-page-link="wd"><span data-en="Web Development">Web Development</span></a>
+                    <button class="dg-mega__tog" type="button" aria-expanded="false" aria-controls="dgMega-wd" aria-label="Υπηρεσίες: Web Development" data-en-label="Services: Web Development"></button>
+                  </div>
+                  <div class="dg-mega__list" id="dgMega-wd">
+                    <ul>
+                      <li><a href="web-development.html" data-dg-svc-link="wd-sites"><span data-en="Websites &amp; Eshops">Κατασκευή Ιστοσελίδων &amp; Eshops</span></a></li>
+                      <li><a href="service-web-development-ux-ui-design.html" data-dg-svc-link="wd-ux"><span data-en="UX/UI Design">UX/UI Design</span></a></li>
+                      <li><a href="service-web-development-support-maintenance.html" data-dg-svc-link="wd-support"><span data-en="Technical Support &amp; Maintenance">Τεχνική Υποστήριξη &amp; Συντήρηση</span></a></li>
+                    </ul>
+                  </div>
+                </section>
+                <section class="dg-mega__cat" style="--i:1;--c:#91b76b">
+                  <div class="dg-mega__head">
+                    <a class="dg-mega__title" href="https://digiglowmedia.gr/service-digital-marketing/" data-dg-page-link="dm"><span data-en="Digital Marketing">Digital Marketing</span></a>
+                    <button class="dg-mega__tog" type="button" aria-expanded="false" aria-controls="dgMega-dm" aria-label="Υπηρεσίες: Digital Marketing" data-en-label="Services: Digital Marketing"></button>
+                  </div>
+                  <div class="dg-mega__list" id="dgMega-dm">
+                    <ul>
+                      <li><a href="reels.html" data-dg-svc-link="reels"><span data-en="Social Media Management">Social Media Management</span></a></li>
+                      <li><a href="service-digital-marketing-google-meta-ads.html" data-dg-svc-link="dm-ads"><span data-en="Google/Meta Ads">Google/Meta Ads</span></a></li>
+                      <li><a href="service-digital-marketing-seo.html" data-dg-svc-link="dm-seo"><span data-en="SEO">SEO</span></a></li>
+                      <li><a href="service-digital-marketing-email-marketing.html" data-dg-svc-link="dm-email"><span data-en="Email Marketing">Email Marketing</span></a></li>
+                    </ul>
+                  </div>
+                </section>
+                <section class="dg-mega__cat" style="--i:2;--c:#4fb3d9">
+                  <div class="dg-mega__head">
+                    <a class="dg-mega__title" href="https://digiglowmedia.gr/service-event-management/" data-dg-page-link="events"><span data-en="Event Management">Event Management</span></a>
+                    <button class="dg-mega__tog" type="button" aria-expanded="false" aria-controls="dgMega-events" aria-label="Υπηρεσίες: Event Management" data-en-label="Services: Event Management"></button>
+                  </div>
+                  <div class="dg-mega__list" id="dgMega-events">
+                    <ul>
+                      <li><a href="service-event-management-conferences-exhibitions.html" data-dg-svc-link="events-conf"><span data-en="Conferences &amp; Exhibitions">Διοργάνωση Συνεδρίων &amp; Εκθέσεων</span></a></li>
+                      <li><a href="service-event-management-photo-video-coverage.html" data-dg-svc-link="events-media"><span data-en="Photo &amp; Video Coverage">Φωτογραφική &amp; Βιντεοσκοπική Κάλυψη</span></a></li>
+                      <li><a href="service-event-management-sponsorship-management.html" data-dg-svc-link="events-sponsor"><span data-en="Sponsorship Management">Sponsorship Management</span></a></li>
+                    </ul>
+                  </div>
+                </section>
+                <section class="dg-mega__cat" style="--i:3;--c:#ff0785">
+                  <div class="dg-mega__head">
+                    <a class="dg-mega__title" href="https://digiglowmedia.gr/service-pr-communication/" data-dg-page-link="pr"><span data-en="PR &amp; Communication">PR &amp; Communication</span></a>
+                    <button class="dg-mega__tog" type="button" aria-expanded="false" aria-controls="dgMega-pr" aria-label="Υπηρεσίες: PR &amp; Communication" data-en-label="Services: PR &amp; Communication"></button>
+                  </div>
+                  <div class="dg-mega__list" id="dgMega-pr">
+                    <ul>
+                      <li><a href="service-pr-communication-communication-strategy.html" data-dg-svc-link="pr-strategy"><span data-en="Communication Strategy">Στρατηγική Επικοινωνία</span></a></li>
+                      <li><a href="service-pr-communication-media-relations.html" data-dg-svc-link="pr-media"><span data-en="Media Relations">Media Relations</span></a></li>
+                    </ul>
+                  </div>
+                </section>
+                <section class="dg-mega__cat" style="--i:4;--c:#e8e06a">
+                  <div class="dg-mega__head">
+                    <a class="dg-mega__title" href="https://digiglowmedia.gr/service-business-marketing-strategy/" data-dg-page-link="strategy"><span data-en="Business &amp; Marketing Strategy">Business &amp; Marketing Strategy</span></a>
+                    <button class="dg-mega__tog" type="button" aria-expanded="false" aria-controls="dgMega-strategy" aria-label="Υπηρεσίες: Business &amp; Marketing Strategy" data-en-label="Services: Business &amp; Marketing Strategy"></button>
+                  </div>
+                  <div class="dg-mega__list" id="dgMega-strategy">
+                    <ul>
+                      <li><a href="service-business-marketing-strategy-business-strategy.html" data-dg-svc-link="strategy-business"><span data-en="Business Strategy">Business Strategy</span></a></li>
+                      <li><a href="service-business-marketing-strategy-marketing-growth-strategy.html" data-dg-svc-link="strategy-marketing"><span data-en="Marketing &amp; Growth Strategy">Στρατηγική Marketing &amp; Ανάπτυξης</span></a></li>
+                      <li><a href="service-business-marketing-strategy-market-competitor-research.html" data-dg-svc-link="strategy-research"><span data-en="Market &amp; Competitor Research">Έρευνα Αγοράς &amp; Ανταγωνισμού</span></a></li>
+                    </ul>
+                  </div>
+                </section>
+                <section class="dg-mega__cat" style="--i:5;--c:#91b76b">
+                  <div class="dg-mega__head">
+                    <a class="dg-mega__title" href="https://digiglowmedia.gr/service-branding/" data-dg-page-link="branding"><span data-en="Branding &amp; Design">Branding &amp; Design</span></a>
+                    <button class="dg-mega__tog" type="button" aria-expanded="false" aria-controls="dgMega-branding" aria-label="Υπηρεσίες: Branding &amp; Design" data-en-label="Services: Branding &amp; Design"></button>
+                  </div>
+                  <div class="dg-mega__list" id="dgMega-branding">
+                    <ul>
+                      <li><a href="service-branding-corporate-identity.html" data-dg-svc-link="branding-identity"><span data-en="Corporate Identity">Δημιουργία Εταιρικής Ταυτότητας</span></a></li>
+                      <li><a href="service-branding-brand-strategy.html" data-dg-svc-link="branding-strategy"><span data-en="Brand Strategy">Brand Strategy</span></a></li>
+                      <li><a href="service-branding-graphic-design.html" data-dg-svc-link="branding-graphic"><span data-en="Graphic Design">Graphic Design</span></a></li>
+                    </ul>
+                  </div>
+                </section>
+                <section class="dg-mega__cat" style="--i:6;--c:#4fb3d9">
+                  <div class="dg-mega__head">
+                    <a class="dg-mega__title" href="https://digiglowmedia.gr/service-offline-advertising/" data-dg-page-link="offline"><span data-en="Offline Advertising">Offline Advertising</span></a>
+                    <button class="dg-mega__tog" type="button" aria-expanded="false" aria-controls="dgMega-offline" aria-label="Υπηρεσίες: Offline Advertising" data-en-label="Services: Offline Advertising"></button>
+                  </div>
+                  <div class="dg-mega__list" id="dgMega-offline">
+                    <ul>
+                      <li><a href="service-offline-advertising-tv-radio-advertising.html" data-dg-svc-link="offline-tv"><span data-en="TV &amp; Radio Advertising">Τηλεοπτική &amp; Ραδιοφωνική Διαφήμιση</span></a></li>
+                      <li><a href="service-offline-advertising-outdoor-transit-advertising.html" data-dg-svc-link="offline-outdoor"><span data-en="Outdoor &amp; Transit Advertising">Υπαίθρια Διαφήμιση &amp; Μέσα Μεταφοράς</span></a></li>
+                      <li><a href="service-offline-advertising-media-planning-buying.html" data-dg-svc-link="offline-media"><span data-en="Media Planning &amp; Buying">Σχεδιασμός &amp; Αγορά Διαφημιστικού Χώρου</span></a></li>
+                      <li><a href="service-offline-advertising-promotions-brand-activations.html" data-dg-svc-link="offline-promo"><span data-en="Promotions &amp; Brand Activations">Προωθητικές Ενέργειες &amp; Brand Activations</span></a></li>
+                    </ul>
+                  </div>
+                </section>
+                <section class="dg-mega__cat" style="--i:7;--c:#e8e06a">
+                  <div class="dg-mega__head">
+                    <a class="dg-mega__title" href="https://digiglowmedia.gr/service-film-production/" data-dg-page-link="film"><span data-en="Film Production">Film Production</span></a>
+                    <button class="dg-mega__tog" type="button" aria-expanded="false" aria-controls="dgMega-film" aria-label="Υπηρεσίες: Film Production" data-en-label="Services: Film Production"></button>
+                  </div>
+                  <div class="dg-mega__list" id="dgMega-film">
+                    <ul>
+                      <li><a href="service-film-production-commercial-spots.html" data-dg-svc-link="film-spots"><span data-en="Commercial Spots">Παραγωγή Διαφημιστικών Spots</span></a></li>
+                      <li><a href="service-film-production-corporate-product-videos.html" data-dg-svc-link="film-corporate"><span data-en="Corporate &amp; Product Videos">Εταιρικά Βίντεο &amp; Παρουσιάσεις Προϊόντων</span></a></li>
+                      <li><a href="service-film-production-exhibition-conference-videos.html" data-dg-svc-link="film-exhibitions"><span data-en="Videos for Exhibitions &amp; Conferences">Βίντεο για Εκθέσεις &amp; Συνέδρια</span></a></li>
+                      <li><a href="reels.html" data-dg-svc-link="reels"><span data-en="Social Media Content Production">Παραγωγή Περιεχομένου για Social Media</span></a></li>
+                    </ul>
+                  </div>
+                </section>
+                  <div class="dg-mega__cta" style="--i:8">
+                    <p class="dg-mega__cta-t" data-en="Not sure where to start?">Δεν ξέρετε από πού να ξεκινήσετε;</p>
+                    <p class="dg-mega__cta-p" data-en="A short call with our team and we suggest the right plan for you">Μια σύντομη κλήση με την ομάδα μας και σας προτείνουμε το σωστό πλάνο</p>
+                    <a class="dg-mega__cta-tel" href="tel:+302316070788" aria-label="Καλέστε μας στο +30 231 607 0788" data-en-label="Call us at +30 231 607 0788"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.6 3.5 8.4 7.4 6.9 8.6c.9 1.9 2.4 3.5 4.4 4.4l1.2-1.5 3.9 1.8-.5 2.6c-.1.6-.6 1-1.2 1C8.4 16.8 3.2 11.6 3.1 5.3c0-.6.4-1.1 1-1.2z"/></svg><span>+30 231 607 0788</span></a>
+                    <a class="dg-mega__cta-b" href="contact.html" data-dg-page-contact><span data-en="Let’s talk">Ας μιλήσουμε</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15L15 5M8 5H15V12"/></svg></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a href="https://digiglowmedia.gr/works/" data-dg-page-link="works">
+            <span class="dg-wd-menu__name">Τα Project μας</span>
+          </a>
+
+          <a href="https://digiglowmedia.gr/blog/" data-dg-page-link="blog">
+            <span class="dg-wd-menu__name">Blog</span>
+          </a>
+
+          <a href="https://digiglowmedia.gr/about/" data-dg-page-link="about">
+            <span class="dg-wd-menu__name" data-en="About us">Σχετικά με εμάς</span>
+          </a>
+
+          <a href="contact.html" data-dg-page-contact>
+            <span class="dg-wd-menu__name">Επικοινωνία</span>
+          </a>
+        </nav>
+      </div>
+
+      <aside class="dg-wd-menu__aside">
+        <div class="dg-wd-menu__aside-glow" aria-hidden="true"></div>
+
+        <div class="dg-wd-menu__aside-copy">
+          <h2>
+            Οτι χρειάζεται η επιχείρησή σου
+            <em>για να ξεχωρίσει</em>
+          </h2>
+
+          <p>
+            Στρατηγική, δημιουργικότητα και τεχνολογία ενώνονται για να
+            μετατρέψουμε τους στόχους της επιχείρησής σου σε αποτέλεσμα
+          </p>
+
+          <a class="dg-wd-menu__cta" href="contact.html" data-dg-page-contact>
+            Let’s make it glow
+            <span class="dg-wd-menu__cta-arrow" aria-hidden="true">
+              <svg viewBox="0 0 20 20" role="presentation">
+                <path d="M5 15L15 5M8 5H15V12"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+
+        <div class="dg-wd-menu__contact-data">
+          <a href="mailto:digi@digiglowmedia.gr">
+            digi@digiglowmedia.gr
+          </a>
+
+          <span>Λεωφόρος Νίκης 1 · Θεσσαλονίκη</span>
+        </div>
+      </aside>
+    </div>
+
+  </div>
+</header>
 <script>
 (() => {
   "use strict";
@@ -2875,6 +2877,19 @@ body.dg-wd-menu-open::before {
 .dgs-story .dgs-story__chip { color: #fff; background: rgba(255, 255, 255, .14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), 0 0 26px rgba(239, 59, 159, .25), 0 18px 40px -16px rgba(0, 0, 0, .7); }/* floating labels: solid white with dark text so they read on any picture */
 .dgs-story .dgs-story__chip { color: #17101a; background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 0 0 1px rgba(239, 59, 159, .25), 0 0 26px rgba(239, 59, 159, .3), 0 18px 40px -16px rgba(0, 0, 0, .7); }/* label dots use the category colour, like the hero labels */
 .dgs-story .dgs-story__chip i { background: var(--cat); box-shadow: 0 0 10px var(--cat); }
+
+/* projects carousel: landscape cards (3:2) like the project pictures, so nothing is cut at the sides */
+.dgs-proj--slide { flex: 0 0 clamp(300px, 40vw, 560px); min-height: 0; aspect-ratio: 3 / 2; }
+.dgs-proj--slide .dgs-proj__m img, .dgs-proj--slide .dgs-proj__m video { display: block; }
+.dgs-proj--slide h3 { font-size: clamp(20px, 1.8vw, 26px); }
+/* special pictures, same idea as on the Projects page */
+.dgs-proj--phone .dgs-proj__m { background: radial-gradient(ellipse 70% 60% at 50% 32%, #f8a04e 0%, #f08a3c 55%, #e5732a 100%); }
+.dgs-proj--phone .dgs-proj__m video { height: 72% !important; margin-top: 3%; object-fit: contain !important; object-position: 50% 0 !important; }
+.dgs-proj--toplogo .dgs-proj__m video, .dgs-proj--toplogo .dgs-proj__m img { object-position: 50% 0 !important; }
+.dgs-proj--erm .dgs-proj__m { background: linear-gradient(180deg, #1c4e4c 0%, #0e3433 100%); }
+.dgs-proj--erm .dgs-proj__m img:not([class*="fill"]) { height: 66% !important; margin-top: 4%; object-fit: contain !important; object-position: 50% 0 !important; }
+.dgs-proj--logo .dgs-proj__m video { height: 70% !important; object-fit: contain !important; object-position: 50% 50% !important; }
+@media (max-width: 640px) { .dgs-proj--slide { flex-basis: 86vw; min-height: 0; } }.dgs-proj--phone .dgs-proj__m video { -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); }
 </style>
 <main class="dgs" style="--cat:#e8e06a">
   <section class="dgs-hero" data-dg-nav-theme="light">
@@ -2977,7 +2992,7 @@ body.dg-wd-menu-open::before {
         <article class="dgs-proj dgs-proj--slide" data-dg-nav-theme="dark"><div class="dgs-proj__m"><img src="assets/web/theplace-magazine.webp" alt="The Place branding" loading="lazy" decoding="async"></div><a href="projects.html?f=reels"><small>Brand ecosystem</small><h3>The <em>Place</em></h3></a></article>
         <article class="dgs-proj dgs-proj--slide" data-dg-nav-theme="dark"><div class="dgs-proj__m" style="background: linear-gradient(180deg, #32bce8, #299dd4 50%, #217dc0) left / 50% 100% no-repeat, linear-gradient(180deg, #217cbf, #1e70b8 50%, #1e70b8) right / 50% 100% no-repeat"><img src="assets/web/eeth-100.webp" alt="Επαγγελματικό Επιμελητήριο Θεσσαλονίκης, 100 χρόνια" loading="lazy" decoding="async"></div><a href="projects.html?f=reels"><small>Επαγγελματικό Επιμελητήριο Θεσσαλονίκης</small><h3>ΕΕΘ <em>100 χρόνια</em></h3></a></article>
         <article class="dgs-proj dgs-proj--slide" data-dg-nav-theme="dark"><div class="dgs-proj__m"><video autoplay muted loop playsinline preload="metadata" poster="assets/web/metropolitan-loop-poster.jpg" aria-label="Hotel Metropolitan"><source src="assets/web/metropolitan-loop.mp4" type="video/mp4"></video></div><a href="projects.html?f=reels"><small>Ξενοδοχείο</small><h3>Hotel <em>Metropolitan</em></h3></a></article>
-        <article class="dgs-proj dgs-proj--slide" data-dg-nav-theme="dark"><div class="dgs-proj__m" style="background: linear-gradient(180deg, #235755, #114241 50%, #0f3a3a) left / 50% 100% no-repeat, linear-gradient(180deg, #0f3231, #0c302f 50%, #0d302f) right / 50% 100% no-repeat"><img src="assets/web/ermina-laptop.webp" alt="Ermina Extra Virgin Olive Oil" loading="lazy" decoding="async"></div><a href="projects.html?f=reels"><small>Extra Virgin Olive Oil</small><h3>Ermina <em>EVOO</em></h3></a></article>
+        <article class="dgs-proj dgs-proj--slide dgs-proj--erm" data-dg-nav-theme="dark"><div class="dgs-proj__m" style="background: linear-gradient(180deg, #235755, #114241 50%, #0f3a3a) left / 50% 100% no-repeat, linear-gradient(180deg, #0f3231, #0c302f 50%, #0d302f) right / 50% 100% no-repeat"><img src="assets/web/ermina-laptop.webp" alt="Ermina Extra Virgin Olive Oil" loading="lazy" decoding="async"></div><a href="projects.html?f=reels"><small>Extra Virgin Olive Oil</small><h3>Ermina <em>EVOO</em></h3></a></article>
       </div>
     </div>
     <div class="dgs-wrap">

@@ -870,3 +870,16 @@
 .dgs-story .dgs-story__chip { color: #fff; background: rgba(255, 255, 255, .14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), 0 0 26px rgba(239, 59, 159, .25), 0 18px 40px -16px rgba(0, 0, 0, .7); }/* floating labels: solid white with dark text so they read on any picture */
 .dgs-story .dgs-story__chip { color: #17101a; background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 0 0 1px rgba(239, 59, 159, .25), 0 0 26px rgba(239, 59, 159, .3), 0 18px 40px -16px rgba(0, 0, 0, .7); }/* label dots use the category colour, like the hero labels */
 .dgs-story .dgs-story__chip i { background: var(--cat); box-shadow: 0 0 10px var(--cat); }
+
+/* projects carousel: landscape cards (3:2) like the project pictures, so nothing is cut at the sides */
+.dgs-proj--slide { flex: 0 0 clamp(300px, 40vw, 560px); min-height: 0; aspect-ratio: 3 / 2; }
+.dgs-proj--slide .dgs-proj__m img, .dgs-proj--slide .dgs-proj__m video { display: block; }
+.dgs-proj--slide h3 { font-size: clamp(20px, 1.8vw, 26px); }
+/* special pictures, same idea as on the Projects page */
+.dgs-proj--phone .dgs-proj__m { background: radial-gradient(ellipse 70% 60% at 50% 32%, #f8a04e 0%, #f08a3c 55%, #e5732a 100%); }
+.dgs-proj--phone .dgs-proj__m video { height: 72% !important; margin-top: 3%; object-fit: contain !important; object-position: 50% 0 !important; }
+.dgs-proj--toplogo .dgs-proj__m video, .dgs-proj--toplogo .dgs-proj__m img { object-position: 50% 0 !important; }
+.dgs-proj--erm .dgs-proj__m { background: linear-gradient(180deg, #1c4e4c 0%, #0e3433 100%); }
+.dgs-proj--erm .dgs-proj__m img:not([class*="fill"]) { height: 66% !important; margin-top: 4%; object-fit: contain !important; object-position: 50% 0 !important; }
+.dgs-proj--logo .dgs-proj__m video { height: 70% !important; object-fit: contain !important; object-position: 50% 50% !important; }
+@media (max-width: 640px) { .dgs-proj--slide { flex-basis: 86vw; min-height: 0; } }.dgs-proj--phone .dgs-proj__m video { -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); }

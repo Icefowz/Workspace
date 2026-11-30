@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DigiGlow Noir</title>
 <meta name="description" content="Δημιουργικό γραφείο στη Θεσσαλονίκη για branding, websites, video, social media και καμπάνιες. Δημιουργικότητα που ξεχωρίζει, στρατηγική που αποδίδει.">
-<style>body{margin:0;background:#0b0709}</style>
+<style>body{margin:0;background:#0b0709}#dgmHeader{visibility:hidden}</style>
 </head>
 <body>
 <header id="dgmHeader" class="dg-wd-nav" data-dg-wd-nav data-dg-locale="el" data-theme="light">
@@ -314,6 +314,8 @@
 </header>
 
 <style>
+/* header styles arrived: show the header (hidden in <head> so it never flashes unstyled) */
+#dgmHeader { visibility: visible; }
 .dg-wd-nav, .dg-wd-nav *, .dg-wd-nav *::before, .dg-wd-nav *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 .dg-wd-nav,
 .dg-wd-nav :where(a, button, h1, h2, h3, h4, h5, h6, p, span) { font-family: "Manrope", sans-serif; }

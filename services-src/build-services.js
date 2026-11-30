@@ -152,7 +152,7 @@ function projects() {
     const title = (h.match(/<h2[^>]*>([\s\S]*?)<\/h2>/) || [])[1] || '';
     const eye = (h.match(/<p class="dgw-c__eye">([\s\S]*?)<\/p>/) || [])[1] || '';
     const desc = (h.match(/<\/h2>\s*<p>([\s\S]*?)<\/p>/) || [])[1] || '';
-    return { tags: tags.split(/\s+/), media, style, title, eye, desc, fit, placeholder: /picsum\.photos/.test(media) };
+    return { tags: tags.split(/\s+/), cls, media, style, title, eye, desc, fit, placeholder: /picsum\.photos/.test(media) };
   }).filter((p) => !p.placeholder && p.title && !hideProjects.some((n) => (p.title + ' ' + p.eye).toLowerCase().includes(n.toLowerCase())));
 }
 
@@ -332,7 +332,7 @@ ${head('Projects', used.length ? `Περισσότερα <em>projects</em>` : `P
     </div>
     <div class="dgs-carousel" data-dgs-carousel>
       <div class="dgs-carousel__track" tabindex="0" aria-label="Projects">
-${list.map((x, i) => `        <article class="dgs-proj dgs-proj--slide" data-dg-nav-theme="dark"><div class="dgs-proj__m"${x.style ? ` style="${x.style}"` : ''}>${x.media.trim()}</div><a href="projects.html?f=${esc(tag || '')}"><small>${x.eye}</small><h3>${x.title}</h3></a></article>`).join('\n')}
+${list.map((x, i) => `        <article class="dgs-proj dgs-proj--slide${((x.cls || '').match(/dgw-c--(phone|logo|toplogo|erm)\b/g) || []).map((c) => ' ' + c.replace('dgw-c--', 'dgs-proj--')).join('')}" data-dg-nav-theme="dark"><div class="dgs-proj__m"${x.style ? ` style="${x.style}"` : ''}>${x.media.trim()}</div><a href="projects.html?f=${esc(tag || '')}"><small>${x.eye}</small><h3>${x.title}</h3></a></article>`).join('\n')}
       </div>
     </div>
     <div class="dgs-wrap">
@@ -448,8 +448,8 @@ function page(sh, p, body) {
 </head>
 <body>
 <!-- ===== Shared header (copied from index.html) ===== -->
-${sh.header}
 ${sh.headerCss}
+${sh.header}
 ${sh.headerJs}
 
 <!-- ===== Service page ===== -->

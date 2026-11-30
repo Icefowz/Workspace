@@ -109,8 +109,8 @@ function page({ title, desc, body }) {
 </head>
 <body>
 <!-- ===== Shared header (copied from index.html) ===== -->
-${header}
 ${headerCss}
+${header}
 ${headerJs}
 
 <!-- ===== Blog ===== -->

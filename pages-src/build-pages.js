@@ -50,8 +50,8 @@ function page(o) {
 </head>
 <body${o.bodyAttr ? ' ' + o.bodyAttr : ''}>
 <!-- ===== Shared header (copied from index.html) ===== -->
-${header}
 ${headerCss}
+${header}
 ${headerJs}
 
 <!-- ===== ${o.name} page ===== -->
