@@ -219,6 +219,7 @@ const SECTIONS = {
     const frame = (s, i) => `<div class="dgs-story__frame${i === 0 ? ' is-on' : ''}" data-i="${i}"><div class="dgs-browser__bar"><i></i><i></i><i></i></div><div class="dgs-story__media${s.fit ? ' dgs-story__media--fit' : ''}"${s.mediaStyle ? ` style="${s.mediaStyle}"` : ''}>${s.media}</div></div>`;
     return `  <section class="dgs-sec dgs-story" data-dgs-story style="--n:${steps.length}">
     <div class="dgs-story__pin">
+      <div class="dgs-story__spheres" aria-hidden="true"><img class="dgs-story__sphere dgs-story__sphere--one" src="assets/web/wd/gradient-mesh-globe.webp" alt="" decoding="async" width="558" height="558"><img class="dgs-story__sphere dgs-story__sphere--two" src="assets/web/wd/gradient-mesh-globe.webp" alt="" decoding="async" width="558" height="558"></div>
       <div class="dgs-wrap dgs-story__in">
         <p class="dgs-story__label">${esc(label)}</p>
         <div class="dgs-story__stage" aria-hidden="true">
@@ -271,15 +272,13 @@ ${kids.map((ch, i) => `          <article class="dgs-rcard" data-side="${i % 2 ?
   includes: (p) => `  <section class="dgs-sec" id="dgs-next" data-dg-nav-theme="light">
     <div class="dgs-wrap">
 ${head('Τι περιλαμβάνει', `Όλα όσα <em>χρειάζεστε</em>`)}
-      <div class="dgs-split">
-        <div class="dgs-split__pic" data-dgs-reveal>
-          <div class="dgs-split__panel">
-            <p class="dgs-split__count"><b>${p.includes.length}</b><span>παραδοτέα σε ένα ολοκληρωμένο πακέτο</span></p>${p.hero.image ? `
-            <span class="dgs-split__img"><img src="${esc(p.hero.image)}" alt="" loading="lazy" decoding="async"></span>` : ''}
-          </div>
+      <div class="dgs-board" data-dgs-reveal>
+        <div class="dgs-board__top">
+          <p class="dgs-board__count"><b>${p.includes.length}</b><span>παραδοτέα σε ένα ολοκληρωμένο πακέτο</span></p>
+          <!--CTA-->
         </div>
-        <ul class="dgs-split__list">
-${p.includes.map((x, i) => `          <li class="dgs-split__row" data-dgs-reveal style="--i:${i % 3}"><b class="dgs-split__i">${icon('check')}</b><div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div></li>`).join('\n')}
+        <ul class="dgs-board__list">
+${p.includes.map((x) => `          <li class="dgs-board__item"><b class="dgs-board__i">${icon('check')}</b><div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div></li>`).join('\n')}
         </ul>
       </div>
     </div>
