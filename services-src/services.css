@@ -885,3 +885,10 @@
 @media (max-width: 640px) { .dgs-proj--slide { flex-basis: 86vw; min-height: 0; } }.dgs-proj--phone .dgs-proj__m video { -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%); }
 /* 2 card pages: the tick list sits centred in the wide card (ticks stay lined up) */
 .dgs-route--n2 .dgs-rcard__offers { justify-self: center; width: max-content; max-width: 100%; }
+
+/* all section titles look like the hero title of web-development.html: normal case, extra bold, tight letters, pink gradient words */
+.dgs .dgs-h2, .dgs .dgs-h1 { font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; text-transform: none; letter-spacing: -.047em; line-height: 1.075; }
+.dgs .dgs-h2 { font-size: clamp(36px, 3.4vw, 58px); }
+.dgs .dgs-h1 { font-size: clamp(43px, 3.55vw, 63px); }
+.dgs .dgs-h2 em, .dgs .dgs-h1 em, .dgs .dgs-dark .dgs-h2 em { font-style: normal; background: linear-gradient(96deg, #b90073 0%, #d71987 30%, #ef3b9f 62%, #f17a9e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-bottom: .08em; }
+@media (max-width: 768px) { .dgs .dgs-h2 { font-size: clamp(32px, 9vw, 44px); letter-spacing: -.046em; } .dgs .dgs-h1 { font-size: clamp(35px, 10.4vw, 49px); } }.dgs .dgs-dark .dgs-h2 em { background: linear-gradient(96deg, #ff4fae 0%, #ff7cc0 45%, #ffc0dc 100%); -webkit-background-clip: text; background-clip: text; }

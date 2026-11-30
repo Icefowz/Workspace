@@ -60,17 +60,20 @@ const ICON = {
   film: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3.5 9.5h4M3.5 14.5h4M16.5 9.5h4M16.5 14.5h4"/>',
   star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9-4.3-4.1 5.9-.8z"/>'
 };
-const SVC_ICON = { 'wd-sites': 'code', 'wd-ux': 'palette', 'wd-support': 'shield', 'reels': 'film', 'dm-ads': 'target', 'dm-seo': 'search', 'dm-email': 'mail', 'events-conf': 'users', 'events-media': 'camera', 'events-sponsor': 'star', 'pr-strategy': 'megaphone', 'pr-media': 'mic', 'strategy-business': 'compass', 'strategy-marketing': 'chart', 'strategy-research': 'search', 'branding-identity': 'palette', 'branding-strategy': 'compass', 'branding-graphic': 'edit', 'offline-tv': 'film', 'offline-outdoor': 'eye', 'offline-media': 'chart', 'offline-promo': 'heart', 'film-spots': 'film', 'film-corporate': 'camera', 'film-exhibitions': 'star' };
+const SVC_ICON = { 'wd-sites': 'code', 'branding-ux': 'palette', 'wd-support': 'shield', 'reels': 'film', 'dm-ads': 'target', 'dm-seo': 'search', 'dm-email': 'mail', 'events-conf': 'users', 'events-sponsor': 'star', 'pr-strategy': 'megaphone', 'pr-media': 'mic', 'strategy-business': 'compass', 'strategy-marketing': 'chart', 'strategy-research': 'search', 'branding-identity': 'palette', 'branding-graphic': 'edit', 'offline-tv': 'film', 'offline-outdoor': 'eye', 'offline-promo': 'heart', 'film-spots': 'film', 'film-exhibitions': 'star' };
 /* 3D icons (3dicons.co, CC0) in assets/services/icons, one per service; a service can set its own with icon3d: 'name' */
-const SVC_3D = { 'wd-sites': 'computer', 'wd-ux': 'color-palette', 'wd-support': 'shield', 'reels': 'play', 'dm-ads': 'target', 'dm-seo': 'zoom', 'dm-email': 'mail', 'events-conf': 'calendar', 'events-media': 'camera', 'events-sponsor': 'trophy', 'pr-strategy': 'megaphone', 'pr-media': 'mic', 'strategy-business': 'chess', 'strategy-marketing': 'chart', 'strategy-research': 'lab', 'branding-identity': 'crown', 'branding-strategy': 'rocket', 'branding-graphic': 'paint-brush', 'offline-tv': 'video-camera', 'offline-outdoor': 'map-pin', 'offline-media': 'megaphone', 'offline-promo': 'gift', 'film-spots': 'video-camera', 'film-corporate': 'camera', 'film-exhibitions': 'picture' };
+const SVC_3D = { 'wd-sites': 'computer', 'branding-ux': 'color-palette', 'wd-support': 'shield', 'reels': 'play', 'dm-ads': 'target', 'dm-seo': 'zoom', 'dm-email': 'mail', 'events-conf': 'calendar', 'events-sponsor': 'trophy', 'pr-strategy': 'megaphone', 'pr-media': 'mic', 'strategy-business': 'chess', 'strategy-marketing': 'chart', 'strategy-research': 'lab', 'branding-identity': 'crown', 'branding-graphic': 'paint-brush', 'offline-tv': 'video-camera', 'offline-outdoor': 'map-pin', 'offline-promo': 'gift', 'film-spots': 'video-camera', 'film-exhibitions': 'picture' };
 const icon = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n] || ICON.star}</svg>`;const pagesList = [];
 for (const c of categories) {
   c.file = fileOf(c);
   for (const ch of c.children) {
     ch.parent = c;
-    if (!ch.page) { ch.slug = c.slug + '-' + ch.slug; ch.file = ch.slug + '.html'; } else ch.file = ch.page;
+    if (c.noPages) { ch.noPage = true; ch.slug = c.slug + '-' + ch.slug; ch.file = ''; } else if (!ch.page) { ch.slug = c.slug + '-' + ch.slug; ch.file = ch.slug + '.html'; } else ch.file = ch.page;
   }
 }
+
+/* services that were removed or moved: their old entries are cleared from the header and footer page maps */
+const RETIRED = ['wd-ux', 'events-media', 'branding-strategy', 'offline-media', 'film-corporate'];
 
 function syncMenu() {
   const file = path.join(W, 'index.html');
@@ -78,10 +81,12 @@ function syncMenu() {
   for (const c of categories) {
     const re = new RegExp('(<div class="dg-mega__list" id="dgMega-' + c.key + '">\\s*<ul>)[\\s\\S]*?(\\n\\s*</ul>)');
     if (!re.test(t)) throw new Error('mega menu list for ' + c.key + ' not found');
-    const items = c.children.map((ch) => `\n                      <li><a href="${esc(ch.file)}" data-dg-svc-link="${ch.key}"><span data-en="${esc(ch.menuEn)}">${esc(ch.menuEl)}</span></a></li>`).join('');
+    const items = c.children.filter((ch) => !ch.noPage).map((ch) => `\n                      <li><a href="${esc(ch.file)}" data-dg-svc-link="${ch.key}"><span data-en="${esc(ch.menuEn)}">${esc(ch.menuEl)}</span></a></li>`).join('');
     t = t.replace(re, (m, a, b) => a + items + b);
     const title = new RegExp('<a class="dg-mega__title" href="[^"]*"(?: data-dg-page-link="[^"]*")?>((?:(?!</a>)[\\s\\S])*</a>\\s*<button class="dg-mega__tog"[^>]*aria-controls="dgMega-' + c.key + '")');
     if (!title.test(t)) throw new Error('mega menu title for ' + c.key + ' not found');
+    /* a category whose services have no pages shows only its title: hide its list toggle */
+    t = t.replace(new RegExp('<button class="dg-mega__tog"(?: style="display:none")?(?=[^>]*aria-controls="dgMega-' + c.key + '")'), '<button class="dg-mega__tog"' + (items ? '' : ' style="display:none"'));
     t = t.replace(title, (m, rest) => `<a class="dg-mega__title" href="https://digiglowmedia.gr/${c.slug}/" data-dg-page-link="${c.key}">` + rest);
   }
   const keys = new Set();
@@ -92,6 +97,7 @@ function syncMenu() {
     ftr.push(`    ${JSON.stringify(c.key)}: { elSlug: ${JSON.stringify(c.slug)}, enSlug: ${JSON.stringify(c.slug + '-en')}, file: ${JSON.stringify(c.file)}, contact: ${JSON.stringify(contact)} }`);
     keys.add(c.key);
     for (const ch of c.children) {
+      if (ch.noPage) { keys.add(ch.key); continue; } /* no page: drop its old entries from the page maps */
       if (ch.keepMap) continue;
       const slug = ch.elSlug || ch.slug;
       const cc = 'contact.html?service=' + (ch.contactService || c.contactService);
@@ -104,14 +110,14 @@ function syncMenu() {
   const hs = t.indexOf('home: { el: "Αρχική"');
   if (hs < 0) throw new Error('header page map not found');
   const hOpen = t.lastIndexOf('const pages = {', hs), hClose = t.indexOf('\n    };', hs);
-  let lines = t.slice(hOpen + 'const pages = {'.length, hClose).split('\n').filter((l) => l.trim() && ![...keys].some((k) => keyRe(k).test(l)));
+  let lines = t.slice(hOpen + 'const pages = {'.length, hClose).split('\n').filter((l) => l.trim() && ![...keys, ...RETIRED].some((k) => keyRe(k).test(l)));
   lines = lines.map((l) => l.replace(/,\s*$/, '')).concat(hdr);
   t = t.slice(0, hOpen) + 'const pages = {\n' + lines.join(',\n') + t.slice(hClose);
   const fp = t.indexOf('const key = link.dataset.dgFooterPage;');
   const fOpen = t.lastIndexOf('const pages = {', fp), fClose = t.indexOf('\n  };', fOpen);
   if (fOpen < 0 || fClose < 0 || fClose > fp) throw new Error('footer page map not found');
   let body = t.slice(fOpen + 'const pages = {'.length, fClose);
-  for (const k of keys) body = body.replace(new RegExp('\\n\\s*' + (/^[a-z]+$/.test(k) ? '"?' + k + '"?' : '"' + k + '"') + ':\\s*\\{[^}]*\\},?', 'g'), '');
+  for (const k of [...keys, ...RETIRED]) body = body.replace(new RegExp('\\n\\s*' + (/^[a-z]+$/.test(k) ? '"?' + k + '"?' : '"' + k + '"') + ':\\s*\\{[^}]*\\},?', 'g'), '');
   body = body.replace(/,\s*$/, '') + ',\n' + ftr.join(',\n');
   t = t.slice(0, fOpen) + 'const pages = {' + body + t.slice(fClose);
   fs.writeFileSync(file, t);
@@ -178,6 +184,170 @@ function hero(p, trail, eyebrow) {
   </section>`;
 }
 
+/* Category hero = the hero of web-development.html (pages-src/webdev/body.html), same markup and classes, placeholders instead of the video and photos */
+const PH_SVG = '<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M3.5 17l5-5 4 4 3-3 5 5"/></svg>';
+function webHero(p) {
+  const chips = (p.hero.chips || []).slice(0, 3);
+  const notes = (p.benefits || []).slice(0, 3).map((b) => esc(b.t)).join('<br>');
+  const line = (txt, kind) => `        <span class="dgw-web-title-line dgw-web-title-line--${kind}" data-dgw-scramble-line="" aria-hidden="true">${esc(txt)}</span>`;
+  return `  <section id="dgs-hero" class="dgw-web-hero" data-dg-nav-theme="light" data-dgw-web-hero="" aria-labelledby="dgw-web-hero-title">
+  <div class="dgw-web-hero__art" aria-hidden="true">
+    <span class="dgw-web-art__brand-globe"></span>
+    <span class="dgw-web-art__brand-orbit"></span>
+    <span class="dgw-web-art__mesh dgw-web-art__mesh--left"></span>
+    <span class="dgw-web-art__mesh dgw-web-art__mesh--right"></span>
+    <span class="dgw-web-art__browser"></span>
+    <span class="dgw-web-art__code dgw-web-art__code--one">&lt;/&gt;</span>
+  </div>
+  <div class="dgw-web-hero__inner">
+    <div class="dgw-web-hero__content">
+      <h1 class="dgw-web-hero__title" id="dgw-web-hero-title" aria-label="${esc(p.title + ' ' + p.accent)}">
+${line(p.title, 'dark')}
+${line(p.accent, 'gradient')}
+      </h1>
+      <p class="dgw-web-hero__lead">${esc(p.lead)}</p>
+      <div class="dgw-web-hero__actions">
+        <a class="dgw-web-hero__button dgw-web-hero__button--primary" href="#dgs-form">Ζητήστε προσφορά τώρα</a>
+      </div>
+      <ul class="dgw-web-hero__benefits" aria-label="Βασικά οφέλη">
+${chips.map((c) => `        <li>${esc(c)}</li>`).join('\n')}
+      </ul>
+    </div>
+    <div class="dgw-web-hero__visual" role="group" aria-label="${esc(p.menuEl)}">
+      <div class="dgw-web-hero__video-card">
+        <span class="dgs-ph dgw-web-hero__ph" aria-hidden="true">${PH_SVG}</span>
+        <span class="dgw-web-hero__video-badge">${esc((p.menuEl + ' DIGIGLOW').toUpperCase())}</span>
+        <div class="dgw-web-hero__video-caption">
+          <small>${esc(chips.join(' • ').toUpperCase())}</small>
+          <strong>${esc(p.heroCaption || p.cta.title)}</strong>
+        </div>
+      </div>
+      <div class="dgw-web-hero__photo-card" role="img" aria-label="${esc(p.menuEl)}"><span class="dgs-ph dgw-web-hero__ph" aria-hidden="true">${PH_SVG}</span></div>
+      <div class="dgw-web-hero__mini-card" role="img" aria-label="${esc(p.menuEl)}"><span class="dgs-ph dgw-web-hero__ph" aria-hidden="true">${PH_SVG}</span></div>
+      <div class="dgw-web-hero__floating-note">
+        <small>ΟΦΕΛΟΣ ΓΙΑ ΤΗΝ ΕΠΙΧΕΙΡΗΣΗ</small>
+        <strong>${notes}</strong>
+        <span aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+  <div class="dgw-web-hero__scroll-guide" aria-hidden="true">
+    <span class="dgw-web-hero__scroll-mouse"><span class="dgw-web-hero__scroll-wheel"></span></span>
+    <span class="dgw-web-hero__scroll-chevron"></span>
+  </div>
+</section>`;
+}
+
+/* the hero rules of pages-src/webdev/webdev.css (plain rules, inside @media, and the keyframes they use) */
+function webHeroCss(want = /dgw-web-(hero|art|title)/) {
+  const css = read(path.join(W, 'pages-src', 'webdev', 'webdev.css'));
+  const blocks = (s) => { const res = []; let i = 0; while (i < s.length) { const o = s.indexOf('{', i); if (o < 0) break; let d = 1, j = o + 1; while (d && j < s.length) { if (s[j] === '{') d++; else if (s[j] === '}') d--; j++; } res.push([s.slice(i, o).replace(/\/\*[\s\S]*?\*\//g, '').trim(), s.slice(o + 1, j - 1)]); i = j; } return res; };
+  const out = [], frames = [];
+  for (const [sel, body] of blocks(css)) {
+    if (/^@(media|supports)/.test(sel)) { const inner = blocks(body).filter(([s]) => want.test(s)).map(([s, b]) => `${s}{${b}}`); if (inner.length) out.push(`${sel}{\n${inner.join('\n')}\n}`); }
+    else if (/^@keyframes/.test(sel)) frames.push([sel.replace('@keyframes', '').trim(), `${sel}{${body}}`]);
+    else if (want.test(sel)) out.push(`${sel}{${body}}`);
+  }
+  const used = out.join('\n');
+  return used + '\n' + frames.filter(([n]) => new RegExp('\\b' + n + '\\b').test(used)).map(([, k]) => k).join('\n');
+}
+
+/* Category second section = the SUGARTIA section of web-development.html (pages-src/webdev/body.html), filled with this category's steps */
+const half = (s) => { const w = String(s).split(/\s+/); if (w.length < 2) return [s]; const k = Math.ceil(w.length / 2); return [w.slice(0, k).join(' '), w.slice(k).join(' ')]; };
+function caseSection(p, steps) {
+  const lines = (title) => half(title).map((l) => `<span class="dg-case__scramble-line" data-case-scramble="">${l}</span>`).join('\n            ');
+  const btns = (s, cls = '') => `${s.primary ? `<a class="${cls}dgw-avenue__live-button" href="${esc(s.primary[1])}" data-dgw-cursor-expand=""><span class="dgw-avenue__live-button-text">${esc(s.primary[0])}</span></a>` : ''}
+<a class="${cls}dgw-avenue__live-button dgw-quote" href="#dgs-form" data-dgw-cursor-expand=""><span class="dgw-avenue__live-button-text">Ζητήστε προσφορά</span></a>`;
+  const host = 'digiglowmedia.gr';
+  const s0 = steps[0];
+  return `  <section class="dg-case dgs-case" data-dg-nav-theme="dark" data-dg-case="" data-dgs-case="" data-dg-case-version="4" aria-label="${esc(p.menuEl)}" style="height: ${steps.length + 1}00svh; min-height: ${steps.length * 900 + 200}px">
+  <div class="dg-case__pin">
+    <canvas class="dg-case__crystals" aria-hidden="true"></canvas>
+    <i class="dg-case__ambient-cube dg-case__ambient-cube--1" aria-hidden="true"></i>
+    <i class="dg-case__ambient-cube dg-case__ambient-cube--2" aria-hidden="true"></i>
+    <i class="dg-case__ambient-cube dg-case__ambient-cube--3" aria-hidden="true"></i>
+    <i class="dg-case__ambient-cube dg-case__ambient-cube--4" aria-hidden="true"></i>
+    <div class="dgs-case__reflection" aria-hidden="true"></div>
+    <div class="dgs-story__spheres" aria-hidden="true"><img class="dgs-story__sphere dgs-story__sphere--one" src="assets/web/wd/gradient-mesh-globe.webp" alt="" decoding="async" width="558" height="558"><img class="dgs-story__sphere dgs-story__sphere--two" src="assets/web/wd/gradient-mesh-globe.webp" alt="" decoding="async" width="558" height="558"></div>
+    <div class="dg-case__project-mark"><span class="dgs-case__mark">${esc(p.menuEl)}</span></div>
+    <div class="dg-case__layout">
+      <div class="dg-case__stories">
+${steps.map((s, i) => `        <article class="dg-case__story${i === 0 ? ' is-active' : ''}" data-case-frame="${i}" data-side="${i % 2 ? 'right' : 'left'}">
+          <span class="dg-case__story-icon" aria-hidden="true">${icon(s.icon)}</span>
+          <${i === 0 ? 'h2' : 'h3'}>
+            ${lines(s.title)}
+          </${i === 0 ? 'h2' : 'h3'}>
+          <p>${esc(s.text)}</p>
+          <div class="dg-case__cta-row">
+${btns(s)}
+          </div>
+        </article>`).join('\n')}
+      </div>
+      <div class="dg-case__visual" role="group" aria-label="${esc(p.menuEl)}">
+        <div class="dg-case__visual-parallax">
+          <div class="dg-case__browser-target">
+            <div class="dg-case__browser">
+              <div class="dg-case__browser-bar">
+                <span class="dg-case__browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="dg-case__address">${host}</span>
+                <span class="dg-case__browser-live">DIGIGLOW</span>
+              </div>
+              <div class="dg-case__screen">
+                <div class="dg-case__screen-stage">
+${steps.map((s, i) => `                  <div class="dg-case__screen-card${s.fit ? ' dgs-case__fit' : ''}" data-screen-frame="${i}"${s.mediaStyle ? ` style="${s.mediaStyle}"` : ''}>${s.media}</div>`).join('\n')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dg-case__responsive" data-dg-rs-root="">
+      <header class="dg-case__rs-intro" data-dg-rs-reveal="intro">
+        <span class="dg-case__story-icon dg-case__rs-icon" aria-hidden="true">${icon(s0.icon)}</span>
+        <div class="dg-case__rs-kicker">${esc(p.menuEl.toUpperCase())}</div>
+        <h2 class="dg-case__rs-title">${s0.title}</h2>
+        <p class="dg-case__rs-intro-copy">${esc(s0.text)}</p>
+${btns(s0, 'dg-case__rs-button ')}
+      </header>
+      <div class="dg-case__rs-hero-visual" data-dg-rs-reveal="hero-visual" role="group" aria-label="${esc(p.menuEl)}">
+        <div class="dg-case__rs-glow" aria-hidden="true"></div>
+        <div class="dg-case__rs-browser">
+          <div class="dg-case__rs-browser-bar">
+            <span class="dg-case__rs-browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="dg-case__rs-address">${host}</span>
+            <span class="dg-case__rs-live">DIGIGLOW</span>
+          </div>
+          <div class="dg-case__rs-screen">${s0.media}</div>
+        </div>
+      </div>
+      <div class="dg-case__rs-highlights">
+${steps.slice(1).map((s, i) => `        <article class="dg-case__rs-highlight">
+          <div class="dg-case__rs-highlight-copy" data-dg-rs-reveal="highlight-copy">
+            <div class="dg-case__rs-highlight-meta"><small>${esc(p.menuEl.toUpperCase())}</small></div>
+            <span class="dg-case__story-icon dg-case__rs-highlight-icon" aria-hidden="true">${icon(s.icon)}</span>
+            <h3>${s.title}</h3>
+            <p>${esc(s.text)}</p>
+            <div class="dg-case__cta-row">
+${btns(s, 'dg-case__rs-button ')}
+            </div>
+          </div>
+          <div class="dg-case__rs-highlight-media dg-case__rs-highlight-media--browser" data-dg-rs-reveal="${i % 2 ? 'media-left' : 'media-right'}">
+            <div class="dg-case__rs-mini-browser">
+              <div class="dg-case__rs-mini-bar"><span><i></i><i></i><i></i></span><em>${host}</em></div>
+              ${s.media}
+            </div>
+          </div>
+        </article>`).join('\n')}
+      </div>
+    </div>
+    <div class="dg-case__progress" aria-hidden="true">
+      <span class="dg-case__progress-track"><i class="dg-case__progress-fill"></i></span>
+      <span class="dg-case__progress-dots">${steps.map((s, i) => `<i class="dg-case__progress-dot${i === 0 ? ' is-active' : ''}"></i>`).join('')}</span>
+    </div>
+  </div>
+</section>`;
+}
 const head = (eye, h2, sub) => `      <header class="dgs-head" data-dgs-reveal><div><p class="dgs-eye">${esc(eye)}</p><h2 class="dgs-h2">${h2}</h2></div>${sub ? `<p>${esc(sub)}</p>` : ''}</header>`;
 
 const plain = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -197,7 +367,7 @@ const STORY_ICONS = ['target', 'bolt', 'chart'];
 function storySteps(p, ctx) {
   if (p.children) {
     const list = (p.storyChildren ? p.storyChildren.map((k) => p.children.find((c) => c.key === k)) : p.children).filter(Boolean).slice(0, 3);
-    return list.map((ch, i) => ({ eye: p.menuEl, title: esc(ch.menuEl), text: ch.short, media: `<img src="${esc(imgOf(ch) || p.hero.image)}" alt="" loading="lazy" decoding="async">`, chips: (ch.tags || []).slice(0, 2), primary: ['Δείτε την υπηρεσία', ch.file], icon: STORY_ICONS[i] }));
+    return list.map((ch, i) => ({ eye: p.menuEl, title: esc(ch.menuEl), text: ch.short, media: `<img src="${esc(imgOf(ch) || p.hero.image)}" alt="" loading="lazy" decoding="async">`, chips: (ch.tags || []).slice(0, 2), primary: ch.file ? ['Δείτε την υπηρεσία', ch.file] : null, icon: STORY_ICONS[i] }));
   }
   if (!(p.hide || []).includes('projects') && !p.story) {
     const list = pickProjects(p, ctx).slice(0, 3);
@@ -215,6 +385,7 @@ const SECTIONS = {
   story: (p, ctx) => {
     const steps = storySteps(p, ctx);
     if (steps.length < 2) return '';
+    if (p.children) return caseSection(p, steps);
     const label = p.children ? 'Οι υπηρεσίες μας' : (ctx.used ? 'Projects' : p.menuEl);
     const frame = (s, i) => `<div class="dgs-story__frame${i === 0 ? ' is-on' : ''}" data-i="${i}"><div class="dgs-browser__bar"><i></i><i></i><i></i></div><div class="dgs-story__media${s.fit ? ' dgs-story__media--fit' : ''}"${s.mediaStyle ? ` style="${s.mediaStyle}"` : ''}>${s.media}</div></div>`;
     return `  <section class="dgs-sec dgs-story" data-dgs-story style="--n:${steps.length}">
@@ -239,37 +410,45 @@ ${steps.map((s, i) => `        <article class="dgs-story__txt${i === 0 ? ' is-on
     </div>
   </section>`;
   },
+  /* = the "Χτίζουμε ψηφιακές βάσεις" services section of web-development.html, with this category's services (2, 3 or 4 cards) */
   services: (c) => {
-    const kids = c.children;
-    const ph = `<span class="dgs-rcard__img dgs-ph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M3.5 17l5-5 4 4 3-3 5 5"/></svg></span>`;
-    const road = !!c.road; /* every category shows its cards in one row; set road: true on a category to bring back the road and ball */
-    return `  <section class="dgs-sec dgs-route${road ? '' : ' dgs-route--grid'} dgs-route--n${kids.length}" id="dgs-next" data-dgs-route data-dg-nav-theme="light">
-    <div class="dgs-route__pin">
-      <div class="dgs-wrap dgs-route__canvas">
-${road ? `        <svg class="dgs-route__svg" aria-hidden="true" preserveAspectRatio="none"><defs><filter id="dgsRouteBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter><linearGradient id="dgsRouteGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dce6ff"/><stop offset=".52" stop-color="#86a8ff"/><stop offset="1" stop-color="#5d7fe9"/></linearGradient></defs><path class="dgs-route__glow"/><path class="dgs-route__base"/><path class="dgs-route__prog"/></svg>
-        <span class="dgs-route__ball" aria-hidden="true"><img src="assets/web/wd/gradient-mesh-globe.webp" alt="" decoding="async" width="558" height="558"></span>` : ''}
-${head('Οι υπηρεσίες μας', `${esc(c.servicesTitle || 'Τι κάνουμε στο')} <em>${esc(c.menuEl)}</em>`)}
-        <div class="dgs-route__cards">
-${kids.map((ch, i) => `          <article class="dgs-rcard" data-side="${i % 2 ? 'left' : 'right'}" data-tone="${i % 4}">
-            <span class="dgs-rcard__fill" aria-hidden="true"></span>
-            <div class="dgs-rcard__in">
-              <span class="dgs-rcard__icon" aria-hidden="true"><i class="dgs-rcard__orbit"></i>${(ch.icon3d || SVC_3D[ch.key]) ? `<img class="dgs-rcard__3d" src="assets/services/icons/${esc(ch.icon3d || SVC_3D[ch.key])}.webp" alt="" width="240" height="240" loading="lazy" decoding="async">` : `<svg viewBox="0 0 24 24">${ICON[ch.icon || SVC_ICON[ch.key]] || ICON.star}</svg>`}</span>
-              <div class="dgs-rcard__txt">
-                <h3><a href="${esc(ch.file)}">${esc(ch.menuEl)}</a></h3>
-                <p>${esc(ch.short)}</p>
-                <ul class="dgs-tags">${(ch.tags || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>${ch.offers ? `
-                <ul class="dgs-rcard__offers">${ch.offers.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}
-                <a class="dgs-rcard__go" href="${esc(ch.file)}">Δείτε την υπηρεσία ${RIGHT}</a>
-              </div>
-            </div>
-          </article>`).join('\n')}
-        </div>
-        <!--CTA-->
-      </div>
+    const kids = c.children, n = kids.length;
+    const slot = (i) => (n >= 3 && i === 2 ? 'performance' : i % 2 ? 'api' : 'cms');
+    const TOPS = { 1: [30], 2: [24, 50], 3: [23, 41, 67], 4: [17, 35, 55, 73] };
+    const tops = TOPS[n] || kids.map((k, i) => 17 + i * (60 / Math.max(1, n - 1)));
+    const route = 'M1320 800 C1160 790 1010 760 860 760 C790 760 740 845 740 955 C740 1080 760 1160 760 1260 C760 1370 705 1430 620 1430 C565 1430 545 1360 505 1320 C465 1280 210 1320 90 1360 C10 1387 -45 1430 -50 1510 C-60 1660 -20 1790 80 1860 C250 1975 520 1995 700 1985 C750 1980 780 1920 830 1920 C960 1920 1120 1920 1300 1920';
+    const pic = (ch) => (ch.icon3d || SVC_3D[ch.key]) ? `<img src="assets/services/icons/${esc(ch.icon3d || SVC_3D[ch.key])}.webp" alt="" width="240" height="240" loading="lazy" decoding="async">` : `<svg viewBox="0 0 24 24">${ICON[ch.icon || SVC_ICON[ch.key]] || ICON.star}</svg>`;
+    return `<section class="dgw-services dgs-sv dgs-sv--n${n}" id="dgs-next" data-dg-nav-theme="light" data-dgw-services="" data-dgs-sv="" aria-labelledby="dgw-services-title">
+  <div class="dgw-services__pin">
+    <div class="dgw-services__light" aria-hidden="true"></div>
+    <div class="dgw-services__canvas">
+      <header class="dgw-services__intro" data-dgw-sv-reveal="intro">
+        <h2 class="dgw-services__title" id="dgw-services-title">${esc(c.servicesTitle || 'Τι κάνουμε στο')} <strong class="dgw-services__title-gradient">${esc(c.menuEl)}</strong></h2>
+        <p>${esc(c.offersTitle || c.lead)}</p>
+      </header>
+      <svg class="dgw-services__route" viewBox="0 0 1400 2500" preserveAspectRatio="none" role="presentation">
+        <defs>
+          <filter id="dgwSvPathGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"></feGaussianBlur></filter>
+          <filter id="dgwSvNodeGlow" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="3.5" result="blur"></feGaussianBlur><feMerge><feMergeNode in="blur"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+          <linearGradient id="dgwSvRouteGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dce6ff"></stop><stop offset=".52" stop-color="#86a8ff"></stop><stop offset="1" stop-color="#5d7fe9"></stop></linearGradient>
+        </defs>
+        <path class="dgw-services__route-guide" d="${route}" fill="none" stroke="none"></path>
+        <path class="dgw-services__route-glow" d="${route}"></path>
+        <path class="dgw-services__route-base" d="${route}"></path>
+        <path class="dgw-services__route-reflection" d="${route}"></path>
+        <path class="dgw-services__route-progress" d="${route}"></path>
+      </svg>
+      <div class="dgw-services__ball" aria-hidden="true"><img src="assets/web/wd/gradient-mesh-globe.webp" alt="" loading="eager" decoding="async" width="558" height="558" /></div>
+${kids.map((ch, i) => `      <article class="dgw-services__card dgw-services__card--${slot(i)}" data-dgw-sv-card="${slot(i)}" data-dgw-sv-reveal="${i % 2 ? 'left' : 'right'}" style="--sv-top: ${tops[i]}%">
+        <span class="dgw-services__fill" aria-hidden="true"></span>
+        <div class="dgw-services__icon dgs-sv__icon" aria-hidden="true"><span class="dgs-sv__glass">${pic(ch)}</span></div>
+        <div class="dgw-services__copy"><h3>${ch.file ? `<a href="${esc(ch.file)}">${esc(ch.menuEl)}</a>` : esc(ch.menuEl)}</h3><p>${esc(ch.short)}</p></div>
+      </article>`).join('\n')}
+      <div class="dgw-services__cta-wrap"><a class="dgw-avenue__live-button dgw-services__cta" href="#dgs-form" data-dgw-cursor-expand=""><span class="dgw-avenue__live-button-text">Ζητήστε προσφορά</span></a></div>
     </div>
-  </section>`;
-  },
-  includes: (p) => `  <section class="dgs-sec" id="dgs-next" data-dg-nav-theme="light">
+  </div>
+</section>`;
+  },  includes: (p) => `  <section class="dgs-sec" id="dgs-next" data-dg-nav-theme="light">
     <div class="dgs-wrap">
 ${head('Τι περιλαμβάνει', `Όλα όσα <em>χρειάζεστε</em>`)}
       <div class="dgs-board" data-dgs-reveal>
@@ -363,6 +542,7 @@ ${p.faq.map((f, i) => `        <details data-dgs-reveal style="--i:${i}"${i === 
     </div>
   </section>`,
   cta: (p, ctx) => {
+    if (p.children) return dgpfForm(p);
     const service = p.menuEl;
     const id = 'dgs-f-' + p.key;
     return `  <section class="dgs-sec" id="dgs-form">
@@ -418,20 +598,161 @@ function render(p, kind, ctx) {
   if (kind === 'category') trail.push({ t: p.menuEl }); else trail.push({ t: c.menuEl, href: c.file }, { t: p.menuEl });
   trail[1].href = undefined;
   ctx.used = null;
-  const parts = [hero(p, trail, kind === 'category' ? 'Υπηρεσίες' : c.menuEl)];
+  const parts = [kind === 'category' ? webHero(p) : hero(p, trail, c.menuEl)];
   let k = 0;
   for (const s of order) {
     if (!SECTIONS[s]) throw new Error('unknown section ' + s);
     ctx.dark = k % 2 === 0;
     let html = SECTIONS[s](p, ctx);
     if (!html) continue;
-    if (!['cta', 'story', 'tools'].includes(s)) html = addCta(s, html);
+    if (!['cta', 'story', 'tools'].includes(s) && !html.includes('data-dgs-sv')) html = addCta(s, html);
     parts.push(html.replace(/<section class="dgs-sec([^"]*)"([^>]*)>/, (m, cls, rest) => `<section class="dgs-sec${cls}${ctx.dark ? ' dgs-dark' : ''}"${rest.replace(/\s*data-dg-nav-theme="[^"]*"/, '')} data-dg-nav-theme="${ctx.dark ? 'dark' : 'light'}">`));
     k++;
   }
   return `<main class="dgs" style="--cat:${esc(c.color || '#ff0785')}">\n${parts.filter(Boolean).join('\n\n')}\n</main>`;
 }
 
+const HERO_PH_CSS = '\n.dgw-web-hero__ph { position: absolute; inset: 0; z-index: 0; border-radius: inherit; }\n.dgw-web-hero__video-card .dgw-web-hero__ph, .dgw-sugartia-transfer__incoming .dgw-web-hero__ph { background: repeating-linear-gradient(135deg, #1b0f1a 0 14px, #140a13 14px 28px) !important; }\n.dgw-web-hero__video-card .dgw-web-hero__ph svg, .dgw-sugartia-transfer__incoming .dgw-web-hero__ph svg { width: 64px; height: 64px; stroke: rgba(255, 255, 255, .22); }\n.dgw-web-hero__photo-card, .dgw-web-hero__mini-card { overflow: hidden; }\n';
+
+/* Category pages: the project request form of the live digiglowmedia.gr website (dgpf.css, dgpf.js), with the category as the "Επιλογή" */
+const GLOBE = 'assets/web/wd/gradient-mesh-globe.webp';
+function dgpfForm(p) {
+  const sub = (s) => `<span class="dgpf-submit-label">${s}</span>
+                <span class="dgpf-submit-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+                </span>`;
+  return `<section class="dgpf-section" id="dgs-form" data-dg-nav-theme="light" data-dgpf-lead="${esc(p.key)}-lead">
+  <div class="dgpf-orb dgpf-orb--top-right" aria-hidden="true"><img src="${GLOBE}" alt=""></div>
+  <div class="dgpf-orb dgpf-orb--bottom-right" aria-hidden="true"><img src="${GLOBE}" alt=""></div>
+  <div class="dgpf-orb dgpf-orb--left" aria-hidden="true"><img src="${GLOBE}" alt=""></div>
+  <div class="dgpf-contours" aria-hidden="true">${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<span style="--i:${i}"></span>`).join('')}</div>
+  <div class="dgpf-inner">
+    <div class="dgpf-left">
+      <h2 class="dgpf-heading">
+        Η επόμενη
+        <span class="dgpf-gradient-word">digital</span>
+        εμπειρία σας ξεκινά εδώ
+      </h2>
+      <p class="dgpf-intro">
+        Μιλήστε μας για το project και τους στόχους σας.
+        Η ομάδα μας θα σχεδιάσει μια λύση προσαρμοσμένη στις
+        ανάγκες σας, με στόχο ουσιαστικά αποτελέσματα!
+      </p>
+      <div class="dgpf-benefits">
+        <div class="dgpf-benefit">
+          <div class="dgpf-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13H11l-1 9L19.5 11H13l0-9Z"/></svg></div>
+          <div>
+            <h3 class="dgpf-benefit-title">Στρατηγική με στόχο τα αποτελέσματα</h3>
+            <p class="dgpf-benefit-text">Εστιάζουμε σε μετρήσιμα αποτελέσματα που υποστηρίζουν την ανάπτυξη της επιχείρησής σας</p>
+          </div>
+        </div>
+        <div class="dgpf-benefit">
+          <div class="dgpf-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/><path d="m8 11 2.5 2.5L16 8"/></svg></div>
+          <div>
+            <h3 class="dgpf-benefit-title">Ξεκινήστε με μια απλή συζήτηση</h3>
+            <p class="dgpf-benefit-text">Μοιραστείτε την ιδέα σας χωρίς πίεση ή δέσμευση. Θα ακούσουμε τις ανάγκες σας και θα σας καθοδηγήσουμε με ειλικρίνεια</p>
+          </div>
+        </div>
+        <div class="dgpf-benefit">
+          <div class="dgpf-benefit-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19 6v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-5"/></svg></div>
+          <div>
+            <h3 class="dgpf-benefit-title">Αξιόπιστη συνεργασία</h3>
+            <p class="dgpf-benefit-text">Διαφάνεια, συνέπεια και υποστήριξη σε κάθε στάδιο της συνεργασίας μας</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dgpf-form-wrap">
+      <div class="dgpf-card">
+        <div class="dgpf-card-topbar" aria-hidden="true">
+          <div class="dgpf-card-dots"><span></span><span></span><span></span></div>
+          <div class="dgpf-card-meta">PROJECT_REQUEST.DG</div>
+        </div>
+        <div class="dgpf-card-header">
+          <div class="dgpf-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7Z"/></svg></div>
+          <div>
+            <h3 class="dgpf-card-title">Ξεκινήστε το project σας</h3>
+            <p class="dgpf-card-subtitle">Συμπληρώστε τη φόρμα και θα επικοινωνήσουμε μαζί σας εντός <strong>24 ωρών</strong></p>
+          </div>
+        </div>
+        <p class="dgpf-service-tag"><span>Υπηρεσία</span><strong>${esc(p.menuEl)}</strong></p>
+        <form class="dgpf-form" action="https://digiglowmedia.gr/wp-admin/admin-ajax.php" method="post">
+          <input type="hidden" name="action" value="digiglow_send_website_form">
+          <div class="dgpf-honeypot" aria-hidden="true">
+            <label for="dgpf-company-website">Website</label>
+            <input id="dgpf-company-website" type="text" name="company-website" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="dgpf-row">
+            <div class="dgpf-field">
+              <label for="dgpf-first-name">Όνομα *</label>
+              <input id="dgpf-first-name" type="text" name="first-name" placeholder="Το όνομά σας" autocomplete="given-name" required>
+            </div>
+            <div class="dgpf-field">
+              <label for="dgpf-last-name">Επώνυμο *</label>
+              <input id="dgpf-last-name" type="text" name="last-name" placeholder="Το επώνυμό σας" autocomplete="family-name" required>
+            </div>
+          </div>
+          <div class="dgpf-row">
+            <div class="dgpf-field">
+              <label for="dgpf-email">Email *</label>
+              <input id="dgpf-email" type="email" name="email" placeholder="Το email σας" autocomplete="email" required>
+            </div>
+            <div class="dgpf-field">
+              <label for="dgpf-phone">Τηλέφωνο *</label>
+              <input id="dgpf-phone" type="tel" name="phone" placeholder="Το τηλέφωνό σας" autocomplete="tel" required>
+            </div>
+          </div>
+          <input type="hidden" name="project-option" value="${esc(p.key)}">
+          <div class="dgpf-field">
+            <label for="dgpf-message">Πείτε μας λίγα λόγια για το project σας</label>
+            <textarea id="dgpf-message" name="message" placeholder="Στόχοι, βασικές λειτουργίες, χρονοδιάγραμμα ή οτιδήποτε άλλο θεωρείτε σημαντικό..."></textarea>
+          </div>
+          <label class="dgpf-consent">
+            <input type="checkbox" name="consent" required>
+            <span class="dgpf-consent-box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.2 8.3 6.4 11.2 12.9 4.9"/></svg></span>
+            <span class="dgpf-consent-text"><strong>Συμφωνώ</strong> με την επεξεργασία των στοιχείων μου αποκλειστικά για την επικοινωνία σχετικά με το αίτημά μου</span>
+          </label>
+          <div class="dgpf-turnstile"><div class="cf-turnstile" data-sitekey="0x4AAAAAAGIV7RhDz7PIrVkt" data-theme="auto"></div></div>
+          <div class="dgpf-submit-row">
+            <div class="dgpf-submit-shell">
+              <div class="dgpf-submit-light" aria-hidden="true"></div>
+              <div class="dgpf-submit-gradient" aria-hidden="true">${[['0s', '100s'], ['0.15s', '63.8s'], ['0.53s', '105.8s'], ['0.45s', '71.4s'], ['1.65s', '76.8s'], ['1.6s', '116.8s'], ['1.6s', '80.8s']].map(([d, u]) => `<div class="dgpf-submit-gradient-layer" style="animation-delay: ${d}; animation-duration: ${u}"></div>`).join('')}</div>
+              <button class="dgpf-submit" type="submit">
+                ${sub('Ας ξεκινήσουμε το project σας')}
+              </button>
+              <span class="dgpf-submit-overlay" aria-hidden="true">
+                ${sub('Ας ξεκινήσουμε το project σας')}
+              </span>
+            </div>
+            <p class="dgpf-form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="dgpf-privacy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="11" x="5" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          Τα στοιχεία σας παραμένουν ασφαλή και εμπιστευτικά
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>`;
+}
+const SV_CSS = `
+/* cards placed per category (2, 3 or 4), the road is computed by services-web.js */
+@media (min-width: 1034px) { .dgs-sv .dgw-services__card { top: var(--sv-top) !important; } .dgs-sv--n4 .dgw-services__canvas { height: 165svh !important; } .dgs-sv--n2 .dgw-services__canvas { height: 110svh !important; } }
+@media (min-width: 1034px) { .dgs-sv--n4 { height: 330svh !important; min-height: 2300px !important; } .dgs-sv--n2 { height: 230svh !important; min-height: 1600px !important; } }
+.dgs-sv .dgw-services__copy h3 a { color: inherit; text-decoration: none; }
+.dgs-sv .dgw-services__copy h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+/* service 3D icon in the same glass circle as the web-dev performance icon */
+.dgs-sv .dgs-sv__icon { width: clamp(96px, 8vw, 116px); }
+.dgs-sv__glass { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(239, 59, 159, .22); background: radial-gradient(circle at 35% 24%, rgba(255, 255, 255, .96), rgba(255, 244, 250, .72) 42%, rgba(245, 184, 220, .32) 72%, rgba(239, 59, 159, .15)); box-shadow: 0 16px 38px rgba(190, 24, 120, .2), 0 0 28px rgba(239, 59, 159, .13), inset 0 1px 0 rgba(255, 255, 255, .92); }
+.dgs-sv__glass > img { width: 74%; height: 74%; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(80, 0, 40, .3)); }
+.dgs-sv__glass > svg { width: 46%; height: 46%; fill: none; stroke: #d52b8b; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.dgs-sv__orbit { position: absolute; inset: -9px; border-radius: 50%; border: 1.5px dashed rgba(239, 59, 159, .3); animation: dgsIconSpin 18s linear infinite; }
+.dgs-sv__orbit::after { content: ""; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #ef3b9f; box-shadow: 0 0 10px #ef3b9f; }
+@media (max-width: 1033px) { .dgs-sv .dgs-sv__icon { width: 84px; height: 84px; } }
+@media (prefers-reduced-motion: reduce) { .dgs-sv__orbit { animation: none; } }
+`;const CASE_CSS = '\n.dg-case__rs-highlight .dg-case__cta-row { display: flex; flex-wrap: wrap; gap: 12px; width: auto; max-width: 100%; margin: 18px 0 0; padding: 0; }\n.dg-case__rs-highlight .dg-case__cta-row .dgw-avenue__live-button { margin: 0; }\n/* second section background = the Avenue section of web-development.html (night gradient, pink glows, edge shade, ring reflection, drifting spheres) */\n.dgs-case { background: #07070d !important; }\n.dgs-case[data-dg-case][data-dg-case-version=\"4\"] .dg-case__pin { background: radial-gradient(720px circle at 50% 50%, rgba(239, 59, 159, .115), rgba(201, 0, 124, .055) 39%, transparent 69%), radial-gradient(circle at 82% 12%, rgba(239, 59, 159, .17), transparent 31%), radial-gradient(circle at 12% 82%, rgba(201, 0, 124, .12), transparent 38%), radial-gradient(circle at 66% 88%, rgba(143, 195, 212, .075), transparent 30%), linear-gradient(135deg, #07070d, #0b0710 47%, #130815 74%, #180917) !important; }\n.dgs-case[data-dg-case][data-dg-case-version=\"4\"] .dg-case__pin::after { background: linear-gradient(90deg, rgba(4, 3, 7, .66), transparent 27%, transparent 73%, rgba(13, 4, 12, .58)), linear-gradient(rgba(5, 3, 8, .24), transparent 22%, transparent 77%, rgba(5, 3, 8, .58)) !important; opacity: 1 !important; }\n.dgs-case[data-dg-case] .dg-case__pin::before, .dgs-case .dg-case__crystals, .dgs-case .dg-case__ambient-cube { display: none !important; }\n.dgs-case .dgs-story__spheres { z-index: 2; }\n.dgs-case__reflection { position: absolute; z-index: 2; left: 50%; top: 50%; width: min(72vw, 1220px); height: min(76vh, 760px); pointer-events: none; opacity: .1; transform: translate(-50%, -50%) rotate(-6deg); background: repeating-radial-gradient(transparent 0, transparent 36px, rgba(239, 59, 159, .07) 38px, rgba(239, 59, 159, .07) 39px, transparent 41px, transparent 70px); -webkit-mask-image: radial-gradient(#000 0, #000 34%, rgba(0, 0, 0, .45) 61%, transparent 84%); mask-image: radial-gradient(#000 0, #000 34%, rgba(0, 0, 0, .45) 61%, transparent 84%); }\n@media (max-width: 1033px) { .dgs-case__reflection { display: none; } }\n.dgs-case__mark { font-family: Manrope, sans-serif; font-size: clamp(15px, 1.1vw, 19px); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #fff; }\n.dg-case__screen-card > img, .dg-case__rs-screen > img, .dg-case__rs-mini-browser > img { width: 100%; height: 100%; object-fit: cover; }\n.dgs-case__fit img, .dgs-case__fit video { object-fit: contain !important; }\n.dg-case__screen-card > video, .dg-case__rs-screen > video, .dg-case__rs-mini-browser > video { display: block; width: 100%; height: 100%; object-fit: cover; }\n';
 function page(sh, p, body) {
   const css = read(path.join(SRC, 'services.css')), js = read(path.join(SRC, 'services.js'));
   return `<!doctype html>
@@ -454,7 +775,7 @@ ${sh.headerJs}
 
 <!-- ===== Service page ===== -->
 <style>
-${css}</style>
+${css}${body.includes('data-dgw-web-hero') ? '\n/* ===== web-development.html hero (copied from pages-src/webdev/webdev.css at build time) ===== */\n' + webHeroCss() + HERO_PH_CSS + (body.includes('data-dgs-case') ? '\n/* ===== web-development.html SUGARTIA section (copied from webdev.css) ===== */\n' + webHeroCss(/dg-case|dgw-sugartia-|dgw-avenue__live-button|dgw-quote/) + CASE_CSS : '') + (body.includes('data-dgs-sv') ? '\n/* ===== web-development.html services section (copied from webdev.css) ===== */\n' + webHeroCss(/dgw-services|dgw-avenue__live-button/) + SV_CSS : '') + (body.includes('dgpf-section') ? '\n/* ===== project request form (copied from the live website, dgpf.css) ===== */\n' + read(path.join(SRC, 'dgpf.css')) : '') : ''}</style>
 ${body}
 
 <!-- ===== Shared footer (copied from index.html) ===== -->
@@ -462,7 +783,7 @@ ${sh.footer}
 
 <script>
 ${sh.svcJs}
-${js}</script>
+${js}${body.includes('data-dgw-web-hero') ? '\n' + read(path.join(SRC, 'hero-web.js')) : ''}${body.includes('data-dgs-case') ? '\n' + read(path.join(SRC, 'case-web.js')) : ''}${body.includes('data-dgs-sv') ? '\n' + read(path.join(SRC, 'services-web.js')) : ''}${body.includes('dgpf-section') ? '\n' + read(path.join(SRC, 'dgpf.js')) : ''}</script>
 ${sh.top}
 </body>
 </html>
@@ -476,7 +797,7 @@ const ctx = { projects: projects() };
 const out = {};
 for (const c of categories) {
   out[c.file] = page(sh, c, render(c, 'category', ctx));
-  for (const ch of c.children) if (!ch.page) out[ch.file] = page(sh, ch, render(ch, 'child', ctx));
+  for (const ch of c.children) if (!ch.page && !ch.noPage) out[ch.file] = page(sh, ch, render(ch, 'child', ctx));
 }
 for (const [f, html] of Object.entries(out)) {
   if (/[.!](?=<\/(p|h[1-3]|summary|li|small|span)>)/.test((html.match(/<main class="dgs"[\s\S]*?<\/main>/) || [''])[0])) console.log('note: ' + f + ' has a full stop at the end of a text');

@@ -29,6 +29,10 @@ Add an entry to the category's `children`. Give it a `key`, `slug`, menu names, 
 
 A service that already has its own designed page uses `page: 'file.html'` instead, like Κατασκευή Ιστοσελίδων & E-shops which links to `web-development.html`.
 
+## A category without service pages
+
+`noPages: true` on a category (now Business & Marketing Strategy) builds no page for its services and removes them from the Υπηρεσίες menu and the footer maps (the menu shows only the category). Their content stays on the category page (scroll steps, cards), without "Δείτε την υπηρεσία" links. Remove the line to bring the pages back.
+
 ## Change one page only
 
 - `hide: ['steps', 'faq']` removes sections from that page
@@ -48,6 +52,14 @@ The scroll steps are picked automatically:
 - any other service page: the 3 chapters in `story: [{ t, d }, ...]`, shown with `assets/services/story-analysis.svg`, the page's hero picture and `story-results.svg` (a chapter can set its own `image`)
 
 The service cards on a category page each get their own colour (black pink, navy, magenta, purple, in that order) and an animated 3D icon picked in `SVC_3D` in `build-services.js`. The icons are from 3dicons.co (CC0, free for commercial use), saved as 240px WebP in `assets/services/icons/`; a service can set its own with `icon3d: 'rocket'`. A service with no 3D icon falls back to a line icon (`SVC_ICON`, or `icon: 'camera'`). The road between them is the light blue line from web-development.html. Every category shows its cards in one equal row on wide screens (2 per row on tablets, 1 on phones); the road and its ball only come back if a category gets `road: true`. The hero shows a placeholder too until the page gets `hero: { photo: 'assets/....webp' }`; `hero.image` (the illustration) is still used in the scroll steps and related service cards.
+
+## Category hero
+
+Category pages use the same hero as web-development.html: same markup and classes, its styles copied from `pages-src/webdev/webdev.css` at every build (so a change to that hero carries over), and `hero-web.js` for the scrambled title, the entrance and the mouse and scroll parallax. Title = `title` (dark) and `accent` (gradient), then `lead`, the three `hero.chips` as ticks, the big card caption = `heroCaption` (or the `cta` title), the floating note = the first three `benefits` titles. The video, photo and small card show placeholders. Service pages keep their own hero.
+
+The second section of a category page is the SUGARTIA section of web-development.html (`dg-case` markup and styles copied from webdev.css, behaviour in `case-web.js`), filled with the category's 2 or 3 steps (its services, their pictures, texts and buttons). On desktop it pins, the screens flip in 3D, the titles scramble, the progress line fills, and while scrolling from the hero the hero's big card flies into this section's browser (the same bridge as on web-development.html). Tablets and phones get the stacked version. The Sugartia only extras (mascots, device shots, product and recipe cards) are left out.
+
+The services section of a category page is the "Χτίζουμε ψηφιακές βάσεις" section of web-development.html (`dgw-services` markup and styles copied from webdev.css, behaviour in `services-web.js`): one card per service (2, 3 or 4) zig-zagging right and left, a glowing road drawn while the gradient ball rolls along it, each card filling with its colour (black pink, navy, magenta, navy) as the ball passes, the previous section folding away, light following the mouse. The road is computed from where the cards are, so it works for any number of cards; each card shows its service's 3D icon (`SVC_3D`) in the glass circle. Tablets and phones get the stacked cards.
 
 ## Hero pictures
 
