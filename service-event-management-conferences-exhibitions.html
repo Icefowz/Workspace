@@ -2003,7 +2003,7 @@ body.dg-wd-menu-open::before {
 
 <!-- ===== Service page ===== -->
 <style>
-.dgs { --ink: #17101a; --soft: #5b4c56; --mag: #ff0785; --wine: #670033; --yel: #e8e06a; --cat: #ff0785; --btn: linear-gradient(100deg, #8a0a4b 0%, #ff0785 100%); --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; --sans: "Manrope", "Segoe UI", system-ui, sans-serif; --gut: clamp(20px, 5vw, 88px); position: relative; overflow: hidden; background: #fffafb; color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; }
+.dgs { --ink: #17101a; --soft: #5b4c56; --mag: #ff0785; --wine: #670033; --yel: #e8e06a; --cat: #ff0785; --btn: linear-gradient(100deg, #8a0a4b 0%, #ff0785 100%); --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; --sans: "Manrope", "Segoe UI", system-ui, sans-serif; --gut: clamp(20px, 5vw, 88px); position: relative; overflow: clip; background: #fffafb; color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; }
 .dgs *, .dgs *::before, .dgs *::after { box-sizing: border-box; }
 .dgs img, .dgs video { display: block; max-width: 100%; }
 .dgs-wrap { width: min(1300px, calc(100% - 2 * var(--gut))); margin: 0 auto; }
@@ -2271,7 +2271,291 @@ body.dg-wd-menu-open::before {
 .dgs-more--cta { flex-wrap: wrap; gap: 14px 16px; }
 .dgs-dark .dgs-sec-cta .dgs-btn, .dgs-dark .dgs-more--cta .dgs-btn:not(.dgs-btn--ghost) { background: #fff; color: var(--wine) !important; box-shadow: inset 0 -2px 0 rgba(103, 0, 51, .12), 0 7px 0 rgba(42, 0, 22, .6), 0 20px 32px -12px rgba(0, 0, 0, .5); }
 .dgs-dark .dgs-sec-cta .dgs-btn:hover, .dgs-dark .dgs-more--cta .dgs-btn:not(.dgs-btn--ghost):hover { box-shadow: inset 0 -2px 0 rgba(103, 0, 51, .12), 0 9px 0 rgba(42, 0, 22, .6), 0 24px 38px -12px rgba(0, 0, 0, .55); }
-.dgs-dark .dgs-ben b.dgs-ben__i { background: var(--yel); color: var(--ink); box-shadow: 0 5px 0 rgba(42, 0, 22, .5), 0 14px 24px -10px rgba(0, 0, 0, .5); }</style>
+.dgs-dark .dgs-ben b.dgs-ben__i { background: var(--yel); color: var(--ink); box-shadow: 0 5px 0 rgba(42, 0, 22, .5), 0 14px 24px -10px rgba(0, 0, 0, .5); }
+
+/* ===================== 2026 redesign: sections after the hero ===================== */
+
+/* --- pinned 3 step story (same idea as the Sugartia section on web-development.html) --- */
+.dgs-story { padding: 0; height: calc(var(--n, 3) * 100vh + 30vh); }
+.dgs-story__pin { position: sticky; top: 0; height: 100vh; min-height: 640px; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-top: 70px; }
+.dgs-story__in { position: relative; height: min(74vh, 640px); }
+.dgs-story__label { position: absolute; top: -34px; left: 0; margin: 0; font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--yel); }
+.dgs-story__stage { position: absolute; top: 50%; left: 42%; width: 56%; aspect-ratio: 16 / 10.4; transform: translateY(-50%); transition: left .9s cubic-bezier(.2, .8, .2, 1); }
+.dgs-story[data-side="right"] .dgs-story__stage { left: 2%; }
+.dgs-story__frame { position: absolute; inset: 0; display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #120a10; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 10px 0 rgba(42, 0, 22, .55), 0 50px 90px -40px rgba(0, 0, 0, .8); opacity: 0; transform: scale(.94) translateY(18px); transition: opacity .7s, transform .9s cubic-bezier(.2, .8, .2, 1); }
+.dgs-story__frame.is-on { opacity: 1; transform: none; }
+.dgs-story__media { position: relative; flex: 1; min-height: 0; background-color: #120a10; }
+.dgs-story__media img, .dgs-story__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dgs-story__media--fit { background-image: radial-gradient(ellipse 70% 70% at 50% 40%, #3a0020, #120a10); }
+.dgs-story__media--fit img, .dgs-story__media--fit video { object-fit: contain !important; object-position: 50% 50% !important; height: 100% !important; margin: 0 !important; -webkit-mask-image: none !important; mask-image: none !important; }
+.dgs-story__chip { position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 700; white-space: nowrap; box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .6); opacity: 0; transform: translateY(14px); transition: opacity .5s .25s, transform .6s .25s cubic-bezier(.2, .8, .2, 1); pointer-events: none; }
+.dgs-story__chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--mag); box-shadow: 0 0 10px var(--mag); }
+.dgs-story__chip.is-on { opacity: 1; transform: none; animation: dgsFloat 6s ease-in-out infinite .9s; }
+.dgs-story__chip--1 { left: -5%; top: 10%; }
+.dgs-story__chip--2 { right: -4%; bottom: 12%; }
+.dgs-story__txt { position: absolute; top: 50%; left: 0; width: 36%; transform: translate(-30px, -50%); opacity: 0; visibility: hidden; transition: opacity .6s, transform .8s cubic-bezier(.2, .8, .2, 1), visibility .6s; }
+.dgs-story__txt[data-side="right"] { left: auto; right: 0; transform: translate(30px, -50%); }
+.dgs-story__txt.is-on { opacity: 1; visibility: visible; transform: translate(0, -50%); transition-delay: .15s; }
+.dgs-story__thumb { display: none; }
+.dgs-story__ico { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 20px; border-radius: 14px; background: var(--yel); color: var(--ink); box-shadow: 0 5px 0 rgba(42, 0, 22, .5); }
+.dgs-story__ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dgs-story__eye { margin: 0 0 12px; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .62); }
+.dgs-story__txt h3 { margin: 0; font-size: clamp(30px, 3.2vw, 50px); font-weight: 800; line-height: 1.02; letter-spacing: -.01em; color: #fff; }
+.dgs-story__txt h3 em { font-style: normal; color: var(--yel); }
+.dgs-story__txt > p:not(.dgs-story__eye) { margin: 18px 0 26px; max-width: 420px; color: rgba(255, 255, 255, .8); font-size: 16px; }
+.dgs-story__acts { display: flex; flex-wrap: wrap; gap: 12px; }
+.dgs-story__acts .dgs-btn { min-height: 50px; padding: 0 22px; font-size: 14px; }
+.dgs-story__quote { background: #fff; color: var(--ink) !important; box-shadow: inset 0 -2px 0 rgba(23, 16, 26, .1), 0 7px 0 rgba(42, 0, 22, .55), 0 20px 32px -14px rgba(0, 0, 0, .5); }
+.dgs-story__quote:hover { background: var(--yel); }
+.dgs-story__nav { position: absolute; left: 0; right: 0; bottom: 28px; display: flex; align-items: center; gap: 22px; }
+.dgs-story__bar { position: relative; flex: 1; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .16); overflow: hidden; }
+.dgs-story__bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, var(--mag), var(--yel)); }
+.dgs-story__dots { display: flex; gap: 10px; }
+.dgs-story__dot { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .3); cursor: pointer; transition: background .3s, transform .3s; }
+.dgs-story__dot.is-on { background: var(--yel); transform: scale(1.3); }
+@media (max-width: 1033px), (prefers-reduced-motion: reduce) {
+  .dgs-story { height: auto; padding: clamp(60px, 8vw, 110px) 0; }
+  .dgs-story__pin { position: static; height: auto; min-height: 0; padding: 0; overflow: visible; display: block; }
+  .dgs-story__in { height: auto; display: grid; gap: 56px; }
+  .dgs-story__label { position: static; margin-bottom: -20px; }
+  .dgs-story__stage, .dgs-story__nav { display: none; }
+  .dgs-story__txt, .dgs-story__txt[data-side="right"], .dgs-story__txt.is-on { position: static; width: auto; opacity: 1; visibility: visible; transform: none; }
+  .dgs-story__thumb { display: block; position: relative; aspect-ratio: 16 / 10.4; margin-bottom: 26px; }
+  .dgs-story__thumb .dgs-story__frame { opacity: 1; transform: none; }
+}
+
+/* --- category services: bento cards + offers in tabs --- */
+.dgs-bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.dgs-bcard { grid-column: span 2; position: relative; display: flex; flex-direction: column; min-height: 230px; padding: 28px; border-radius: 26px; overflow: hidden; background: #fff; color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1px rgba(103, 0, 51, .08), 0 6px 0 rgba(103, 0, 51, .06), 0 24px 50px -36px rgba(103, 0, 51, .45); transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
+.dgs-bcard:hover { transform: translateY(-5px); box-shadow: inset 0 0 0 1.5px var(--mag), 0 8px 0 rgba(255, 7, 133, .15), 0 34px 60px -30px rgba(255, 7, 133, .5); }
+.dgs-bcard small { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--mag); }
+.dgs-bcard h3 { margin: 10px 60px 10px 0; font-size: clamp(21px, 1.8vw, 26px); font-weight: 800; line-height: 1.15; }
+.dgs-bcard p { margin: 0 0 18px; color: var(--soft); font-size: 15px; }
+.dgs-bcard .dgs-tags { margin-top: auto; }
+.dgs-bcard .dgs-tags li { background: rgba(255, 7, 133, .07); box-shadow: inset 0 0 0 1px rgba(255, 7, 133, .25); color: var(--wine); }
+.dgs-bcard--big { grid-row: span 2; min-height: 480px; background: linear-gradient(160deg, #1b0d17, #3a0020 70%, #670033); color: #fff; }
+.dgs-bcard--big p { color: rgba(255, 255, 255, .78); }
+.dgs-bcard--big small { color: var(--yel); }
+.dgs-bcard--big .dgs-tags li { background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); color: #fff; }
+.dgs-bcard__img { display: block; margin: -28px -28px 24px; height: 230px; overflow: hidden; }
+.dgs-bcard__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2, .8, .2, 1); }
+.dgs-bcard:hover .dgs-bcard__img img { transform: scale(1.04); }
+.dgs-bcard--big .dgs-go { top: 248px; }
+.dgs-bento--4 .dgs-bcard:nth-child(4) { grid-column: 1 / -1; min-height: 0; }
+.dgs-tabs { margin-top: clamp(40px, 5vw, 70px); }
+.dgs-tabs__bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.dgs-tabs__btn { min-height: 46px; padding: 0 20px; border: 0; border-radius: 999px; background: #fff; color: var(--ink); font: 700 14px/1 var(--sans); cursor: pointer; box-shadow: inset 0 0 0 1.5px rgba(23, 16, 26, .14); transition: background .25s, color .25s, box-shadow .25s; }
+.dgs-tabs__btn:hover { box-shadow: inset 0 0 0 1.5px var(--mag); }
+.dgs-tabs__btn.is-on { background: var(--btn); color: #fff; box-shadow: 0 5px 0 #3a0020, 0 14px 24px -12px rgba(255, 7, 133, .7); }
+.dgs-tabs__panel { padding: clamp(22px, 2.6vw, 34px); border-radius: 26px; background: #fff; box-shadow: inset 0 0 0 1px rgba(103, 0, 51, .08), 0 24px 50px -36px rgba(103, 0, 51, .45); }
+.dgs-tabs__panel.is-on { animation: dgsTab .45s cubic-bezier(.2, .8, .2, 1); }
+@keyframes dgsTab { from { opacity: 0; transform: translateY(10px); } }
+.dgs-checks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 26px; margin: 0; padding: 0; list-style: none; }
+.dgs-checks li { position: relative; padding: 11px 0 11px 30px; border-top: 1px solid rgba(23, 16, 26, .08); font-size: 15px; line-height: 1.4; color: var(--soft); }
+.dgs-checks li::before { content: ""; position: absolute; left: 0; top: 12px; width: 18px; height: 18px; border-radius: 50%; background: #2fbf6b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.dgs-tabs__more { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; color: var(--ink); font-weight: 800; text-decoration: none; }
+.dgs-tabs__more svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
+.dgs-tabs__more:hover svg { transform: translateX(4px); }
+
+/* --- service "Τι περιλαμβάνει": bento --- */
+.dgs-ibento { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.dgs-feat--big { grid-row: span 2; display: flex; flex-direction: column; overflow: hidden; background: linear-gradient(160deg, #1b0d17, #3a0020 70%, #670033); }
+.dgs-feat--big h3 { color: #fff; font-size: 24px; }
+.dgs-feat--big p { color: rgba(255, 255, 255, .78); }
+.dgs-feat__img { display: block; margin: auto -26px -26px; padding-top: 22px; }
+.dgs-feat__img img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px 16px 0 0; }
+.dgs-feat--wide { grid-column: 1 / -1; display: grid; grid-template-columns: 44px minmax(0, 260px) minmax(0, 1fr); align-items: center; gap: 22px; }
+.dgs-feat--wide b { margin: 0 !important; }
+.dgs-feat--wide h3 { margin: 0; }
+
+/* --- benefits: pinned title on the left, cards scroll on the right --- */
+.dgs-sticky { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(30px, 6vw, 100px); align-items: start; }
+.dgs-sticky__head { position: sticky; top: 130px; }
+.dgs-sticky__head .dgs-head { margin: 0; }
+.dgs-sticky__list { display: grid; gap: 18px; }
+.dgs-bigben { position: relative; padding: 30px 32px; border-radius: 24px; background: #fff; box-shadow: inset 0 0 0 1px rgba(103, 0, 51, .08), 0 24px 50px -36px rgba(103, 0, 51, .45); }
+.dgs-bigben b.dgs-ben__i { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 18px; border-radius: 15px; background: var(--btn); color: #fff; box-shadow: 0 5px 0 #3a0020, 0 14px 24px -10px rgba(255, 7, 133, .7); }
+.dgs-bigben small { position: absolute; top: 30px; right: 32px; font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--mag); }
+.dgs-bigben h3 { margin: 0 0 8px; font-size: clamp(21px, 1.8vw, 26px); font-weight: 800; line-height: 1.2; }
+.dgs-bigben p { margin: 0; color: var(--soft); font-size: 16px; }
+.dgs-dark .dgs-bigben { background: rgba(255, 255, 255, .07); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
+.dgs-dark .dgs-bigben b.dgs-ben__i { background: var(--yel); color: var(--ink); box-shadow: 0 5px 0 rgba(42, 0, 22, .5); }
+.dgs-dark .dgs-bigben small { color: var(--yel); }
+.dgs-dark .dgs-bigben p { color: rgba(255, 255, 255, .78); }
+
+/* --- process: line that fills while you scroll --- */
+.dgs-tl { position: relative; --p: 0; }
+.dgs-tl__line { position: absolute; left: 30px; right: 30px; top: 28px; height: 4px; border-radius: 4px; background: rgba(103, 0, 51, .12); }
+.dgs-tl__line i { display: block; height: 100%; width: calc(var(--p) * 100%); border-radius: inherit; background: linear-gradient(90deg, var(--wine), var(--mag), var(--yel)); }
+.dgs-tl__list { position: relative; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 22px; margin: 0; padding: 0; list-style: none; }
+.dgs-tl__step b { display: grid; place-items: center; width: 60px; height: 60px; margin-bottom: 22px; border-radius: 50%; background: #fff; color: var(--soft); font-family: var(--mono); font-size: 15px; box-shadow: inset 0 0 0 2px rgba(103, 0, 51, .16), 0 0 0 8px #fffafb; transition: background .4s, color .4s, box-shadow .4s, transform .4s; }
+.dgs-tl__step h3 { margin: 0 0 6px; font-size: 19px; font-weight: 800; line-height: 1.25; opacity: .5; transition: opacity .4s; }
+.dgs-tl__step p { margin: 0; color: var(--soft); font-size: 15px; opacity: .5; transition: opacity .4s; }
+.dgs-tl__step.is-on b { background: var(--btn); color: #fff; transform: scale(1.06); box-shadow: 0 0 0 8px #fffafb, 0 14px 30px -10px rgba(255, 7, 133, .8); }
+.dgs-tl__step.is-on h3, .dgs-tl__step.is-on p { opacity: 1; }
+.dgs-dark .dgs-tl__line { background: rgba(255, 255, 255, .15); }
+.dgs-dark .dgs-tl__step b { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .2); }
+.dgs-dark .dgs-tl__step p { color: rgba(255, 255, 255, .75); }
+
+/* --- tools: two sliding rows --- */
+.dgs-marquee { display: grid; gap: 16px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.dgs-marquee__track { display: flex; width: max-content; margin: 0; padding: 8px 0 14px; list-style: none; animation: dgsMarq var(--t, 40s) linear infinite; }
+.dgs-marquee__row--rev .dgs-marquee__track { animation-direction: reverse; }
+.dgs-marquee:hover .dgs-marquee__track { animation-play-state: paused; }
+@keyframes dgsMarq { to { transform: translateX(-50%); } }
+.dgs-mtool { display: flex; align-items: center; gap: 12px; margin-right: 16px; padding: 14px 24px 14px 16px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px rgba(103, 0, 51, .08), 0 5px 0 rgba(103, 0, 51, .1), 0 18px 30px -22px rgba(0, 0, 0, .5); }
+.dgs-mtool i { width: 28px; height: 28px; background: var(--c); -webkit-mask: var(--u) center / contain no-repeat; mask: var(--u) center / contain no-repeat; }
+.dgs-mtool span { font-size: 15px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .dgs-marquee { -webkit-mask-image: none; mask-image: none; }
+  .dgs-marquee__track { width: auto; flex-wrap: wrap; justify-content: center; gap: 12px 0; animation: none; }
+  .dgs-marquee__track [aria-hidden="true"] { display: none; }
+}
+
+/* --- projects: draggable carousel --- */
+.dgs-carousel__track { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: 6px max(var(--gut), calc((100vw - 1300px) / 2)) 24px; scroll-padding-inline: max(var(--gut), calc((100vw - 1300px) / 2)); scrollbar-width: none; cursor: grab; }
+.dgs-carousel__track::-webkit-scrollbar { display: none; }
+.dgs-carousel__track.is-drag { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+.dgs-carousel__track.is-drag a { pointer-events: none; }
+.dgs-proj--slide { flex: 0 0 clamp(280px, 30vw, 400px); min-height: 460px; scroll-snap-align: start; }
+.dgs-arrow { display: grid; place-items: center; width: 54px; height: 54px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; box-shadow: inset 0 0 0 1.5px rgba(23, 16, 26, .2); transition: background .25s, color .25s; }
+.dgs-arrow:hover { background: var(--ink); color: #fff; }
+.dgs-arrow svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dgs-dark .dgs-arrow { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .6); }
+.dgs-dark .dgs-arrow:hover { background: #fff; color: var(--ink); }
+
+/* --- related services: cards with their illustration --- */
+.dgs-scards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.dgs-scard { position: relative; display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; background: #fff; color: var(--ink); text-decoration: none; box-shadow: 0 6px 0 rgba(42, 0, 22, .35), 0 26px 46px -28px rgba(0, 0, 0, .6); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.dgs-scard:hover { transform: translateY(-5px); }
+.dgs-scard__img { display: block; aspect-ratio: 16 / 10; background: #120a10; overflow: hidden; }
+.dgs-scard__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2, .8, .2, 1); }
+.dgs-scard:hover .dgs-scard__img img { transform: scale(1.05); }
+.dgs-scard__txt { display: grid; gap: 4px; padding: 18px 70px 20px 20px; }
+.dgs-scard__txt small { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mag); }
+.dgs-scard__txt b { font-size: 18px; font-weight: 800; line-height: 1.25; }
+.dgs-scard .dgs-go { top: auto; bottom: 18px; right: 18px; width: 40px; height: 40px; }
+.dgs-scard:hover .dgs-go { transform: rotate(45deg); }
+
+@media (max-width: 1033px) {
+  .dgs-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dgs-bcard--big { grid-column: 1 / -1; grid-row: auto; min-height: 0; }
+  .dgs-bento--4 .dgs-bcard:nth-child(4) { grid-column: span 2; }
+  .dgs-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dgs-ibento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dgs-feat--big { grid-column: 1 / -1; grid-row: auto; }
+  .dgs-sticky { grid-template-columns: 1fr; }
+  .dgs-sticky__head { position: static; }
+  .dgs-tl__list { grid-template-columns: 1fr; gap: 26px; }
+  .dgs-tl__line { left: 28px; right: auto; top: 30px; bottom: 30px; width: 4px; height: auto; }
+  .dgs-tl__line i { width: 100%; height: calc(var(--p) * 100%); }
+  .dgs-tl__step { display: grid; grid-template-columns: 60px 1fr; column-gap: 18px; }
+  .dgs-tl__step b { grid-row: span 2; margin: 0; }
+}
+@media (max-width: 640px) {
+  .dgs-bento, .dgs-ibento { grid-template-columns: 1fr; }
+  .dgs-bcard, .dgs-bento--4 .dgs-bcard:nth-child(4) { grid-column: auto; }
+  .dgs-checks { grid-template-columns: 1fr; }
+  .dgs-feat--wide { grid-template-columns: 44px 1fr; }
+  .dgs-feat--wide p { grid-column: 1 / -1; }
+  .dgs-proj--slide { min-height: 400px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dgs-story__frame, .dgs-story__txt, .dgs-story__stage, .dgs-bcard, .dgs-scard, .dgs-tl__step b { transition: none; }
+}
+/* "Ζητήστε προσφορά": same style as the homepage button (dgn-btn dgn-shine) */
+.dgs .dgs-btn.dgs-quote { position: relative; overflow: hidden; min-height: 56px; padding: 0 28px; background: linear-gradient(100deg, #07090d, #670033 50%, #ff0785) !important; color: #fff !important; font: 700 15px/1 var(--sans); box-shadow: none !important; transform: none !important; }
+.dgs .dgs-btn.dgs-quote::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .5) 50%, transparent 70%); transform: translateX(-130%); animation: dgsSweep 3.8s ease-in-out 2.6s infinite; pointer-events: none; }
+@keyframes dgsSweep { 0% { transform: translateX(-130%); } 40%, 100% { transform: translateX(130%); } }
+@media (prefers-reduced-motion: reduce) { .dgs .dgs-btn.dgs-quote::after { animation: none; display: none; } }
+/* category services: equal cards with each service's picture (replaces the bento) */
+.dgs-svcs { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 20px; }
+.dgs-svc { position: relative; display: flex; flex-direction: column; border-radius: 26px; overflow: hidden; background: #fff; color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1px rgba(103, 0, 51, .08), 0 6px 0 rgba(103, 0, 51, .06), 0 24px 50px -36px rgba(103, 0, 51, .45); transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
+.dgs-svc:hover { transform: translateY(-6px); box-shadow: inset 0 0 0 1.5px var(--mag), 0 8px 0 rgba(255, 7, 133, .15), 0 34px 60px -30px rgba(255, 7, 133, .5); }
+.dgs-svc__img { display: block; aspect-ratio: 16 / 10; background: #120a10; overflow: hidden; }
+.dgs-svc__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.2, .8, .2, 1); }
+.dgs-svc:hover .dgs-svc__img img { transform: scale(1.05); }
+.dgs-svc .dgs-go { top: 16px; right: 16px; width: 44px; height: 44px; }
+.dgs-svc:hover .dgs-go { transform: rotate(45deg); }
+.dgs-svc__body { display: flex; flex: 1; flex-direction: column; padding: 24px 24px 26px; }
+.dgs-svc h3 { margin: 0 0 10px; font-size: clamp(20px, 1.6vw, 24px); font-weight: 800; line-height: 1.2; }
+.dgs-svc p { margin: 0 0 18px; color: var(--soft); font-size: 15px; }
+.dgs-svc .dgs-tags { margin-top: auto; }
+.dgs-svc .dgs-tags li { background: rgba(255, 7, 133, .07); box-shadow: inset 0 0 0 1px rgba(255, 7, 133, .25); color: var(--wine); }
+@media (max-width: 1240px) { .dgs-svcs[style*="--cols:4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .dgs-svcs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .dgs-svcs { grid-template-columns: 1fr; } }
+/* scroll step main button (Δείτε την υπηρεσία / Δείτε το project): white */
+.dgs .dgs-story__go { background: #fff; color: var(--ink) !important; box-shadow: inset 0 -2px 0 rgba(23, 16, 26, .1), 0 7px 0 rgba(42, 0, 22, .55), 0 20px 32px -14px rgba(0, 0, 0, .5); }
+.dgs .dgs-story__go:hover { background: var(--yel); box-shadow: inset 0 -2px 0 rgba(23, 16, 26, .1), 0 9px 0 rgba(42, 0, 22, .55), 0 24px 38px -14px rgba(0, 0, 0, .55); }
+.dgs-arrow[hidden] { display: none; }
+.dgs-carousel__track.is-static { cursor: auto; }
+/* offers tabs: dark segmented switch with a yellow selected tab (own style, not like the buttons) */
+.dgs .dgs-tabs__bar { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 6px; border-radius: 22px; background: var(--ink); box-shadow: 0 18px 36px -22px rgba(23, 16, 26, .7); }
+.dgs .dgs-tabs__btn { min-height: 44px; padding: 0 18px; border-radius: 16px; background: transparent; color: rgba(255, 255, 255, .72); font: 600 14px/1.2 var(--sans); box-shadow: none; transition: background .25s, color .25s; }
+.dgs .dgs-tabs__btn:hover { background: rgba(255, 255, 255, .08); color: #fff; box-shadow: none; }
+.dgs .dgs-tabs__btn.is-on { background: var(--yel); color: var(--ink); font-weight: 800; box-shadow: none; }
+.dgs .dgs-tabs__btn:focus-visible { outline: 2px solid var(--yel); outline-offset: 2px; }
+@media (max-width: 640px) { .dgs .dgs-tabs__bar { display: flex; } .dgs .dgs-tabs__btn { flex: 1 1 auto; } }
+/* carousel: room for the card shadows so the scroll strip does not cut them */
+.dgs .dgs-carousel__track { padding-top: 24px; padding-bottom: 72px; margin-top: -18px; margin-bottom: -48px; }
+.dgs .dgs-proj--slide { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 26px 44px -26px rgba(23, 16, 26, .55); }
+/* offers tab panel: service intro on the left, offers as tiles on the right */
+.dgs .dgs-tabs__panel:not([hidden]) { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(26px, 3.5vw, 52px); align-items: center; }
+.dgs-tabs__img { display: block; aspect-ratio: 16 / 10; margin-bottom: 20px; border-radius: 18px; overflow: hidden; background: #120a10; box-shadow: 0 18px 36px -24px rgba(103, 0, 51, .6); }
+.dgs-tabs__img img { width: 100%; height: 100%; object-fit: cover; }
+.dgs-tabs__intro h4 { margin: 0 0 8px; font-size: clamp(22px, 2vw, 28px); font-weight: 800; line-height: 1.15; }
+.dgs-tabs__intro p { margin: 0 0 22px; color: var(--soft); font-size: 15px; }
+.dgs-tabs__go { min-height: 48px; padding: 0 22px; font-size: 14px; }
+.dgs-otiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.dgs-otiles li { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 16px; border-radius: 16px; background: #fbf3f7; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.35; transition: background .25s, transform .25s; }
+.dgs-otiles li:hover { background: #ffe8f3; transform: translateX(3px); }
+.dgs-otiles i { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: #2fbf6b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
+@media (max-width: 900px) { .dgs .dgs-tabs__panel:not([hidden]) { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .dgs-otiles { grid-template-columns: 1fr; } }
+/* offers panel without picture: intro sits at the top of its column */
+.dgs .dgs-tabs__panel:not([hidden]) { align-items: start; }
+.dgs-tabs__intro { padding-right: clamp(0px, 2vw, 24px); border-right: 1px solid rgba(23, 16, 26, .08); }
+@media (max-width: 900px) { .dgs-tabs__intro { padding-right: 0; border-right: 0; } }
+/* offers: vertical tabs (services on the left, checklist on the right); accordion on phones */
+.dgs-vtabs { display: grid; grid-template-columns: minmax(240px, .72fr) minmax(0, 1.6fr); grid-template-rows: repeat(var(--n, 3), auto) 1fr; border-radius: 28px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1px rgba(103, 0, 51, .08), 0 6px 0 rgba(103, 0, 51, .05), 0 30px 60px -40px rgba(103, 0, 51, .5); }
+.dgs .dgs-vtabs .dgs-tabs__btn { grid-column: 1; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 0; padding: 22px 22px 22px 26px; border: 0; border-bottom: 1px solid rgba(23, 16, 26, .07); border-radius: 0; background: #faf2f6; color: var(--soft); font: 700 16px/1.3 var(--sans); text-align: left; box-shadow: none; cursor: pointer; transition: background .25s, color .25s; }
+.dgs .dgs-vtabs .dgs-tabs__btn:hover { background: #fff6fa; color: var(--ink); }
+.dgs .dgs-vtabs .dgs-tabs__btn.is-on { background: #fff; color: var(--ink); font-weight: 800; box-shadow: inset 5px 0 0 var(--yel); }
+.dgs-vtabs .dgs-tabs__btn i { display: grid; place-items: center; flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: transparent; color: var(--soft); transition: background .25s, color .25s, transform .3s; }
+.dgs-vtabs .dgs-tabs__btn i svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dgs-vtabs .dgs-tabs__btn.is-on i { background: var(--yel); color: var(--ink); }
+.dgs-vtabs__fill { grid-column: 1; grid-row: -2 / -1; background: #faf2f6; }
+.dgs .dgs-vtabs .dgs-tabs__panel:not([hidden]) { grid-column: 2; grid-row: 1 / -1; display: flex; flex-direction: column; gap: 0; padding: clamp(26px, 3vw, 40px) clamp(24px, 3.4vw, 48px); border-radius: 0; background: #fff; box-shadow: none; }
+.dgs-vtabs__lead { margin: 0 0 22px; max-width: 620px; color: var(--ink); font-size: clamp(17px, 1.4vw, 19px); font-weight: 600; line-height: 1.5; }
+.dgs-vchecks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin: 0 0 26px; padding: 0; list-style: none; }
+.dgs-vchecks li { position: relative; padding: 12px 0 12px 32px; border-bottom: 1px dashed rgba(23, 16, 26, .12); color: var(--soft); font-size: 15px; line-height: 1.4; }
+.dgs-vchecks li::before { content: ""; position: absolute; left: 0; top: 12px; width: 20px; height: 20px; border-radius: 50%; background: #2fbf6b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 13px no-repeat; }
+.dgs-vtabs .dgs-tabs__go { align-self: flex-start; margin-top: auto; }
+@media (max-width: 900px) {
+  .dgs-vtabs { grid-template-columns: 1fr; grid-template-rows: none; }
+  .dgs .dgs-vtabs .dgs-tabs__panel:not([hidden]) { grid-column: 1; grid-row: auto; padding: 4px 22px 26px; }
+  .dgs-vtabs__fill { display: none; }
+  .dgs-vtabs .dgs-tabs__btn i { transform: rotate(90deg); }
+  .dgs-vtabs .dgs-tabs__btn.is-on i { transform: rotate(-90deg); }
+}
+@media (max-width: 600px) { .dgs-vchecks { grid-template-columns: 1fr; } }
+/* service cards: image placeholder on top, black to pink gradient text area (homepage button colours) */
+.dgs-ph { display: grid !important; place-items: center; background: repeating-linear-gradient(135deg, #f6eef2 0 14px, #f1e6ec 14px 28px) !important; }
+.dgs-ph svg { width: 56px; height: 56px; fill: none; stroke: #c9b3bf; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.dgs .dgs-svc__body { background: linear-gradient(135deg, #07090d 0%, #3a0020 42%, #670033 68%, #ff0785 100%); color: #fff; }
+.dgs .dgs-svc h3 { color: #fff; }
+.dgs .dgs-svc p { color: rgba(255, 255, 255, .8); }
+.dgs .dgs-svc .dgs-tags li { background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2); color: #fff; }
+.dgs .dgs-svc .dgs-tags li::before { color: var(--yel); }
+/* service cards: simple flat style (no 3D edge, no glow) */
+.dgs .dgs-svc { box-shadow: 0 1px 2px rgba(23, 16, 26, .06), 0 12px 28px -18px rgba(23, 16, 26, .35); }
+.dgs .dgs-svc:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(23, 16, 26, .06), 0 18px 34px -18px rgba(23, 16, 26, .4); }
+.dgs .dgs-svc .dgs-go { box-shadow: none; }
+/* hero picture placeholder (until hero.photo is set) */
+.dgs-browser__ph { width: 100%; aspect-ratio: 16 / 10; }
+.dgs-browser__ph svg { width: 72px; height: 72px; }
+</style>
 <main class="dgs" style="--cat:#4fb3d9">
   <section class="dgs-hero" data-dg-nav-theme="light">
     <div class="dgs-orbs" aria-hidden="true"><span class="dgs-orb dgs-orb--1"></span><span class="dgs-orb dgs-orb--2"></span><span class="dgs-orb dgs-orb--3"></span></div>
@@ -2281,107 +2565,143 @@ body.dg-wd-menu-open::before {
         <p class="dgs-eye">Event Management</p>
         <h1 class="dgs-h1">Συνέδρια <em>&amp; Εκθέσεις</em></h1>
         <p class="dgs-lead">Οργανώνουμε συνέδρια και εκθέσεις που κυλούν χωρίς άγχος, από το πρόγραμμα και τους ομιλητές μέχρι την υποδοχή των επισκεπτών</p>
-        <div class="dgs-acts"><a class="dgs-btn" href="#dgs-form">Ζητήστε προσφορά <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="dgs-btn dgs-btn--ghost" href="#dgs-next">Τι περιλαμβάνει</a></div>
+        <div class="dgs-acts"><a class="dgs-btn dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a><a class="dgs-btn dgs-btn--ghost" href="#dgs-next">Τι περιλαμβάνει</a></div>
       </div>
       <figure class="dgs-art" aria-hidden="true" data-dgs-reveal style="--i:2">
-        <div class="dgs-browser"><div class="dgs-browser__bar"><i></i><i></i><i></i></div><img src="assets/services/conferences-exhibitions.svg" alt="" fetchpriority="high"></div>
+        <div class="dgs-browser"><div class="dgs-browser__bar"><i></i><i></i><i></i></div><span class="dgs-browser__ph dgs-ph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M3.5 17l5-5 4 4 3-3 5 5"/></svg></span></div>
         <span class="dgs-chip dgs-chip--1"><i></i>Πρόγραμμα</span><span class="dgs-chip dgs-chip--2"><i></i>Ομιλητές</span><span class="dgs-chip dgs-chip--3"><i></i>Περίπτερα</span>
       </figure>
     </div>
   </section>
 
-  <section class="dgs-sec dgs-dark" id="dgs-next" data-dg-nav-theme="dark">
+  <section class="dgs-sec dgs-story dgs-dark" data-dgs-story style="--n:3" data-dg-nav-theme="dark">
+    <div class="dgs-story__pin">
+      <div class="dgs-wrap dgs-story__in">
+        <p class="dgs-story__label">Projects</p>
+        <div class="dgs-story__stage" aria-hidden="true">
+          <div class="dgs-story__frame is-on" data-i="0"><div class="dgs-browser__bar"><i></i><i></i><i></i></div><div class="dgs-story__media dgs-story__media--fit" style="background: #fcfcfc"><video style="object-fit: contain; object-position: 50% 60%" autoplay muted loop playsinline preload="metadata" poster="assets/web/techsaloniki-loop-poster.jpg" aria-label="TechSaloniki"><source src="assets/web/techsaloniki-loop.mp4" type="video/mp4"></video></div></div>
+          <div class="dgs-story__frame" data-i="1"><div class="dgs-browser__bar"><i></i><i></i><i></i></div><div class="dgs-story__media"><img src="assets/web/techstars-home.webp" alt="Techstars Startup Weekend website" loading="lazy" decoding="async"></div></div>
+          <div class="dgs-story__frame" data-i="2"><div class="dgs-browser__bar"><i></i><i></i><i></i></div><div class="dgs-story__media"><img src="assets/web/maxus-t60.webp" alt="Maxus Hellas video" loading="lazy" decoding="async"></div></div>
+
+
+
+        </div>
+        <article class="dgs-story__txt is-on" data-i="0" data-side="left">
+          <div class="dgs-story__thumb"><div class="dgs-story__frame" data-i="0"><div class="dgs-browser__bar"><i></i><i></i><i></i></div><div class="dgs-story__media dgs-story__media--fit" style="background: #fcfcfc"><video style="object-fit: contain; object-position: 50% 60%" autoplay muted loop playsinline preload="metadata" poster="assets/web/techsaloniki-loop-poster.jpg" aria-label="TechSaloniki"><source src="assets/web/techsaloniki-loop.mp4" type="video/mp4"></video></div></div></div>
+          <span class="dgs-story__ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span>
+          <p class="dgs-story__eye">Thessaloniki</p>
+          <h3>Tech<em>Saloniki</em></h3>
+          <p>Event, περιεχόμενο για τα social media και διαφημιστικές καμπάνιες για το TechSaloniki</p>
+          <div class="dgs-story__acts"><a class="dgs-btn dgs-story__go" href="projects.html?f=events">Δείτε το project</a><a class="dgs-btn dgs-story__quote dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a></div>
+        </article>
+        <article class="dgs-story__txt" data-i="1" data-side="right">
+          <div class="dgs-story__thumb"><div class="dgs-story__frame" data-i="1"><div class="dgs-browser__bar"><i></i><i></i><i></i></div><div class="dgs-story__media"><img src="assets/web/techstars-home.webp" alt="Techstars Startup Weekend website" loading="lazy" decoding="async"></div></div></div>
+          <span class="dgs-story__ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5L5 13.5h6.5l-1 8 8.5-11h-6.5z"/></svg></span>
+          <p class="dgs-story__eye">Website και event</p>
+          <h3>Techstars <em>Startup Weekend</em></h3>
+          <p>Το website του event, η επικοινωνία και η κάλυψη του Techstars Startup Weekend Thessaloniki</p>
+          <div class="dgs-story__acts"><a class="dgs-btn dgs-story__go" href="projects.html?f=events">Δείτε το project</a><a class="dgs-btn dgs-story__quote dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a></div>
+        </article>
+        <article class="dgs-story__txt" data-i="2" data-side="left">
+          <div class="dgs-story__thumb"><div class="dgs-story__frame" data-i="2"><div class="dgs-browser__bar"><i></i><i></i><i></i></div><div class="dgs-story__media"><img src="assets/web/maxus-t60.webp" alt="Maxus Hellas video" loading="lazy" decoding="async"></div></div></div>
+          <span class="dgs-story__ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l6-6 4 4 6.5-8"/><path d="M15 9h5.5v5.5"/></svg></span>
+          <p class="dgs-story__eye">Auto Thessaloniki 2025</p>
+          <h3>Maxus <em>Hellas</em></h3>
+          <p>Οργάνωση του event της Maxus στην Auto Thessaloniki 2025</p>
+          <div class="dgs-story__acts"><a class="dgs-btn dgs-story__go" href="projects.html?f=events">Δείτε το project</a><a class="dgs-btn dgs-story__quote dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a></div>
+        </article>
+      </div>
+      <div class="dgs-wrap dgs-story__nav"><span class="dgs-story__bar"><i data-dgs-story-fill></i></span><span class="dgs-story__dots"><button type="button" class="dgs-story__dot is-on" data-i="0" aria-label="Βήμα 1"></button><button type="button" class="dgs-story__dot" data-i="1" aria-label="Βήμα 2"></button><button type="button" class="dgs-story__dot" data-i="2" aria-label="Βήμα 3"></button></span></div>
+    </div>
+  </section>
+
+  <section class="dgs-sec" id="dgs-next" data-dg-nav-theme="light">
     <div class="dgs-wrap">
       <header class="dgs-head" data-dgs-reveal><div><p class="dgs-eye">Τι περιλαμβάνει</p><h2 class="dgs-h2">Όλα όσα <em>χρειάζεστε</em></h2></div></header>
-      <div class="dgs-feats">
-        <article class="dgs-feat" data-dgs-reveal style="--i:0"><b class="dgs-feat__i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b><h3>Σχεδιασμός και budget</h3><p>Στόχοι, πρόγραμμα και ξεκάθαρο κόστος από την αρχή</p></article>
+      <div class="dgs-ibento">
+        <article class="dgs-feat dgs-feat--big" data-dgs-reveal style="--i:0"><b class="dgs-feat__i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b><h3>Σχεδιασμός και budget</h3><p>Στόχοι, πρόγραμμα και ξεκάθαρο κόστος από την αρχή</p><span class="dgs-feat__img"><img src="assets/services/conferences-exhibitions.svg" alt="" loading="lazy" decoding="async"></span></article>
         <article class="dgs-feat" data-dgs-reveal style="--i:1"><b class="dgs-feat__i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b><h3>Χώρος και προμηθευτές</h3><p>Επιλογή χώρου, τεχνικός εξοπλισμός, catering και μεταφορές</p></article>
         <article class="dgs-feat" data-dgs-reveal style="--i:2"><b class="dgs-feat__i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b><h3>Ομιλητές και πρόγραμμα</h3><p>Επικοινωνία με τους ομιλητές και πρόγραμμα ανά ώρα</p></article>
         <article class="dgs-feat" data-dgs-reveal style="--i:0"><b class="dgs-feat__i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b><h3>Εγγραφές και badges</h3><p>Online εγγραφές, badges και γρήγορη υποδοχή</p></article>
         <article class="dgs-feat" data-dgs-reveal style="--i:1"><b class="dgs-feat__i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b><h3>Σκηνικό και περίπτερα</h3><p>Σχεδιασμός σκηνικού, περιπτέρων και σήμανσης</p></article>
-        <article class="dgs-feat" data-dgs-reveal style="--i:2"><b class="dgs-feat__i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b><h3>Συντονισμός</h3><p>Η ομάδα μας στον χώρο από το στήσιμο μέχρι το κλείσιμο</p></article>
+        <article class="dgs-feat dgs-feat--wide" data-dgs-reveal style="--i:2"><b class="dgs-feat__i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b><h3>Συντονισμός</h3><p>Η ομάδα μας στον χώρο από το στήσιμο μέχρι το κλείσιμο</p></article>
       </div>
-      <div class="dgs-sec-cta" data-dgs-reveal><a class="dgs-btn" href="#dgs-form">Ζητήστε προσφορά <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    </div>
-  </section>
-
-  <section class="dgs-sec" data-dg-nav-theme="light">
-    <div class="dgs-wrap">
-      <header class="dgs-head" data-dgs-reveal><div><p class="dgs-eye">DigiGlow Media</p><h2 class="dgs-h2">Τι κερδίζετε</h2></div></header>
-      <div class="dgs-bens">
-        <div class="dgs-ben" data-dgs-reveal style="--i:0"><b class="dgs-ben__i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></b><h3>Χωρίς άγχος</h3><p>Ένα πλάνο για όλα και μία ομάδα που το τρέχει</p></div>
-        <div class="dgs-ben" data-dgs-reveal style="--i:1"><b class="dgs-ben__i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.6"/><path d="M15.6 14.3a4.6 4.6 0 0 1 5 5.2"/></svg></b><h3>Περισσότεροι συμμετέχοντες</h3><p>Σωστή προβολή και εύκολες εγγραφές</p></div>
-        <div class="dgs-ben" data-dgs-reveal style="--i:2"><b class="dgs-ben__i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9-4.3-4.1 5.9-.8z"/></svg></b><h3>Επαγγελματική εικόνα</h3><p>Σκηνικό, σήμανση και υλικά που ταιριάζουν στο brand σας</p></div>
-      </div>
-      <div class="dgs-sec-cta" data-dgs-reveal><a class="dgs-btn" href="#dgs-form">Ζητήστε προσφορά <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="dgs-sec-cta" data-dgs-reveal><a class="dgs-btn dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a></div>
     </div>
   </section>
 
   <section class="dgs-sec dgs-dark" data-dg-nav-theme="dark">
+    <div class="dgs-wrap dgs-sticky">
+      <div class="dgs-sticky__head">
+      <header class="dgs-head" data-dgs-reveal><div><p class="dgs-eye">DigiGlow Media</p><h2 class="dgs-h2">Τι κερδίζετε</h2></div></header>
+        <div class="dgs-sec-cta dgs-sec-cta--left"><a class="dgs-btn dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a></div>
+      </div>
+      <div class="dgs-sticky__list">
+        <div class="dgs-bigben" data-dgs-reveal><b class="dgs-ben__i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></b><h3>Χωρίς άγχος</h3><p>Ένα πλάνο για όλα και μία ομάδα που το τρέχει</p></div>
+        <div class="dgs-bigben" data-dgs-reveal><b class="dgs-ben__i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.6"/><path d="M15.6 14.3a4.6 4.6 0 0 1 5 5.2"/></svg></b><h3>Περισσότεροι συμμετέχοντες</h3><p>Σωστή προβολή και εύκολες εγγραφές</p></div>
+        <div class="dgs-bigben" data-dgs-reveal><b class="dgs-ben__i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9-4.3-4.1 5.9-.8z"/></svg></b><h3>Επαγγελματική εικόνα</h3><p>Σκηνικό, σήμανση και υλικά που ταιριάζουν στο brand σας</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dgs-sec" data-dg-nav-theme="light">
     <div class="dgs-wrap">
       <header class="dgs-head" data-dgs-reveal><div><p class="dgs-eye">Η διαδικασία</p><h2 class="dgs-h2">Πώς <em>δουλεύουμε</em></h2></div></header>
-      <ol class="dgs-steps" style="--n:4">
-        <li class="dgs-step" data-dgs-reveal style="--i:0"><b>01</b><h3>Στόχοι</h3><p>Κοινό, μέγεθος, ημερομηνίες και budget</p></li>
-        <li class="dgs-step" data-dgs-reveal style="--i:1"><b>02</b><h3>Οργάνωση</h3><p>Χώρος, προμηθευτές και ομιλητές</p></li>
-        <li class="dgs-step" data-dgs-reveal style="--i:2"><b>03</b><h3>Προβολή</h3><p>Επικοινωνία και εγγραφές</p></li>
-        <li class="dgs-step" data-dgs-reveal style="--i:3"><b>04</b><h3>Η μεγάλη μέρα</h3><p>Συντονισμός στον χώρο και απολογισμός</p></li>
-      </ol>
-      <div class="dgs-sec-cta" data-dgs-reveal><a class="dgs-btn" href="#dgs-form">Ζητήστε προσφορά <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="dgs-tl" data-dgs-tl style="--n:4">
+        <span class="dgs-tl__line" aria-hidden="true"><i></i></span>
+        <ol class="dgs-tl__list">
+          <li class="dgs-tl__step" data-i="0"><b>01</b><h3>Στόχοι</h3><p>Κοινό, μέγεθος, ημερομηνίες και budget</p></li>
+          <li class="dgs-tl__step" data-i="1"><b>02</b><h3>Οργάνωση</h3><p>Χώρος, προμηθευτές και ομιλητές</p></li>
+          <li class="dgs-tl__step" data-i="2"><b>03</b><h3>Προβολή</h3><p>Επικοινωνία και εγγραφές</p></li>
+          <li class="dgs-tl__step" data-i="3"><b>04</b><h3>Η μεγάλη μέρα</h3><p>Συντονισμός στον χώρο και απολογισμός</p></li>
+        </ol>
+      </div>
+      <div class="dgs-sec-cta" data-dgs-reveal><a class="dgs-btn dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a></div>
     </div>
   </section>
 
-  <section class="dgs-sec" data-dg-nav-theme="light">
+  <section class="dgs-sec dgs-dark" data-dg-nav-theme="dark">
     <div class="dgs-wrap">
       <header class="dgs-head" data-dgs-reveal><div><p class="dgs-eye">Εργαλεία</p><h2 class="dgs-h2">Με τι <em>δουλεύουμε</em></h2></div></header>
-      <ul class="dgs-tools">
-        <li class="dgs-tool" style="--c:#00C4CC;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/canva.svg');--i:0" data-dgs-reveal><i aria-hidden="true"></i><span>Canva</span></li>
-        <li class="dgs-tool" style="--c:#F24E1E;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/figma.svg');--i:1" data-dgs-reveal><i aria-hidden="true"></i><span>Figma</span></li>
-        <li class="dgs-tool" style="--c:#FF9A00;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/adobeillustrator.svg');--i:2" data-dgs-reveal><i aria-hidden="true"></i><span>Illustrator</span></li>
-        <li class="dgs-tool" style="--c:#FF3366;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/adobeindesign.svg');--i:3" data-dgs-reveal><i aria-hidden="true"></i><span>InDesign</span></li>
-        <li class="dgs-tool" style="--c:#31A8FF;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/adobephotoshop.svg');--i:4" data-dgs-reveal><i aria-hidden="true"></i><span>Photoshop</span></li>
-        <li class="dgs-tool" style="--c:#E87D0D;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/blender.svg');--i:5" data-dgs-reveal><i aria-hidden="true"></i><span>Blender</span></li>
-        <li class="dgs-tool" style="--c:#111111;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/notion.svg');--i:6" data-dgs-reveal><i aria-hidden="true"></i><span>Notion</span></li>
-        <li class="dgs-tool" style="--c:#0052CC;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/trello.svg');--i:7" data-dgs-reveal><i aria-hidden="true"></i><span>Trello</span></li>
-        <li class="dgs-tool" style="--c:#E2B800;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/miro.svg');--i:0" data-dgs-reveal><i aria-hidden="true"></i><span>Miro</span></li>
-        <li class="dgs-tool" style="--c:#F05537;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/eventbrite.svg');--i:1" data-dgs-reveal><i aria-hidden="true"></i><span>Eventbrite</span></li>
-        <li class="dgs-tool" style="--c:#7248B9;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/googleforms.svg');--i:2" data-dgs-reveal><i aria-hidden="true"></i><span>Google Forms</span></li>
-        <li class="dgs-tool" style="--c:#34A853;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/googlesheets.svg');--i:3" data-dgs-reveal><i aria-hidden="true"></i><span>Google Sheets</span></li>
-        <li class="dgs-tool" style="--c:#241C15;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/mailchimp.svg');--i:4" data-dgs-reveal><i aria-hidden="true"></i><span>Mailchimp</span></li>
-        <li class="dgs-tool" style="--c:#0B5CFF;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/zoom.svg');--i:5" data-dgs-reveal><i aria-hidden="true"></i><span>Zoom</span></li>
-        <li class="dgs-tool" style="--c:#412991;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/openai.svg');--i:6" data-dgs-reveal><i aria-hidden="true"></i><span>ChatGPT</span></li>
-        <li class="dgs-tool" style="--c:#D97757;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/claude.svg');--i:7" data-dgs-reveal><i aria-hidden="true"></i><span>Claude</span></li>
-      </ul>
-      <div class="dgs-sec-cta" data-dgs-reveal><a class="dgs-btn" href="#dgs-form">Ζητήστε προσφορά <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
-  </section>
-
-  <section class="dgs-sec dgs-dark" data-dg-nav-theme="dark">
+    <div class="dgs-marquee" data-dgs-reveal>
+      <div class="dgs-marquee__row" style="--t:32s"><ul class="dgs-marquee__track"><li class="dgs-mtool" style="--c:#00C4CC;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/canva.svg')"><i aria-hidden="true"></i><span>Canva</span></li><li class="dgs-mtool" style="--c:#F24E1E;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/figma.svg')"><i aria-hidden="true"></i><span>Figma</span></li><li class="dgs-mtool" style="--c:#FF9A00;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/adobeillustrator.svg')"><i aria-hidden="true"></i><span>Illustrator</span></li><li class="dgs-mtool" style="--c:#FF3366;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/adobeindesign.svg')"><i aria-hidden="true"></i><span>InDesign</span></li><li class="dgs-mtool" style="--c:#31A8FF;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/adobephotoshop.svg')"><i aria-hidden="true"></i><span>Photoshop</span></li><li class="dgs-mtool" style="--c:#E87D0D;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/blender.svg')"><i aria-hidden="true"></i><span>Blender</span></li><li class="dgs-mtool" style="--c:#111111;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/notion.svg')"><i aria-hidden="true"></i><span>Notion</span></li><li class="dgs-mtool" style="--c:#0052CC;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/trello.svg')"><i aria-hidden="true"></i><span>Trello</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#00C4CC;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/canva.svg')"><i aria-hidden="true"></i><span>Canva</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#F24E1E;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/figma.svg')"><i aria-hidden="true"></i><span>Figma</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#FF9A00;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/adobeillustrator.svg')"><i aria-hidden="true"></i><span>Illustrator</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#FF3366;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/adobeindesign.svg')"><i aria-hidden="true"></i><span>InDesign</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#31A8FF;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/adobephotoshop.svg')"><i aria-hidden="true"></i><span>Photoshop</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#E87D0D;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/blender.svg')"><i aria-hidden="true"></i><span>Blender</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#111111;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/notion.svg')"><i aria-hidden="true"></i><span>Notion</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#0052CC;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/trello.svg')"><i aria-hidden="true"></i><span>Trello</span></li></ul></div>
+      <div class="dgs-marquee__row dgs-marquee__row--rev" style="--t:32s"><ul class="dgs-marquee__track"><li class="dgs-mtool" style="--c:#E2B800;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/miro.svg')"><i aria-hidden="true"></i><span>Miro</span></li><li class="dgs-mtool" style="--c:#F05537;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/eventbrite.svg')"><i aria-hidden="true"></i><span>Eventbrite</span></li><li class="dgs-mtool" style="--c:#7248B9;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/googleforms.svg')"><i aria-hidden="true"></i><span>Google Forms</span></li><li class="dgs-mtool" style="--c:#34A853;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/googlesheets.svg')"><i aria-hidden="true"></i><span>Google Sheets</span></li><li class="dgs-mtool" style="--c:#241C15;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/mailchimp.svg')"><i aria-hidden="true"></i><span>Mailchimp</span></li><li class="dgs-mtool" style="--c:#0B5CFF;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/zoom.svg')"><i aria-hidden="true"></i><span>Zoom</span></li><li class="dgs-mtool" style="--c:#412991;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/openai.svg')"><i aria-hidden="true"></i><span>ChatGPT</span></li><li class="dgs-mtool" style="--c:#D97757;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/claude.svg')"><i aria-hidden="true"></i><span>Claude</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#E2B800;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/miro.svg')"><i aria-hidden="true"></i><span>Miro</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#F05537;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/eventbrite.svg')"><i aria-hidden="true"></i><span>Eventbrite</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#7248B9;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/googleforms.svg')"><i aria-hidden="true"></i><span>Google Forms</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#34A853;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/googlesheets.svg')"><i aria-hidden="true"></i><span>Google Sheets</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#241C15;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/mailchimp.svg')"><i aria-hidden="true"></i><span>Mailchimp</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#0B5CFF;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/zoom.svg')"><i aria-hidden="true"></i><span>Zoom</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#412991;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/openai.svg')"><i aria-hidden="true"></i><span>ChatGPT</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#D97757;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/claude.svg')"><i aria-hidden="true"></i><span>Claude</span></li></ul></div>
+    </div>
     <div class="dgs-wrap">
-      <header class="dgs-head" data-dgs-reveal><div><p class="dgs-eye">Projects</p><h2 class="dgs-h2">Projects που <em>μιλάνε</em></h2></div></header>
-      <div class="dgs-projs">
-        <article class="dgs-proj" data-dg-nav-theme="dark" data-dgs-reveal style="--i:0"><div class="dgs-proj__m" style="background: #fcfcfc"><video style="object-fit: contain; object-position: 50% 60%" autoplay muted loop playsinline preload="metadata" poster="assets/web/techsaloniki-loop-poster.jpg" aria-label="TechSaloniki"><source src="assets/web/techsaloniki-loop.mp4" type="video/mp4"></video></div><a href="projects.html?f=events"><small>Thessaloniki</small><h3>Tech<em>Saloniki</em></h3></a></article>
-        <article class="dgs-proj" data-dg-nav-theme="dark" data-dgs-reveal style="--i:1"><div class="dgs-proj__m"><img src="assets/web/techstars-home.webp" alt="Techstars Startup Weekend website" loading="lazy" decoding="async"></div><a href="projects.html?f=events"><small>Website και event</small><h3>Techstars <em>Startup Weekend</em></h3></a></article>
-        <article class="dgs-proj" data-dg-nav-theme="dark" data-dgs-reveal style="--i:2"><div class="dgs-proj__m"><img src="assets/web/maxus-t60.webp" alt="Maxus Hellas video" loading="lazy" decoding="async"></div><a href="projects.html?f=events"><small>Auto Thessaloniki 2025</small><h3>Maxus <em>Hellas</em></h3></a></article>
-      </div>
-      <div class="dgs-more dgs-more--cta"><a class="dgs-btn" href="#dgs-form">Ζητήστε προσφορά <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="dgs-btn dgs-btn--ghost" href="projects.html?f=events">Όλα τα Projects <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
   </section>
 
   <section class="dgs-sec" data-dg-nav-theme="light">
     <div class="dgs-wrap">
-      <header class="dgs-head" data-dgs-reveal><div><p class="dgs-eye">Event Management</p><h2 class="dgs-h2">Δείτε <em>επίσης</em></h2></div></header>
-      <div class="dgs-sibs">
-        <a class="dgs-sib" href="service-event-management-photo-video-coverage.html" data-dgs-reveal style="--i:0"><span><small>Υπηρεσία</small>Φωτογραφική &amp; Βιντεοσκοπική Κάλυψη</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="dgs-sib" href="service-event-management-sponsorship-management.html" data-dgs-reveal style="--i:1"><span><small>Υπηρεσία</small>Sponsorship Management</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="dgs-sib" href="service-event-management.html" data-dgs-reveal style="--i:2"><span><small>Όλη η κατηγορία</small>Event Management</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <header class="dgs-head" data-dgs-reveal><div><p class="dgs-eye">Projects</p><h2 class="dgs-h2">Περισσότερα <em>projects</em></h2></div></header>
+    </div>
+    <div class="dgs-carousel" data-dgs-carousel>
+      <div class="dgs-carousel__track" tabindex="0" aria-label="Projects">
+        <article class="dgs-proj dgs-proj--slide" data-dg-nav-theme="dark"><div class="dgs-proj__m"><img style="object-position: 100% 50%" src="assets/web/youth-climate-action-fund.webp" alt="Youth Climate Action Fund Thessaloniki, Meet and Connect event" loading="lazy" decoding="async"></div><a href="projects.html?f=events"><small>Bloomberg Philanthropies</small><h3>Youth Climate <em>Action Fund</em></h3></a></article>
+        <article class="dgs-proj dgs-proj--slide" data-dg-nav-theme="dark"><div class="dgs-proj__m" style="background: linear-gradient(180deg, #32bce8, #299dd4 50%, #217dc0) left / 50% 100% no-repeat, linear-gradient(180deg, #217cbf, #1e70b8 50%, #1e70b8) right / 50% 100% no-repeat"><img src="assets/web/eeth-100.webp" alt="Επαγγελματικό Επιμελητήριο Θεσσαλονίκης, 100 χρόνια" loading="lazy" decoding="async"></div><a href="projects.html?f=events"><small>Επαγγελματικό Επιμελητήριο Θεσσαλονίκης</small><h3>ΕΕΘ <em>100 χρόνια</em></h3></a></article>
       </div>
-      <div class="dgs-sec-cta" data-dgs-reveal><a class="dgs-btn" href="#dgs-form">Ζητήστε προσφορά <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+    <div class="dgs-wrap">
+      <div class="dgs-more dgs-more--cta"><a class="dgs-btn dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a><a class="dgs-btn dgs-btn--ghost" href="projects.html?f=events">Όλα τα Projects <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
     </div>
   </section>
 
   <section class="dgs-sec dgs-dark" data-dg-nav-theme="dark">
+    <div class="dgs-wrap">
+      <header class="dgs-head" data-dgs-reveal><div><p class="dgs-eye">Event Management</p><h2 class="dgs-h2">Δείτε <em>επίσης</em></h2></div></header>
+      <div class="dgs-scards">
+        <a class="dgs-scard" href="service-event-management-photo-video-coverage.html" data-dgs-reveal style="--i:0"><span class="dgs-scard__img"><img src="assets/services/photo-video-coverage.svg" alt="" loading="lazy" decoding="async"></span><span class="dgs-scard__txt"><small>Υπηρεσία</small><b>Φωτογραφική &amp; Βιντεοσκοπική Κάλυψη</b></span><span class="dgs-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+        <a class="dgs-scard" href="service-event-management-sponsorship-management.html" data-dgs-reveal style="--i:1"><span class="dgs-scard__img"><img src="assets/services/sponsorship-management.svg" alt="" loading="lazy" decoding="async"></span><span class="dgs-scard__txt"><small>Υπηρεσία</small><b>Sponsorship Management</b></span><span class="dgs-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+        <a class="dgs-scard" href="service-event-management.html" data-dgs-reveal style="--i:2"><span class="dgs-scard__img"><img src="assets/services/event-management.svg" alt="" loading="lazy" decoding="async"></span><span class="dgs-scard__txt"><small>Όλη η κατηγορία</small><b>Event Management</b></span><span class="dgs-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+      </div>
+      <div class="dgs-sec-cta" data-dgs-reveal><a class="dgs-btn dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a></div>
+    </div>
+  </section>
+
+  <section class="dgs-sec" data-dg-nav-theme="light">
     <div class="dgs-wrap dgs-faq">
-      <header class="dgs-head" style="margin:0" data-dgs-reveal><div><p class="dgs-eye">Συχνές ερωτήσεις</p><h2 class="dgs-h2">Ό,τι πρέπει <em>να γνωρίζετε</em></h2><div class="dgs-sec-cta dgs-sec-cta--left"><a class="dgs-btn" href="#dgs-form">Ζητήστε προσφορά <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></header>
+      <header class="dgs-head" style="margin:0" data-dgs-reveal><div><p class="dgs-eye">Συχνές ερωτήσεις</p><h2 class="dgs-h2">Ό,τι πρέπει <em>να γνωρίζετε</em></h2><div class="dgs-sec-cta dgs-sec-cta--left"><a class="dgs-btn dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a></div></div></header>
       <div class="dgs-faq__list">
         <details data-dgs-reveal style="--i:0" open><summary>Βρίσκετε εσείς τον χώρο;</summary><p>Ναι, προτείνουμε χώρους που ταιριάζουν στο μέγεθος και το budget σας και κλείνουμε ό,τι χρειάζεται</p></details>
         <details data-dgs-reveal style="--i:1"><summary>Γίνεται hybrid event;</summary><p>Ναι, οργανώνουμε live streaming ώστε να συμμετέχουν και όσοι δεν βρίσκονται στον χώρο</p></details>
@@ -2390,9 +2710,9 @@ body.dg-wd-menu-open::before {
     </div>
   </section>
 
-  <section class="dgs-sec" id="dgs-form" data-dg-nav-theme="light">
+  <section class="dgs-sec dgs-dark" id="dgs-form" data-dg-nav-theme="dark">
     <div class="dgs-wrap">
-      <div class="dgs-band dgs-cta" data-dg-nav-theme="dark" data-dgs-reveal>
+      <div class="dgs-cta" data-dg-nav-theme="dark" data-dgs-reveal>
         <div class="dgs-cta__txt">
           <p class="dgs-eye">Το επόμενο βήμα</p>
           <h2 class="dgs-h2">Οργανώνετε συνέδριο ή έκθεση;</h2>
@@ -3090,6 +3410,70 @@ body.dg-wd-menu-open::before {
       if (!url) { setTimeout(finish, 700); return; }
       fetch(url, { method: "POST", body: new FormData(form) }).then(function (r) { if (!r.ok) throw 0; finish(); }).catch(function () { form.classList.remove("is-sending"); err.textContent = "Κάτι πήγε στραβά, δοκιμάστε ξανά ή καλέστε μας στο +30 231 607 0788"; });
     });
+  });
+
+  /* pinned story: the step follows the scroll position inside the section */
+  var wide = window.matchMedia("(min-width: 1034px) and (prefers-reduced-motion: no-preference)");
+  root.querySelectorAll("[data-dgs-story]").forEach(function (sec) {
+    var n = sec.querySelectorAll(".dgs-story__txt").length, fill = sec.querySelector("[data-dgs-story-fill]"), cur = -1, raf = 0;
+    var set = function (i) {
+      if (i === cur) return; cur = i;
+      sec.querySelectorAll(".dgs-story__stage [data-i], .dgs-story__txt, .dgs-story__dot").forEach(function (el) { el.classList.toggle("is-on", +el.getAttribute("data-i") === i); });
+      var t = sec.querySelector('.dgs-story__txt[data-i="' + i + '"]'); sec.setAttribute("data-side", t ? t.getAttribute("data-side") : "left");
+      sec.querySelectorAll(".dgs-story__stage video").forEach(function (v) { var on = v.closest(".is-on"); if (on && !still) { v.play().catch(function () {}); } else v.pause(); });
+    };
+    var upd = function () {
+      raf = 0; if (!wide.matches) return;
+      var r = sec.getBoundingClientRect(), span = sec.offsetHeight - window.innerHeight, p = Math.min(1, Math.max(0, -r.top / (span || 1)));
+      if (fill) fill.style.width = (p * 100).toFixed(2) + "%";
+      set(Math.min(n - 1, Math.floor(p * n * 0.999)));
+    };
+    window.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+    window.addEventListener("resize", upd);
+    sec.querySelectorAll(".dgs-story__dot").forEach(function (d) {
+      d.addEventListener("click", function () { var i = +d.getAttribute("data-i"), span = sec.offsetHeight - window.innerHeight; window.scrollTo({ top: sec.getBoundingClientRect().top + window.scrollY + span * (i + 0.5) / n, behavior: still ? "auto" : "smooth" }); });
+    });
+    sec.setAttribute("data-side", "left"); upd();
+  });
+
+  /* category offers in tabs */
+  root.querySelectorAll("[data-dgs-tabs]").forEach(function (box) {
+    var btns = box.querySelectorAll(".dgs-tabs__btn"), panels = box.querySelectorAll(".dgs-tabs__panel");
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var i = b.getAttribute("data-i");
+        btns.forEach(function (x) { var on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-expanded", on); });
+        panels.forEach(function (p) { var on = p.getAttribute("data-i") === i; p.classList.toggle("is-on", on); p.hidden = !on; });
+      });
+    });
+  });
+
+  /* process line fills while the section scrolls through the screen */
+  root.querySelectorAll("[data-dgs-tl]").forEach(function (tl) {
+    var steps = tl.querySelectorAll(".dgs-tl__step"), n = steps.length, raf = 0;
+    var upd = function () {
+      raf = 0; var r = tl.getBoundingClientRect(), vh = window.innerHeight;
+      var p = still ? 1 : Math.min(1, Math.max(0, (vh * 0.78 - r.top) / (r.height + vh * 0.3)));
+      tl.style.setProperty("--p", p.toFixed(3));
+      steps.forEach(function (s, i) { s.classList.toggle("is-on", p >= (n > 1 ? i / (n - 1) : 0) - 0.02); });
+    };
+    window.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+    window.addEventListener("resize", upd); upd();
+  });
+
+  /* projects carousel: arrows and drag */
+  root.querySelectorAll("[data-dgs-carousel]").forEach(function (car) {
+    var track = car.querySelector(".dgs-carousel__track"), sec = car.closest("section");
+    var step = function () { var c = track.querySelector(".dgs-proj"); return c ? c.getBoundingClientRect().width + 22 : 300; };
+    sec.querySelectorAll(".dgs-arrow").forEach(function (a) { a.addEventListener("click", function () { track.scrollBy({ left: step() * +a.getAttribute("data-dir"), behavior: still ? "auto" : "smooth" }); }); });
+    var arrows = sec.querySelectorAll(".dgs-arrow");
+    var fit = function () { var none = track.scrollWidth <= track.clientWidth + 2; arrows.forEach(function (a) { a.hidden = none; }); track.classList.toggle("is-static", none); };
+    fit(); window.addEventListener("resize", fit); window.addEventListener("load", fit);
+    var down = false, sx = 0, sl = 0, moved = false;
+    track.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") return; down = true; moved = false; sx = e.clientX; sl = track.scrollLeft; });
+    window.addEventListener("pointermove", function (e) { if (!down) return; var dx = e.clientX - sx; if (Math.abs(dx) > 5) { moved = true; track.classList.add("is-drag"); } track.scrollLeft = sl - dx; });
+    window.addEventListener("pointerup", function () { if (!down) return; down = false; setTimeout(function () { track.classList.remove("is-drag"); }, 0); });
+    track.addEventListener("click", function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
   });
 
   var items = root.querySelectorAll("[data-dgs-reveal]");

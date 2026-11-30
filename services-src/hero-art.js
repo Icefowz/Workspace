@@ -605,4 +605,31 @@ ${r(170, 112, 250, 26, 8, '#fff')}${r(170, 146, 180, 26, 8, YEL)}${r(170, 196, 2
   save('exhibition-conference-videos', '', `${BG}${wall}${people}${loop}${after}`);
 }
 
+/* 32. Story step 1 (shared): analysis dashboard with a magnifier, checklist and notes */
+{
+  const pts = [[0, 110], [50, 96], [100, 104], [150, 72], [200, 80], [250, 48], [300, 58], [350, 30]];
+  const chart = `<g filter="url(#sh)">${dcard(40, 52, 480, 400)}${t(64, 86, 14, '#fff', 'Ανάλυση', 800)}${r(400, 70, 96, 24, 12, '#fff', ' fill-opacity=".08"')}${t(448, 86.5, 10.5, '#fff', 'Δεδομένα', 700, ' text-anchor="middle" fill-opacity=".7"')}
+${[0, 1, 2, 3].map((k) => r(64, 132 + k * 46, 430, 1, 0, '#fff', ' fill-opacity=".06"')).join('')}
+<path d="${lineOf(pts, 84, 110)} L434 280 L84 280 Z" fill="url(#area)"/><path d="${lineOf(pts, 84, 110)}" fill="none" stroke="${PINK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+${[34, 52, 44, 66, 58, 80, 72].map((h, i) => r(84 + i * 52, 420 - h, 30, h, 6, i === 5 ? YEL : '#fff', i === 5 ? '' : ' fill-opacity=".14"')).join('')}
+<g transform="translate(330 210)"><circle r="70" fill="${PINK}" fill-opacity=".14" stroke="#fff" stroke-width="9"/><path d="M50 50 L96 96" stroke="#fff" stroke-width="16" stroke-linecap="round"/><path d="M-34 6l20-22 18 12 30-30" fill="none" stroke="${YEL}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>`;
+  const list = `<g filter="url(#sh)">${r(540, 52, 220, 220, 18, '#fff')}${t(560, 84, 13, INK, 'Τι εξετάζουμε', 800)}
+${[0, 1, 2, 3].map((k) => { const y = 104 + k * 40; return `${k < 3 ? check(572, y + 10, 11, '#3aa35b', '#fff') : `<circle cx="572" cy="${y + 10}" r="10" fill="none" stroke="${YEL}" stroke-width="3" stroke-dasharray="40 23"/>`}${r(592, y + 4, 140 - k * 18, 8, 4, INK, ' fill-opacity=".65"')}${r(592, y + 17, 80, 5, 2.5, '#cdbfc6')}`; }).join('')}</g>`;
+  const notes = [[548, 300, YEL, -6], [620, 318, '#ffd0e6', 5], [690, 296, BLUE, -3]].map(([x, y, c, a]) => `<g filter="url(#sh)" transform="rotate(${a} ${x + 36} ${y + 60})">${r(x, y, 76, 120, 8, c)}${bars(x + 12, y + 18, [52, 44, 50, 36], 14, 6, INK, ' fill-opacity=".45"')}</g>`).join('');
+  save('story-analysis', '', `${BG}${chart}${list}${notes}`);
+}
+
+/* 33. Story step 3 (shared): results chart with a target reached and KPI cards */
+{
+  const pts = [[0, 230], [60, 214], [120, 196], [180, 170], [240, 140], [300, 92], [360, 40]];
+  const chart = `<g filter="url(#sh)">${dcard(40, 52, 480, 400)}${t(64, 86, 14, '#fff', 'Αποτελέσματα', 800)}
+${[0, 1, 2, 3].map((k) => r(64, 140 + k * 70, 430, 1, 0, '#fff', ' fill-opacity=".06"')).join('')}
+<path d="${lineOf(pts, 90, 150)} L450 420 L90 420 Z" fill="url(#area)"/><path d="${lineOf(pts, 90, 150)}" fill="none" stroke="${PINK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+${pts.filter((_, i) => i % 2 === 0).map(([x, y]) => `<circle cx="${90 + x}" cy="${150 + y}" r="6" fill="#1d1119" stroke="${PINK}" stroke-width="3"/>`).join('')}
+<g transform="translate(450 190)"><circle r="14" fill="${YEL}"/><path d="M0 -14 V-74" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M2 -74 H44 L34 -60 L44 -46 H2 Z" fill="url(#pk)"/></g></g>`;
+  const kpis = [0, 1, 2].map((k) => { const y = 52 + k * 102; return `<g filter="url(#sh)">${r(540, y, 220, 88, 16, '#fff')}${check(570, y + 30, 13, '#3aa35b', '#fff')}${r(592, y + 22, 120 - k * 16, 8, 4, INK, ' fill-opacity=".7"')}${r(592, y + 36, 80, 5, 2.5, '#cdbfc6')}${r(560, y + 60, 180, 8, 4, '#f1e6ec')}${r(560, y + 60, 180 * [.92, .78, .64][k], 8, 4, k === 0 ? 'url(#pk)' : PINK, k ? ` fill-opacity="${.75 - k * .15}"` : '')}<path d="M${726} ${y + 36}l8 -10 8 10" fill="none" stroke="#3aa35b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>`; }).join('');
+  const trophy = `<g filter="url(#sh)" transform="translate(650 392)"><circle r="54" fill="${YEL}"/><path transform="translate(-26 -27) scale(2.2)" d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9-4.3-4.1 5.9-.8z" fill="${INK}"/></g>`;
+  save('story-results', '', `${BG}${chart}${kpis}${trophy}`);
+}
+
 console.log(fs.readdirSync(OUT).map((f) => f + ' ' + Math.round(fs.statSync(OUT + f).size / 1024) + ' KB').join('\n'));

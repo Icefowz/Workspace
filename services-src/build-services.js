@@ -141,13 +141,14 @@ function projects() {
   const f = path.join(W, 'projects.html');
   if (!fs.existsSync(f)) return [];
   const t = read(f);
-  return [...t.matchAll(/<article class="dgw-c[^"]*" data-c="([^"]*)"[^>]*>([\s\S]*?)<\/article>/g)].map((m) => {
-    const h = m[2];
+  return [...t.matchAll(/<article class="(dgw-c[^"]*)" data-c="([^"]*)"[^>]*>([\s\S]*?)<\/article>/g)].map(([, cls, tags, h]) => {
+    const fit = /dgw-c--(phone|logo|toplogo)|dgw-c__media--(fit|top)/.test(cls + h.slice(0, 300));
     const media = (h.match(/<div class="dgw-c__media[^"]*"([^>]*)>([\s\S]*?)<\/div>/) || [])[2] || '';
     const style = ((h.match(/<div class="dgw-c__media[^"]*"[^>]*style="([^"]*)"/) || [])[1]) || '';
     const title = (h.match(/<h2[^>]*>([\s\S]*?)<\/h2>/) || [])[1] || '';
     const eye = (h.match(/<p class="dgw-c__eye">([\s\S]*?)<\/p>/) || [])[1] || '';
-    return { tags: m[1].split(/\s+/), media, style, title, eye, placeholder: /picsum\.photos/.test(media) };
+    const desc = (h.match(/<\/h2>\s*<p>([\s\S]*?)<\/p>/) || [])[1] || '';
+    return { tags: tags.split(/\s+/), media, style, title, eye, desc, fit, placeholder: /picsum\.photos/.test(media) };
   }).filter((p) => !p.placeholder && p.title && !hideProjects.some((n) => (p.title + ' ' + p.eye).toLowerCase().includes(n.toLowerCase())));
 }
 
@@ -163,10 +164,10 @@ function hero(p, trail, eyebrow) {
         <p class="dgs-eye">${esc(eyebrow)}</p>
         <h1 class="dgs-h1">${esc(p.title)} <em>${esc(p.accent)}</em></h1>
         <p class="dgs-lead">${esc(p.lead)}</p>
-        <div class="dgs-acts"><a class="dgs-btn" href="#dgs-form">Ζητήστε προσφορά ${RIGHT}</a><a class="dgs-btn dgs-btn--ghost" href="#dgs-next">${p.children ? 'Οι υπηρεσίες' : 'Τι περιλαμβάνει'}</a></div>
+        <div class="dgs-acts"><a class="dgs-btn dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a><a class="dgs-btn dgs-btn--ghost" href="#dgs-next">${p.children ? 'Οι υπηρεσίες' : 'Τι περιλαμβάνει'}</a></div>
       </div>
       <figure class="dgs-art" aria-hidden="true" data-dgs-reveal style="--i:2">
-        <div class="dgs-browser"><div class="dgs-browser__bar"><i></i><i></i><i></i></div><img src="${esc(p.hero.image)}" alt=""${p.hero.position ? ` style="object-position: ${esc(p.hero.position)}"` : ''} fetchpriority="high"></div>
+        <div class="dgs-browser"><div class="dgs-browser__bar"><i></i><i></i><i></i></div>${p.hero.photo ? `<img src="${esc(p.hero.photo)}" alt=""${p.hero.position ? ` style="object-position: ${esc(p.hero.position)}"` : ''} fetchpriority="high">` : `<span class="dgs-browser__ph dgs-ph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M3.5 17l5-5 4 4 3-3 5 5"/></svg></span>`}</div>
         ${chips}
       </figure>
     </div>
@@ -175,85 +176,160 @@ function hero(p, trail, eyebrow) {
 
 const head = (eye, h2, sub) => `      <header class="dgs-head" data-dgs-reveal><div><p class="dgs-eye">${esc(eye)}</p><h2 class="dgs-h2">${h2}</h2></div>${sub ? `<p>${esc(sub)}</p>` : ''}</header>`;
 
+const plain = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+const tagOf = (p) => p.projectTag || (p.parent && p.parent.projectTag);
+/* projects for a page: the chosen ones first, then the rest with the same tag (main tag first) */
+function pickProjects(p, ctx) {
+  const tag = tagOf(p);
+  const chosen = (p.projects || []).map((n) => ctx.projects.find((x) => plain(x.title).includes(n.toLowerCase()) || plain(x.eye).includes(n.toLowerCase()))).filter(Boolean);
+  const byTag = !tag ? [] : ctx.projects.map((x, i) => ({ x, i })).filter((o) => o.x.tags.includes(tag))
+    .sort((a, b) => (a.x.tags[0] !== tag) - (b.x.tags[0] !== tag) || a.x.tags.length - b.x.tags.length || a.i - b.i).map((o) => o.x);
+  return [...new Set([...chosen, ...byTag])];
+}
+const imgOf = (x) => x.storyImage || (x.hero && x.hero.image) || '';
+const STORY_ICONS = ['target', 'bolt', 'chart'];
+
+/* the 3 steps of the pinned scroll: services (category), projects (service with projects) or chapters (service without projects) */
+function storySteps(p, ctx) {
+  if (p.children) {
+    const list = (p.storyChildren ? p.storyChildren.map((k) => p.children.find((c) => c.key === k)) : p.children).filter(Boolean).slice(0, 3);
+    return list.map((ch, i) => ({ eye: p.menuEl, title: esc(ch.menuEl), text: ch.short, media: `<img src="${esc(imgOf(ch) || p.hero.image)}" alt="" loading="lazy" decoding="async">`, chips: (ch.tags || []).slice(0, 2), primary: ['Δείτε την υπηρεσία', ch.file], icon: STORY_ICONS[i] }));
+  }
+  if (!(p.hide || []).includes('projects') && !p.story) {
+    const list = pickProjects(p, ctx).slice(0, 3);
+    if (list.length >= 2) {
+      ctx.used = list;
+      return list.map((x, i) => ({ eye: x.eye, title: x.title, text: x.desc, media: x.media.trim(), mediaStyle: x.style, fit: x.fit, chips: [], primary: ['Δείτε το project', 'projects.html?f=' + tagOf(p)], icon: STORY_ICONS[i] }));
+    }
+  }
+  const ch = p.story || [];
+  const imgs = ['assets/services/story-analysis.svg', p.hero.image, 'assets/services/story-results.svg'];
+  return ch.slice(0, 3).map((s, i) => ({ eye: 'Βήμα ' + (i + 1), title: esc(s.t), text: s.d, media: `<img src="${esc(s.image || imgs[i])}" alt="" loading="lazy" decoding="async">`, chips: s.chips || [], primary: ['Τι περιλαμβάνει', '#dgs-next'], icon: STORY_ICONS[i] }));
+}
+
 const SECTIONS = {
-  services: (c) => `  <section class="dgs-sec" id="dgs-next" data-dg-nav-theme="light">
+  story: (p, ctx) => {
+    const steps = storySteps(p, ctx);
+    if (steps.length < 2) return '';
+    const label = p.children ? 'Οι υπηρεσίες μας' : (ctx.used ? 'Projects' : p.menuEl);
+    const frame = (s, i) => `<div class="dgs-story__frame${i === 0 ? ' is-on' : ''}" data-i="${i}"><div class="dgs-browser__bar"><i></i><i></i><i></i></div><div class="dgs-story__media${s.fit ? ' dgs-story__media--fit' : ''}"${s.mediaStyle ? ` style="${s.mediaStyle}"` : ''}>${s.media}</div></div>`;
+    return `  <section class="dgs-sec dgs-story" data-dgs-story style="--n:${steps.length}">
+    <div class="dgs-story__pin">
+      <div class="dgs-wrap dgs-story__in">
+        <p class="dgs-story__label">${esc(label)}</p>
+        <div class="dgs-story__stage" aria-hidden="true">
+${steps.map((s, i) => `          ${frame(s, i)}`).join('\n')}
+${steps.map((s, i) => s.chips.map((c, k) => `          <span class="dgs-story__chip dgs-story__chip--${k + 1}${i === 0 ? ' is-on' : ''}" data-i="${i}"><i></i>${esc(c)}</span>`).join('\n')).join('\n')}
+        </div>
+${steps.map((s, i) => `        <article class="dgs-story__txt${i === 0 ? ' is-on' : ''}" data-i="${i}" data-side="${i % 2 ? 'right' : 'left'}">
+          <div class="dgs-story__thumb">${frame(s, i).replace(' is-on', '')}</div>
+          <span class="dgs-story__ico" aria-hidden="true">${icon(s.icon)}</span>
+          <p class="dgs-story__eye">${s.eye}</p>
+          <h3>${s.title}</h3>
+          <p>${esc(s.text)}</p>
+          <div class="dgs-story__acts"><a class="dgs-btn dgs-story__go" href="${esc(s.primary[1])}">${esc(s.primary[0])}</a><a class="dgs-btn dgs-story__quote dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a></div>
+        </article>`).join('\n')}
+      </div>
+      <div class="dgs-wrap dgs-story__nav"><span class="dgs-story__bar"><i data-dgs-story-fill></i></span><span class="dgs-story__dots">${steps.map((s, i) => `<button type="button" class="dgs-story__dot${i === 0 ? ' is-on' : ''}" data-i="${i}" aria-label="Βήμα ${i + 1}"></button>`).join('')}</span></div>
+    </div>
+  </section>`;
+  },
+  services: (c) => {
+    const kids = c.children;
+    const withOffers = kids.filter((ch) => ch.offers);
+    return `  <section class="dgs-sec" id="dgs-next" data-dg-nav-theme="light">
     <div class="dgs-wrap">
 ${head('Οι υπηρεσίες μας', `${esc(c.servicesTitle || 'Τι κάνουμε στο')} <em>${esc(c.menuEl)}</em>`)}
-      <div class="dgs-cards">
-${c.children.map((ch, i) => `        <a class="dgs-card" href="${esc(ch.file)}" data-dgs-reveal style="--i:${i}"><span class="dgs-go">${GO}</span><h3>${esc(ch.menuEl)}</h3><p>${esc(ch.short)}</p><ul class="dgs-tags">${(ch.tags || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></a>`).join('\n')}
-      </div>${c.children.some((ch) => ch.offers) ? `
-      <div class="dgs-offers">
+      <div class="dgs-svcs" style="--cols:${Math.min(kids.length, 4)}">
+${kids.map((ch, i) => `        <a class="dgs-svc" href="${esc(ch.file)}" data-dgs-reveal style="--i:${i}">${ch.cardImage ? `<span class="dgs-svc__img"><img src="${esc(ch.cardImage)}" alt="" loading="lazy" decoding="async"></span>` : `<span class="dgs-svc__img dgs-ph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M3.5 17l5-5 4 4 3-3 5 5"/></svg></span>`}<span class="dgs-go">${GO}</span><span class="dgs-svc__body"><h3>${esc(ch.menuEl)}</h3><p>${esc(ch.short)}</p><ul class="dgs-tags">${(ch.tags || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></span></a>`).join('\n')}
+      </div>${withOffers.length ? `
+      <div class="dgs-tabs" data-dgs-tabs>
         <h3 class="dgs-offers__t" data-dgs-reveal>${esc(c.offersTitle || 'Αναλυτικά, τι μπορούμε να φτιάξουμε για εσάς')}</h3>
-        <div class="dgs-offers__grid">
-${c.children.filter((ch) => ch.offers).map((ch, i) => `          <div class="dgs-offer" data-dgs-reveal style="--i:${i}"><a class="dgs-offer__h" href="${esc(ch.file)}">${esc(ch.menuEl)} ${RIGHT}</a><ul>${ch.offers.map((o) => `<li>${esc(o)}</li>`).join('')}</ul></div>`).join('\n')}
+        <div class="dgs-vtabs" style="--n:${withOffers.length}" data-dgs-reveal>
+${withOffers.map((ch, i) => `          <button type="button" class="dgs-tabs__btn${i === 0 ? ' is-on' : ''}" aria-expanded="${i === 0}" data-i="${i}"><span>${esc(ch.menuEl)}</span><i aria-hidden="true">${RIGHT}</i></button>
+          <div class="dgs-tabs__panel${i === 0 ? ' is-on' : ''}" data-i="${i}"${i === 0 ? '' : ' hidden'}><p class="dgs-vtabs__lead">${esc(ch.short)}</p><ul class="dgs-vchecks">${ch.offers.map((o) => `<li>${esc(o)}</li>`).join('')}</ul><a class="dgs-btn dgs-btn--ghost dgs-tabs__go" href="${esc(ch.file)}">Δείτε την υπηρεσία ${RIGHT}</a></div>`).join('\n')}
+          <span class="dgs-vtabs__fill" aria-hidden="true"></span>
         </div>
       </div>` : ''}
     </div>
-  </section>`,
+  </section>`;
+  },
   includes: (p) => `  <section class="dgs-sec" id="dgs-next" data-dg-nav-theme="light">
     <div class="dgs-wrap">
 ${head('Τι περιλαμβάνει', `Όλα όσα <em>χρειάζεστε</em>`)}
-      <div class="dgs-feats">
-${p.includes.map((x, i) => `        <article class="dgs-feat" data-dgs-reveal style="--i:${i % 3}"><b class="dgs-feat__i">${icon('check')}</b><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></article>`).join('\n')}
+      <div class="dgs-ibento">
+${p.includes.map((x, i) => `        <article class="dgs-feat${i === 0 ? ' dgs-feat--big' : ''}${i === p.includes.length - 1 && p.includes.length === 6 ? ' dgs-feat--wide' : ''}" data-dgs-reveal style="--i:${i % 3}"><b class="dgs-feat__i">${icon('check')}</b><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>${i === 0 && p.hero.image ? `<span class="dgs-feat__img"><img src="${esc(p.hero.image)}" alt="" loading="lazy" decoding="async"></span>` : ''}</article>`).join('\n')}
       </div>
     </div>
   </section>`,
   benefits: (p) => `  <section class="dgs-sec">
-    <div class="dgs-wrap">
+    <div class="dgs-wrap dgs-sticky">
+      <div class="dgs-sticky__head">
 ${head('DigiGlow Media', esc(p.benefitsTitle || 'Γιατί να μας επιλέξετε'))}
-      <div class="dgs-bens">
-${p.benefits.map((b, i) => `        <div class="dgs-ben" data-dgs-reveal style="--i:${i}"><b class="dgs-ben__i">${icon(b.i)}</b><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p></div>`).join('\n')}
+        <!--CTA-->
+      </div>
+      <div class="dgs-sticky__list">
+${p.benefits.map((b, i) => `        <div class="dgs-bigben" data-dgs-reveal><b class="dgs-ben__i">${icon(b.i)}</b><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p></div>`).join('\n')}
       </div>
     </div>
   </section>`,
   steps: (p) => `  <section class="dgs-sec" data-dg-nav-theme="light">
     <div class="dgs-wrap">
 ${head('Η διαδικασία', `Πώς <em>δουλεύουμε</em>`)}
-      <ol class="dgs-steps" style="--n:${p.steps.length}">
-${p.steps.map((s, i) => `        <li class="dgs-step" data-dgs-reveal style="--i:${i}"><b>${pad(i + 1)}</b><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></li>`).join('\n')}
-      </ol>
+      <div class="dgs-tl" data-dgs-tl style="--n:${p.steps.length}">
+        <span class="dgs-tl__line" aria-hidden="true"><i></i></span>
+        <ol class="dgs-tl__list">
+${p.steps.map((s, i) => `          <li class="dgs-tl__step" data-i="${i}"><b>${pad(i + 1)}</b><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></li>`).join('\n')}
+        </ol>
+      </div>
     </div>
   </section>`,
   tools: (p) => {
     const list = p.tools || (p.parent && p.parent.tools) || [];
     if (!list.length) return '';
+    const item = (n) => { const t = TOOLS[n]; if (!t) throw new Error('unknown tool ' + n + ', add it to TOOLS in build-services.js'); const u = /^(https?:|data:)/.test(t[0]) ? t[0] : ICONS + t[0] + '.svg'; return `<li class="dgs-mtool" style="--c:${t[1]};--u:url('${u}')"><i aria-hidden="true"></i><span>${esc(n)}</span></li>`; };
+    const half = Math.ceil(list.length / 2);
+    const rows = [list.slice(0, half), list.slice(half)].filter((r) => r.length);
     return `  <section class="dgs-sec" data-dg-nav-theme="light">
     <div class="dgs-wrap">
 ${head('Εργαλεία', `Με τι <em>δουλεύουμε</em>`)}
-      <ul class="dgs-tools">
-${list.map((n, i) => { const t = TOOLS[n]; if (!t) throw new Error('unknown tool ' + n + ', add it to TOOLS in build-services.js'); const u = /^(https?:|data:)/.test(t[0]) ? t[0] : ICONS + t[0] + '.svg'; return `        <li class="dgs-tool" style="--c:${t[1]};--u:url('${u}');--i:${i % 8}" data-dgs-reveal><i aria-hidden="true"></i><span>${esc(n)}</span></li>`; }).join('\n')}
-      </ul>
+    </div>
+    <div class="dgs-marquee" data-dgs-reveal>
+${rows.map((r, k) => `      <div class="dgs-marquee__row${k ? ' dgs-marquee__row--rev' : ''}" style="--t:${Math.max(24, r.length * 4)}s"><ul class="dgs-marquee__track">${r.map(item).join('')}${r.map(item).join('').replace(/<li /g, '<li aria-hidden="true" ')}</ul></div>`).join('\n')}
+    </div>
+    <div class="dgs-wrap">
     </div>
   </section>`;
   },
   projects: (p, ctx) => {
-    const tag = p.projectTag || (p.parent && p.parent.projectTag);
-    const plain = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
-    const list = p.projects
-      ? p.projects.map((n) => ctx.projects.find((x) => plain(x.title).includes(n.toLowerCase()) || plain(x.eye).includes(n.toLowerCase()))).filter(Boolean).slice(0, 3)
-      : ctx.projects.map((x, i) => ({ x, i })).filter((o) => o.x.tags.includes(tag))
-        .sort((a, b) => (a.x.tags[0] !== tag) - (b.x.tags[0] !== tag) || a.x.tags.length - b.x.tags.length || a.i - b.i)
-        .map((o) => o.x).slice(0, 3);
+    const tag = tagOf(p);
+    const used = ctx.used || [];
+    const list = pickProjects(p, ctx).filter((x) => !used.includes(x)).slice(0, 8);
     if (!list.length) return '';
     return `  <section class="dgs-sec" data-dg-nav-theme="light">
     <div class="dgs-wrap">
-${head('Projects', `Projects που <em>μιλάνε</em>`)}
-      <div class="dgs-projs">
-${list.map((x, i) => `        <article class="dgs-proj" data-dg-nav-theme="dark" data-dgs-reveal style="--i:${i}"><div class="dgs-proj__m"${x.style ? ` style="${x.style}"` : ''}>${x.media.trim()}</div><a href="projects.html?f=${esc(tag)}"><small>${x.eye}</small><h3>${x.title}</h3></a></article>`).join('\n')}
+${head('Projects', used.length ? `Περισσότερα <em>projects</em>` : `Projects που <em>μιλάνε</em>`)}
+    </div>
+    <div class="dgs-carousel" data-dgs-carousel>
+      <div class="dgs-carousel__track" tabindex="0" aria-label="Projects">
+${list.map((x, i) => `        <article class="dgs-proj dgs-proj--slide" data-dg-nav-theme="dark"><div class="dgs-proj__m"${x.style ? ` style="${x.style}"` : ''}>${x.media.trim()}</div><a href="projects.html?f=${esc(tag || '')}"><small>${x.eye}</small><h3>${x.title}</h3></a></article>`).join('\n')}
       </div>
-      <div class="dgs-more"><a class="dgs-btn dgs-btn--ghost" href="projects.html?f=${esc(tag)}">Όλα τα Projects ${RIGHT}</a></div>
+    </div>
+    <div class="dgs-wrap">
+      <div class="dgs-more">${list.length > 2 ? `<button type="button" class="dgs-arrow" data-dir="-1" aria-label="Προηγούμενο"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="dgs-arrow" data-dir="1" aria-label="Επόμενο">${RIGHT}</button>` : ''}<a class="dgs-btn dgs-btn--ghost" href="projects.html${tag ? '?f=' + esc(tag) : ''}">Όλα τα Projects ${RIGHT}</a></div>
     </div>
   </section>`;
   },
   siblings: (p) => {
     const c = p.parent;
     const sibs = c.children.filter((x) => x !== p);
+    const card = (x, small, name, i) => `        <a class="dgs-scard" href="${esc(x.file)}" data-dgs-reveal style="--i:${i}"><span class="dgs-scard__img">${imgOf(x) ? `<img src="${esc(imgOf(x))}" alt="" loading="lazy" decoding="async">` : ''}</span><span class="dgs-scard__txt"><small>${small}</small><b>${esc(name)}</b></span><span class="dgs-go">${GO}</span></a>`;
     return `  <section class="dgs-sec" data-dg-nav-theme="light">
     <div class="dgs-wrap">
 ${head(c.menuEl, `Δείτε <em>επίσης</em>`)}
-      <div class="dgs-sibs">
-${sibs.map((x, i) => `        <a class="dgs-sib" href="${esc(x.file)}" data-dgs-reveal style="--i:${i}"><span><small>Υπηρεσία</small>${esc(x.menuEl)}</span>${RIGHT}</a>`).join('\n')}
-        <a class="dgs-sib" href="${esc(c.file)}" data-dgs-reveal style="--i:${sibs.length}"><span><small>Όλη η κατηγορία</small>${esc(c.menuEl)}</span>${RIGHT}</a>
+      <div class="dgs-scards">
+${sibs.map((x, i) => card(x, 'Υπηρεσία', x.menuEl, i)).join('\n')}
+${card(c, 'Όλη η κατηγορία', c.menuEl, sibs.length)}
       </div>
     </div>
   </section>`;
@@ -301,11 +377,12 @@ ${p.faq.map((f, i) => `        <details data-dgs-reveal style="--i:${i}"${i === 
   }
 };
 
-const ORDER = { category: ['services', 'benefits', 'steps', 'tools', 'projects', 'faq', 'cta'], child: ['includes', 'benefits', 'steps', 'tools', 'projects', 'siblings', 'faq', 'cta'] };
+const ORDER = { category: ['story', 'services', 'benefits', 'steps', 'tools', 'projects', 'faq', 'cta'], child: ['story', 'includes', 'benefits', 'steps', 'tools', 'projects', 'siblings', 'faq', 'cta'] };
 
 /* "Ζητήστε προσφορά" button at the end of every section between the hero and the form */
-const CTA_BTN = `<a class="dgs-btn" href="#dgs-form">Ζητήστε προσφορά ${RIGHT}</a>`;
+const CTA_BTN = `<a class="dgs-btn dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a>`;
 function addCta(s, html) {
+  if (html.includes('<!--CTA-->')) return html.replace('<!--CTA-->', `<div class="dgs-sec-cta dgs-sec-cta--left">${CTA_BTN}</div>`);
   if (s === 'projects') return html.replace('<div class="dgs-more">', '<div class="dgs-more dgs-more--cta">' + CTA_BTN);
   if (s === 'faq') return html.replace('</h2></div>', `</h2><div class="dgs-sec-cta dgs-sec-cta--left">${CTA_BTN}</div></div>`);
   const end = html.lastIndexOf('\n    </div>\n  </section>');
@@ -319,6 +396,7 @@ function render(p, kind, ctx) {
   const trail = [{ t: 'Αρχική', href: 'index.html' }, { t: 'Υπηρεσίες' }];
   if (kind === 'category') trail.push({ t: p.menuEl }); else trail.push({ t: c.menuEl, href: c.file }, { t: p.menuEl });
   trail[1].href = undefined;
+  ctx.used = null;
   const parts = [hero(p, trail, kind === 'category' ? 'Υπηρεσίες' : c.menuEl)];
   let k = 0;
   for (const s of order) {
@@ -326,7 +404,7 @@ function render(p, kind, ctx) {
     ctx.dark = k % 2 === 0;
     let html = SECTIONS[s](p, ctx);
     if (!html) continue;
-    if (s !== 'cta') html = addCta(s, html);
+    if (!['cta', 'story', 'tools'].includes(s)) html = addCta(s, html);
     parts.push(html.replace(/<section class="dgs-sec([^"]*)"([^>]*)>/, (m, cls, rest) => `<section class="dgs-sec${cls}${ctx.dark ? ' dgs-dark' : ''}"${rest.replace(/\s*data-dg-nav-theme="[^"]*"/, '')} data-dg-nav-theme="${ctx.dark ? 'dark' : 'light'}">`));
     k++;
   }

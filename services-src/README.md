@@ -37,6 +37,18 @@ A service that already has its own designed page uses `page: 'file.html'` instea
 Category sections: `services`, `benefits`, `steps`, `projects`, `faq`, `cta`.
 Service sections: `includes`, `benefits`, `steps`, `projects`, `siblings`, `faq`, `cta`.
 
+## Page layout (2026 redesign)
+
+Hero, then a pinned scroll section with 2 or 3 steps (like the Sugartia section on web-development.html), then: services or "Τι περιλαμβάνει" (bento cards, offers in tabs), "Γιατί εμάς" (pinned title, cards on the right), "Πώς δουλεύουμε" (line that fills while scrolling), tools (two sliding rows), projects (draggable carousel), related services (service pages only), FAQ and the form. Every section between the hero and the form ends with a "Ζητήστε προσφορά" button.
+
+The scroll steps are picked automatically:
+
+- category page: its first 3 services (change with `storyChildren: ['dm-ads', 'dm-seo', 'dm-email']`), using each service's hero picture or `storyImage`
+- service page with 2 or more matching projects: those projects (they are then left out of the carousel)
+- any other service page: the 3 chapters in `story: [{ t, d }, ...]`, shown with `assets/services/story-analysis.svg`, the page's hero picture and `story-results.svg` (a chapter can set its own `image`)
+
+The service cards on a category page show an image placeholder until a service gets `cardImage: 'assets/....webp'` (a 16:10 photo works best). The hero shows a placeholder too until the page gets `hero: { photo: 'assets/....webp' }`; `hero.image` (the illustration) is still used in the scroll steps and related service cards.
+
 ## Hero pictures
 
 Each page's hero picture is set in `content.js` with `hero: { image: '...' }`. The pictures in `assets/services/` are SVG illustrations drawn by `hero-art.js`, with no client projects. To change one, edit its block in `hero-art.js` and run:

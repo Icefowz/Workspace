@@ -44,6 +44,7 @@ module.exports = {
         {
           key: 'wd-sites',
           page: 'web-development.html',
+          storyImage: 'assets/web/mpatsiolas-mockup.webp',
           menuEl: 'Κατασκευή Ιστοσελίδων & Eshops',
           menuEn: 'Websites & Eshops',
           elSlug: 'websites-eshops',
@@ -185,6 +186,7 @@ module.exports = {
         {
           key: 'reels',
           page: 'reels.html',
+          storyImage: 'assets/web/prohome-loop-poster.jpg',
           keepMap: true,
           menuEl: 'Social Media Management',
           menuEn: 'Social Media Management',
@@ -247,6 +249,11 @@ module.exports = {
           hide: ['projects'],
           tools: ['Google Analytics', 'Search Console', 'Google Tag Manager', 'Looker Studio', 'Semrush', 'Yoast SEO', 'WordPress', 'Hotjar', 'SEO', 'ChatGPT', 'Claude'],
           contactService: 'dm',
+          story: [
+            { t: 'Βρίσκουμε τι σας κρατά πίσω', d: 'Ελέγχουμε το website, τις λέξεις κλειδιά και τον ανταγωνισμό για να δούμε πού χάνετε επισκέψεις' },
+            { t: 'Διορθώνουμε και γράφουμε', d: 'Τεχνικές βελτιώσεις, κείμενα και σελίδες που απαντούν σε ό,τι ψάχνει το κοινό σας' },
+            { t: 'Ανεβαίνετε στην Google', d: 'Παρακολουθούμε θέσεις και επισκέψεις κάθε μήνα και συνεχίζουμε ό,τι αποδίδει' }
+          ],
           seoTitle: 'SEO | DigiGlow Media',
           seoDesc: 'SEO audit, λέξεις κλειδιά, τεχνικό SEO, περιεχόμενο και local SEO για να σας βρίσκουν στην Google',
           short: 'Ανεβαίνετε στα αποτελέσματα της Google και φέρνετε επισκέπτες χωρίς να πληρώνετε για κάθε κλικ',
@@ -291,6 +298,11 @@ module.exports = {
           hide: ['projects'],
           tools: ['Mailchimp', 'Brevo', 'WooCommerce', 'WordPress', 'Google Analytics', 'Canva', 'Photoshop', 'Figma', 'HTML', 'ChatGPT', 'Claude'],
           contactService: 'dm',
+          story: [
+            { t: 'Γνωρίζουμε τη λίστα σας', d: 'Ποιοι είναι οι συνδρομητές σας, τι αγοράζουν και τι θέλουν να διαβάζουν' },
+            { t: 'Σχεδιάζουμε και αυτοματοποιούμε', d: 'Templates με το brand σας και σειρές email που στέλνονται μόνες τους τη σωστή στιγμή' },
+            { t: 'Μετράμε κάθε αποστολή', d: 'Ανοίγματα, κλικ και πωλήσεις κάθε μήνα, με tests που βελτιώνουν τα αποτελέσματα' }
+          ],
           seoTitle: 'Email Marketing | DigiGlow Media',
           seoDesc: 'Newsletters, email templates και αυτοματισμοί σε Mailchimp και Brevo από τη DigiGlow Media',
           short: 'Newsletters και αυτοματισμοί που φέρνουν πελάτες πίσω και αυξάνουν τις πωλήσεις',
@@ -460,6 +472,11 @@ module.exports = {
           accent: 'Management',
           hide: ['projects'],
           tools: ['Canva', 'Figma', 'Illustrator', 'Photoshop', 'InDesign', 'Notion', 'Google Sheets', 'Google Analytics', 'Looker Studio', 'LinkedIn', 'Mailchimp', 'ChatGPT', 'Claude'],
+          story: [
+            { t: 'Δείχνουμε την αξία του event', d: 'Κοινό, προβολή και ευκαιρίες σε μια παρουσίαση που καταλαβαίνει κάθε εταιρεία' },
+            { t: 'Βρίσκουμε τους σωστούς χορηγούς', d: 'Πακέτα χορηγίας, επαφές και συμφωνίες με brands που ταιριάζουν στο κοινό σας' },
+            { t: 'Οι χορηγοί παίρνουν ό,τι συμφωνήθηκε', d: 'Προβολή στο event και αναφορά που τους κάνει να θέλουν να ξαναέρθουν' }
+          ],
           seoTitle: 'Sponsorship Management | DigiGlow Media',
           seoDesc: 'Στρατηγική χορηγιών, πακέτα, sponsorship deck, εύρεση χορηγών και αναφορές προβολής για events από τη DigiGlow Media',
           short: 'Βρίσκουμε χορηγούς, στήνουμε πακέτα και φροντίζουμε να πάρουν την προβολή που τους υποσχεθήκατε',
@@ -540,6 +557,11 @@ module.exports = {
           menuEn: 'Communication Strategy',
           title: 'Στρατηγική',
           accent: 'Επικοινωνία',
+          story: [
+            { t: 'Ακούμε πώς σας βλέπουν', d: 'Συνεντεύξεις με την ομάδα και τους πελάτες σας και ανάλυση της τωρινής επικοινωνίας' },
+            { t: 'Χτίζουμε το κεντρικό μήνυμα', d: 'Μια ξεκάθαρη ιστορία με μηνύματα για κάθε κοινό και κάθε κανάλι' },
+            { t: 'Μιλάτε όλοι με μία φωνή', d: 'Πλάνο ανά μήνα και οδηγίες ώστε κάθε ανακοίνωση να χτίζει την ίδια εικόνα' }
+          ],
           seoTitle: 'Στρατηγική Επικοινωνία | DigiGlow Media',
           seoDesc: 'Μηνύματα, κοινά, κανάλια και πλάνο επικοινωνίας για επιχειρήσεις και οργανισμούς από τη DigiGlow Media',
           short: 'Μηνύματα, κοινά και κανάλια σε ένα πλάνο που κάνει την επιχείρησή σας να ακούγεται σωστά',
@@ -582,6 +604,11 @@ module.exports = {
           title: 'Media',
           accent: 'Relations',
           tools: ['Google Docs', 'Google Sheets', 'Notion', 'Mailchimp', 'LinkedIn', 'X', 'Canva', 'Photoshop', 'Google Analytics', 'ChatGPT', 'Claude'],
+          story: [
+            { t: 'Βρίσκουμε την είδηση', d: 'Τι κάνει τα νέα σας ενδιαφέροντα για τους δημοσιογράφους και το κοινό τους' },
+            { t: 'Τη φέρνουμε στα σωστά media', d: 'Δελτία τύπου, press kit και επαφές με δημοσιογράφους του κλάδου σας' },
+            { t: 'Γίνεστε είδηση', d: 'Δημοσιεύσεις και συνεντεύξεις, με μια συγκεντρωτική αναφορά για όλη την προβολή' }
+          ],
           seoTitle: 'Media Relations | DigiGlow Media',
           seoDesc: 'Δελτία τύπου, σχέσεις με δημοσιογράφους, συνεντεύξεις και παρακολούθηση δημοσιεύσεων από τη DigiGlow Media',
           short: 'Δελτία τύπου, επαφές με δημοσιογράφους και συνεντεύξεις που φέρνουν την επιχείρησή σας στα media',
@@ -662,6 +689,11 @@ module.exports = {
           menuEn: 'Business Strategy',
           title: 'Business',
           accent: 'Strategy',
+          story: [
+            { t: 'Βλέπουμε όλη την εικόνα', d: 'Επιχειρηματικό μοντέλο, αριθμοί και αγορά σε ένα workshop με τη διοίκηση' },
+            { t: 'Ορίζουμε στόχους', d: 'Προτεραιότητες και KPIs που δείχνουν αν η επιχείρηση πάει σωστά' },
+            { t: 'Ακολουθείτε ένα roadmap', d: 'Ενέργειες ανά τρίμηνο με υπεύθυνους και τακτικό έλεγχο της προόδου' }
+          ],
           seoTitle: 'Business Strategy | DigiGlow Media',
           seoDesc: 'Επιχειρηματικό μοντέλο, στόχοι, τιμολόγηση και roadmap ανάπτυξης για επιχειρήσεις από τη DigiGlow Media',
           short: 'Επιχειρηματικό μοντέλο, στόχοι και roadmap για να μεγαλώσει η επιχείρησή σας με σχέδιο',
@@ -703,6 +735,11 @@ module.exports = {
           menuEn: 'Marketing & Growth Strategy',
           title: 'Στρατηγική Marketing',
           accent: '& Ανάπτυξης',
+          story: [
+            { t: 'Μαθαίνουμε το κοινό σας', d: 'Personas και customer journey από τα δεδομένα και τις πωλήσεις σας' },
+            { t: 'Επιλέγουμε κανάλια και budget', d: 'Πού επενδύετε, πόσο και με ποιο μήνυμα για κάθε στάδιο του funnel' },
+            { t: 'Μεγαλώνετε με tests', d: 'Dashboard με KPIs και μηνιαίες βελτιώσεις σε ό,τι φέρνει πελάτες' }
+          ],
           seoTitle: 'Στρατηγική Marketing & Ανάπτυξης | DigiGlow Media',
           seoDesc: 'Κοινό, κανάλια, budget και πλάνο ανάπτυξης με μετρήσιμους στόχους από τη DigiGlow Media',
           short: 'Κοινό, κανάλια και budget σε ένα πλάνο marketing που φέρνει πελάτες με μετρήσιμο τρόπο',
@@ -744,6 +781,11 @@ module.exports = {
           menuEn: 'Market & Competitor Research',
           title: 'Έρευνα Αγοράς',
           accent: '& Ανταγωνισμού',
+          story: [
+            { t: 'Θέτουμε τα σωστά ερωτήματα', d: 'Τι θέλετε να μάθετε για την αγορά, τους πελάτες και τον ανταγωνισμό' },
+            { t: 'Συλλέγουμε δεδομένα', d: 'Έρευνες, συνεντεύξεις, αναζητήσεις και ανάλυση ανταγωνιστών' },
+            { t: 'Αποφασίζετε με σιγουριά', d: 'SWOT και προτάσεις σε μια αναφορά με ξεκάθαρα επόμενα βήματα' }
+          ],
           seoTitle: 'Έρευνα Αγοράς & Ανταγωνισμού | DigiGlow Media',
           seoDesc: 'Ανάλυση αγοράς, ανταγωνισμού, έρευνες πελατών και SWOT για σωστές επιχειρηματικές αποφάσεις από τη DigiGlow Media',
           short: 'Ανάλυση αγοράς, ανταγωνιστών και πελατών για αποφάσεις με βάση τα δεδομένα',
@@ -868,6 +910,11 @@ module.exports = {
           accent: 'Strategy',
           hide: ['projects'],
           tools: ['Miro', 'Figma', 'Notion', 'Google Slides', 'Google Forms', 'Typeform', 'Semrush', 'Pinterest', 'ChatGPT', 'Claude'],
+          story: [
+            { t: 'Ανακαλύπτουμε ποιοι είστε', d: 'Workshop για αξίες, όραμα και τι σας κάνει διαφορετικούς' },
+            { t: 'Βρίσκουμε τη θέση σας', d: 'Τοποθέτηση απέναντι στον ανταγωνισμό και κοινό που σας ταιριάζει' },
+            { t: 'Δίνουμε φωνή στο brand', d: 'Προσωπικότητα, tone of voice και brand story σε ένα brand book' }
+          ],
           seoTitle: 'Brand Strategy | DigiGlow Media',
           seoDesc: 'Τοποθέτηση, αξίες, προσωπικότητα και φωνή brand για επιχειρήσεις από τη DigiGlow Media',
           short: 'Τοποθέτηση, αξίες και φωνή που δίνουν στο brand σας ξεκάθαρο χαρακτήρα',
@@ -991,6 +1038,11 @@ module.exports = {
           title: 'TV &',
           accent: 'Radio',
           tools: ['Premiere Pro', 'After Effects', 'DaVinci Resolve', 'Audition', 'Blender', 'Sony', 'Blackmagic', 'Google Sheets', 'Spotify', 'YouTube', 'ChatGPT', 'Claude'],
+          story: [
+            { t: 'Μια ιδέα που μένει', d: 'Σενάριο και storyboard που λένε το μήνυμα σε λίγα δευτερόλεπτα' },
+            { t: 'Γύρισμα και ηχογράφηση', d: 'Παραγωγή, φωνές, μουσική και μοντάζ για τηλεόραση και ραδιόφωνο' },
+            { t: 'Στον αέρα', d: 'Αγορά χρόνου στα σωστά κανάλια και σταθμούς και αναφορά προβολών' }
+          ],
           seoTitle: 'Τηλεοπτική & Ραδιοφωνική Διαφήμιση | DigiGlow Media',
           seoDesc: 'Παραγωγή τηλεοπτικών και ραδιοφωνικών σποτ και αγορά διαφημιστικού χρόνου από τη DigiGlow Media',
           short: 'Τηλεοπτικά και ραδιοφωνικά σποτ, από το σενάριο μέχρι την προβολή στα σωστά κανάλια',
@@ -1033,6 +1085,11 @@ module.exports = {
           title: 'Υπαίθρια',
           accent: 'Διαφήμιση',
           tools: ['Illustrator', 'Photoshop', 'InDesign', 'Blender', 'After Effects', 'Google Maps', 'Google Sheets', 'Canva', 'ChatGPT', 'Claude'],
+          story: [
+            { t: 'Επιλέγουμε τις θέσεις', d: 'Περιοχές, δρόμοι και μέσα μεταφοράς από όπου περνά το κοινό σας' },
+            { t: 'Σχεδιάζουμε για μια ματιά', d: 'Μήνυμα και design που διαβάζονται σε δευτερόλεπτα από μακριά' },
+            { t: 'Σας βλέπει όλη η πόλη', d: 'Εκτύπωση, τοποθέτηση και φωτογραφίες από κάθε θέση της καμπάνιας' }
+          ],
           seoTitle: 'Υπαίθρια Διαφήμιση & Μέσα Μεταφοράς | DigiGlow Media',
           seoDesc: 'Billboards, ψηφιακές οθόνες, στάσεις, λεωφορεία και ταξί με σχεδιασμό και αγορά χώρου από τη DigiGlow Media',
           short: 'Billboards, ψηφιακές οθόνες, στάσεις και λεωφορεία που κάνουν το brand σας ορατό στην πόλη',
@@ -1075,6 +1132,11 @@ module.exports = {
           title: 'Media Planning',
           accent: '& Buying',
           tools: ['Google Sheets', 'Looker Studio', 'Google Analytics', 'Airtable', 'Notion', 'Google Ads', 'Meta', 'Spotify', 'YouTube', 'ChatGPT', 'Claude'],
+          story: [
+            { t: 'Μελετάμε το κοινό', d: 'Ποια μέσα βλέπουν, ακούν και διαβάζουν οι πελάτες σας' },
+            { t: 'Φτιάχνουμε το media plan', d: 'Το σωστό μείγμα μέσων, πρόγραμμα και κατανομή budget' },
+            { t: 'Αγοράζουμε σωστά', d: 'Διαπραγμάτευση, κρατήσεις και αναφορά για κάθε μέσο' }
+          ],
           seoTitle: 'Σχεδιασμός & Αγορά Διαφημιστικού Χώρου | DigiGlow Media',
           seoDesc: 'Media planning, διαπραγμάτευση και αγορά διαφημιστικού χώρου σε τηλεόραση, ραδιόφωνο, έντυπα, υπαίθρια και online',
           short: 'Το σωστό μείγμα μέσων για το κοινό σας και αγορά χώρου με τους καλύτερους όρους',
@@ -1117,6 +1179,11 @@ module.exports = {
           title: 'Brand',
           accent: 'Activations',
           tools: ['Illustrator', 'Photoshop', 'Blender', 'Canva', 'Google Forms', 'Typeform', 'Instagram', 'TikTok', 'Notion', 'ChatGPT', 'Claude'],
+          story: [
+            { t: 'Μια ιδέα που θυμάται το κοινό', d: 'Εμπειρία που ταιριάζει στο brand και στο σημείο όπου θα γίνει' },
+            { t: 'Στήνουμε την ενέργεια', d: 'Stands, υλικά, promoters και ό,τι χρειάζεται για να γίνει σωστά' },
+            { t: 'Επαφές και περιεχόμενο', d: 'Συμμετοχές, νέες επαφές και φωτογραφίες για τα social media' }
+          ],
           seoTitle: 'Προωθητικές Ενέργειες & Brand Activations | DigiGlow Media',
           seoDesc: 'Sampling, promo stands, διαγωνισμοί και brand activations που φέρνουν το brand σας κοντά στο κοινό',
           short: 'Sampling, promo stands και εμπειρίες που φέρνουν το κοινό σε επαφή με το brand σας',
@@ -1241,6 +1308,11 @@ module.exports = {
           title: 'Εταιρικά',
           accent: 'Βίντεο',
           hide: ['projects'],
+          story: [
+            { t: 'Βρίσκουμε την ιστορία σας', d: 'Τι θέλουμε να δείξουμε, σε ποιον και πού θα προβληθεί το video' },
+            { t: 'Γυρίζουμε στον χώρο σας', d: 'Συνεντεύξεις, προϊόντα και ομάδα με επαγγελματικό εξοπλισμό' },
+            { t: 'Video για κάθε χρήση', d: 'Μοντάζ, υπότιτλοι και εκδόσεις για website, παρουσιάσεις και social' }
+          ],
           seoTitle: 'Εταιρικά Βίντεο & Παρουσιάσεις Προϊόντων | DigiGlow Media',
           seoDesc: 'Εταιρικά video, παρουσιάσεις προϊόντων, συνεντεύξεις και video εκπαίδευσης από τη DigiGlow Media',
           short: 'Video που παρουσιάζουν την επιχείρηση, την ομάδα και τα προϊόντα σας με επαγγελματική ματιά',
@@ -1321,6 +1393,7 @@ module.exports = {
         {
           key: 'reels',
           page: 'reels.html',
+          storyImage: 'assets/web/prohome-loop-poster.jpg',
           keepMap: true,
           menuEl: 'Παραγωγή Περιεχομένου για Social Media',
           menuEn: 'Social Media Content Production',
