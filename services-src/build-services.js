@@ -14,22 +14,22 @@ const fileOf = (p) => p.page || p.slug + '.html';
 const ICONS = 'https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/';
 const TOOLS = {
   'WordPress': ['wordpress', '#21759B'], 'WooCommerce': ['woocommerce', '#96588A'], 'HTML': ['html5', '#E34F26'], 'CSS': ['css3', '#1572B6'],
-  'JavaScript': ['javascript', '#E2C400'], 'React': ['react', '#2FB8D9'], 'PHP': ['php', '#777BB4'], 'Python': ['python', '#3776AB'],
-  'NodeJS': ['nodedotjs', '#5FA04E'], 'GSAP': ['greensock', '#6BA800'], 'ThreeJS': ['threedotjs', '#111111'], 'Figma': ['figma', '#F24E1E'],
-  'Photoshop': ['adobephotoshop', '#31A8FF'], 'Illustrator': ['adobeillustrator', '#FF9A00'], 'ChatGPT': ['openai', '#412991'], 'Claude': ['claude', '#D97757'],
-  'Google Analytics': ['googleanalytics', '#E37400'], 'Blender': ['blender', '#E87D0D'], 'After Effects': ['adobeaftereffects', '#9999FF'],
+  'JavaScript': ['javascript', '#F7DF1E', '#000000'], 'React': ['react', '#20232A', '#61DAFB'], 'PHP': ['php', '#777BB4'], 'Python': ['python', '#3776AB', '#FFD43B'],
+  'NodeJS': ['nodedotjs', '#5FA04E'], 'GSAP': ['greensock', '#0E100F', '#88CE02'], 'ThreeJS': ['threedotjs', '#111111'], 'Figma': ['figma', '#1E1E1E', '#FFFFFF'],
+  'Photoshop': ['adobephotoshop', '#001E36', '#31A8FF'], 'Illustrator': ['adobeillustrator', '#330000', '#FF9A00'], 'ChatGPT': ['openai', '#000000', '#FFFFFF'], 'Claude': ['claude', '#D97757'],
+  'Google Analytics': ['googleanalytics', '#E37400'], 'Blender': ['blender', '#E87D0D'], 'After Effects': ['adobeaftereffects', '#00005B', '#9999FF'],
   'YouTube': ['youtube', '#FF0000'],
-  'Meta': ['meta', '#0467DF'], 'Facebook': ['facebook', '#0866FF'], 'Instagram': ['instagram', '#FF0069'], 'TikTok': ['tiktok', '#111111'], 'LinkedIn': ['linkedin', '#0A66C2'],
+  'Meta': ['meta', '#0467DF'], 'Facebook': ['facebook', '#0866FF'], 'Instagram': ['instagram', '#E1306C'], 'TikTok': ['tiktok', '#000000'], 'LinkedIn': ['linkedin', '#0A66C2'],
   'Google Ads': ['googleads', '#4285F4'], 'Google Tag Manager': ['googletagmanager', '#246FDB'], 'Search Console': ['googlesearchconsole', '#458CF5'], 'Looker Studio': ['looker', '#4285F4'],
-  'Semrush': ['semrush', '#FF642D'], 'Yoast SEO': ['yoast', '#A61E69'], 'Mailchimp': ['mailchimp', '#241C15'], 'Brevo': ['brevo', '#0B996E'], 'Canva': ['canva', '#00C4CC'],
-  'Premiere Pro': ['adobepremierepro', '#9999FF'], 'Hotjar': ['hotjar', '#FF3C00'],
-  'Lightroom': ['adobelightroom', '#31A8FF'], 'InDesign': ['adobeindesign', '#FF3366'], 'DaVinci Resolve': ['davinciresolve', '#233A51'], 'DJI': ['dji', '#111111'],
-  'Sony': ['sony', '#111111'], 'OBS Studio': ['obsstudio', '#302E31'], 'Vimeo': ['vimeo', '#1AB7EA'], 'Eventbrite': ['eventbrite', '#F05537'],
-  'Google Forms': ['googleforms', '#7248B9'], 'Google Sheets': ['googlesheets', '#34A853'], 'Notion': ['notion', '#111111'], 'Trello': ['trello', '#0052CC'],
-  'Miro': ['miro', '#E2B800'], 'Zoom': ['zoom', '#0B5CFF'], 'Google Meet': ['googlemeet', '#00897B'],
-  'Google Docs': ['googledocs', '#4285F4'], 'Google Slides': ['googleslides', '#F4B400'], 'X': ['x', '#111111'], 'Behance': ['behance', '#1769FF'], 'Dribbble': ['dribbble', '#EA4C89'],
-  'Adobe Fonts': ['adobefonts', '#111111'], 'Pinterest': ['pinterest', '#BD081C'], 'Audition': ['adobeaudition', '#00A99D'], 'Blackmagic': ['blackmagicdesign', '#111111'],
-  'Cinema 4D': ['cinema4d', '#011A6A'], 'Unreal Engine': ['unrealengine', '#111111'], 'Spotify': ['spotify', '#1DB954'], 'Google Maps': ['googlemaps', '#4285F4'],
+  'Semrush': ['semrush', '#FF642D'], 'Yoast SEO': ['yoast', '#A61E69'], 'Mailchimp': ['mailchimp', '#FFE01B', '#241C15'], 'Brevo': ['brevo', '#0B996E'], 'Canva': ['canva', '#00C4CC'],
+  'Premiere Pro': ['adobepremierepro', '#00005B', '#9999FF'], 'Hotjar': ['hotjar', '#FF3C00'],
+  'Lightroom': ['adobelightroom', '#001E36', '#31A8FF'], 'InDesign': ['adobeindesign', '#49021F', '#FF3366'], 'DaVinci Resolve': ['davinciresolve', '#233A51'], 'DJI': ['dji', '#000000'],
+  'Sony': ['sony', '#000000'], 'OBS Studio': ['obsstudio', '#302E31'], 'Vimeo': ['vimeo', '#1AB7EA'], 'Eventbrite': ['eventbrite', '#F05537'],
+  'Google Forms': ['googleforms', '#7248B9'], 'Google Sheets': ['googlesheets', '#34A853'], 'Notion': ['notion', '#FFFFFF', '#000000'], 'Trello': ['trello', '#0052CC'],
+  'Miro': ['miro', '#FFD02F', '#050038'], 'Zoom': ['zoom', '#0B5CFF'], 'Google Meet': ['googlemeet', '#00897B'],
+  'Google Docs': ['googledocs', '#4285F4'], 'Google Slides': ['googleslides', '#FBBC04'], 'X': ['x', '#000000'], 'Behance': ['behance', '#1769FF'], 'Dribbble': ['dribbble', '#EA4C89'],
+  'Adobe Fonts': ['adobefonts', '#000B1D'], 'Pinterest': ['pinterest', '#BD081C'], 'Audition': ['adobeaudition', '#00005B', '#9999FF'], 'Blackmagic': ['blackmagicdesign', '#111111'],
+  'Cinema 4D': ['cinema4d', '#011A6A'], 'Unreal Engine': ['unrealengine', '#0E1128'], 'Spotify': ['spotify', '#000000', '#1ED760'], 'Google Maps': ['googlemaps', '#4285F4'],
   'Airtable': ['airtable', '#18BFFF'], 'Typeform': ['typeform', '#111111'], 'VS Code': ['https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vscode/vscode-plain.svg', '#007ACC'],
   'Higgsfield': [svg('<path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h8A2.5 2.5 0 0 1 17 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-8A2.5 2.5 0 0 1 4 17.5zM9 9.2v5.6l4.6-2.8zM19.5 3l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7zM20 14l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z"/>'), '#111111'],
   'API Integrations': [svg('<path d="M8.5 3a3 3 0 0 0-3 3v3.2c0 .9-.6 1.6-1.5 1.8l-.9.2v1.6l.9.2c.9.2 1.5.9 1.5 1.8V18a3 3 0 0 0 3 3h1.5v-2.2H8.6a.9.9 0 0 1-.9-.9v-3.5c0-1.2-.6-2.2-1.6-2.4 1-.3 1.6-1.2 1.6-2.4V6.1c0-.5.4-.9.9-.9H10V3zm7 0H14v2.2h1.4c.5 0 .9.4.9.9v3.5c0 1.2.6 2.1 1.6 2.4-1 .2-1.6 1.2-1.6 2.4v3.5c0 .5-.4.9-.9.9H14V21h1.5a3 3 0 0 0 3-3v-3.2c0-.9.6-1.6 1.5-1.8l.9-.2v-1.6l-.9-.2c-.9-.2-1.5-.9-1.5-1.8V6a3 3 0 0 0-3-3zM10 11h1.6v1.8H10zm2.4 0H14v1.8h-1.6z"/>'), '#ff0785'],
@@ -50,6 +50,7 @@ const ICON = {
   bolt: '<path d="M13.5 2.5L5 13.5h6.5l-1 8 8.5-11h-6.5z"/>',
   users: '<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.6"/><path d="M15.6 14.3a4.6 4.6 0 0 1 5 5.2"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/>',
   megaphone: '<path d="M4 10v4h3l7 4.5v-13L7 10z"/><path d="M17.5 9.5a3.5 3.5 0 0 1 0 5M7 14l1.5 5h2.5l-1.2-4.4"/>',
   palette: '<path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.4 0 2-1 1.6-2.2-.5-1.4.5-2.8 2-2.8h1.6A3.3 3.3 0 0 0 20.5 12 8.5 8.5 0 0 0 12 3.5z"/><circle cx="7.8" cy="11" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="8" r="1.2"/>',
   camera: '<rect x="3.5" y="7" width="17" height="12" rx="2.5"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/><circle cx="12" cy="13" r="3.5"/>',
@@ -59,6 +60,9 @@ const ICON = {
   film: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3.5 9.5h4M3.5 14.5h4M16.5 9.5h4M16.5 14.5h4"/>',
   star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9-4.3-4.1 5.9-.8z"/>'
 };
+const SVC_ICON = { 'wd-sites': 'code', 'wd-ux': 'palette', 'wd-support': 'shield', 'reels': 'film', 'dm-ads': 'target', 'dm-seo': 'search', 'dm-email': 'mail', 'events-conf': 'users', 'events-media': 'camera', 'events-sponsor': 'star', 'pr-strategy': 'megaphone', 'pr-media': 'mic', 'strategy-business': 'compass', 'strategy-marketing': 'chart', 'strategy-research': 'search', 'branding-identity': 'palette', 'branding-strategy': 'compass', 'branding-graphic': 'edit', 'offline-tv': 'film', 'offline-outdoor': 'eye', 'offline-media': 'chart', 'offline-promo': 'heart', 'film-spots': 'film', 'film-corporate': 'camera', 'film-exhibitions': 'star' };
+/* 3D icons (3dicons.co, CC0) in assets/services/icons, one per service; a service can set its own with icon3d: 'name' */
+const SVC_3D = { 'wd-sites': 'computer', 'wd-ux': 'color-palette', 'wd-support': 'shield', 'reels': 'play', 'dm-ads': 'target', 'dm-seo': 'zoom', 'dm-email': 'mail', 'events-conf': 'calendar', 'events-media': 'camera', 'events-sponsor': 'trophy', 'pr-strategy': 'megaphone', 'pr-media': 'mic', 'strategy-business': 'chess', 'strategy-marketing': 'chart', 'strategy-research': 'lab', 'branding-identity': 'crown', 'branding-strategy': 'rocket', 'branding-graphic': 'paint-brush', 'offline-tv': 'video-camera', 'offline-outdoor': 'map-pin', 'offline-media': 'megaphone', 'offline-promo': 'gift', 'film-spots': 'video-camera', 'film-corporate': 'camera', 'film-exhibitions': 'picture' };
 const icon = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n] || ICON.star}</svg>`;const pagesList = [];
 for (const c of categories) {
   c.file = fileOf(c);
@@ -204,7 +208,7 @@ function storySteps(p, ctx) {
   }
   const ch = p.story || [];
   const imgs = ['assets/services/story-analysis.svg', p.hero.image, 'assets/services/story-results.svg'];
-  return ch.slice(0, 3).map((s, i) => ({ eye: 'Βήμα ' + (i + 1), title: esc(s.t), text: s.d, media: `<img src="${esc(s.image || imgs[i])}" alt="" loading="lazy" decoding="async">`, chips: s.chips || [], primary: ['Τι περιλαμβάνει', '#dgs-next'], icon: STORY_ICONS[i] }));
+  return ch.slice(0, 3).map((s, i) => ({ eye: '', title: esc(s.t), text: s.d, media: `<img src="${esc(s.image || imgs[i])}" alt="" loading="lazy" decoding="async">`, chips: s.chips || [], primary: ['Τι περιλαμβάνει', '#dgs-next'], icon: STORY_ICONS[i] }));
 }
 
 const SECTIONS = {
@@ -224,7 +228,7 @@ ${steps.map((s, i) => s.chips.map((c, k) => `          <span class="dgs-story__c
 ${steps.map((s, i) => `        <article class="dgs-story__txt${i === 0 ? ' is-on' : ''}" data-i="${i}" data-side="${i % 2 ? 'right' : 'left'}">
           <div class="dgs-story__thumb">${frame(s, i).replace(' is-on', '')}</div>
           <span class="dgs-story__ico" aria-hidden="true">${icon(s.icon)}</span>
-          <p class="dgs-story__eye">${s.eye}</p>
+          ${s.eye ? `<p class="dgs-story__eye">${s.eye}</p>` : ''}
           <h3>${s.title}</h3>
           <p>${esc(s.text)}</p>
           <div class="dgs-story__acts"><a class="dgs-btn dgs-story__go" href="${esc(s.primary[1])}">${esc(s.primary[0])}</a><a class="dgs-btn dgs-story__quote dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a></div>
@@ -236,29 +240,47 @@ ${steps.map((s, i) => `        <article class="dgs-story__txt${i === 0 ? ' is-on
   },
   services: (c) => {
     const kids = c.children;
-    const withOffers = kids.filter((ch) => ch.offers);
-    return `  <section class="dgs-sec" id="dgs-next" data-dg-nav-theme="light">
-    <div class="dgs-wrap">
+    const ph = `<span class="dgs-rcard__img dgs-ph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M3.5 17l5-5 4 4 3-3 5 5"/></svg></span>`;
+    const road = !!c.road; /* every category shows its cards in one row; set road: true on a category to bring back the road and ball */
+    return `  <section class="dgs-sec dgs-route${road ? '' : ' dgs-route--grid'} dgs-route--n${kids.length}" id="dgs-next" data-dgs-route data-dg-nav-theme="light">
+    <div class="dgs-route__pin">
+      <div class="dgs-wrap dgs-route__canvas">
+${road ? `        <svg class="dgs-route__svg" aria-hidden="true" preserveAspectRatio="none"><defs><filter id="dgsRouteBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter><linearGradient id="dgsRouteGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dce6ff"/><stop offset=".52" stop-color="#86a8ff"/><stop offset="1" stop-color="#5d7fe9"/></linearGradient></defs><path class="dgs-route__glow"/><path class="dgs-route__base"/><path class="dgs-route__prog"/></svg>
+        <span class="dgs-route__ball" aria-hidden="true"><img src="assets/web/wd/gradient-mesh-globe.webp" alt="" decoding="async" width="558" height="558"></span>` : ''}
 ${head('Οι υπηρεσίες μας', `${esc(c.servicesTitle || 'Τι κάνουμε στο')} <em>${esc(c.menuEl)}</em>`)}
-      <div class="dgs-svcs" style="--cols:${Math.min(kids.length, 4)}">
-${kids.map((ch, i) => `        <a class="dgs-svc" href="${esc(ch.file)}" data-dgs-reveal style="--i:${i}">${ch.cardImage ? `<span class="dgs-svc__img"><img src="${esc(ch.cardImage)}" alt="" loading="lazy" decoding="async"></span>` : `<span class="dgs-svc__img dgs-ph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M3.5 17l5-5 4 4 3-3 5 5"/></svg></span>`}<span class="dgs-go">${GO}</span><span class="dgs-svc__body"><h3>${esc(ch.menuEl)}</h3><p>${esc(ch.short)}</p><ul class="dgs-tags">${(ch.tags || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul></span></a>`).join('\n')}
-      </div>${withOffers.length ? `
-      <div class="dgs-tabs" data-dgs-tabs>
-        <h3 class="dgs-offers__t" data-dgs-reveal>${esc(c.offersTitle || 'Αναλυτικά, τι μπορούμε να φτιάξουμε για εσάς')}</h3>
-        <div class="dgs-vtabs" style="--n:${withOffers.length}" data-dgs-reveal>
-${withOffers.map((ch, i) => `          <button type="button" class="dgs-tabs__btn${i === 0 ? ' is-on' : ''}" aria-expanded="${i === 0}" data-i="${i}"><span>${esc(ch.menuEl)}</span><i aria-hidden="true">${RIGHT}</i></button>
-          <div class="dgs-tabs__panel${i === 0 ? ' is-on' : ''}" data-i="${i}"${i === 0 ? '' : ' hidden'}><p class="dgs-vtabs__lead">${esc(ch.short)}</p><ul class="dgs-vchecks">${ch.offers.map((o) => `<li>${esc(o)}</li>`).join('')}</ul><a class="dgs-btn dgs-btn--ghost dgs-tabs__go" href="${esc(ch.file)}">Δείτε την υπηρεσία ${RIGHT}</a></div>`).join('\n')}
-          <span class="dgs-vtabs__fill" aria-hidden="true"></span>
+        <div class="dgs-route__cards">
+${kids.map((ch, i) => `          <article class="dgs-rcard" data-side="${i % 2 ? 'left' : 'right'}" data-tone="${i % 4}">
+            <span class="dgs-rcard__fill" aria-hidden="true"></span>
+            <div class="dgs-rcard__in">
+              <span class="dgs-rcard__icon" aria-hidden="true"><i class="dgs-rcard__orbit"></i>${(ch.icon3d || SVC_3D[ch.key]) ? `<img class="dgs-rcard__3d" src="assets/services/icons/${esc(ch.icon3d || SVC_3D[ch.key])}.webp" alt="" width="240" height="240" loading="lazy" decoding="async">` : `<svg viewBox="0 0 24 24">${ICON[ch.icon || SVC_ICON[ch.key]] || ICON.star}</svg>`}</span>
+              <div class="dgs-rcard__txt">
+                <h3><a href="${esc(ch.file)}">${esc(ch.menuEl)}</a></h3>
+                <p>${esc(ch.short)}</p>
+                <ul class="dgs-tags">${(ch.tags || []).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>${ch.offers ? `
+                <ul class="dgs-rcard__offers">${ch.offers.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>` : ''}
+                <a class="dgs-rcard__go" href="${esc(ch.file)}">Δείτε την υπηρεσία ${RIGHT}</a>
+              </div>
+            </div>
+          </article>`).join('\n')}
         </div>
-      </div>` : ''}
+        <!--CTA-->
+      </div>
     </div>
   </section>`;
   },
   includes: (p) => `  <section class="dgs-sec" id="dgs-next" data-dg-nav-theme="light">
     <div class="dgs-wrap">
 ${head('Τι περιλαμβάνει', `Όλα όσα <em>χρειάζεστε</em>`)}
-      <div class="dgs-ibento">
-${p.includes.map((x, i) => `        <article class="dgs-feat${i === 0 ? ' dgs-feat--big' : ''}${i === p.includes.length - 1 && p.includes.length === 6 ? ' dgs-feat--wide' : ''}" data-dgs-reveal style="--i:${i % 3}"><b class="dgs-feat__i">${icon('check')}</b><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>${i === 0 && p.hero.image ? `<span class="dgs-feat__img"><img src="${esc(p.hero.image)}" alt="" loading="lazy" decoding="async"></span>` : ''}</article>`).join('\n')}
+      <div class="dgs-split">
+        <div class="dgs-split__pic" data-dgs-reveal>
+          <div class="dgs-split__panel">
+            <p class="dgs-split__count"><b>${p.includes.length}</b><span>παραδοτέα σε ένα ολοκληρωμένο πακέτο</span></p>${p.hero.image ? `
+            <span class="dgs-split__img"><img src="${esc(p.hero.image)}" alt="" loading="lazy" decoding="async"></span>` : ''}
+          </div>
+        </div>
+        <ul class="dgs-split__list">
+${p.includes.map((x, i) => `          <li class="dgs-split__row" data-dgs-reveal style="--i:${i % 3}"><b class="dgs-split__i">${icon('check')}</b><div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div></li>`).join('\n')}
+        </ul>
       </div>
     </div>
   </section>`,
@@ -287,15 +309,14 @@ ${p.steps.map((s, i) => `          <li class="dgs-tl__step" data-i="${i}"><b>${p
   tools: (p) => {
     const list = p.tools || (p.parent && p.parent.tools) || [];
     if (!list.length) return '';
-    const item = (n) => { const t = TOOLS[n]; if (!t) throw new Error('unknown tool ' + n + ', add it to TOOLS in build-services.js'); const u = /^(https?:|data:)/.test(t[0]) ? t[0] : ICONS + t[0] + '.svg'; return `<li class="dgs-mtool" style="--c:${t[1]};--u:url('${u}')"><i aria-hidden="true"></i><span>${esc(n)}</span></li>`; };
-    const half = Math.ceil(list.length / 2);
-    const rows = [list.slice(0, half), list.slice(half)].filter((r) => r.length);
+    const item = (n) => { const t = TOOLS[n]; if (!t) throw new Error('unknown tool ' + n + ', add it to TOOLS in build-services.js'); const u = /^(https?:|data:)/.test(t[0]) ? t[0] : ICONS + t[0] + '.svg'; return `<li class="dgs-mtool" style="--c:${t[1]};${t[2] ? `--l:${t[2]};` : ''}--u:url('${u}')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">${esc(n)}</span></li>`; };
+    const rows = [list];
     return `  <section class="dgs-sec" data-dg-nav-theme="light">
     <div class="dgs-wrap">
-${head('Εργαλεία', `Με τι <em>δουλεύουμε</em>`)}
+${head('Εργαλεία', `Με τι <em>δουλεύουμε</em>`).replace('class="dgs-head"', 'class="dgs-head dgs-head--360"').replace('</header>', `<div class="dgs-360" data-dgs-360 hidden><span class="dgs-360__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path class="dgs-360__orbit" d="M4 24a20 7 0 1 0 40 0a20 7 0 1 0 -40 0"/><circle r="2.6" class="dgs-360__dot"><animateMotion dur="2.4s" repeatCount="indefinite" path="M4 24a20 7 0 1 0 40 0a20 7 0 1 0 -40 0"/></circle><path d="M24 13.5l8.5 4.8v9.4L24 32.5l-8.5-4.8v-9.4z"/><path d="M15.5 18.3l8.5 4.8 8.5-4.8M24 23.1v9.4"/></svg></span><span class="dgs-360__txt"><b><em>360°</em> προβολή</b><small class="dgs-360__fine">Σύρετε τα εικονίδια για να τα γυρίσετε</small><small class="dgs-360__touch">Αγγίξτε και σύρετε για να τα γυρίσετε</small></span></div></header>`)}
     </div>
     <div class="dgs-marquee" data-dgs-reveal>
-${rows.map((r, k) => `      <div class="dgs-marquee__row${k ? ' dgs-marquee__row--rev' : ''}" style="--t:${Math.max(24, r.length * 4)}s"><ul class="dgs-marquee__track">${r.map(item).join('')}${r.map(item).join('').replace(/<li /g, '<li aria-hidden="true" ')}</ul></div>`).join('\n')}
+${rows.map((r, k) => `      <div class="dgs-marquee__row${k ? ' dgs-marquee__row--rev' : ''}" style="--t:${Math.max(30, r.length * 4)}s" data-dgs-marquee><ul class="dgs-marquee__track">${r.map(item).join('')}${r.map(item).join('').replace(/<li /g, '<li aria-hidden="true" ')}</ul></div>`).join('\n')}
     </div>
     <div class="dgs-wrap">
     </div>
@@ -377,7 +398,8 @@ ${p.faq.map((f, i) => `        <details data-dgs-reveal style="--i:${i}"${i === 
   }
 };
 
-const ORDER = { category: ['story', 'services', 'benefits', 'steps', 'tools', 'projects', 'faq', 'cta'], child: ['story', 'includes', 'benefits', 'steps', 'tools', 'projects', 'siblings', 'faq', 'cta'] };
+/* 'steps' (Πώς δουλεύουμε) and 'benefits' (Τι κερδίζετε / Γιατί εμάς) were removed from every page on 2026-11-30; add them back here, or to one page with sections: [...], to show them again */
+const ORDER = { category: ['story', 'services', 'tools', 'projects', 'faq', 'cta'], child: ['story', 'includes', 'tools', 'projects', 'siblings', 'faq', 'cta'] };
 
 /* "Ζητήστε προσφορά" button at the end of every section between the hero and the form */
 const CTA_BTN = `<a class="dgs-btn dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a>`;
@@ -449,6 +471,7 @@ ${sh.top}
 }
 
 syncMenu();
+fs.copyFileSync(path.join(SRC, 'tools3d.js'), path.join(W, 'assets/services/tools3d.js'));
 const sh = shell();
 const ctx = { projects: projects() };
 const out = {};

@@ -39,7 +39,7 @@ Service sections: `includes`, `benefits`, `steps`, `projects`, `siblings`, `faq`
 
 ## Page layout (2026 redesign)
 
-Hero, then a pinned scroll section with 2 or 3 steps (like the Sugartia section on web-development.html), then: services or "Τι περιλαμβάνει" (bento cards, offers in tabs), "Γιατί εμάς" (pinned title, cards on the right), "Πώς δουλεύουμε" (line that fills while scrolling), tools (two sliding rows), projects (draggable carousel), related services (service pages only), FAQ and the form. Every section between the hero and the form ends with a "Ζητήστε προσφορά" button.
+Hero, then a pinned scroll section with 2 or 3 steps (like the Sugartia section on web-development.html), then: on category pages the services route (pinned like "Χτίζουμε ψηφιακές βάσεις" on web-development.html: one card per service with its tags and offers, zig-zag, filling in along a glowing line), on service pages "Τι περιλαμβάνει" (a pinned dark panel with the number of items and the hero illustration on the left, every item as a row with a yellow check on the right), tools (one sliding row that pauses on hover and can be dragged or swiped; when it gets near the screen, `tools3d.js` loads Three.js from `assets/vendor/three/` and draws every logo as a real 3D block that keeps turning, leans towards the mouse and spins when dragged. On a slow graphics card, or with reduced motion on, the flat CSS tiles stay. A "360° προβολή" hint next to the title shows only while the 3D runs and fades after the visitor's first spin. The build copies `tools3d.js` to `assets/services/`), projects (draggable carousel), related services (service pages only), FAQ and the form. Every section between the hero and the form ends with a "Ζητήστε προσφορά" button.
 
 The scroll steps are picked automatically:
 
@@ -47,7 +47,7 @@ The scroll steps are picked automatically:
 - service page with 2 or more matching projects: those projects (they are then left out of the carousel)
 - any other service page: the 3 chapters in `story: [{ t, d }, ...]`, shown with `assets/services/story-analysis.svg`, the page's hero picture and `story-results.svg` (a chapter can set its own `image`)
 
-The service cards on a category page show an image placeholder until a service gets `cardImage: 'assets/....webp'` (a 16:10 photo works best). The hero shows a placeholder too until the page gets `hero: { photo: 'assets/....webp' }`; `hero.image` (the illustration) is still used in the scroll steps and related service cards.
+The service cards on a category page each get their own colour (black pink, navy, magenta, purple, in that order) and an animated 3D icon picked in `SVC_3D` in `build-services.js`. The icons are from 3dicons.co (CC0, free for commercial use), saved as 240px WebP in `assets/services/icons/`; a service can set its own with `icon3d: 'rocket'`. A service with no 3D icon falls back to a line icon (`SVC_ICON`, or `icon: 'camera'`). The road between them is the light blue line from web-development.html. Every category shows its cards in one equal row on wide screens (2 per row on tablets, 1 on phones); the road and its ball only come back if a category gets `road: true`. The hero shows a placeholder too until the page gets `hero: { photo: 'assets/....webp' }`; `hero.image` (the illustration) is still used in the scroll steps and related service cards.
 
 ## Hero pictures
 

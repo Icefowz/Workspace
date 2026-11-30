@@ -49,6 +49,58 @@
     sec.setAttribute("data-side", "left"); upd();
   });
 
+  /* category cards: every offer on one line, one text size for the whole row (fits the longest line, never below 11px) */
+  root.querySelectorAll(".dgs-route--grid").forEach(function (sec) {
+    var lis = sec.querySelectorAll(".dgs-rcard__offers li"); if (!lis.length) return;
+    var fit = function () {
+      sec.style.removeProperty("--offer-fs"); sec.classList.add("is-fit");
+      var base = parseFloat(getComputedStyle(lis[0]).fontSize), worst = 1;
+      lis.forEach(function (li) { var pad = parseFloat(getComputedStyle(li).paddingLeft) || 0, r = (li.scrollWidth - pad) / Math.max(1, li.clientWidth - pad); if (r > worst) worst = r; });
+      sec.style.setProperty("--offer-fs", Math.max(11, Math.floor(base / worst * 10) / 10) + "px");
+      sec.classList.toggle("is-fit", ![].some.call(lis, function (li) { return li.scrollWidth > li.clientWidth + 1; }));
+    };
+    fit(); window.addEventListener("resize", fit); window.addEventListener("load", fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  });
+
+  /* category services route: pinned canvas, cards zig-zag and fill in, line and dot follow the scroll */
+  root.querySelectorAll("[data-dgs-route]").forEach(function (sec) {
+    if (sec.classList.contains("dgs-route--grid")) {
+      var gcards = sec.querySelectorAll(".dgs-rcard");
+      if (still || !("IntersectionObserver" in window)) { gcards.forEach(function (c) { c.classList.add("is-in"); }); return; }
+      sec.classList.add("is-anim");
+      var gio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); gio.unobserve(e.target); } }); }, { rootMargin: "0px 0px -12% 0px" });
+      gcards.forEach(function (c, i) { c.style.setProperty("--d", (i % 2) * 0.15 + "s"); gio.observe(c); });
+      return;
+    }
+    var canvas = sec.querySelector(".dgs-route__canvas"), cards = [].slice.call(sec.querySelectorAll(".dgs-rcard")), svg = sec.querySelector(".dgs-route__svg"), paths = svg.querySelectorAll("path"), prog = sec.querySelector(".dgs-route__prog"), ball = sec.querySelector(".dgs-route__ball"), len = 0, raf = 0, live = false;
+    var upd = function () {
+      raf = 0; if (!live) return;
+      var vh = window.innerHeight, r = sec.getBoundingClientRect(), span = sec.offsetHeight - vh, p = Math.min(1, Math.max(0, -r.top / (span || 1)));
+      var move = Math.max(0, canvas.offsetHeight - vh);
+      canvas.style.transform = "translate3d(0," + (-move * p).toFixed(1) + "px,0)";
+      cards.forEach(function (c) { if (c.getBoundingClientRect().top < vh * 0.8) c.classList.add("is-in"); });
+      if (len) { var l = len * Math.min(1, p * 1.12); prog.style.strokeDashoffset = (len - l).toFixed(1); var pt = prog.getPointAtLength(l); ball.style.transform = "translate(" + pt.x.toFixed(1) + "px," + pt.y.toFixed(1) + "px)"; }
+    };
+    var layout = function () {
+      live = wide.matches; sec.classList.toggle("is-live", live);
+      if (!live) { sec.style.height = ""; canvas.style.transform = ""; cards.forEach(function (c) { c.classList.add("is-in"); }); return; }
+      var w = canvas.offsetWidth, ch = canvas.offsetHeight, vh = window.innerHeight;
+      sec.style.height = Math.round(Math.max(ch, vh) + vh * 0.35) + "px";
+      var first = cards[0], prev = [w * 0.94, first ? first.offsetTop - 40 : 0], d = "M" + prev[0] + " " + prev[1];
+      cards.forEach(function (c) {
+        var right = c.getAttribute("data-side") === "right", pt = [right ? c.offsetLeft - 14 : c.offsetLeft + c.offsetWidth + 14, c.offsetTop + c.offsetHeight / 2], my = (prev[1] + pt[1]) / 2;
+        d += " C" + prev[0] + " " + my + " " + pt[0] + " " + my + " " + pt[0] + " " + pt[1]; prev = pt;
+      });
+      svg.setAttribute("viewBox", "0 0 " + w + " " + ch); svg.style.height = ch + "px";
+      paths.forEach(function (p) { p.setAttribute("d", d); });
+      len = prog.getTotalLength(); prog.style.strokeDasharray = len.toFixed(1);
+      upd();
+    };
+    window.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
+    window.addEventListener("resize", layout); window.addEventListener("load", layout);
+    layout();
+  });
   /* category offers in tabs */
   root.querySelectorAll("[data-dgs-tabs]").forEach(function (box) {
     var btns = box.querySelectorAll(".dgs-tabs__btn"), panels = box.querySelectorAll(".dgs-tabs__panel");
@@ -72,6 +124,68 @@
     };
     window.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(upd); }, { passive: true });
     window.addEventListener("resize", upd); upd();
+  });
+
+  /* tools row: slides on its own, pauses on hover, drag or swipe to move it, tiles tilt towards the mouse */
+  root.querySelectorAll("[data-dgs-marquee]").forEach(function (row) {
+    var track = row.querySelector(".dgs-marquee__track");
+    var orig = [].slice.call(track.children).filter(function (li) { return !li.hasAttribute("aria-hidden"); });
+    track.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
+      var tile = e.target.closest(".dgs-mtool__tile"); if (!tile) return;
+      var r = tile.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+      tile.style.setProperty("--ry", (px * 26).toFixed(1) + "deg"); tile.style.setProperty("--rx", (-py * 26).toFixed(1) + "deg");
+      tile.style.setProperty("--mx", ((px + 0.5) * 100).toFixed(0) + "%"); tile.style.setProperty("--my", ((py + 0.5) * 100).toFixed(0) + "%");
+    });
+    track.addEventListener("pointerout", function (e) {
+      var tile = e.target.closest(".dgs-mtool__tile"); if (!tile || tile.contains(e.relatedTarget)) return;
+      ["--rx", "--ry", "--mx", "--my"].forEach(function (k) { tile.style.removeProperty(k); });
+    });
+    if (still) return;
+    row.classList.add("is-js");
+    var setW = 0, x = 0, speed = 0.045, vel = 0, hover = false, drag = false, sx = 0, start = 0, lx = 0, lt = 0, last = 0, on = false, raf = 0, moved = false;
+    var measure = function () {
+      var first = orig[0], clone = track.children[orig.length];
+      setW = clone ? clone.offsetLeft - first.offsetLeft : track.scrollWidth;
+      for (var g = 0; g < 6 && setW > 50 && track.scrollWidth < setW + Math.min(row.clientWidth, window.innerWidth) + 40; g++) orig.forEach(function (li) { var c = li.cloneNode(true); c.setAttribute("aria-hidden", "true"); track.appendChild(c); });
+    };
+    var frame = function (t) {
+      raf = 0; var dt = last ? Math.min(50, t - last) : 16; last = t;
+      if (!drag) { if (Math.abs(vel) > 0.005) { x += vel * dt; vel *= Math.pow(0.94, dt / 16); } else if (!hover) x -= speed * dt; }
+      if (setW) { x = x % setW; if (x > 0) x -= setW; }
+      track.style.transform = "translate3d(" + x.toFixed(1) + "px,0,0)";
+      if (on) raf = requestAnimationFrame(frame);
+    };
+    var run = function (v) { on = v; last = 0; if (on && !raf) raf = requestAnimationFrame(frame); };
+    row.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hover = true; });
+    row.addEventListener("pointerleave", function () { hover = false; });
+    row.addEventListener("pointerdown", function (e) {
+      if (e.button || (row.closest(".is-3d") && e.target.closest(".dgs-mtool__tile"))) return; drag = true; moved = false; vel = 0; sx = lx = e.clientX; lt = performance.now(); start = x;
+      row.classList.add("is-drag"); if (row.setPointerCapture) row.setPointerCapture(e.pointerId);
+    });
+    row.addEventListener("pointermove", function (e) {
+      if (!drag) return; var now = performance.now();
+      if (Math.abs(e.clientX - sx) > 4) moved = true;
+      x = start + (e.clientX - sx); vel = (e.clientX - lx) / Math.max(1, now - lt); lx = e.clientX; lt = now;
+    });
+    var end = function () { if (!drag) return; drag = false; row.classList.remove("is-drag"); if (performance.now() - lt > 80) vel = 0; };
+    row.addEventListener("pointerup", end); row.addEventListener("pointercancel", end);
+    row.addEventListener("click", function (e) { if (moved) { e.preventDefault(); moved = false; } }, true);
+    row.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    measure(); window.addEventListener("resize", measure); window.addEventListener("load", measure);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { run(es[0].isIntersecting); }).observe(row); else run(true);
+
+    /* real 3D logos (Three.js), loaded only when the row gets close to the screen */
+    var marq = row.parentNode, loaded = false;
+    var load = function (src) { return new Promise(function (ok, no) { var s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); };
+    var go3d = function () {
+      if (loaded) return; loaded = true; var v = "assets/vendor/three/";
+      (window.THREE ? Promise.resolve() : load(v + "three.min.js"))
+        .then(function () { return Promise.all([window.THREE.RoomEnvironment ? 0 : load(v + "RoomEnvironment.js"), window.THREE.SVGLoader ? 0 : load(v + "SVGLoader.js"), load("assets/services/tools3d.js")]); })
+        .then(function () { return window.dgsTools3D ? window.dgsTools3D(marq) : false; })
+        .catch(function () {});
+    };
+    if ("IntersectionObserver" in window) { var near = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { near.disconnect(); go3d(); } }, { rootMargin: "600px 0px" }); near.observe(marq); }
   });
 
   /* projects carousel: arrows and drag */
