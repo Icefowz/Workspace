@@ -192,9 +192,27 @@
   root.querySelectorAll("[data-dgs-carousel]").forEach(function (car) {
     var track = car.querySelector(".dgs-carousel__track"), sec = car.closest("section");
     var step = function () { var c = track.querySelector(".dgs-proj"); return c ? c.getBoundingClientRect().width + 22 : 300; };
-    sec.querySelectorAll(".dgs-arrow").forEach(function (a) { a.addEventListener("click", function () { track.scrollBy({ left: step() * +a.getAttribute("data-dir"), behavior: still ? "auto" : "smooth" }); }); });
+    sec.querySelectorAll(".dgs-arrow").forEach(function (a) { a.addEventListener("click", function () { if (car.hasAttribute("data-dgs-focus")) { var cs = track.querySelectorAll(".dgs-proj"), now = [].indexOf.call(cs, track.querySelector(".dgs-proj.is-active")); var j = Math.max(0, Math.min(cs.length - 1, now + +a.getAttribute("data-dir"))); track.scrollTo({ left: cs[j].offsetLeft + cs[j].offsetWidth / 2 - track.clientWidth / 2, behavior: still ? "auto" : "smooth" }); return; } track.scrollBy({ left: step() * +a.getAttribute("data-dir"), behavior: still ? "auto" : "smooth" }); }); });
     var arrows = sec.querySelectorAll(".dgs-arrow");
-    var fit = function () { var none = track.scrollWidth <= track.clientWidth + 2; arrows.forEach(function (a) { a.hidden = none; }); track.classList.toggle("is-static", none); };
+    var focus = car.hasAttribute("data-dgs-focus"), cards = [].slice.call(track.querySelectorAll(".dgs-proj")), fill = sec.querySelector("[data-dgs-focus-fill]"), active = -1;
+    /* focus slider: the card nearest the centre is active (bigger, with its details); its video plays, the others pause */
+    var centerOf = function (c) { return c.offsetLeft + c.offsetWidth / 2; };
+    var setActive = function () {
+      var mid = track.scrollLeft + track.clientWidth / 2, best = 0, dist = Infinity;
+      cards.forEach(function (c, i) { var d = Math.abs(centerOf(c) - mid); if (d < dist) { dist = d; best = i; } });
+      if (fill) fill.style.width = (cards.length > 1 ? (best / (cards.length - 1)) * 100 : 100) + "%";
+      if (best === active) return; active = best;
+      cards.forEach(function (c, i) { c.classList.toggle("is-active", i === best); c.querySelectorAll("video").forEach(function (v) { if (i === best && !still) v.play().catch(function () {}); else v.pause(); }); });
+    };
+    var go = function (i) { i = Math.max(0, Math.min(cards.length - 1, i)); track.scrollTo({ left: centerOf(cards[i]) - track.clientWidth / 2, behavior: still ? "auto" : "smooth" }); };
+    if (focus) {
+      var sraf = 0; track.addEventListener("scroll", function () { if (!sraf) sraf = requestAnimationFrame(function () { sraf = 0; setActive(); }); }, { passive: true });
+      cards.forEach(function (c, i) { c.addEventListener("click", function (e) { if (i !== active) { e.preventDefault(); go(i); } }, true); });
+      /* paused videos at the sides show their first frame instead of an empty box */
+      track.querySelectorAll("video").forEach(function (v) { if (v.preload === "none" || !v.preload) v.preload = "metadata"; v.addEventListener("loadedmetadata", function () { if (v.paused && !v.currentTime) v.currentTime = 0.1; }, { once: true }); if (v.readyState < 1) v.load(); });
+      window.addEventListener("load", setActive); setActive();
+    }
+    var fit = function () { var none = focus ? cards.length < 2 : track.scrollWidth <= track.clientWidth + 2; arrows.forEach(function (a) { a.hidden = none; }); track.classList.toggle("is-static", none); };
     fit(); window.addEventListener("resize", fit); window.addEventListener("load", fit);
     var down = false, sx = 0, sl = 0, moved = false;
     track.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") return; down = true; moved = false; sx = e.clientX; sl = track.scrollLeft; });

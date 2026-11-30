@@ -892,3 +892,41 @@
 .dgs .dgs-h1 { font-size: clamp(43px, 3.55vw, 63px); }
 .dgs .dgs-h2 em, .dgs .dgs-h1 em, .dgs .dgs-dark .dgs-h2 em { font-style: normal; background: linear-gradient(96deg, #b90073 0%, #d71987 30%, #ef3b9f 62%, #f17a9e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-bottom: .08em; }
 @media (max-width: 768px) { .dgs .dgs-h2 { font-size: clamp(32px, 9vw, 44px); letter-spacing: -.046em; } .dgs .dgs-h1 { font-size: clamp(35px, 10.4vw, 49px); } }.dgs .dgs-dark .dgs-h2 em { background: linear-gradient(96deg, #ff4fae 0%, #ff7cc0 45%, #ffc0dc 100%); -webkit-background-clip: text; background-clip: text; }
+
+/* projects focus slider: the centred project is big with its details, the neighbours smaller and dimmed at the sides */
+.dgs-focus .dgs-carousel__track { --fw: min(820px, 72vw); gap: clamp(16px, 2vw, 28px); padding-inline: calc(50% - var(--fw) / 2); scroll-padding-inline: 0; scroll-snap-type: x mandatory; }
+.dgs-focus .dgs-proj--slide { flex: 0 0 var(--fw); aspect-ratio: 16 / 10; scroll-snap-align: center; transform: scale(.84); opacity: .45; filter: saturate(.75); transition: transform .6s cubic-bezier(.2, .8, .2, 1), opacity .5s, filter .5s, box-shadow .5s; cursor: pointer; }
+.dgs-focus .dgs-proj--slide.is-active { transform: none; opacity: 1; filter: none; box-shadow: 0 40px 80px -40px rgba(103, 0, 51, .6), inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.dgs-focus .dgs-proj--slide::after { background: linear-gradient(0deg, rgba(8, 4, 7, .92) 0%, rgba(8, 4, 7, .6) 38%, rgba(8, 4, 7, 0) 66%); }
+.dgs-focus .dgs-proj a { padding: clamp(22px, 2.6vw, 36px); }
+.dgs-focus .dgs-proj h3 { font-size: clamp(24px, 2.4vw, 36px); text-transform: none; letter-spacing: -.03em; }
+.dgs-proj__info { display: grid; grid-template-rows: 0fr; opacity: 0; transform: translateY(10px); transition: grid-template-rows .5s cubic-bezier(.2, .8, .2, 1), opacity .4s .1s, transform .5s .1s; }
+.dgs-proj__info > * { min-height: 0; }
+.dgs-focus .is-active .dgs-proj__info { grid-template-rows: 1fr; opacity: 1; transform: none; }
+.dgs-proj__desc { display: block; max-width: 560px; margin: 12px 0 0; overflow: hidden; color: rgba(255, 255, 255, .78); font-size: 15px; line-height: 1.5; }
+.dgs-proj__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; overflow: hidden; }
+.dgs-proj__tags li { list-style: none; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.dgs-proj__go { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; overflow: hidden; color: var(--yel); font-size: 14px; font-weight: 800; }
+.dgs-proj__go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
+.dgs-proj a:hover .dgs-proj__go svg { transform: translateX(4px); }
+.dgs-focus__bar { position: relative; width: min(420px, 60%); height: 2px; margin: clamp(24px, 3vw, 36px) auto 0; border-radius: 2px; background: rgba(23, 16, 26, .12); overflow: hidden; }
+.dgs-focus__bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, #b60070, #ef3b9f 58%, #f276a5 82%, #e2c18c); transition: width .5s cubic-bezier(.2, .8, .2, 1); }
+.dgs-dark .dgs-focus__bar { background: rgba(255, 255, 255, .14); }
+.dgs-focus .dgs-more { margin-top: 22px; }
+@media (max-width: 760px) {
+  .dgs-focus .dgs-carousel__track { --fw: 84vw; }
+  .dgs-focus .dgs-proj--slide { aspect-ratio: 4 / 5; transform: scale(.9); }
+  .dgs-proj__desc { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .dgs-focus .dgs-proj--slide, .dgs-proj__info { transition: none; } }
+
+/* FAQ plus: the homepage Q&A icon (index.html .dgn-bq__plus): glowing yellow circle, dark plus that turns into an x when open, brighter glow on hover */
+.dgs-faq summary::after { display: none !important; }
+.dgs-plus { position: absolute; right: 22px; top: 50%; width: 28px; height: 28px; margin-top: -14px; border-radius: 50%; background: #e8e06a; box-shadow: 0 0 2px rgba(232, 224, 106, .6), 0 0 16px rgba(232, 224, 106, .35); transition: transform .4s cubic-bezier(.2, .8, .2, 1), box-shadow .3s; }
+.dgs-plus::before, .dgs-plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 1.6px; margin: -.8px 0 0 -6px; border-radius: 2px; background: #17101a; }
+.dgs-plus::after { transform: rotate(90deg); }
+.dgs-faq summary:hover .dgs-plus { box-shadow: 0 0 2px rgba(232, 224, 106, .7), 0 0 24px rgba(232, 224, 106, .55), 0 0 44px rgba(232, 224, 106, .25); }
+.dgs-faq details[open] .dgs-plus { transform: rotate(45deg); }
+.dgs-faq details[open] > p { animation: dgsFaqOpen .5s cubic-bezier(.2, .8, .2, 1); }
+@keyframes dgsFaqOpen { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dgs-plus { transition: none; } .dgs-faq details[open] > p { animation: none; } }

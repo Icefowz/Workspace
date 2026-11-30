@@ -491,7 +491,7 @@ ${p.steps.map((s, i) => `          <li class="dgs-tl__step" data-i="${i}"><b>${p
     const rows = [list];
     return `  <section class="dgs-sec" data-dg-nav-theme="light">
     <div class="dgs-wrap">
-${head('Εργαλεία', `Με τι <em>δουλεύουμε</em>`).replace('class="dgs-head"', 'class="dgs-head dgs-head--360"').replace('</header>', `<div class="dgs-360" data-dgs-360 hidden><span class="dgs-360__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path class="dgs-360__orbit" d="M4 24a20 7 0 1 0 40 0a20 7 0 1 0 -40 0"/><circle r="2.6" class="dgs-360__dot"><animateMotion dur="2.4s" repeatCount="indefinite" path="M4 24a20 7 0 1 0 40 0a20 7 0 1 0 -40 0"/></circle><path d="M24 13.5l8.5 4.8v9.4L24 32.5l-8.5-4.8v-9.4z"/><path d="M15.5 18.3l8.5 4.8 8.5-4.8M24 23.1v9.4"/></svg></span><span class="dgs-360__txt"><b><em>360°</em> προβολή</b><small class="dgs-360__fine">Σύρετε τα εικονίδια για να τα γυρίσετε</small><small class="dgs-360__touch">Αγγίξτε και σύρετε για να τα γυρίσετε</small></span></div></header>`)}
+${head('Tools', `Με τι <em>δουλεύουμε</em>`).replace('class="dgs-head"', 'class="dgs-head dgs-head--360"').replace('</header>', `<div class="dgs-360" data-dgs-360 hidden><span class="dgs-360__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path class="dgs-360__orbit" d="M4 24a20 7 0 1 0 40 0a20 7 0 1 0 -40 0"/><circle r="2.6" class="dgs-360__dot"><animateMotion dur="2.4s" repeatCount="indefinite" path="M4 24a20 7 0 1 0 40 0a20 7 0 1 0 -40 0"/></circle><path d="M24 13.5l8.5 4.8v9.4L24 32.5l-8.5-4.8v-9.4z"/><path d="M15.5 18.3l8.5 4.8 8.5-4.8M24 23.1v9.4"/></svg></span><span class="dgs-360__txt"><b><em>360°</em> προβολή</b><small class="dgs-360__fine">Σύρετε τα εικονίδια για να τα γυρίσετε</small><small class="dgs-360__touch">Αγγίξτε και σύρετε για να τα γυρίσετε</small></span></div></header>`)}
     </div>
     <div class="dgs-marquee" data-dgs-reveal>
 ${rows.map((r, k) => `      <div class="dgs-marquee__row${k ? ' dgs-marquee__row--rev' : ''}" style="--t:${Math.max(30, r.length * 4)}s" data-dgs-marquee><ul class="dgs-marquee__track">${r.map(item).join('')}${r.map(item).join('').replace(/<li /g, '<li aria-hidden="true" ')}</ul></div>`).join('\n')}
@@ -505,17 +505,20 @@ ${rows.map((r, k) => `      <div class="dgs-marquee__row${k ? ' dgs-marquee__row
     const used = ctx.used || [];
     const list = pickProjects(p, ctx).filter((x) => !used.includes(x)).slice(0, 8);
     if (!list.length) return '';
-    return `  <section class="dgs-sec" data-dg-nav-theme="light">
+    const TAG = { web: 'Website', social: 'Social media', ads: 'Διαφημίσεις', reels: 'Reels', branding: 'Branding', events: 'Events', support: 'Support' };
+    const tags = (x) => (x.tags || []).map((k) => TAG[k]).filter(Boolean).slice(0, 3).map((k) => `<li>${k}</li>`).join('');
+    return `  <section class="dgs-sec dgs-focus" data-dg-nav-theme="light">
     <div class="dgs-wrap">
 ${head('Projects', used.length ? `Περισσότερα <em>projects</em>` : `Projects που <em>μιλάνε</em>`)}
     </div>
-    <div class="dgs-carousel" data-dgs-carousel>
+    <div class="dgs-carousel" data-dgs-carousel data-dgs-focus>
       <div class="dgs-carousel__track" tabindex="0" aria-label="Projects">
-${list.map((x, i) => `        <article class="dgs-proj dgs-proj--slide${((x.cls || '').match(/dgw-c--(phone|logo|toplogo|erm)\b/g) || []).map((c) => ' ' + c.replace('dgw-c--', 'dgs-proj--')).join('')}" data-dg-nav-theme="dark"><div class="dgs-proj__m"${x.style ? ` style="${x.style}"` : ''}>${x.media.trim()}</div><a href="projects.html?f=${esc(tag || '')}"><small>${x.eye}</small><h3>${x.title}</h3></a></article>`).join('\n')}
+${list.map((x, i) => `        <article class="dgs-proj dgs-proj--slide${((x.cls || '').match(/dgw-c--(phone|logo|toplogo|erm)\b/g) || []).map((c) => ' ' + c.replace('dgw-c--', 'dgs-proj--')).join('')}" data-dg-nav-theme="dark"><div class="dgs-proj__m"${x.style ? ` style="${x.style}"` : ''}>${x.media.trim()}</div><a href="projects.html?f=${esc(tag || '')}"><small>${x.eye}</small><h3>${x.title}</h3><span class="dgs-proj__info">${x.desc ? `<span class="dgs-proj__desc">${x.desc}</span>` : ''}<span class="dgs-proj__tags">${tags(x)}</span><span class="dgs-proj__go">Δείτε το project ${RIGHT}</span></span></a></article>`).join('\n')}
       </div>
     </div>
     <div class="dgs-wrap">
-      <div class="dgs-more">${list.length > 2 ? `<button type="button" class="dgs-arrow" data-dir="-1" aria-label="Προηγούμενο"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="dgs-arrow" data-dir="1" aria-label="Επόμενο">${RIGHT}</button>` : ''}<a class="dgs-btn dgs-btn--ghost" href="projects.html${tag ? '?f=' + esc(tag) : ''}">Όλα τα Projects ${RIGHT}</a></div>
+      <div class="dgs-focus__bar" aria-hidden="true"><i data-dgs-focus-fill></i></div>
+      <div class="dgs-more">${list.length > 1 ? `<button type="button" class="dgs-arrow" data-dir="-1" aria-label="Προηγούμενο"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="dgs-arrow" data-dir="1" aria-label="Επόμενο">${RIGHT}</button>` : ''}<a class="dgs-btn dgs-btn--ghost" href="projects.html${tag ? '?f=' + esc(tag) : ''}">Όλα τα Projects ${RIGHT}</a></div>
     </div>
   </section>`;
   },
@@ -537,7 +540,7 @@ ${card(c, 'Όλη η κατηγορία', c.menuEl, sibs.length)}
     <div class="dgs-wrap dgs-faq">
 ${head('Συχνές ερωτήσεις', `Ό,τι πρέπει <em>να γνωρίζετε</em>`).replace('class="dgs-head"', 'class="dgs-head" style="margin:0"')}
       <div class="dgs-faq__list">
-${p.faq.map((f, i) => `        <details data-dgs-reveal style="--i:${i}"${i === 0 ? ' open' : ''}><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('\n')}
+${p.faq.map((f, i) => `        <details data-dgs-reveal style="--i:${i}"${i === 0 ? ' open' : ''}><summary>${esc(f.q)}<i class="dgs-plus" aria-hidden="true"></i></summary><p>${esc(f.a)}</p></details>`).join('\n')}
       </div>
     </div>
   </section>`,

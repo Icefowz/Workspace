@@ -11,6 +11,10 @@
   const laptop = matchMedia('(min-width: 1034px) and (max-width: 1536px)');
   /* the two roads of web-development.html (webdev.js), used as they are when a category has 3 services */
   const DESKTOP_ROUTE = 'M1320 800 C1160 790 1010 760 860 760 C790 760 740 845 740 955 C740 1080 760 1160 760 1260 C760 1370 705 1430 620 1430 C565 1430 545 1360 505 1320 C465 1280 210 1320 90 1360 C10 1387 -45 1430 -50 1510 C-60 1660 -20 1790 80 1860 C250 1975 520 1995 700 1985 C750 1980 780 1920 830 1920 C960 1920 1120 1920 1300 1920';
+  /* 4 cards (tops 17, 35, 55, 73% of the canvas): the same kind of road, drawn for one more card. It crosses card 1 to the left,
+     drops down the gap, curls into card 2 and crosses it, sweeps down the left edge and crosses card 3 to the right,
+     sweeps down the right edge, curls into card 4 and stops inside it */
+  const FOUR_ROUTE = 'M1320 640 C1160 630 1010 600 860 600 C790 600 740 685 740 795 C740 900 760 960 760 1040 C760 1140 705 1190 620 1190 C565 1190 545 1130 505 1100 C465 1070 210 1100 90 1130 C10 1155 -45 1200 -50 1270 C-60 1400 -20 1500 80 1560 C250 1660 520 1680 700 1670 C750 1665 780 1610 830 1610 C960 1610 1120 1610 1300 1610 C1380 1610 1450 1660 1450 1740 C1460 1880 1410 1960 1310 2010 C1160 2070 900 2060 700 2050 C620 2045 570 2010 520 2010 C400 2010 260 2010 150 2010';
   const LAPTOP_ROUTE = 'M1320 900 C1160 900 1010 900 860 900 C790 900 740 960 740 1050 C740 1170 700 1260 620 1320 C550 1380 300 1370 90 1360 C10 1387 -45 1430 -50 1510 C-60 1660 -20 1790 80 1860 C250 1975 520 1995 700 1985 C750 1980 780 1920 830 1920 C960 1920 1120 1920 1300 1920';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
@@ -88,6 +92,7 @@
       });
       /* the road ends inside the last card, so the ball stops there; with 3 cards it is exactly the web-dev road (desktop and laptop versions) */
       if (cards.length === 3) d = laptop.matches ? LAPTOP_ROUTE : DESKTOP_ROUTE;
+      else if (cards.length === 4) d = FOUR_ROUTE;
       routePaths.forEach(path => path.setAttribute('d', d));
       routeLength = routePath.getTotalLength();
       routeSamples = Array.from({length: 1401}, (_, index) => routePath.getPointAtLength(routeLength * index / 1400));
