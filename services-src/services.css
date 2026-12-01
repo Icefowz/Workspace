@@ -43,6 +43,7 @@
 @keyframes dgsFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
 .dgs-sec { position: relative; padding: clamp(60px, 8vw, 120px) 0; }
+.dgs-sec.dgs-tools-sec { padding: clamp(20px, 2vw, 120px) 0; }
 .dgs-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; }
 .dgs-card { position: relative; display: flex; flex-direction: column; min-height: 340px; padding: clamp(26px, 2.6vw, 36px); border-radius: 26px; overflow: hidden; isolation: isolate; background: linear-gradient(160deg, #1b0d17, #0c060a); color: #fff; text-decoration: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 30px 60px -30px rgba(0, 0, 0, .85); transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
 .dgs-card::before { content: ""; position: absolute; right: -90px; top: -90px; z-index: -1; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--cat) 45%, transparent), transparent 68%); opacity: .7; transition: opacity .35s, transform .5s; }

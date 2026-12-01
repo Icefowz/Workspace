@@ -309,29 +309,24 @@ ${r(616, 300, 70, 7, 3.5, '#fff')}${r(616, 314, 96, 5, 2.5, '#fff', ' fill-opaci
   fs.writeFileSync(OUT + 'photo-video-coverage.svg', wrap(HERO + `<linearGradient id="scene" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0618"/><stop offset="1" stop-color="#4a0b2c"/></linearGradient>`, `${BG}${scene}${tl}${reel}`));
 }
 
-/* 11. Sponsorship Management: sponsor wall by tier, a package and reach */
+/* 11. Corporate Events: a lit stage, the evening's run of show, guests and tables */
 {
-  const logo = (x, y, w, h, k) => {
-    const cx = x + w / 2, cy = y + h / 2, s = Math.min(w, h) * .22;
-    const mark = [`<circle cx="${cx - s * 1.6}" cy="${cy}" r="${s}" fill="${INK}"/>`, `<path d="M${cx - s * 2.6} ${cy + s}l${s} ${-s * 2} ${s} ${s * 2}z" fill="${PINK}"/>`, r(cx - s * 2.6, cy - s, s * 2, s * 2, s * .4, BLUE), `<circle cx="${cx - s * 1.6}" cy="${cy}" r="${s}" fill="none" stroke="${MAG}" stroke-width="${s * .5}"/>`][k % 4];
-    return `${r(x, y, w, h, 10, '#fff')}${mark}${r(cx - s * .2, cy - s * .45, s * 3, s * .9, s * .45, INK, ' fill-opacity=".75"')}`;
-  };
-  const wall = `<g filter="url(#sh)">${r(40, 52, 440, 270, 18, '#1d1119', ' stroke="#fff" stroke-opacity=".08"')}${t(62, 84, 13, '#fff', 'Χορηγοί', 800)}
-${r(64, 98, 70, 20, 10, YEL)}${t(99, 112, 10, INK, 'GOLD', 800, ' text-anchor="middle" letter-spacing="1.5"')}${logo(150, 96, 260, 64, 0)}
-${r(64, 180, 70, 20, 10, '#d9d3dc')}${t(99, 194, 10, INK, 'SILVER', 800, ' text-anchor="middle" letter-spacing="1.5"')}${logo(150, 176, 125, 52, 1)}${logo(285, 176, 125, 52, 2)}
-${r(64, 252, 70, 20, 10, '#c98b5a')}${t(99, 266, 10, '#fff', 'BRONZE', 800, ' text-anchor="middle" letter-spacing="1.2"')}${[0, 1, 2, 3].map((k) => logo(150 + k * 66.5, 246, 60, 44, k + 3)).join('')}</g>`;
-  const pts = [[0, 60], [40, 52], [80, 54], [120, 36], [160, 30], [200, 12]];
-  const line = pts.map(([x, y], i) => `${i ? 'L' : 'M'}${68 + x} ${386 + y}`).join(' ');
-  const reach = `<g filter="url(#sh)">${r(40, 340, 300, 130, 18, '#1d1119', ' stroke="#fff" stroke-opacity=".08"')}${t(62, 370, 12, '#fff', 'Προβολή χορηγών', 700, ' fill-opacity=".6"')}${t(62, 404, 28, '#fff', '2,4M', 800)}
-<path d="${line} L268 456 L68 456 Z" fill="url(#area)" transform="translate(52 0)"/><path d="${line}" transform="translate(52 0)" fill="none" stroke="${PINK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${r(242, 356, 82, 22, 11, '#3aa35b', ' fill-opacity=".18"')}${t(283, 371.5, 11, '#5fd38a', '+64%', 800, ' text-anchor="middle"')}</g>`;
-  const items = ['Λογότυπο στη σκηνή', 'Αναφορές στα social', 'Περίπτερο στον χώρο', 'Αναφορά προβολής'];
-  const pack = `<g filter="url(#sh)">${r(500, 52, 260, 290, 18, '#fff')}${r(500, 52, 260, 84, 18, 'url(#pk)')}${r(500, 118, 260, 18, 0, 'url(#pk)')}
-${r(520, 70, 64, 22, 11, YEL)}${t(552, 85.5, 10.5, INK, 'GOLD', 800, ' text-anchor="middle" letter-spacing="1.5"')}${t(520, 122, 17, '#fff', 'Πακέτο χορηγίας', 800)}
-${items.map((s, i) => `${check(534, 168 + i * 40, 11, '#3aa35b', '#fff')}${t(556, 172 + i * 40, 12, INK, s, 700)}`).join('')}
-${r(520, 316, 220, 2, 1, '#f1e6ec')}</g>`;
-  const deck = `<g filter="url(#sh)">${r(500, 362, 260, 108, 18, '#1d1119', ' stroke="#fff" stroke-opacity=".08"')}${t(520, 390, 12, '#fff', 'Sponsorship deck', 800)}
-${[0, 1, 2].map((k) => `${r(520 + k * 78, 404, 68, 46, 8, k === 0 ? 'url(#hero)' : '#2a1a24')}${r(528 + k * 78, 414, 40, 5, 2.5, '#fff', ' fill-opacity=".7"')}${r(528 + k * 78, 424, 26, 4, 2, '#fff', ' fill-opacity=".35"')}`).join('')}</g>`;
-  fs.writeFileSync(OUT + 'sponsorship-management.svg', wrap(HERO + `<linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${PINK}" stop-opacity=".4"/><stop offset="1" stop-color="${PINK}" stop-opacity="0"/></linearGradient>`, `${BG}${wall}${reach}${pack}${deck}`));
+  const stage = `<clipPath id="stg"><rect x="40" y="52" width="520" height="300" rx="18"/></clipPath><g clip-path="url(#stg)" filter="url(#sh)">${r(40, 52, 520, 300, 0, 'url(#stage)')}
+${[90, 170, 250, 330, 410, 490].map((x, i) => `<circle cx="${x}" cy="${70 + (i % 2) * 8}" r="3.5" fill="${YEL}" fill-opacity=".9"/>`).join('')}<path d="M60 66 Q140 92 220 74 T380 76 T540 68" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1.5"/>
+<path d="M120 52 L210 262 L270 262 Z" fill="${YEL}" fill-opacity=".13"/><path d="M480 52 L390 262 L330 262 Z" fill="#fff" fill-opacity=".09"/>
+${r(170, 104, 260, 128, 10, 'url(#hero)', ' fill-opacity=".92"')}${t(300, 160, 18, '#fff', 'Εταιρική βραδιά', 800, ' text-anchor="middle"')}${r(262, 176, 76, 7, 3.5, YEL)}${r(244, 192, 112, 6, 3, '#fff', ' fill-opacity=".55"')}
+<path d="M40 262 L560 262 L560 352 L40 352 Z" fill="#14080f"/>${r(282, 236, 36, 30, 4, '#2a1220')}${r(278, 232, 44, 8, 3, '#3a1a2c')}<circle cx="300" cy="216" r="11" fill="#0b0508"/><path d="M286 236v-4a14 14 0 0 1 28 0v4z" fill="#0b0508"/>
+${[70, 125, 180, 420, 475, 530].map((x, i) => `<circle cx="${x}" cy="${306 + (i % 2) * 6}" r="13" fill="#0b0508"/><path d="M${x - 22} 352a22 22 0 0 1 44 0z" fill="#0b0508"/>`).join('')}
+${[235, 300, 365].map((x) => `<circle cx="${x}" cy="${318}" r="11" fill="#0b0508"/><path d="M${x - 19} 352a19 19 0 0 1 38 0z" fill="#0b0508"/>`).join('')}</g>`;
+  const rows = [['19:30', 'Υποδοχή'], ['20:15', 'Ομιλία CEO'], ['21:00', 'Δείπνο'], ['22:30', 'Live μουσική']];
+  const show = `<g filter="url(#shL)">${r(580, 52, 180, 300, 18, '#fff')}${t(598, 82, 13, INK, 'Πρόγραμμα', 800)}
+${rows.map(([tm, s], i) => { const y = 100 + i * 60; const on = i === 1; return `${r(594, y, 152, 48, 12, on ? 'url(#pk)' : '#f6eff3')}${t(608, y + 20, 11, on ? '#fff' : PINK, tm, 800)}${t(608, y + 37, 12, on ? '#fff' : INK, s, 700)}`; }).join('')}</g>`;
+  const guests = `<g filter="url(#sh)">${r(40, 370, 330, 100, 18, '#1d1119', ' stroke="#fff" stroke-opacity=".08"')}${t(62, 398, 12, '#fff', 'Καλεσμένοι', 700, ' fill-opacity=".6"')}${t(62, 432, 26, '#fff', '186', 800)}${t(116, 432, 14, '#fff', '/ 200', 700, ' fill-opacity=".45"')}
+${r(62, 446, 286, 8, 4, '#fff', ' fill-opacity=".1"')}${r(62, 446, 266, 8, 4, 'url(#pk)')}
+${[PINK, YEL, BLUE, MAG].map((c, i) => `<circle cx="${236 + i * 24}" cy="412" r="14" fill="${c}" stroke="#1d1119" stroke-width="3"/>`).join('')}${t(338, 417, 11, '#5fd38a', 'RSVP', 800, ' text-anchor="middle"')}</g>`;
+  const tables = `<g filter="url(#shL)">${r(390, 370, 370, 100, 18, '#fff')}${t(410, 398, 12, INK, 'Τραπέζια', 800)}
+${[0, 1, 2, 3, 4].map((k) => { const cx = 430 + k * 66, cy = 438; return `<circle cx="${cx}" cy="${cy}" r="15" fill="${k === 2 ? YEL : '#f6eff3'}" stroke="${k === 2 ? INK : '#e3d6dd'}" stroke-width="1.5"/>${[0, 1, 2, 3, 4, 5].map((j) => { const a = j * Math.PI / 3; return `<circle cx="${(cx + Math.cos(a) * 23).toFixed(1)}" cy="${(cy + Math.sin(a) * 23).toFixed(1)}" r="4" fill="${k === 2 ? PINK : '#cdbfc6'}"/>`; }).join('')}`; }).join('')}</g>`;
+  fs.writeFileSync(OUT + 'corporate-events.svg', wrap(HERO + `<linearGradient id="stage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0618"/><stop offset="1" stop-color="#4a0b2c"/></linearGradient>`, `${BG}${stage}${show}${guests}${tables}`));
 }
 
 /* ===== Shared helpers for the remaining categories ===== */
