@@ -20,6 +20,12 @@ module.exports = {
       hero: { image: 'assets/services/web-development.svg', chips: ['Mobile first', 'SEO ready', 'Γρήγορη φόρτωση'] },
       servicesTitle: 'Τι κάνουμε στο',
       offersTitle: 'Αναλυτικά, τι μπορούμε να φτιάξουμε για εσάς',
+      /* the 3 cards after the scroll section: what the CEO gets (different from the services in the scroll) */
+      pillars: [
+        { t: 'Πωλήσεις όλο το 24ωρο', d: 'Ένα site που δουλεύει σαν τον καλύτερο πωλητή σας και φέρνει αιτήματα και παραγγελίες ακόμη και όταν το γραφείο είναι κλειστό.', icon3d: 'rocket' },
+        { t: 'Μετρήσιμη απόδοση', d: 'Βλέπετε καθαρά από πού έρχεται κάθε πελάτης και πόσο αποδίδει η επένδυσή σας, με αναφορές που διαβάζονται σε λίγα λεπτά.', icon3d: 'chart' },
+        { t: 'Ασφάλεια χωρίς έγνοιες', d: 'Ενημερώσεις, backups και προστασία από εμάς, ώστε η ομάδα σας να ασχολείται μόνο με την επιχείρηση.', icon3d: 'shield' },
+      ],
       benefitsTitle: 'Γιατί να μας επιλέξετε',
       benefits: [
         { i: 'target', t: 'Σχεδιασμός με στόχο', d: 'Κάθε σελίδα έχει έναν σκοπό, να κάνει τον επισκέπτη πελάτη' },
@@ -117,6 +123,12 @@ module.exports = {
       hero: { image: 'assets/services/digital-marketing.svg', chips: ['Social media', 'Google/Meta Ads', 'SEO'] },
       servicesTitle: 'Τι κάνουμε στο',
       offersTitle: 'Αναλυτικά, τι μπορούμε να κάνουμε για εσάς',
+      /* the 3 cards after the scroll section: what the CEO gets (different from the services in the scroll) */
+      pillars: [
+        { t: 'Περισσότεροι πελάτες, μικρότερο κόστος', d: 'Κάθε ευρώ της διαφήμισης πηγαίνει εκεί που φέρνει πωλήσεις, όχι απλώς προβολές.', icon3d: 'target' },
+        { t: 'Αποφάσεις με δεδομένα', d: 'Μηνιαία εικόνα για το κόστος ανά πελάτη και την απόδοση της επένδυσης, για να ξέρετε τι αξίζει να μεγαλώσει.', icon3d: 'chart' },
+        { t: 'Μία ομάδα για όλα τα κανάλια', d: 'Social, διαφήμιση, SEO και email δουλεύουν με κοινό στόχο, χωρίς πολλούς συνεργάτες και χαμένο χρόνο.', icon3d: 'megaphone' },
+      ],
       benefitsTitle: 'Γιατί να μας επιλέξετε',
       benefits: [
         { i: 'target', t: 'Στρατηγική με στόχο', d: 'Κάθε ενέργεια ξεκινά από τους στόχους της επιχείρησής σας και όχι από τις τάσεις' },
@@ -312,6 +324,12 @@ module.exports = {
       hero: { image: 'assets/services/event-management.svg', chips: ['Συνέδρια', 'Εκθέσεις', 'Κάλυψη 360'] },
       servicesTitle: 'Τι κάνουμε στο',
       offersTitle: 'Αναλυτικά, τι μπορούμε να οργανώσουμε για εσάς',
+      /* the 3 cards after the scroll section: what the CEO gets (different from the services in the scroll) */
+      pillars: [
+        { t: 'Ένας υπεύθυνος για όλα', d: 'Χώρος, προμηθευτές, πρόγραμμα και φιλοξενία με έναν συντονιστή, χωρίς να φορτώνεται η δική σας ομάδα.', icon3d: 'calendar' },
+        { t: 'Εικόνα που ενισχύει το brand', d: 'Κάθε λεπτομέρεια του event δείχνει την ποιότητα της εταιρείας σε πελάτες, συνεργάτες και προσωπικό.', icon3d: 'crown' },
+        { t: 'Προϋπολογισμός υπό έλεγχο', d: 'Ξεκάθαρο κόστος από την αρχή και έλεγχος σε κάθε δαπάνη, χωρίς εκπλήξεις μετά το event.', icon3d: 'shield' },
+      ],
       benefitsTitle: 'Γιατί να μας επιλέξετε',
       benefits: [
         { i: 'users', t: 'Μία ομάδα για όλα', d: 'Οργάνωση, επικοινωνία και κάλυψη χωρίς να συντονίζετε πολλούς συνεργάτες' },
@@ -442,6 +460,12 @@ module.exports = {
       hero: { image: 'assets/services/pr-communication.svg', chips: ['Δελτία τύπου', 'Media', 'Μηνύματα'] },
       servicesTitle: 'Τι κάνουμε στο',
       offersTitle: 'Αναλυτικά, τι μπορούμε να κάνουμε για εσάς',
+      /* the 3 cards after the scroll section: what the CEO gets (different from the services in the scroll) */
+      pillars: [
+        { t: 'Φήμη που χτίζει εμπιστοσύνη', d: 'Θετική παρουσία στα σωστά μέσα, ώστε πελάτες και επενδυτές να σας εμπιστεύονται πριν καν σας γνωρίσουν.', icon3d: 'trophy' },
+        { t: 'Έτοιμοι για κάθε κρίση', d: 'Σχέδιο και άμεση αντίδραση όταν κάτι στραβώσει, για να προστατεύεται το όνομα της εταιρείας.', icon3d: 'shield' },
+        { t: 'Ένα ενιαίο μήνυμα', d: 'Η διοίκηση, η ομάδα και τα μέσα λένε την ίδια ιστορία, με συνέπεια σε κάθε δημόσια εμφάνιση.', icon3d: 'mic' },
+      ],
       benefitsTitle: 'Γιατί να μας επιλέξετε',
       benefits: [
         { i: 'megaphone', t: 'Ένα καθαρό μήνυμα', d: 'Όλοι λένε την ίδια ιστορία, σε κάθε κανάλι και κάθε συνέντευξη' },
@@ -575,6 +599,12 @@ module.exports = {
       hero: { image: 'assets/services/business-marketing-strategy.svg', chips: ['Στόχοι', 'Δεδομένα', 'Roadmap'] },
       servicesTitle: 'Τι κάνουμε στο',
       offersTitle: 'Αναλυτικά, τι μπορούμε να κάνουμε για εσάς',
+      /* the 3 cards after the scroll section: what the CEO gets (different from the services in the scroll) */
+      pillars: [
+        { t: 'Καθαρή κατεύθυνση', d: 'Ξέρετε πού επενδύετε, σε ποιο κοινό και με ποιους στόχους για τους επόμενους μήνες.', icon3d: 'chess' },
+        { t: 'Λιγότερο ρίσκο', d: 'Έρευνα αγοράς και ανταγωνισμού πριν από κάθε μεγάλη απόφαση, για να μη χάνονται χρήματα σε δοκιμές.', icon3d: 'zoom' },
+        { t: 'Στόχοι που μετριούνται', d: 'Δείκτες απόδοσης που παρακολουθείτε εύκολα, ώστε να βλέπετε την πρόοδο σε κάθε τρίμηνο.', icon3d: 'target' },
+      ],
       benefitsTitle: 'Γιατί να μας επιλέξετε',
       benefits: [
         { i: 'compass', t: 'Ξεκάθαρη κατεύθυνση', d: 'Ένα πλάνο που όλη η ομάδα καταλαβαίνει' },
@@ -752,6 +782,12 @@ module.exports = {
       hero: { image: 'assets/services/branding-design.svg', chips: ['Λογότυπο', 'Ταυτότητα', 'Graphic design'] },
       servicesTitle: 'Τι κάνουμε στο',
       offersTitle: 'Αναλυτικά, τι μπορούμε να σχεδιάσουμε για εσάς',
+      /* the 3 cards after the scroll section: what the CEO gets (different from the services in the scroll) */
+      pillars: [
+        { t: 'Brand που ξεχωρίζει', d: 'Μια ταυτότητα που μένει στη μνήμη και σας ξεχωρίζει από τον ανταγωνισμό από την πρώτη ματιά.', icon3d: 'crown' },
+        { t: 'Μεγαλύτερη αξία', d: 'Ένα επαγγελματικό brand σας επιτρέπει να τιμολογείτε με αυτοπεποίθηση και να κλείνετε μεγαλύτερες συνεργασίες.', icon3d: 'trophy' },
+        { t: 'Συνέπεια παντού', d: 'Οδηγός χρήσης και έτοιμα αρχεία, ώστε κάθε υλικό της εταιρείας να δείχνει το ίδιο σωστά.', icon3d: 'color-palette' },
+      ],
       benefitsTitle: 'Γιατί να μας επιλέξετε',
       benefits: [
         { i: 'palette', t: 'Design με στρατηγική', d: 'Κάθε χρώμα και γραμματοσειρά έχει λόγο ύπαρξης' },
@@ -920,6 +956,12 @@ module.exports = {
       hero: { image: 'assets/services/offline-advertising.svg', chips: ['TV & Radio', 'Υπαίθρια', 'Activations'] },
       servicesTitle: 'Τι κάνουμε στο',
       offersTitle: 'Αναλυτικά, τι μπορούμε να κάνουμε για εσάς',
+      /* the 3 cards after the scroll section: what the CEO gets (different from the services in the scroll) */
+      pillars: [
+        { t: 'Παρουσία εκεί που κινείται το κοινό', d: 'Μηνύματα σε τηλεόραση, δρόμους και σημεία πώλησης που φτάνουν στους πελάτες σας μέσα στην καθημερινότητά τους.', icon3d: 'map-pin' },
+        { t: 'Αναγνωρισιμότητα που μένει', d: 'Επαναλαμβανόμενη προβολή που κάνει το όνομά σας πρώτη επιλογή τη στιγμή της αγοράς.', icon3d: 'megaphone' },
+        { t: 'Περισσότερη προβολή ανά ευρώ', d: 'Διαπραγματευόμαστε θέσεις και χρόνους, για να πάρετε τη μεγαλύτερη προβολή με τον προϋπολογισμό σας.', icon3d: 'target' },
+      ],
       benefitsTitle: 'Γιατί να μας επιλέξετε',
       benefits: [
         { i: 'eye', t: 'Μεγάλη εμβέλεια', d: 'Φτάνετε σε κοινό που δεν βρίσκεται online' },
@@ -1101,6 +1143,12 @@ module.exports = {
       hero: { image: 'assets/services/film-production.svg', chips: ['Σποτ', 'Εταιρικά video', 'Reels'] },
       servicesTitle: 'Τι κάνουμε στο',
       offersTitle: 'Αναλυτικά, τι μπορούμε να γυρίσουμε για εσάς',
+      /* the 3 cards after the scroll section: what the CEO gets (different from the services in the scroll) */
+      pillars: [
+        { t: 'Video που πουλάει', d: 'Περιεχόμενο που εξηγεί σε λίγα δευτερόλεπτα γιατί να σας επιλέξουν, σε site, social και παρουσιάσεις.', icon3d: 'play' },
+        { t: 'Επαγγελματική εικόνα', d: 'Κινηματογραφική ποιότητα που δείχνει το επίπεδο της εταιρείας σε πελάτες, συνεργάτες και υποψήφιους.', icon3d: 'video-camera' },
+        { t: 'Ένα γύρισμα, πολλές χρήσεις', d: 'Από κάθε παραγωγή βγαίνουν spots, reels και φωτογραφίες, ώστε η επένδυση να αποδίδει περισσότερο.', icon3d: 'camera' },
+      ],
       benefitsTitle: 'Γιατί να μας επιλέξετε',
       benefits: [
         { i: 'film', t: 'Από την ιδέα ως το τελικό', d: 'Σενάριο, γύρισμα και μοντάζ από μία ομάδα' },

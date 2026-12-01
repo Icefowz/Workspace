@@ -3371,6 +3371,9 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
 .dgs-case[data-dg-case][data-dg-case-version="4"] .dg-case__pin::after { background: linear-gradient(90deg, rgba(4, 3, 7, .66), transparent 27%, transparent 73%, rgba(13, 4, 12, .58)), linear-gradient(rgba(5, 3, 8, .24), transparent 22%, transparent 77%, rgba(5, 3, 8, .58)) !important; opacity: 1 !important; }
 .dgs-case[data-dg-case] .dg-case__pin::before, .dgs-case .dg-case__crystals, .dgs-case .dg-case__ambient-cube { display: none !important; }
 .dgs-case .dgs-story__spheres { z-index: 2; }
+/* the big ball on the dark section: stronger colour and a pink glow */
+.dgs-case .dgs-story__sphere--one { opacity: .72; filter: saturate(1.45) contrast(1.12) brightness(1.08) drop-shadow(0 0 70px rgba(239, 59, 159, .38)); }
+@media (max-width: 1033px) { .dgs-case .dgs-story__sphere--one { opacity: .4; } }
 .dgs-case__reflection { position: absolute; z-index: 2; left: 50%; top: 50%; width: min(72vw, 1220px); height: min(76vh, 760px); pointer-events: none; opacity: .1; transform: translate(-50%, -50%) rotate(-6deg); background: repeating-radial-gradient(transparent 0, transparent 36px, rgba(239, 59, 159, .07) 38px, rgba(239, 59, 159, .07) 39px, transparent 41px, transparent 70px); -webkit-mask-image: radial-gradient(#000 0, #000 34%, rgba(0, 0, 0, .45) 61%, transparent 84%); mask-image: radial-gradient(#000 0, #000 34%, rgba(0, 0, 0, .45) 61%, transparent 84%); }
 @media (max-width: 1033px) { .dgs-case__reflection { display: none; } }
 .dgs-case__mark { font-family: Manrope, sans-serif; font-size: clamp(15px, 1.1vw, 19px); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #fff; }
@@ -4743,7 +4746,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
   </div>
 </section>
 
-  <section class="dg-case dgs-case" data-dg-nav-theme="dark" data-dg-case="" data-dgs-case="" data-dg-case-version="4" aria-label="Film Production" style="height: 400svh; min-height: 2900px">
+  <section class="dg-case dgs-case" data-dg-nav-theme="dark" data-dg-case="" data-dgs-case="" data-dg-case-version="4" aria-label="Film Production" style="height: 500svh; min-height: 3800px">
   <div class="dg-case__pin">
     <canvas class="dg-case__crystals" aria-hidden="true"></canvas>
     <i class="dg-case__ambient-cube dg-case__ambient-cube--1" aria-hidden="true"></i>
@@ -4791,6 +4794,18 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
 <a class="dgw-avenue__live-button dgw-quote" href="#dgs-form" data-dgw-cursor-expand=""><span class="dgw-avenue__live-button-text">Ζητήστε προσφορά</span></a>
           </div>
         </article>
+        <article class="dg-case__story" data-case-frame="3" data-side="right">
+          <span class="dg-case__story-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9-4.3-4.1 5.9-.8z"/></svg></span>
+          <h3>
+            <span class="dg-case__scramble-line" data-case-scramble="">Φωτογραφική και</span>
+            <span class="dg-case__scramble-line" data-case-scramble="">Βιντεοληπτική Κάλυψη</span>
+          </h3>
+          <p>Φωτογραφίες και video από events, συνέδρια και την επιχείρησή σας, έτοιμα για site, social media και Τύπο</p>
+          <div class="dg-case__cta-row">
+<a class="dgw-avenue__live-button" href="service-film-production-photo-video-coverage.html" data-dgw-cursor-expand=""><span class="dgw-avenue__live-button-text">Δείτε την υπηρεσία</span></a>
+<a class="dgw-avenue__live-button dgw-quote" href="#dgs-form" data-dgw-cursor-expand=""><span class="dgw-avenue__live-button-text">Ζητήστε προσφορά</span></a>
+          </div>
+        </article>
       </div>
       <div class="dg-case__visual" role="group" aria-label="Film Production">
         <div class="dg-case__visual-parallax">
@@ -4806,6 +4821,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
                   <div class="dg-case__screen-card" data-screen-frame="0"><img src="assets/services/commercial-spots.svg" alt="" loading="lazy" decoding="async"></div>
                   <div class="dg-case__screen-card" data-screen-frame="1"><img src="assets/services/exhibition-conference-videos.svg" alt="" loading="lazy" decoding="async"></div>
                   <div class="dg-case__screen-card" data-screen-frame="2"><img src="assets/web/prohome-loop-poster.jpg" alt="" loading="lazy" decoding="async"></div>
+                  <div class="dg-case__screen-card" data-screen-frame="3"><img src="assets/services/photo-video-coverage.svg" alt="" loading="lazy" decoding="async"></div>
                 </div>
               </div>
             </div>
@@ -4870,16 +4886,34 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
             </div>
           </div>
         </article>
+        <article class="dg-case__rs-highlight">
+          <div class="dg-case__rs-highlight-copy" data-dg-rs-reveal="highlight-copy">
+            <div class="dg-case__rs-highlight-meta"><small>FILM PRODUCTION</small></div>
+            <span class="dg-case__story-icon dg-case__rs-highlight-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9-4.3-4.1 5.9-.8z"/></svg></span>
+            <h3>Φωτογραφική και Βιντεοληπτική Κάλυψη</h3>
+            <p>Φωτογραφίες και video από events, συνέδρια και την επιχείρησή σας, έτοιμα για site, social media και Τύπο</p>
+            <div class="dg-case__cta-row">
+<a class="dg-case__rs-button dgw-avenue__live-button" href="service-film-production-photo-video-coverage.html" data-dgw-cursor-expand=""><span class="dgw-avenue__live-button-text">Δείτε την υπηρεσία</span></a>
+<a class="dg-case__rs-button dgw-avenue__live-button dgw-quote" href="#dgs-form" data-dgw-cursor-expand=""><span class="dgw-avenue__live-button-text">Ζητήστε προσφορά</span></a>
+            </div>
+          </div>
+          <div class="dg-case__rs-highlight-media dg-case__rs-highlight-media--browser" data-dg-rs-reveal="media-right">
+            <div class="dg-case__rs-mini-browser">
+              <div class="dg-case__rs-mini-bar"><span><i></i><i></i><i></i></span><em>digiglowmedia.gr</em></div>
+              <img src="assets/services/photo-video-coverage.svg" alt="" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </article>
       </div>
     </div>
     <div class="dg-case__progress" aria-hidden="true">
       <span class="dg-case__progress-track"><i class="dg-case__progress-fill"></i></span>
-      <span class="dg-case__progress-dots"><i class="dg-case__progress-dot is-active"></i><i class="dg-case__progress-dot"></i><i class="dg-case__progress-dot"></i></span>
+      <span class="dg-case__progress-dots"><i class="dg-case__progress-dot is-active"></i><i class="dg-case__progress-dot"></i><i class="dg-case__progress-dot"></i><i class="dg-case__progress-dot"></i></span>
     </div>
   </div>
 </section>
 
-<section class="dgw-services dgs-sv dgs-sv--n4" id="dgs-next" data-dg-nav-theme="light" data-dgw-services="" data-dgs-sv="" aria-labelledby="dgw-services-title">
+<section class="dgw-services dgs-sv dgs-sv--n3" id="dgs-next" data-dg-nav-theme="light" data-dgw-services="" data-dgs-sv="" aria-labelledby="dgw-services-title">
   <div class="dgw-services__pin">
     <div class="dgw-services__light" aria-hidden="true"></div>
     <div class="dgw-services__canvas">
@@ -4900,25 +4934,20 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
         <path class="dgw-services__route-progress" d="M1320 800 C1160 790 1010 760 860 760 C790 760 740 845 740 955 C740 1080 760 1160 760 1260 C760 1370 705 1430 620 1430 C565 1430 545 1360 505 1320 C465 1280 210 1320 90 1360 C10 1387 -45 1430 -50 1510 C-60 1660 -20 1790 80 1860 C250 1975 520 1995 700 1985 C750 1980 780 1920 830 1920 C960 1920 1120 1920 1300 1920"></path>
       </svg>
       <div class="dgw-services__ball" aria-hidden="true"><img src="assets/web/wd/gradient-mesh-globe.webp" alt="" loading="eager" decoding="async" width="558" height="558" /></div>
-      <article class="dgw-services__card dgw-services__card--cms" data-dgw-sv-card="cms" data-dgw-sv-reveal="right" style="--sv-top: 17%">
-        <span class="dgw-services__fill" aria-hidden="true"></span>
-        <div class="dgw-services__icon dgs-sv__icon" aria-hidden="true"><span class="dgs-sv__glass"><img src="assets/services/icons/video-camera.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span></div>
-        <div class="dgw-services__copy"><h3><a href="service-film-production-commercial-spots.html">Παραγωγή Διαφημιστικών Spots</a></h3><p>Διαφημιστικά σποτ για TV, YouTube και social media, από την ιδέα μέχρι το τελικό μοντάζ</p></div>
-      </article>
-      <article class="dgw-services__card dgw-services__card--api" data-dgw-sv-card="api" data-dgw-sv-reveal="left" style="--sv-top: 35%">
-        <span class="dgw-services__fill" aria-hidden="true"></span>
-        <div class="dgw-services__icon dgs-sv__icon" aria-hidden="true"><span class="dgs-sv__glass"><img src="assets/services/icons/picture.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span></div>
-        <div class="dgw-services__copy"><h3><a href="service-film-production-exhibition-conference-videos.html">Βίντεο για Εκθέσεις &amp; Συνέδρια</a></h3><p>Video για περίπτερα, οθόνες LED και σκηνές, που τραβούν τους επισκέπτες και κάνουν κάθε ομιλία να ξεχωρίζει</p></div>
-      </article>
-      <article class="dgw-services__card dgw-services__card--performance" data-dgw-sv-card="performance" data-dgw-sv-reveal="right" style="--sv-top: 55%">
+      <article class="dgw-services__card dgw-services__card--cms" data-dgw-sv-card="cms" data-dgw-sv-reveal="right" style="--sv-top: 23%">
         <span class="dgw-services__fill" aria-hidden="true"></span>
         <div class="dgw-services__icon dgs-sv__icon" aria-hidden="true"><span class="dgs-sv__glass"><img src="assets/services/icons/play.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span></div>
-        <div class="dgw-services__copy"><h3><a href="reels.html">Παραγωγή Περιεχομένου για Social Media</a></h3><p>Reels, TikToks και stories που σταματούν το scroll, από το σενάριο μέχρι το μοντάζ</p></div>
+        <div class="dgw-services__copy"><h3>Video που πουλάει</h3><p>Περιεχόμενο που εξηγεί σε λίγα δευτερόλεπτα γιατί να σας επιλέξουν, σε site, social και παρουσιάσεις.</p></div>
       </article>
-      <article class="dgw-services__card dgw-services__card--api" data-dgw-sv-card="api" data-dgw-sv-reveal="left" style="--sv-top: 73%">
+      <article class="dgw-services__card dgw-services__card--api" data-dgw-sv-card="api" data-dgw-sv-reveal="left" style="--sv-top: 41%">
+        <span class="dgw-services__fill" aria-hidden="true"></span>
+        <div class="dgw-services__icon dgs-sv__icon" aria-hidden="true"><span class="dgs-sv__glass"><img src="assets/services/icons/video-camera.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span></div>
+        <div class="dgw-services__copy"><h3>Επαγγελματική εικόνα</h3><p>Κινηματογραφική ποιότητα που δείχνει το επίπεδο της εταιρείας σε πελάτες, συνεργάτες και υποψήφιους.</p></div>
+      </article>
+      <article class="dgw-services__card dgw-services__card--performance" data-dgw-sv-card="performance" data-dgw-sv-reveal="right" style="--sv-top: 67%">
         <span class="dgw-services__fill" aria-hidden="true"></span>
         <div class="dgw-services__icon dgs-sv__icon" aria-hidden="true"><span class="dgs-sv__glass"><img src="assets/services/icons/camera.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span></div>
-        <div class="dgw-services__copy"><h3><a href="service-film-production-photo-video-coverage.html">Φωτογραφική και Βιντεοληπτική Κάλυψη</a></h3><p>Φωτογραφίες και video από events, συνέδρια και την επιχείρησή σας, έτοιμα για site, social media και Τύπο</p></div>
+        <div class="dgw-services__copy"><h3>Ένα γύρισμα, πολλές χρήσεις</h3><p>Από κάθε παραγωγή βγαίνουν spots, reels και φωτογραφίες, ώστε η επένδυση να αποδίδει περισσότερο.</p></div>
       </article>
       <div class="dgw-services__cta-wrap"><a class="dgw-avenue__live-button dgw-services__cta" href="#dgs-form" data-dgw-cursor-expand=""><span class="dgw-avenue__live-button-text">Ζητήστε προσφορά</span></a></div>
     </div>

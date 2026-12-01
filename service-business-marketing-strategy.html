@@ -3371,6 +3371,9 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
 .dgs-case[data-dg-case][data-dg-case-version="4"] .dg-case__pin::after { background: linear-gradient(90deg, rgba(4, 3, 7, .66), transparent 27%, transparent 73%, rgba(13, 4, 12, .58)), linear-gradient(rgba(5, 3, 8, .24), transparent 22%, transparent 77%, rgba(5, 3, 8, .58)) !important; opacity: 1 !important; }
 .dgs-case[data-dg-case] .dg-case__pin::before, .dgs-case .dg-case__crystals, .dgs-case .dg-case__ambient-cube { display: none !important; }
 .dgs-case .dgs-story__spheres { z-index: 2; }
+/* the big ball on the dark section: stronger colour and a pink glow */
+.dgs-case .dgs-story__sphere--one { opacity: .72; filter: saturate(1.45) contrast(1.12) brightness(1.08) drop-shadow(0 0 70px rgba(239, 59, 159, .38)); }
+@media (max-width: 1033px) { .dgs-case .dgs-story__sphere--one { opacity: .4; } }
 .dgs-case__reflection { position: absolute; z-index: 2; left: 50%; top: 50%; width: min(72vw, 1220px); height: min(76vh, 760px); pointer-events: none; opacity: .1; transform: translate(-50%, -50%) rotate(-6deg); background: repeating-radial-gradient(transparent 0, transparent 36px, rgba(239, 59, 159, .07) 38px, rgba(239, 59, 159, .07) 39px, transparent 41px, transparent 70px); -webkit-mask-image: radial-gradient(#000 0, #000 34%, rgba(0, 0, 0, .45) 61%, transparent 84%); mask-image: radial-gradient(#000 0, #000 34%, rgba(0, 0, 0, .45) 61%, transparent 84%); }
 @media (max-width: 1033px) { .dgs-case__reflection { display: none; } }
 .dgs-case__mark { font-family: Manrope, sans-serif; font-size: clamp(15px, 1.1vw, 19px); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #fff; }
@@ -4903,17 +4906,17 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
       <article class="dgw-services__card dgw-services__card--cms" data-dgw-sv-card="cms" data-dgw-sv-reveal="right" style="--sv-top: 23%">
         <span class="dgw-services__fill" aria-hidden="true"></span>
         <div class="dgw-services__icon dgs-sv__icon" aria-hidden="true"><span class="dgs-sv__glass"><img src="assets/services/icons/chess.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span></div>
-        <div class="dgw-services__copy"><h3>Business Strategy</h3><p>Επιχειρηματικό μοντέλο, στόχοι και roadmap για να μεγαλώσει η επιχείρησή σας με σχέδιο</p></div>
+        <div class="dgw-services__copy"><h3>Καθαρή κατεύθυνση</h3><p>Ξέρετε πού επενδύετε, σε ποιο κοινό και με ποιους στόχους για τους επόμενους μήνες.</p></div>
       </article>
       <article class="dgw-services__card dgw-services__card--api" data-dgw-sv-card="api" data-dgw-sv-reveal="left" style="--sv-top: 41%">
         <span class="dgw-services__fill" aria-hidden="true"></span>
-        <div class="dgw-services__icon dgs-sv__icon" aria-hidden="true"><span class="dgs-sv__glass"><img src="assets/services/icons/chart.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span></div>
-        <div class="dgw-services__copy"><h3>Στρατηγική Marketing &amp; Ανάπτυξης</h3><p>Κοινό, κανάλια και budget σε ένα πλάνο marketing που φέρνει πελάτες με μετρήσιμο τρόπο</p></div>
+        <div class="dgw-services__icon dgs-sv__icon" aria-hidden="true"><span class="dgs-sv__glass"><img src="assets/services/icons/zoom.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span></div>
+        <div class="dgw-services__copy"><h3>Λιγότερο ρίσκο</h3><p>Έρευνα αγοράς και ανταγωνισμού πριν από κάθε μεγάλη απόφαση, για να μη χάνονται χρήματα σε δοκιμές.</p></div>
       </article>
       <article class="dgw-services__card dgw-services__card--performance" data-dgw-sv-card="performance" data-dgw-sv-reveal="right" style="--sv-top: 67%">
         <span class="dgw-services__fill" aria-hidden="true"></span>
-        <div class="dgw-services__icon dgs-sv__icon" aria-hidden="true"><span class="dgs-sv__glass"><img src="assets/services/icons/lab.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span></div>
-        <div class="dgw-services__copy"><h3>Έρευνα Αγοράς &amp; Ανταγωνισμού</h3><p>Ανάλυση αγοράς, ανταγωνιστών και πελατών για αποφάσεις με βάση τα δεδομένα</p></div>
+        <div class="dgw-services__icon dgs-sv__icon" aria-hidden="true"><span class="dgs-sv__glass"><img src="assets/services/icons/target.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span></div>
+        <div class="dgw-services__copy"><h3>Στόχοι που μετριούνται</h3><p>Δείκτες απόδοσης που παρακολουθείτε εύκολα, ώστε να βλέπετε την πρόοδο σε κάθε τρίμηνο.</p></div>
       </article>
       <div class="dgw-services__cta-wrap"><a class="dgw-avenue__live-button dgw-services__cta" href="#dgs-form" data-dgw-cursor-expand=""><span class="dgw-avenue__live-button-text">Ζητήστε προσφορά</span></a></div>
     </div>

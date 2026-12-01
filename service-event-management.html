@@ -3371,6 +3371,9 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
 .dgs-case[data-dg-case][data-dg-case-version="4"] .dg-case__pin::after { background: linear-gradient(90deg, rgba(4, 3, 7, .66), transparent 27%, transparent 73%, rgba(13, 4, 12, .58)), linear-gradient(rgba(5, 3, 8, .24), transparent 22%, transparent 77%, rgba(5, 3, 8, .58)) !important; opacity: 1 !important; }
 .dgs-case[data-dg-case] .dg-case__pin::before, .dgs-case .dg-case__crystals, .dgs-case .dg-case__ambient-cube { display: none !important; }
 .dgs-case .dgs-story__spheres { z-index: 2; }
+/* the big ball on the dark section: stronger colour and a pink glow */
+.dgs-case .dgs-story__sphere--one { opacity: .72; filter: saturate(1.45) contrast(1.12) brightness(1.08) drop-shadow(0 0 70px rgba(239, 59, 159, .38)); }
+@media (max-width: 1033px) { .dgs-case .dgs-story__sphere--one { opacity: .4; } }
 .dgs-case__reflection { position: absolute; z-index: 2; left: 50%; top: 50%; width: min(72vw, 1220px); height: min(76vh, 760px); pointer-events: none; opacity: .1; transform: translate(-50%, -50%) rotate(-6deg); background: repeating-radial-gradient(transparent 0, transparent 36px, rgba(239, 59, 159, .07) 38px, rgba(239, 59, 159, .07) 39px, transparent 41px, transparent 70px); -webkit-mask-image: radial-gradient(#000 0, #000 34%, rgba(0, 0, 0, .45) 61%, transparent 84%); mask-image: radial-gradient(#000 0, #000 34%, rgba(0, 0, 0, .45) 61%, transparent 84%); }
 @media (max-width: 1033px) { .dgs-case__reflection { display: none; } }
 .dgs-case__mark { font-family: Manrope, sans-serif; font-size: clamp(15px, 1.1vw, 19px); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #fff; }
@@ -4848,7 +4851,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
   </div>
 </section>
 
-<section class="dgw-services dgs-sv dgs-sv--n2" id="dgs-next" data-dg-nav-theme="light" data-dgw-services="" data-dgs-sv="" aria-labelledby="dgw-services-title">
+<section class="dgw-services dgs-sv dgs-sv--n3" id="dgs-next" data-dg-nav-theme="light" data-dgw-services="" data-dgs-sv="" aria-labelledby="dgw-services-title">
   <div class="dgw-services__pin">
     <div class="dgw-services__light" aria-hidden="true"></div>
     <div class="dgw-services__canvas">
@@ -4869,15 +4872,20 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
         <path class="dgw-services__route-progress" d="M1320 800 C1160 790 1010 760 860 760 C790 760 740 845 740 955 C740 1080 760 1160 760 1260 C760 1370 705 1430 620 1430 C565 1430 545 1360 505 1320 C465 1280 210 1320 90 1360 C10 1387 -45 1430 -50 1510 C-60 1660 -20 1790 80 1860 C250 1975 520 1995 700 1985 C750 1980 780 1920 830 1920 C960 1920 1120 1920 1300 1920"></path>
       </svg>
       <div class="dgw-services__ball" aria-hidden="true"><img src="assets/web/wd/gradient-mesh-globe.webp" alt="" loading="eager" decoding="async" width="558" height="558" /></div>
-      <article class="dgw-services__card dgw-services__card--cms" data-dgw-sv-card="cms" data-dgw-sv-reveal="right" style="--sv-top: 24%">
+      <article class="dgw-services__card dgw-services__card--cms" data-dgw-sv-card="cms" data-dgw-sv-reveal="right" style="--sv-top: 23%">
         <span class="dgw-services__fill" aria-hidden="true"></span>
         <div class="dgw-services__icon dgs-sv__icon" aria-hidden="true"><span class="dgs-sv__glass"><img src="assets/services/icons/calendar.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span></div>
-        <div class="dgw-services__copy"><h3><a href="service-event-management-conferences-exhibitions.html">Διοργάνωση Συνεδρίων &amp; Εκθέσεων</a></h3><p>Συνέδρια, εκθέσεις και εταιρικά events με σωστή οργάνωση από την ιδέα μέχρι την τελευταία μέρα</p></div>
+        <div class="dgw-services__copy"><h3>Ένας υπεύθυνος για όλα</h3><p>Χώρος, προμηθευτές, πρόγραμμα και φιλοξενία με έναν συντονιστή, χωρίς να φορτώνεται η δική σας ομάδα.</p></div>
       </article>
-      <article class="dgw-services__card dgw-services__card--api" data-dgw-sv-card="api" data-dgw-sv-reveal="left" style="--sv-top: 50%">
+      <article class="dgw-services__card dgw-services__card--api" data-dgw-sv-card="api" data-dgw-sv-reveal="left" style="--sv-top: 41%">
         <span class="dgw-services__fill" aria-hidden="true"></span>
-        <div class="dgw-services__icon dgs-sv__icon" aria-hidden="true"><span class="dgs-sv__glass"><img src="assets/services/icons/trophy.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span></div>
-        <div class="dgw-services__copy"><h3><a href="service-event-management-corporate-events.html">Εταιρικά Events</a></h3><p>Παρουσιάσεις, επέτειοι, team building και γιορτές για την ομάδα σας, οργανωμένα από την ιδέα μέχρι το τέλος της βραδιάς</p></div>
+        <div class="dgw-services__icon dgs-sv__icon" aria-hidden="true"><span class="dgs-sv__glass"><img src="assets/services/icons/crown.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span></div>
+        <div class="dgw-services__copy"><h3>Εικόνα που ενισχύει το brand</h3><p>Κάθε λεπτομέρεια του event δείχνει την ποιότητα της εταιρείας σε πελάτες, συνεργάτες και προσωπικό.</p></div>
+      </article>
+      <article class="dgw-services__card dgw-services__card--performance" data-dgw-sv-card="performance" data-dgw-sv-reveal="right" style="--sv-top: 67%">
+        <span class="dgw-services__fill" aria-hidden="true"></span>
+        <div class="dgw-services__icon dgs-sv__icon" aria-hidden="true"><span class="dgs-sv__glass"><img src="assets/services/icons/shield.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span></div>
+        <div class="dgw-services__copy"><h3>Προϋπολογισμός υπό έλεγχο</h3><p>Ξεκάθαρο κόστος από την αρχή και έλεγχος σε κάθε δαπάνη, χωρίς εκπλήξεις μετά το event.</p></div>
       </article>
       <div class="dgw-services__cta-wrap"><a class="dgw-avenue__live-button dgw-services__cta" href="#dgs-form" data-dgw-cursor-expand=""><span class="dgw-avenue__live-button-text">Ζητήστε προσφορά</span></a></div>
     </div>
