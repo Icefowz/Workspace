@@ -930,4 +930,19 @@
 .dgs-faq details[open] .dgs-plus { transform: rotate(45deg); }
 .dgs-faq details[open] > p { animation: dgsFaqOpen .5s cubic-bezier(.2, .8, .2, 1); }
 @keyframes dgsFaqOpen { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .dgs-plus { transition: none; } .dgs-faq details[open] > p { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .dgs-plus { transition: none; } .dgs-faq details[open] > p { animation: none; } }/* the gradient spheres in the dark scroll section stay still */
+.dgs-story__sphere { animation: none !important; }
+
+/* case section: the progress line and dots end before the fixed back to top button (button width 54px plus its right offset plus a gap) */
+@media (min-width: 1034px) {
+  [data-dgs-case] .dg-case__progress { right: calc(clamp(16px, 2.2vw, 30px) + 54px + 28px); }
+}
+
+/* one scene (desktop): the hero sits inside the scroll section pin as its top layer; its light background is a separate layer
+   (.dgs-scene-bg) under the browser, so the real browser can fly over it while it fades into the dark section (case-web.js) */
+@media (min-width: 1034px) {
+  .dgs-scene .dg-case__pin > .dgs-scene-hero { position: absolute; inset: 0; z-index: 20; height: 100%; min-height: 0; background: transparent !important; }
+  .dgs-scene-hero::before { opacity: calc(.12 * var(--dgs-scene-bg, 1)) !important; }
+  .dgs-scene-hero::after { opacity: var(--dgs-scene-bg, 1) !important; }
+  .dgs-scene .dg-case__pin > .dgs-scene-bg { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+}

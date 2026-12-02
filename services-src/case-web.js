@@ -70,7 +70,6 @@
         tick(performance.now());
       });
     };
-    const portals = [];
     const starts = stories.map((s, i) => i === 0 ? 0 : 2.1 + (i - 1));
     const context = gsap.context(() => {
       gsap.set(projectMark, {autoAlpha: 0, y: -12});
@@ -104,62 +103,69 @@
         activate(index);
         gsap.set(progressFill, {scaleX: master.progress(), transformOrigin: '0% 50%'});
       });
-      ScrollTrigger.create({trigger: section, start: 'top top', end: 'bottom bottom', scrub: 1.1, animation: master, invalidateOnRefresh: true});
       activate(0);
 
-      /* bridge: the hero card flies into this section's browser while the hero scrolls away */
-      const source = hero && hero.querySelector('.dgw-web-hero__video-card');
-      if (source) {
-        const backdrop = document.createElement('div');
-        backdrop.className = 'dgw-sugartia-backdrop'; backdrop.setAttribute('aria-hidden', 'true');
-        const backdropIncoming = document.createElement('div'); backdropIncoming.style.cssText = 'position:absolute;inset:0;opacity:0';
-        backdrop.append(backdropIncoming); document.body.append(backdrop); portals.push(backdrop);
-        const portal = document.createElement('div'); portal.className = 'dgw-sugartia-transfer'; portal.setAttribute('aria-hidden', 'true');
-        const copy = browser.cloneNode(true);
-        copy.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
-        copy.inert = true;
-        copy.querySelectorAll('.dg-case__screen-card').forEach((card, i) => { card.style.cssText = 'opacity:' + (i === 0 ? 1 : 0) + ';visibility:' + (i === 0 ? 'visible' : 'hidden') + ';transform:none'; });
-        copy.querySelectorAll('img').forEach(image => { image.loading = 'eager'; image.classList.add('is-loaded'); });
-        portal.append(copy);
-        const layer = source.cloneNode(true);
-        layer.className = 'dgw-sugartia-transfer__incoming';
-        layer.removeAttribute('style');
-        layer.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:1;transform:none;border-radius:inherit;overflow:hidden';
-        layer.querySelectorAll('.dgw-web-hero__video-badge, .dgw-web-hero__video-caption').forEach(node => node.remove());
-        portal.append(layer); document.body.append(portal); portals.push(portal);
-        let geometry, instance;
-        const measure = () => {
-          const a = source.getBoundingClientRect(), b = browser.getBoundingClientRect();
-          geometry = {
-            a: {left: a.left, top: a.top - hero.getBoundingClientRect().top, width: a.width, height: a.height, borderRadius: getComputedStyle(source).borderTopLeftRadius},
-            b: {left: b.left, top: b.top - pin.getBoundingClientRect().top, width: b.width, height: b.height, borderRadius: getComputedStyle(browser).borderTopLeftRadius}
-          };
-          backdrop.style.background = getComputedStyle(hero).background;
-          backdropIncoming.style.background = getComputedStyle(pin).background;
+      /* ONE SCENE (desktop): the hero lives inside this section's pinned frame (moved there by enterScene), so the hero leaving,
+         the card flying into the browser and the steps are all one scrubbed timeline on real elements. Scrolling back plays the
+         same frames in reverse, so nothing can jump. Phones/tablets keep the hero and the stacked section as separate blocks */
+      let timeline = master;
+      const sceneHero = hero && hero.parentElement === pin ? hero : null;
+      const heroBg = sceneHero && pin.querySelector('.dgs-scene-bg');
+      if (sceneHero && heroBg) {
+        const inHero = selector => sceneHero.querySelector(selector);
+        const card = inHero('.dgw-web-hero__video-card'), heroVisual = inHero('.dgw-web-hero__visual'), caseVisual = select('visual');
+        const content = inHero('.dgw-web-hero__content');
+        const extras = ['.dgw-web-hero__art', '.dgw-web-hero__scroll-guide', '.dgw-web-hero__photo-card', '.dgw-web-hero__mini-card', '.dgw-web-hero__floating-note'].map(inHero).filter(Boolean);
+        const progress = select('progress');
+        /* where the card and the browser really are without the flight: read their real boxes on screen, then undo only the
+           flight transform of their wrapper (translate + scale around its origin; the CSS centring xPercent/yPercent of the
+           browser wrapper stays). Works at any scroll position, measured once per refresh */
+        const layoutPos = el => { let x = 0, y = 0, e = el; while (e && e !== pin) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } const p = pin.getBoundingClientRect(); return {x: p.left + x, y: p.top + y}; };
+        const unfly = (el, wrap) => {
+          const r = el.getBoundingClientRect(), w = layoutPos(wrap), get = key => +gsap.getProperty(wrap, key) || 0;
+          const sx = get('scaleX') || 1, sy = get('scaleY') || 1, tx = get('x'), ty = get('y'), xp = get('xPercent') / 100 * wrap.offsetWidth, yp = get('yPercent') / 100 * wrap.offsetHeight;
+          const [ox, oy] = getComputedStyle(wrap).transformOrigin.split(' ').map(parseFloat);
+          const Ox = w.x + ox, Oy = w.y + oy;
+          const cx = Ox + (r.left + r.width / 2 - Ox - xp - tx) / sx, cy = Oy + (r.top + r.height / 2 - Oy - yp - ty) / sy;
+          return {x: cx + xp, y: cy + yp, localX: cx - w.x, localY: cy - w.y, w: r.width / sx, h: r.height / sy};
         };
-        measure();
-        const hide = () => gsap.set([portal, backdrop], {autoAlpha: 0, display: 'none'});
-        const timeline = gsap.timeline({paused: true, defaults: {ease: 'none'}})
-          .fromTo(portal, {...geometry.a, autoAlpha: 1}, {...geometry.b, autoAlpha: 1, duration: 1, ease: 'power3.inOut', immediateRender: false}, 0);
-        const move = timeline.getChildren()[0];
-        Object.keys(geometry.b).forEach(key => { move.vars[key] = () => geometry.b[key]; move.vars.startAt[key] = () => geometry.a[key]; });
-        timeline.to(layer, {opacity: 0, duration: .42, ease: 'power2.inOut'}, .34);
-        const sync = self => {
-          const p = self.progress;
-          if (p <= 0 || p >= 1) { hide(); gsap.set(source, {autoAlpha: p >= 1 ? 0 : 1}); gsap.set(browser, {autoAlpha: p >= 1 ? 1 : 0}); return; }
-          gsap.set(portal, {display: 'block', visibility: 'visible', opacity: 1});
-          gsap.set(backdrop, {display: 'block', visibility: 'visible', opacity: Math.min(1, p * 10, (1 - p) * 10)});
-          gsap.set(backdropIncoming, {opacity: p});
-          gsap.set([source, browser], {autoAlpha: 0});
+        let cached = null;
+        /* width and height are matched separately, so during the crossfade the browser has exactly the card's shape */
+        const geo = () => {
+          if (cached) return cached;
+          const c = unfly(card, heroVisual), b = unfly(browser, caseVisual);
+          return cached = {dx: c.x - b.x, dy: c.y - b.y, sx: c.w / b.w, sy: c.h / b.h, browserOrigin: b.localX + 'px ' + b.localY + 'px', cardOrigin: c.localX + 'px ' + c.localY + 'px'};
         };
-        instance = ScrollTrigger.create({trigger: section, start: 'top bottom', end: 'top top', scrub: 1.1, animation: timeline, invalidateOnRefresh: true,
-          onRefresh: self => { measure(); timeline.invalidate().progress(self.progress, true); sync(self); },
-          onEnter: () => { measure(); timeline.invalidate(); },
-          onUpdate: sync, onLeave: self => { timeline.progress(1); sync(self); }, onLeaveBack: self => { timeline.progress(0); sync(self); }
-        });
-        timeline.eventCallback('onUpdate', () => { if (instance && !instance.isActive) hide(); });
-        hide();
+        const forget = () => { cached = null; };
+        ScrollTrigger.addEventListener('refreshInit', forget);
+        later(() => ScrollTrigger.removeEventListener('refreshInit', forget));
+        /* the browser wrapper is centred by CSS translate(-50%, -50%); GSAP can misread that as pixels when the box has a
+           fractional size (e.g. 68vh on a 932px window), and the flight would then drop the browser off centre, so set it as % */
+        gsap.set(caseVisual, {xPercent: -50, yPercent: -50, x: 0, y: 0});
+        const H = master.duration() / n;
+        master.paused(false);
+        const fly = {duration: H, ease: 'power3.inOut'};
+        timeline = gsap.timeline({paused: true, defaults: {ease: 'none'}})
+          /* the hero text and the small cards leave first */
+          .fromTo(content, {autoAlpha: 1, y: 0}, {autoAlpha: 0, y: -40, duration: .36 * H, ease: 'power2.in', immediateRender: false}, 0)
+          .fromTo(extras, {autoAlpha: 1}, {autoAlpha: 0, duration: .3 * H, immediateRender: false}, 0)
+          /* the real browser starts exactly on the hero card, both fly together to the browser's place and crossfade early */
+          .fromTo(caseVisual, {x: () => geo().dx, y: () => geo().dy, scaleX: () => geo().sx, scaleY: () => geo().sy, transformOrigin: () => geo().browserOrigin}, {x: 0, y: 0, scaleX: 1, scaleY: 1, ...fly}, 0)
+          .fromTo(heroVisual, {x: 0, y: 0, scaleX: 1, scaleY: 1, transformOrigin: () => geo().cardOrigin}, {x: () => -geo().dx, y: () => -geo().dy, scaleX: () => 1 / geo().sx, scaleY: () => 1 / geo().sy, ...fly}, 0)
+          .fromTo(caseVisual, {autoAlpha: 0}, {autoAlpha: 1, duration: .3 * H}, .08 * H)
+          .fromTo(card, {autoAlpha: 1}, {autoAlpha: 0, duration: .3 * H, immediateRender: false}, .1 * H)
+          /* the light hero background fades away and reveals the section's own dark background underneath */
+          .fromTo(heroBg, {autoAlpha: 1}, {autoAlpha: 0, duration: .62 * H}, .16 * H)
+          .fromTo(sceneHero, {'--dgs-scene-bg': 1}, {'--dgs-scene-bg': 0, duration: .62 * H}, .16 * H)
+          .fromTo(progress, {autoAlpha: 0}, {autoAlpha: 1, duration: .16 * H}, .84 * H)
+          .set(sceneHero, {autoAlpha: 0}, H)
+          .add(master, H);
+        /* the header reads the hero's theme while the hero is on top: light until its background is mostly gone */
+        const theme = () => { sceneHero.dataset.dgNavTheme = gsap.getProperty(heroBg, 'opacity') > .5 ? 'light' : 'dark'; };
+        timeline.eventCallback('onUpdate', theme);
+        later(() => { sceneHero.dataset.dgNavTheme = 'light'; });
       }
+      ScrollTrigger.create({trigger: section, start: 'top top', end: 'bottom bottom', scrub: 1.1, animation: timeline, invalidateOnRefresh: true});
     }, section);
     if (finePointer.matches) {
       const visual = select('visual-parallax');
@@ -170,14 +176,45 @@
       pin.addEventListener('pointermove', move, {passive: true}); pin.addEventListener('pointerenter', enter); pin.addEventListener('pointerleave', leave);
       later(() => { pin.removeEventListener('pointermove', move); pin.removeEventListener('pointerenter', enter); pin.removeEventListener('pointerleave', leave); rx.tween.kill(); ry.tween.kill(); visual.style.removeProperty('transform'); pin.classList.remove('is-dg-pointer-active'); });
     }
-    later(() => { disposed = true; pending.forEach(cancelAnimationFrame); context.revert(); portals.forEach(p => p.remove()); originalText.forEach((text, node) => node.textContent = text); stories.forEach(story => { story.inert = false; story.classList.remove('is-active'); }); dots.forEach(dot => dot.classList.remove('is-active')); });
+    later(() => { disposed = true; pending.forEach(cancelAnimationFrame); context.revert(); originalText.forEach((text, node) => node.textContent = text); stories.forEach(story => { story.inert = false; story.classList.remove('is-active'); }); dots.forEach(dot => dot.classList.remove('is-active')); });
+  };
+
+  /* desktop: put the hero inside this section's pin (top layer) and make the section one screen taller for the hero part.
+     Done synchronously before the libraries load, so the page never shifts; undone for tablets/phones and if GSAP fails */
+  const scenePin = section.querySelector('.dg-case__pin');
+  const canScene = !!(hero && hero.nextElementSibling === section && scenePin);
+  const home = {height: section.style.height, minHeight: section.style.minHeight};
+  let sceneBg = null;
+  const enterScene = () => {
+    if (!canScene || hero.parentElement === scenePin) return;
+    const look = getComputedStyle(hero).background;
+    sceneBg = Object.assign(document.createElement('div'), {className: 'dgs-scene-bg'});
+    sceneBg.setAttribute('aria-hidden', 'true');
+    sceneBg.style.background = look;
+    sceneBg.style.backgroundColor = getComputedStyle(document.body).backgroundColor;
+    scenePin.prepend(hero, sceneBg);
+    hero.classList.add('dgs-scene-hero');
+    section.classList.add('dgs-scene');
+    section.style.height = 'calc(' + (home.height || '100svh') + ' + 100svh)';
+    if (home.minHeight) section.style.minHeight = 'calc(' + home.minHeight + ' + 900px)';
+  };
+  const leaveScene = () => {
+    if (!canScene || hero.parentElement !== scenePin) return;
+    section.before(hero);
+    if (sceneBg) sceneBg.remove();
+    sceneBg = null;
+    hero.classList.remove('dgs-scene-hero');
+    hero.dataset.dgNavTheme = 'light';
+    section.classList.remove('dgs-scene');
+    section.style.height = home.height; section.style.minHeight = home.minHeight;
   };
 
   const mount = async () => {
     const mine = ++token;
     clear();
-    if (tablet.matches || reduced.matches) { responsive(); return; }
-    try { await loadLibraries(); } catch (error) { if (mine === token) responsive(); return; }
+    if (tablet.matches || reduced.matches) { leaveScene(); responsive(); return; }
+    enterScene();
+    try { await loadLibraries(); } catch (error) { if (mine === token) { leaveScene(); responsive(); } return; }
     if (mine !== token) return;
     desktop();
     window.ScrollTrigger.refresh();

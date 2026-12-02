@@ -72,8 +72,9 @@
   pointer-events: none;
   user-select: none;
   z-index: -2;
-  opacity: .28;
-  filter: saturate(1.02) blur(.2px);
+  /* intense balls, same look as the spheres of the scroll section */
+  opacity: .55;
+  filter: saturate(1.2) contrast(1.05) brightness(1.04) drop-shadow(0 0 50px rgba(239, 59, 159, .18));
 }
 
 .dgpf-orb img {
@@ -86,21 +87,21 @@
   width: 540px;
   top: -180px;
   right: -150px;
-  opacity: .34;
+  opacity: .62;
 }
 
 .dgpf-orb--bottom-right {
   width: 360px;
   right: 8%;
   bottom: -170px;
-  opacity: .14;
+  opacity: .45;
 }
 
 .dgpf-orb--left {
   width: 260px;
   left: -90px;
   top: 34%;
-  opacity: .18;
+  opacity: .55;
 }
 
 .dgpf-contours {
@@ -1107,7 +1108,7 @@
     width: 300px;
     top: -95px;
     right: -95px;
-    opacity: .28;
+    opacity: .58;
   }
 
   .dgpf-orb--left,

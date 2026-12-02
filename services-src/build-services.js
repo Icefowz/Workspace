@@ -348,7 +348,7 @@ ${btns(s, 'dg-case__rs-button ')}
   </div>
 </section>`;
 }
-const head = (eye, h2, sub) => `      <header class="dgs-head" data-dgs-reveal><div><p class="dgs-eye">${esc(eye)}</p><h2 class="dgs-h2">${h2}</h2></div>${sub ? `<p>${esc(sub)}</p>` : ''}</header>`;
+const head = (eye, h2, sub) => `      <header class="dgs-head" data-dgs-reveal><div>${eye ? `<p class="dgs-eye">${esc(eye)}</p>` : ''}<h2 class="dgs-h2">${h2}</h2></div>${sub ? `<p>${esc(sub)}</p>` : ''}</header>`;
 
 const plain = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 const tagOf = (p) => p.projectTag || (p.parent && p.parent.projectTag);
@@ -367,7 +367,7 @@ const STORY_ICONS = ['target', 'bolt', 'chart', 'star', 'target', 'bolt'];
 function storySteps(p, ctx) {
   if (p.children) {
     const list = (p.storyChildren ? p.storyChildren.map((k) => p.children.find((c) => c.key === k)) : p.children).filter(Boolean);
-    return list.map((ch, i) => ({ eye: p.menuEl, title: esc(ch.menuEl), text: ch.short, media: `<img src="${esc(imgOf(ch) || p.hero.image)}" alt="" loading="lazy" decoding="async">`, chips: (ch.tags || []).slice(0, 2), primary: ch.file ? ['Δείτε την υπηρεσία', ch.file] : null, icon: STORY_ICONS[i] }));
+    return list.map((ch, i) => ({ eye: p.menuEl, title: esc(ch.menuEl), text: ch.short, media: `<img src="${esc(ch.storyArt || (ch.hero && ch.hero.image) || imgOf(ch) || p.hero.image)}" alt="" loading="lazy" decoding="async">`, chips: (ch.tags || []).slice(0, 2), primary: ch.file ? ['Δείτε την υπηρεσία', ch.file] : null, icon: STORY_ICONS[i] }));
   }
   if (!(p.hide || []).includes('projects') && !p.story) {
     const list = pickProjects(p, ctx).slice(0, 3);
@@ -492,7 +492,7 @@ ${p.steps.map((s, i) => `          <li class="dgs-tl__step" data-i="${i}"><b>${p
     const rows = [list];
     return `  <section class="dgs-sec dgs-tools-sec" data-dg-nav-theme="light">
     <div class="dgs-wrap">
-${head('Tools', `Με τι <em>δουλεύουμε</em>`).replace('class="dgs-head"', 'class="dgs-head dgs-head--360"').replace('</header>', `<div class="dgs-360" data-dgs-360 hidden><span class="dgs-360__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path class="dgs-360__orbit" d="M4 24a20 7 0 1 0 40 0a20 7 0 1 0 -40 0"/><circle r="2.6" class="dgs-360__dot"><animateMotion dur="2.4s" repeatCount="indefinite" path="M4 24a20 7 0 1 0 40 0a20 7 0 1 0 -40 0"/></circle><path d="M24 13.5l8.5 4.8v9.4L24 32.5l-8.5-4.8v-9.4z"/><path d="M15.5 18.3l8.5 4.8 8.5-4.8M24 23.1v9.4"/></svg></span><span class="dgs-360__txt"><b><em>360°</em> προβολή</b><small class="dgs-360__fine">Σύρετε τα εικονίδια για να τα γυρίσετε</small><small class="dgs-360__touch">Αγγίξτε και σύρετε για να τα γυρίσετε</small></span></div></header>`)}
+${head('', `Με τι <em>δουλεύουμε</em>`).replace('class="dgs-head"', 'class="dgs-head dgs-head--360"').replace('</header>', `<div class="dgs-360" data-dgs-360 hidden><span class="dgs-360__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path class="dgs-360__orbit" d="M4 24a20 7 0 1 0 40 0a20 7 0 1 0 -40 0"/><circle r="2.6" class="dgs-360__dot"><animateMotion dur="2.4s" repeatCount="indefinite" path="M4 24a20 7 0 1 0 40 0a20 7 0 1 0 -40 0"/></circle><path d="M24 13.5l8.5 4.8v9.4L24 32.5l-8.5-4.8v-9.4z"/><path d="M15.5 18.3l8.5 4.8 8.5-4.8M24 23.1v9.4"/></svg></span><span class="dgs-360__txt"><b><em>360°</em> προβολή</b><small class="dgs-360__fine">Σύρετε τα εικονίδια για να τα γυρίσετε</small><small class="dgs-360__touch">Αγγίξτε και σύρετε για να τα γυρίσετε</small></span></div></header>`)}
     </div>
     <div class="dgs-marquee" data-dgs-reveal>
 ${rows.map((r, k) => `      <div class="dgs-marquee__row${k ? ' dgs-marquee__row--rev' : ''}" style="--t:${Math.max(30, r.length * 4)}s" data-dgs-marquee><ul class="dgs-marquee__track">${r.map(item).join('')}${r.map(item).join('').replace(/<li /g, '<li aria-hidden="true" ')}</ul></div>`).join('\n')}
@@ -510,7 +510,7 @@ ${rows.map((r, k) => `      <div class="dgs-marquee__row${k ? ' dgs-marquee__row
     const tags = (x) => (x.tags || []).map((k) => TAG[k]).filter(Boolean).slice(0, 3).map((k) => `<li>${k}</li>`).join('');
     return `  <section class="dgs-sec dgs-focus" data-dg-nav-theme="light">
     <div class="dgs-wrap">
-${head('Projects', used.length ? `Περισσότερα <em>projects</em>` : `Projects που <em>μιλάνε</em>`)}
+${head('', used.length ? `Περισσότερα <em>projects</em>` : `Projects που <em>μιλάνε</em>`)}
     </div>
     <div class="dgs-carousel" data-dgs-carousel data-dgs-focus>
       <div class="dgs-carousel__track" tabindex="0" aria-label="Projects">

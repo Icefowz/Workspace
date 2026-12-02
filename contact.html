@@ -2436,18 +2436,6 @@ body.dg-wd-menu-open::before {
   text-decoration: none;
 }
 
-.dg-web-footer-v2__email {
-  display: inline-flex;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  align-items: center;
-  gap: 13px;
-  color: #fff;
-  font-size: clamp(20px,1.55vw,28px);
-  font-weight: 650;
-  letter-spacing: -.025em;
-}
-
 .dg-web-footer-v2__email-icon,
 .dg-web-footer-v2__socials a {
   display: grid;
@@ -2455,26 +2443,113 @@ body.dg-wd-menu-open::before {
   border-radius: 50%;
 }
 
-.dg-web-footer-v2__email-icon {
-  flex: 0 0 36px;
-  height: 36px;
+/* small newsletter (replaces the email link) */
+.dg-web-footer-v2__news {
+  width: 100%;
+  max-width: 430px;
+  justify-self: end;
+}
+
+.dg-web-footer-v2__news-title {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: clamp(18px,1.35vw,22px);
+  font-weight: 650;
+  letter-spacing: -.02em;
+}
+
+.dg-web-footer-v2__news-text {
+  margin: 0 0 16px;
+  color: rgba(255,255,255,.62);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.dg-web-footer-v2__news-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 5px 5px 18px;
   border: 1px solid rgba(255,255,255,.13);
+  border-radius: 999px;
   background: rgba(255,255,255,.045);
-  transition: transform .35s ease,background .35s ease;
+  transition: border-color .3s ease,background .3s ease;
 }
 
-.dg-web-footer-v2__email:hover .dg-web-footer-v2__email-icon {
-  transform: rotate(45deg);
-  background: rgba(239,59,159,.11);
+.dg-web-footer-v2__news-form:focus-within {
+  border-color: rgba(239,59,159,.55);
+  background: rgba(255,255,255,.065);
 }
 
-.dg-web-footer-v2__email svg {
-  width: 16px;
+.dg-web-footer-v2__news-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+}
+
+.dg-web-footer-v2__news-form input::placeholder {
+  color: rgba(255,255,255,.45);
+}
+
+.dg-web-footer-v2__news-form button {
+  flex: 0 0 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#c9007c,#ef3b9f);
+  color: #fff;
+  cursor: pointer;
+  transition: transform .3s ease,box-shadow .3s ease;
+}
+
+.dg-web-footer-v2__news-form button:hover {
+  transform: translateX(2px);
+  box-shadow: 0 8px 22px -8px rgba(239,59,159,.8);
+}
+
+.dg-web-footer-v2__news-form button:focus-visible {
+  outline: 2px solid #e8e06a;
+  outline-offset: 3px;
+}
+
+.dg-web-footer-v2__news-form svg {
+  width: 17px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.dg-web-footer-v2__news-note {
+  min-height: 1.4em;
+  margin: 10px 0 0 18px;
+  color: var(--rose);
+  font-size: 13px;
+}
+
+.dg-web-footer-v2__news-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width:1033px) {
+  .dg-web-footer-v2__news {
+    justify-self: start;
+  }
 }
 
 .dg-web-footer-v2__meta {
@@ -2599,13 +2674,8 @@ body.dg-wd-menu-open::before {
   width: 100%;
   height: 100%;
   border: 0;
-  filter: grayscale(.80) saturate(.70) brightness(.70) contrast(1.08);
+  filter: none;
   transition: filter .45s ease, transform .55s cubic-bezier(.22,1,.36,1);
-}
-
-.dg-web-footer-v2__map:hover iframe {
-  filter: grayscale(.15) saturate(.90) brightness(.78) contrast(1.04);
-  transform: scale(1.015);
 }
 
 .dg-web-footer-v2__map::after {
@@ -2665,11 +2735,7 @@ body.dg-wd-menu-open::before {
     overflow-wrap: anywhere;
   }
 
-  .dg-web-footer-v2__email {
-    font-size: clamp(18px,4.8vw,22px);
-  }
-
-  .dg-web-footer-v2__meta {
+.dg-web-footer-v2__meta {
     grid-template-columns: 1fr;
     gap: 38px;
   }
@@ -2715,16 +2781,15 @@ body.dg-wd-menu-open::before {
           <span>Χτίζουμε την εμπειρία</span>
         </h2>
       </div>
-      <div>
-        <span class="dg-web-footer-v2__label">Ας μιλησουμε</span>
-        <a class="dg-web-footer-v2__email" href="mailto:digi@digiglowmedia.gr">
-          digi@digiglowmedia.gr
-          <span class="dg-web-footer-v2__email-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M7 17 17 7M9 7h8v8"/>
-            </svg>
-          </span>
-        </a>
+      <div class="dg-web-footer-v2__news">
+        <p class="dg-web-footer-v2__news-title">Newsletter</p>
+        <p class="dg-web-footer-v2__news-text">Ιδέες και νέα για την ψηφιακή σας παρουσία, κατευθείαν στο email σας</p>
+        <form class="dg-web-footer-v2__news-form" data-dg-newsletter novalidate>
+          <label class="dg-web-footer-v2__news-sr" for="dgNewsEmail">Email για το newsletter</label>
+          <input id="dgNewsEmail" type="email" name="email" placeholder="Το email σας" autocomplete="email" required>
+          <button type="submit" aria-label="Εγγραφή στο newsletter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+        <p class="dg-web-footer-v2__news-note" data-dg-newsletter-note role="status" aria-live="polite"></p>
       </div>
     </div>
     <div class="dg-web-footer-v2__meta">
@@ -2889,6 +2954,20 @@ body.dg-wd-menu-open::before {
 
     root.querySelectorAll("[data-dg-footer-contact]").forEach(link => {
       link.href = pageKey ? pages[pageKey].contact : "contact.html";
+    });
+    /* newsletter: checks the email and thanks the visitor. It sends nothing yet; the email is announced as the
+       "dg:newsletter" event so the real sign up (WordPress or a mail service) can be connected later */
+    root.querySelectorAll("[data-dg-newsletter]").forEach(form => {
+      const note = form.parentElement.querySelector("[data-dg-newsletter-note]");
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const input = form.querySelector("input[type=email]");
+        const email = input.value.trim();
+        if (!email || !input.checkValidity()) { note.textContent = "Γράψτε ένα έγκυρο email"; input.focus(); return; }
+        document.dispatchEvent(new CustomEvent("dg:newsletter", {detail: {email}}));
+        note.textContent = "Ευχαριστούμε για την εγγραφή";
+        form.reset();
+      });
     });
   });
 })();

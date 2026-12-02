@@ -105,8 +105,9 @@
     const bottomPhoto = select('.dgw-web-hero__mini-card');
     const note = select('.dgw-web-hero__floating-note');
     const art = [...hero.querySelectorAll('.dgw-web-hero__art > span')];
+    const scene = !!document.querySelector('[data-dgs-case]');
     const context = gsap.context(() => {
-      gsap.timeline({defaults: {ease: 'power3.out'}})
+      const intro = gsap.timeline({defaults: {ease: 'power3.out'}})
         .from(art, {autoAlpha: 0, scale: .94, stagger: .035, duration: .72}, 0)
         .from(lead, {y: 18, autoAlpha: 0, duration: .52}, .8)
         .from(actions, {y: 15, autoAlpha: 0, duration: .46}, .96)
@@ -115,7 +116,16 @@
         .from(topPhoto, {x: 70, y: -30, scale: .88, rotation: 10, autoAlpha: 0, duration: .8}, .4)
         .from(bottomPhoto, {x: -64, y: 38, scale: .88, rotation: -10, autoAlpha: 0, duration: .8}, .5)
         .from(note, {x: 46, y: 28, scale: .9, autoAlpha: 0, duration: .66}, .64);
-      gsap.timeline({scrollTrigger: {trigger: hero, start: 'top top', end: 'bottom top', scrub: .8, invalidateOnRefresh: true}})
+      /* on category pages the hero is part of the scroll section scene (case-web.js), which moves it instead of this
+         parallax: when the entrance ends the scene measures the card again, and scrolling during the entrance finishes it
+         at once so the two never fight */
+      if (scene) {
+        intro.eventCallback('onComplete', () => window.ScrollTrigger.refresh());
+        const finish = () => { if (intro.progress() < 1) intro.progress(1); };
+        addEventListener('scroll', finish, {once: true, passive: true});
+        modeCleanup(() => removeEventListener('scroll', finish));
+      }
+      if (!scene) gsap.timeline({scrollTrigger: {trigger: hero, start: 'top top', end: 'bottom top', scrub: .8, invalidateOnRefresh: true}})
         .to(content, {y: -34, autoAlpha: .68, ease: 'none'}, 0)
         .to(visual, {y: -22, scale: .955, ease: 'none'}, 0)
         .to(topPhoto, {xPercent: 15, yPercent: -8, ease: 'none'}, 0)

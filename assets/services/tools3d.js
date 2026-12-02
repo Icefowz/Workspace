@@ -66,7 +66,12 @@
         var g = new T.Group(); g.add(new T.Mesh(bodyGeo, bodyMat(hex)));
         var st = { el: el, g: g, ph: tiles.length * 1.7, sy: 0, sx: 0, vy: 0, vx: 0, hx: 0, hy: 0, drag: false };
         tiles.push(st); el._dgs3d = st;
-        if (url) st.ready = logoGeo(url).then(function (geo) { if (geo) { var m = new T.Mesh(geo, logoMat(lhex)); m.position.z = FRONT - 0.02; g.add(m); } });
+        /* the logo on the front, and the same logo on the back (turned half a turn around the vertical axis so it reads the
+           right way round, not mirrored, when the tile is spun) */
+        if (url) st.ready = logoGeo(url).then(function (geo) { if (geo) {
+          var m = new T.Mesh(geo, logoMat(lhex)); m.position.z = FRONT - 0.02; g.add(m);
+          var back = new T.Mesh(geo, logoMat(lhex)); back.rotation.y = Math.PI; back.position.z = -(FRONT - 0.02); g.add(back);
+        } });
       });
     };
     scan();

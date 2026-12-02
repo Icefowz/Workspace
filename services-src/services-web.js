@@ -60,7 +60,6 @@
     const ball = services.querySelector('.dgw-services__ball');
     const ballImage = ball.querySelector('img');
     const fills = cards.map(card => card.querySelector('.dgw-services__fill'));
-    const previousPin = services.previousElementSibling && services.previousElementSibling.querySelector('.dg-case__pin, .dgs-story__pin');
     const routeBox = routePath.ownerSVGElement.viewBox.baseVal;
     const routeState = {value: 0};
     const trailSteps = 700;
@@ -146,12 +145,6 @@
       gsap.set(intro, {autoAlpha: 0, y: 30, filter: 'blur(8px)'});
       gsap.set(ball, {autoAlpha: 0, scale: .62});
       placeBall();
-      if (previousPin) {
-        const fold = gsap.timeline({paused: true})
-          .fromTo(previousPin, {rotationX: 0, yPercent: 0, scale: 1}, {rotationX: -11, yPercent: -9, scale: .955, transformOrigin: '50% 100%', duration: 1, ease: 'power2.inOut'}, 0)
-          .fromTo(pin, {rotationX: 3, yPercent: 7, scale: .982}, {rotationX: 0, yPercent: 0, scale: 1, transformOrigin: '50% 0%', duration: 1, ease: 'power2.inOut'}, 0);
-        ScrollTrigger.create({trigger: services, start: 'top bottom', end: 'top top', scrub: 1.15, animation: fold, invalidateOnRefresh: true});
-      }
       const sequence = gsap.timeline({paused: true})
         .to(canvas, {y: () => -Math.max(0, canvas.offsetHeight - innerHeight), duration: 5.8, ease: 'none'}, 0)
         .to(routeState, {value: 1, duration: 5.3, ease: 'none', onUpdate: placeBall}, .24)

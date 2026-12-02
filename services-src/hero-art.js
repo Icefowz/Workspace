@@ -627,4 +627,27 @@ ${pts.filter((_, i) => i % 2 === 0).map(([x, y]) => `<circle cx="${90 + x}" cy="
   save('story-results', '', `${BG}${chart}${kpis}${trophy}`);
 }
 
+/* Reels and social video: a phone playing a vertical reel with likes, comments and shares, a views card and a "new reel" card */
+{
+  const phone = `<g filter="url(#sh)">${r(300, 34, 200, 432, 34, '#0d070b', ' stroke="#fff" stroke-opacity=".12" stroke-width="2"')}
+${r(312, 46, 176, 408, 26, 'url(#hero)')}
+<circle cx="400" cy="208" r="44" fill="#fff" fill-opacity=".9"/><path d="M388 186v44l38-22z" fill="${PINK}"/>
+${r(330, 400, 140, 4, 2, '#fff', ' fill-opacity=".3"')}${r(330, 400, 86, 4, 2, '#fff')}
+<circle cx="340" cy="372" r="12" fill="${YEL}"/>${r(358, 364, 72, 7, 3.5, '#fff')}${r(358, 376, 50, 5, 2.5, '#fff', ' fill-opacity=".6"')}
+${r(372, 54, 56, 8, 4, '#0d070b', ' fill-opacity=".6"')}
+${heartP(452, 262, 1.1, '#fff')}${t(466, 302, 10.5, '#fff', '12K', 800, ' text-anchor="middle"')}
+<path d="M455 318h22a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6h-12l-8 6v-6h-2a6 6 0 0 1-6-6v-12a6 6 0 0 1 6-6z" fill="#fff"/>${t(466, 362, 10.5, '#fff', '860', 800, ' text-anchor="middle"')}</g>`;
+  const views = `<g filter="url(#sh)">${card(56, 96, 206, 128)}${t(78, 128, 12, '#fff', 'Προβολές reel', 700, ' fill-opacity=".6"')}${t(78, 172, 34, '#fff', '48K', 800)}
+<path d="M164 196l22-20 20 12 30-30" fill="none" stroke="#5fd38a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>${t(78, 206, 11, '#5fd38a', '+38% αυτή την εβδομάδα', 800)}</g>`;
+  const thumbs = `<g filter="url(#sh)">${card(56, 248, 206, 188)}${t(78, 280, 12, '#fff', 'Νέα reels', 800)}
+${[0, 1, 2].map((k) => `${r(78 + k * 60, 296, 50, 88, 10, k === 1 ? 'url(#pk)' : '#2a0618')}<path d="M${97 + k * 60} ${330}v20l16-10z" fill="#fff" fill-opacity="${k === 1 ? 1 : .6}"/>`).join('')}
+${r(78, 400, 150, 8, 4, '#fff', ' fill-opacity=".12"')}${r(78, 400, 104, 8, 4, 'url(#pk)')}</g>`;
+  const post = `<g filter="url(#sh)">${card(540, 84, 210, 118, '#fff')}<circle cx="566" cy="112" r="12" fill="url(#pk)"/>${r(586, 104, 84, 7, 3.5, INK)}${t(586, 126, 10, '#8a7a83', 'Νέο reel ανέβηκε', 700)}
+${check(566, 166, 12, '#3aa35b', '#fff')}${r(586, 158, 130, 6, 3, '#cdbfc6')}${r(586, 170, 96, 6, 3, '#cdbfc6')}</g>`;
+  const eng = `<g filter="url(#sh)">${card(540, 226, 210, 112)}${t(562, 258, 12, '#fff', 'Engagement', 700, ' fill-opacity=".6"')}${t(562, 300, 30, '#fff', '+32%', 800)}
+${[0, 1, 2, 3, 4].map((k) => r(670 + k * 14, 312 - [14, 22, 18, 30, 40][k], 9, [14, 22, 18, 30, 40][k], 3, k === 4 ? PINK : '#fff', k === 4 ? '' : ' fill-opacity=".25"')).join('')}</g>`;
+  const floaty = `${heartP(520, 380, 1.2, PINK)}${heartP(556, 420, .8, YEL)}${heartP(250, 60, .7, '#fff')}`;
+  save('reels', '', `${BG}${views}${thumbs}${phone}${post}${eng}${floaty}`);
+}
+
 console.log(fs.readdirSync(OUT).map((f) => f + ' ' + Math.round(fs.statSync(OUT + f).size / 1024) + ' KB').join('\n'));

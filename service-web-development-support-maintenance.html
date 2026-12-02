@@ -2927,7 +2927,23 @@ body.dg-wd-menu-open::before {
 .dgs-faq details[open] .dgs-plus { transform: rotate(45deg); }
 .dgs-faq details[open] > p { animation: dgsFaqOpen .5s cubic-bezier(.2, .8, .2, 1); }
 @keyframes dgsFaqOpen { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .dgs-plus { transition: none; } .dgs-faq details[open] > p { animation: none; } }</style>
+@media (prefers-reduced-motion: reduce) { .dgs-plus { transition: none; } .dgs-faq details[open] > p { animation: none; } }/* the gradient spheres in the dark scroll section stay still */
+.dgs-story__sphere { animation: none !important; }
+
+/* case section: the progress line and dots end before the fixed back to top button (button width 54px plus its right offset plus a gap) */
+@media (min-width: 1034px) {
+  [data-dgs-case] .dg-case__progress { right: calc(clamp(16px, 2.2vw, 30px) + 54px + 28px); }
+}
+
+/* one scene (desktop): the hero sits inside the scroll section pin as its top layer; its light background is a separate layer
+   (.dgs-scene-bg) under the browser, so the real browser can fly over it while it fades into the dark section (case-web.js) */
+@media (min-width: 1034px) {
+  .dgs-scene .dg-case__pin > .dgs-scene-hero { position: absolute; inset: 0; z-index: 20; height: 100%; min-height: 0; background: transparent !important; }
+  .dgs-scene-hero::before { opacity: calc(.12 * var(--dgs-scene-bg, 1)) !important; }
+  .dgs-scene-hero::after { opacity: var(--dgs-scene-bg, 1) !important; }
+  .dgs-scene .dg-case__pin > .dgs-scene-bg { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+}
+</style>
 <main class="dgs" style="--cat:#ff0785">
   <section class="dgs-hero" data-dg-nav-theme="light">
     <div class="dgs-orbs" aria-hidden="true"><span class="dgs-orb dgs-orb--1"></span><span class="dgs-orb dgs-orb--2"></span><span class="dgs-orb dgs-orb--3"></span></div>
@@ -3000,7 +3016,7 @@ body.dg-wd-menu-open::before {
 
   <section class="dgs-sec dgs-tools-sec dgs-dark" data-dg-nav-theme="dark">
     <div class="dgs-wrap">
-      <header class="dgs-head dgs-head--360" data-dgs-reveal><div><p class="dgs-eye">Tools</p><h2 class="dgs-h2">Με τι <em>δουλεύουμε</em></h2></div><div class="dgs-360" data-dgs-360 hidden><span class="dgs-360__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path class="dgs-360__orbit" d="M4 24a20 7 0 1 0 40 0a20 7 0 1 0 -40 0"/><circle r="2.6" class="dgs-360__dot"><animateMotion dur="2.4s" repeatCount="indefinite" path="M4 24a20 7 0 1 0 40 0a20 7 0 1 0 -40 0"/></circle><path d="M24 13.5l8.5 4.8v9.4L24 32.5l-8.5-4.8v-9.4z"/><path d="M15.5 18.3l8.5 4.8 8.5-4.8M24 23.1v9.4"/></svg></span><span class="dgs-360__txt"><b><em>360°</em> προβολή</b><small class="dgs-360__fine">Σύρετε τα εικονίδια για να τα γυρίσετε</small><small class="dgs-360__touch">Αγγίξτε και σύρετε για να τα γυρίσετε</small></span></div></header>
+      <header class="dgs-head dgs-head--360" data-dgs-reveal><div><h2 class="dgs-h2">Με τι <em>δουλεύουμε</em></h2></div><div class="dgs-360" data-dgs-360 hidden><span class="dgs-360__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path class="dgs-360__orbit" d="M4 24a20 7 0 1 0 40 0a20 7 0 1 0 -40 0"/><circle r="2.6" class="dgs-360__dot"><animateMotion dur="2.4s" repeatCount="indefinite" path="M4 24a20 7 0 1 0 40 0a20 7 0 1 0 -40 0"/></circle><path d="M24 13.5l8.5 4.8v9.4L24 32.5l-8.5-4.8v-9.4z"/><path d="M15.5 18.3l8.5 4.8 8.5-4.8M24 23.1v9.4"/></svg></span><span class="dgs-360__txt"><b><em>360°</em> προβολή</b><small class="dgs-360__fine">Σύρετε τα εικονίδια για να τα γυρίσετε</small><small class="dgs-360__touch">Αγγίξτε και σύρετε για να τα γυρίσετε</small></span></div></header>
     </div>
     <div class="dgs-marquee" data-dgs-reveal>
       <div class="dgs-marquee__row" style="--t:48s" data-dgs-marquee><ul class="dgs-marquee__track"><li class="dgs-mtool" style="--c:#21759B;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/wordpress.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">WordPress</span></li><li class="dgs-mtool" style="--c:#96588A;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/woocommerce.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">WooCommerce</span></li><li class="dgs-mtool" style="--c:#777BB4;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/php.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">PHP</span></li><li class="dgs-mtool" style="--c:#F7DF1E;--l:#000000;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/javascript.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">JavaScript</span></li><li class="dgs-mtool" style="--c:#3776AB;--l:#FFD43B;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/python.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Python</span></li><li class="dgs-mtool" style="--c:#00758F;--u:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%203c-4.4%200-8%201.4-8%203.2v11.6C4%2019.6%207.6%2021%2012%2021s8-1.4%208-3.2V6.2C20%204.4%2016.4%203%2012%203zm0%201.9c3.6%200%206%201%206%201.4s-2.4%201.4-6%201.4-6-1-6-1.4%202.4-1.4%206-1.4zM6%208.6c1.5.7%203.6%201%206%201s4.5-.3%206-1V12c0%20.4-2.4%201.4-6%201.4S6%2012.4%206%2012zm0%205.7c1.5.7%203.6%201%206%201s4.5-.3%206-1v3.5c0%20.4-2.4%201.4-6%201.4s-6-1-6-1.4z%22%2F%3E%3C%2Fsvg%3E')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">SQL</span></li><li class="dgs-mtool" style="--c:#ff0785;--u:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8.5%203a3%203%200%200%200-3%203v3.2c0%20.9-.6%201.6-1.5%201.8l-.9.2v1.6l.9.2c.9.2%201.5.9%201.5%201.8V18a3%203%200%200%200%203%203h1.5v-2.2H8.6a.9.9%200%200%201-.9-.9v-3.5c0-1.2-.6-2.2-1.6-2.4%201-.3%201.6-1.2%201.6-2.4V6.1c0-.5.4-.9.9-.9H10V3zm7%200H14v2.2h1.4c.5%200%20.9.4.9.9v3.5c0%201.2.6%202.1%201.6%202.4-1%20.2-1.6%201.2-1.6%202.4v3.5c0%20.5-.4.9-.9.9H14V21h1.5a3%203%200%200%200%203-3v-3.2c0-.9.6-1.6%201.5-1.8l.9-.2v-1.6l-.9-.2c-.9-.2-1.5-.9-1.5-1.8V6a3%203%200%200%200-3-3zM10%2011h1.6v1.8H10zm2.4%200H14v1.8h-1.6z%22%2F%3E%3C%2Fsvg%3E')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">API Integrations</span></li><li class="dgs-mtool" style="--c:#007ACC;--u:url('https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vscode/vscode-plain.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">VS Code</span></li><li class="dgs-mtool" style="--c:#34A853;--u:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M10.5%203a7.5%207.5%200%200%201%206%2012l4.3%204.3-1.6%201.6-4.3-4.3A7.5%207.5%200%201%201%2010.5%203zm0%202.2a5.3%205.3%200%201%200%200%2010.6%205.3%205.3%200%200%200%200-10.6zM7.4%2011.6h1.8v2.3H7.4zm2.6-2.3h1.8v4.6H10zm2.6-2.2h1.8v6.8h-1.8z%22%2F%3E%3C%2Fsvg%3E')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">SEO</span></li><li class="dgs-mtool" style="--c:#E37400;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/googleanalytics.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Google Analytics</span></li><li class="dgs-mtool" style="--c:#000000;--l:#FFFFFF;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/openai.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">ChatGPT</span></li><li class="dgs-mtool" style="--c:#D97757;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/claude.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Claude</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#21759B;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/wordpress.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">WordPress</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#96588A;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/woocommerce.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">WooCommerce</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#777BB4;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/php.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">PHP</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#F7DF1E;--l:#000000;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/javascript.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">JavaScript</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#3776AB;--l:#FFD43B;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/python.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Python</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#00758F;--u:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%203c-4.4%200-8%201.4-8%203.2v11.6C4%2019.6%207.6%2021%2012%2021s8-1.4%208-3.2V6.2C20%204.4%2016.4%203%2012%203zm0%201.9c3.6%200%206%201%206%201.4s-2.4%201.4-6%201.4-6-1-6-1.4%202.4-1.4%206-1.4zM6%208.6c1.5.7%203.6%201%206%201s4.5-.3%206-1V12c0%20.4-2.4%201.4-6%201.4S6%2012.4%206%2012zm0%205.7c1.5.7%203.6%201%206%201s4.5-.3%206-1v3.5c0%20.4-2.4%201.4-6%201.4s-6-1-6-1.4z%22%2F%3E%3C%2Fsvg%3E')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">SQL</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#ff0785;--u:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8.5%203a3%203%200%200%200-3%203v3.2c0%20.9-.6%201.6-1.5%201.8l-.9.2v1.6l.9.2c.9.2%201.5.9%201.5%201.8V18a3%203%200%200%200%203%203h1.5v-2.2H8.6a.9.9%200%200%201-.9-.9v-3.5c0-1.2-.6-2.2-1.6-2.4%201-.3%201.6-1.2%201.6-2.4V6.1c0-.5.4-.9.9-.9H10V3zm7%200H14v2.2h1.4c.5%200%20.9.4.9.9v3.5c0%201.2.6%202.1%201.6%202.4-1%20.2-1.6%201.2-1.6%202.4v3.5c0%20.5-.4.9-.9.9H14V21h1.5a3%203%200%200%200%203-3v-3.2c0-.9.6-1.6%201.5-1.8l.9-.2v-1.6l-.9-.2c-.9-.2-1.5-.9-1.5-1.8V6a3%203%200%200%200-3-3zM10%2011h1.6v1.8H10zm2.4%200H14v1.8h-1.6z%22%2F%3E%3C%2Fsvg%3E')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">API Integrations</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#007ACC;--u:url('https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vscode/vscode-plain.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">VS Code</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#34A853;--u:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M10.5%203a7.5%207.5%200%200%201%206%2012l4.3%204.3-1.6%201.6-4.3-4.3A7.5%207.5%200%201%201%2010.5%203zm0%202.2a5.3%205.3%200%201%200%200%2010.6%205.3%205.3%200%200%200%200-10.6zM7.4%2011.6h1.8v2.3H7.4zm2.6-2.3h1.8v4.6H10zm2.6-2.2h1.8v6.8h-1.8z%22%2F%3E%3C%2Fsvg%3E')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">SEO</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#E37400;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/googleanalytics.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Google Analytics</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#000000;--l:#FFFFFF;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/openai.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">ChatGPT</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#D97757;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/claude.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Claude</span></li></ul></div>
@@ -3196,18 +3212,6 @@ body.dg-wd-menu-open::before {
   text-decoration: none;
 }
 
-.dg-web-footer-v2__email {
-  display: inline-flex;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-  align-items: center;
-  gap: 13px;
-  color: #fff;
-  font-size: clamp(20px,1.55vw,28px);
-  font-weight: 650;
-  letter-spacing: -.025em;
-}
-
 .dg-web-footer-v2__email-icon,
 .dg-web-footer-v2__socials a {
   display: grid;
@@ -3215,26 +3219,113 @@ body.dg-wd-menu-open::before {
   border-radius: 50%;
 }
 
-.dg-web-footer-v2__email-icon {
-  flex: 0 0 36px;
-  height: 36px;
+/* small newsletter (replaces the email link) */
+.dg-web-footer-v2__news {
+  width: 100%;
+  max-width: 430px;
+  justify-self: end;
+}
+
+.dg-web-footer-v2__news-title {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: clamp(18px,1.35vw,22px);
+  font-weight: 650;
+  letter-spacing: -.02em;
+}
+
+.dg-web-footer-v2__news-text {
+  margin: 0 0 16px;
+  color: rgba(255,255,255,.62);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.dg-web-footer-v2__news-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 5px 5px 18px;
   border: 1px solid rgba(255,255,255,.13);
+  border-radius: 999px;
   background: rgba(255,255,255,.045);
-  transition: transform .35s ease,background .35s ease;
+  transition: border-color .3s ease,background .3s ease;
 }
 
-.dg-web-footer-v2__email:hover .dg-web-footer-v2__email-icon {
-  transform: rotate(45deg);
-  background: rgba(239,59,159,.11);
+.dg-web-footer-v2__news-form:focus-within {
+  border-color: rgba(239,59,159,.55);
+  background: rgba(255,255,255,.065);
 }
 
-.dg-web-footer-v2__email svg {
-  width: 16px;
+.dg-web-footer-v2__news-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+}
+
+.dg-web-footer-v2__news-form input::placeholder {
+  color: rgba(255,255,255,.45);
+}
+
+.dg-web-footer-v2__news-form button {
+  flex: 0 0 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#c9007c,#ef3b9f);
+  color: #fff;
+  cursor: pointer;
+  transition: transform .3s ease,box-shadow .3s ease;
+}
+
+.dg-web-footer-v2__news-form button:hover {
+  transform: translateX(2px);
+  box-shadow: 0 8px 22px -8px rgba(239,59,159,.8);
+}
+
+.dg-web-footer-v2__news-form button:focus-visible {
+  outline: 2px solid #e8e06a;
+  outline-offset: 3px;
+}
+
+.dg-web-footer-v2__news-form svg {
+  width: 17px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.dg-web-footer-v2__news-note {
+  min-height: 1.4em;
+  margin: 10px 0 0 18px;
+  color: var(--rose);
+  font-size: 13px;
+}
+
+.dg-web-footer-v2__news-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width:1033px) {
+  .dg-web-footer-v2__news {
+    justify-self: start;
+  }
 }
 
 .dg-web-footer-v2__meta {
@@ -3359,13 +3450,8 @@ body.dg-wd-menu-open::before {
   width: 100%;
   height: 100%;
   border: 0;
-  filter: grayscale(.80) saturate(.70) brightness(.70) contrast(1.08);
+  filter: none;
   transition: filter .45s ease, transform .55s cubic-bezier(.22,1,.36,1);
-}
-
-.dg-web-footer-v2__map:hover iframe {
-  filter: grayscale(.15) saturate(.90) brightness(.78) contrast(1.04);
-  transform: scale(1.015);
 }
 
 .dg-web-footer-v2__map::after {
@@ -3425,11 +3511,7 @@ body.dg-wd-menu-open::before {
     overflow-wrap: anywhere;
   }
 
-  .dg-web-footer-v2__email {
-    font-size: clamp(18px,4.8vw,22px);
-  }
-
-  .dg-web-footer-v2__meta {
+.dg-web-footer-v2__meta {
     grid-template-columns: 1fr;
     gap: 38px;
   }
@@ -3475,16 +3557,15 @@ body.dg-wd-menu-open::before {
           <span>Χτίζουμε την εμπειρία</span>
         </h2>
       </div>
-      <div>
-        <span class="dg-web-footer-v2__label">Ας μιλησουμε</span>
-        <a class="dg-web-footer-v2__email" href="mailto:digi@digiglowmedia.gr">
-          digi@digiglowmedia.gr
-          <span class="dg-web-footer-v2__email-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M7 17 17 7M9 7h8v8"/>
-            </svg>
-          </span>
-        </a>
+      <div class="dg-web-footer-v2__news">
+        <p class="dg-web-footer-v2__news-title">Newsletter</p>
+        <p class="dg-web-footer-v2__news-text">Ιδέες και νέα για την ψηφιακή σας παρουσία, κατευθείαν στο email σας</p>
+        <form class="dg-web-footer-v2__news-form" data-dg-newsletter novalidate>
+          <label class="dg-web-footer-v2__news-sr" for="dgNewsEmail">Email για το newsletter</label>
+          <input id="dgNewsEmail" type="email" name="email" placeholder="Το email σας" autocomplete="email" required>
+          <button type="submit" aria-label="Εγγραφή στο newsletter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </form>
+        <p class="dg-web-footer-v2__news-note" data-dg-newsletter-note role="status" aria-live="polite"></p>
       </div>
     </div>
     <div class="dg-web-footer-v2__meta">
@@ -3649,6 +3730,20 @@ body.dg-wd-menu-open::before {
 
     root.querySelectorAll("[data-dg-footer-contact]").forEach(link => {
       link.href = pageKey ? pages[pageKey].contact : "contact.html";
+    });
+    /* newsletter: checks the email and thanks the visitor. It sends nothing yet; the email is announced as the
+       "dg:newsletter" event so the real sign up (WordPress or a mail service) can be connected later */
+    root.querySelectorAll("[data-dg-newsletter]").forEach(form => {
+      const note = form.parentElement.querySelector("[data-dg-newsletter-note]");
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const input = form.querySelector("input[type=email]");
+        const email = input.value.trim();
+        if (!email || !input.checkValidity()) { note.textContent = "Γράψτε ένα έγκυρο email"; input.focus(); return; }
+        document.dispatchEvent(new CustomEvent("dg:newsletter", {detail: {email}}));
+        note.textContent = "Ευχαριστούμε για την εγγραφή";
+        form.reset();
+      });
     });
   });
 })();

@@ -49,6 +49,7 @@ module.exports = {
       children: [
         {
           key: 'wd-sites',
+          storyArt: 'assets/services/web-development.svg', /* generated illustration used in the category scroll section */
           page: 'web-development.html',
           storyImage: 'assets/web/mpatsiolas-mockup.webp',
           menuEl: 'Κατασκευή Ιστοσελίδων & Eshops',
@@ -152,6 +153,7 @@ module.exports = {
       children: [
         {
           key: 'reels',
+          storyArt: 'assets/services/reels.svg', /* generated illustration used in the category scroll section */
           page: 'reels.html',
           storyImage: 'assets/web/prohome-loop-poster.jpg',
           keepMap: true,
@@ -1256,6 +1258,7 @@ module.exports = {
         },
         {
           key: 'reels',
+          storyArt: 'assets/services/reels.svg', /* generated illustration used in the category scroll section */
           page: 'reels.html',
           storyImage: 'assets/web/prohome-loop-poster.jpg',
           keepMap: true,
