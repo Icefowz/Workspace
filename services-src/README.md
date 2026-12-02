@@ -38,8 +38,9 @@ A service that already has its own designed page uses `page: 'file.html'` instea
 - `hide: ['steps', 'faq']` removes sections from that page
 - `sections: ['includes', 'faq', 'cta']` sets the exact sections and order
 
-Category sections: `services`, `benefits`, `steps`, `projects`, `faq`, `cta`.
-Service sections: `includes`, `benefits`, `steps`, `projects`, `siblings`, `faq`, `cta`.
+Category sections: `story`, `services`, `tools`, `projects`, `faq`, `cta`.
+Service sections: `story`, `includes`, `projects`, `siblings`, `faq`, `cta`.
+(The old `benefits` and `steps` sections, the old service hero, the old pinned story, the services road with `.dgs-route` cards, tabs and the timeline were removed on 2026-12-02; `benefits` is still used as the hero's floating note on category pages.)
 
 ## Page layout (2026 redesign)
 
@@ -55,7 +56,7 @@ The service cards on a category page each get their own colour (black pink, navy
 
 ## Category hero
 
-Category pages use the same hero as web-development.html: same markup and classes, its styles copied from `pages-src/webdev/webdev.css` at every build (so a change to that hero carries over), and `hero-web.js` for the scrambled title, the entrance and the mouse and scroll parallax. Title = `title` (dark) and `accent` (gradient), then `lead`, the three `hero.chips` as ticks, the big card caption = `heroCaption` (or the `cta` title), the floating note = the first three `benefits` titles. The video, photo and small card show placeholders. Service pages keep their own hero.
+Category pages use the same hero as web-development.html: same markup and classes, its styles copied from `pages-src/webdev/webdev.css` at every build (so a change to that hero carries over), and `hero-web.js` for the scrambled title, the entrance and the mouse and scroll parallax. Title = `title` (dark) and `accent` (gradient), then `lead`, the three `hero.chips` as ticks, the big card caption = `heroCaption` (or the `cta` title), the floating note = the first three `benefits` titles. The video, photo and small card show placeholders. Service pages use the same hero with a breadcrumb above the title and only the centre card (no side cards, no note).
 
 The second section of a category page is the SUGARTIA section of web-development.html (`dg-case` markup and styles copied from webdev.css, behaviour in `case-web.js`), filled with the category's 2 or 3 steps (its services, their pictures, texts and buttons). On desktop it pins, the screens flip in 3D, the titles scramble and the progress line fills. The hero and this section are ONE SCENE on desktop: `case-web.js` moves the hero into this section's pin as its top layer (the section gets one extra screen of height) and a single scrubbed GSAP timeline plays the hero text fading, the hero's light background (a separate `.dgs-scene-bg` layer) fading into the section's dark background, the real hero card and the real browser flying together and crossfading, and then the steps. Scrolling back plays the same frames in reverse, so there are no covers or copies that could jump. `hero-web.js` skips its own scroll parallax on these pages, and finishes its entrance on the first scroll. Tablets and phones keep the hero as its own block and get the stacked version. The Sugartia only extras (mascots, device shots, product and recipe cards) are left out.
 

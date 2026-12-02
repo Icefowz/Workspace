@@ -484,13 +484,16 @@ ${p.faq.map((f, i) => `        <details data-dgs-reveal style="--i:${i}"${i === 
       </div>
     </div>
   </section>`,
+  /* category pages: the whole project request section of the live website; service pages: their own CTA section
+     (text on the left) with the same live request card on the right (dgpf.css, dgpf.js) */
   cta: (p, ctx) => {
     if (p.children) return dgpfForm(p);
-    const service = p.menuEl;
-    const id = 'dgs-f-' + p.key;
-    return `  <section class="dgs-sec" id="dgs-form">
+    return `  <section class="dgs-sec" id="dgs-form" data-dgpf-lead="${esc(p.key)}-lead">
     <div class="dgs-wrap">
       <div class="${ctx.dark ? '' : 'dgs-band '}dgs-cta" data-dg-nav-theme="dark" data-dgs-reveal>
+        <div class="dgpf-orb dgpf-orb--top-right" aria-hidden="true"><img src="${GLOBE}" alt=""></div>
+        <div class="dgpf-orb dgpf-orb--bottom-right" aria-hidden="true"><img src="${GLOBE}" alt=""></div>
+        <div class="dgpf-orb dgpf-orb--left" aria-hidden="true"><img src="${GLOBE}" alt=""></div>
         <div class="dgs-cta__txt">
           <p class="dgs-eye">Το επόμενο βήμα</p>
           <h2 class="dgs-h2">${esc(p.cta.title)}</h2>
@@ -499,21 +502,7 @@ ${p.faq.map((f, i) => `        <details data-dgs-reveal style="--i:${i}"${i === 
             <li><a href="contact.html?service=${esc(p.contactService || p.parent.contactService)}">Αναλυτικό brief ${RIGHT}</a></li>
           </ul>
         </div>
-        <form class="dgs-form" data-dgs-form novalidate>
-          <input type="hidden" name="service" value="${esc(service)}">
-          <input type="hidden" name="page" value="${esc(p.file)}">
-          <span class="dgs-form__svc">Υπηρεσία <b>${esc(service)}</b></span>
-          <div class="dgs-form__grid">
-            <label class="dgs-fld"><span>Ονοματεπώνυμο *</span><input type="text" name="name" autocomplete="name" required></label>
-            <label class="dgs-fld"><span>Τηλέφωνο *</span><input type="tel" name="phone" autocomplete="tel" required></label>
-            <label class="dgs-fld dgs-fld--full"><span>Email *</span><input type="email" name="email" autocomplete="email" required></label>
-            <label class="dgs-fld dgs-fld--full"><span>Πείτε μας λίγα λόγια</span><textarea name="message" rows="3"></textarea></label>
-          </div>
-          <label class="dgs-consent"><input type="checkbox" name="consent" required><span>Συμφωνώ με την επεξεργασία των στοιχείων μου σύμφωνα με την <a href="/privacy-policy/">Πολιτική Απορρήτου</a> *</span></label>
-          <label class="dgs-hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-          <div class="dgs-form__nav"><button type="submit" class="dgs-btn">${esc(p.cta.button)} ${RIGHT}</button><p class="dgs-form__err" role="alert" id="${id}-err"></p></div>
-          <div class="dgs-form__done" hidden><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg><h3>Λάβαμε το μήνυμά σας</h3><p>Ευχαριστούμε, θα σας απαντήσουμε μέσα σε μία εργάσιμη ημέρα</p></div>
-        </form>
+${dgpfCard(p)}
       </div>
     </div>
   </section>`;
@@ -561,10 +550,6 @@ const HERO_PH_CSS = '\n.dgw-web-hero__ph { position: absolute; inset: 0; z-index
 /* Category pages: the project request form of the live digiglowmedia.gr website (dgpf.css, dgpf.js), with the category as the "Επιλογή" */
 const GLOBE = 'assets/web/wd/gradient-mesh-globe.webp';
 function dgpfForm(p) {
-  const sub = (s) => `<span class="dgpf-submit-label">${s}</span>
-                <span class="dgpf-submit-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
-                </span>`;
   return `<section class="dgpf-section" id="dgs-form" data-dg-nav-theme="light" data-dgpf-lead="${esc(p.key)}-lead">
   <div class="dgpf-orb dgpf-orb--top-right" aria-hidden="true"><img src="${GLOBE}" alt=""></div>
   <div class="dgpf-orb dgpf-orb--bottom-right" aria-hidden="true"><img src="${GLOBE}" alt=""></div>
@@ -606,7 +591,17 @@ function dgpfForm(p) {
         </div>
       </div>
     </div>
-    <div class="dgpf-form-wrap">
+${dgpfCard(p)}
+  </div>
+</section>`;
+}
+/* the request card of the live website form (fields, service tag, Turnstile, submit); dgpf.js sends it */
+function dgpfCard(p) {
+  const sub = (s) => `<span class="dgpf-submit-label">${s}</span>
+                <span class="dgpf-submit-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+                </span>`;
+  return `    <div class="dgpf-form-wrap">
       <div class="dgpf-card">
         <div class="dgpf-card-topbar" aria-hidden="true">
           <div class="dgpf-card-dots"><span></span><span></span><span></span></div>
@@ -677,8 +672,6 @@ function dgpfForm(p) {
         </div>
       </div>
     </div>
-  </div>
-</section>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>`;
 }
 const SV_CSS = `
@@ -719,7 +712,7 @@ ${sh.headerJs}
 
 <!-- ===== Service page ===== -->
 <style>
-${css}${body.includes('data-dgw-web-hero') ? '\n/* ===== web-development.html hero (copied from pages-src/webdev/webdev.css at build time) ===== */\n' + webHeroCss() + HERO_PH_CSS + (body.includes('data-dgs-case') ? '\n/* ===== web-development.html SUGARTIA section (copied from webdev.css) ===== */\n' + webHeroCss(/dg-case|dgw-avenue__live-button|dgw-quote/) + CASE_CSS : '') + (body.includes('data-dgs-sv') ? '\n/* ===== web-development.html services section (copied from webdev.css) ===== */\n' + webHeroCss(/dgw-services|dgw-avenue__live-button/) + SV_CSS : '') + (body.includes('dgpf-section') ? '\n/* ===== project request form (copied from the live website, dgpf.css) ===== */\n' + read(path.join(SRC, 'dgpf.css')) : '') : ''}</style>
+${css}${body.includes('data-dgw-web-hero') ? '\n/* ===== web-development.html hero (copied from pages-src/webdev/webdev.css at build time) ===== */\n' + webHeroCss() + HERO_PH_CSS + (body.includes('data-dgs-case') ? '\n/* ===== web-development.html SUGARTIA section (copied from webdev.css) ===== */\n' + webHeroCss(/dg-case|dgw-avenue__live-button|dgw-quote/) + CASE_CSS : '') + (body.includes('data-dgs-sv') ? '\n/* ===== web-development.html services section (copied from webdev.css) ===== */\n' + webHeroCss(/dgw-services|dgw-avenue__live-button/) + SV_CSS : '') + (body.includes('dgpf-form') ? '\n/* ===== project request form (copied from the live website, dgpf.css) ===== */\n' + read(path.join(SRC, 'dgpf.css')) : '') : ''}</style>
 ${body}
 
 <!-- ===== Shared footer (copied from index.html) ===== -->
@@ -727,7 +720,7 @@ ${sh.footer}
 
 <script>
 ${sh.svcJs}
-${js}${body.includes('data-dgw-web-hero') ? '\n' + read(path.join(SRC, 'hero-web.js')) : ''}${body.includes('data-dgs-case') ? '\n' + read(path.join(SRC, 'case-web.js')) : ''}${body.includes('data-dgs-sv') ? '\n' + read(path.join(SRC, 'services-web.js')) : ''}${body.includes('dgpf-section') ? '\n' + read(path.join(SRC, 'dgpf.js')) : ''}</script>
+${js}${body.includes('data-dgw-web-hero') ? '\n' + read(path.join(SRC, 'hero-web.js')) : ''}${body.includes('data-dgs-case') ? '\n' + read(path.join(SRC, 'case-web.js')) : ''}${body.includes('data-dgs-sv') ? '\n' + read(path.join(SRC, 'services-web.js')) : ''}${body.includes('dgpf-form') ? '\n' + read(path.join(SRC, 'dgpf.js')) : ''}</script>
 ${sh.top}
 </body>
 </html>
