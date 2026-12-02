@@ -2943,56 +2943,638 @@ body.dg-wd-menu-open::before {
   .dgs-scene-hero::after { opacity: var(--dgs-scene-bg, 1) !important; }
   .dgs-scene .dg-case__pin > .dgs-scene-bg { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
 }
+
+/* cards section: the icon holder of the 3rd card ("performance") gets its own glass ball from web-development.css; on the
+   category pages the .dgs-sv__glass layer draws that ball and fades it in with the icon, so the holder stays empty */
+.dgs-sv .dgw-services__icon { background: none !important; border-color: transparent !important; box-shadow: none !important; }
+
+/* one scene: the hero card, photo cards and note fade through --dgs-fade (set by case-web.js), separate from the opacity the
+   hero entrance animates, so scrolling back always brings them back */
+@media (min-width: 1034px) {
+  .dgs-scene-hero .dgw-web-hero__video-card,
+  .dgs-scene-hero .dgw-web-hero__photo-card,
+  .dgs-scene-hero .dgw-web-hero__mini-card,
+  .dgs-scene-hero .dgw-web-hero__floating-note { filter: opacity(var(--dgs-fade, 1)); }
+}
+
+/* 360 hint: the 3D cube icon (glossy faces) and the back half of its orbit, which runs behind the cube */
+.dgs-360__ico svg { width: 42px; height: 42px; filter: drop-shadow(0 4px 6px rgba(80, 0, 45, .35)); }
+.dgs-360__orbit--back { opacity: .45; }
+
+/* breadcrumb on service pages, above the hero title */
+.dgw-web-hero__crumbs { position: relative; z-index: 2; margin: 0 0 22px; gap: 10px; font-size: 13.5px; color: rgba(29, 18, 28, .58); }
+.dgw-web-hero__crumbs a { padding: 2px 0; border-bottom: 1px solid transparent; transition: color .25s, border-color .25s; }
+.dgw-web-hero__crumbs a:hover { color: #c9007c; border-bottom-color: rgba(201, 0, 124, .35); }
+.dgw-web-hero__crumbs [aria-current] { color: #c9007c; }
+
+/* one scene still loading (GSAP not ready yet): hide the scroll section's own content behind the hero (case-web.js removes this) */
+@media (min-width: 1034px) {
+  .dgs-scene-pending .dg-case__layout,
+  .dgs-scene-pending .dg-case__project-mark,
+  .dgs-scene-pending .dg-case__progress { visibility: hidden; }
+}
+
+/* ===== web-development.html hero (copied from pages-src/webdev/webdev.css at build time) ===== */
+.dgw-web-hero, .dgw-web-hero *{box-sizing: border-box;}
+.dgw-web-hero{--dgw-ink: #1d121c; --dgw-copy: #625661; position: relative; isolation: isolate; width: 100%; min-height: 100svh; height: 100svh; overflow: hidden; padding: clamp(110px, 12vh, 170px) clamp(24px, 3vw, 48px) clamp(30px, 4vh, 52px); color: var(--dgw-ink); font-family: Manrope, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; background: radial-gradient(circle at 89% 12%, rgba(239, 59, 159, 0.18), transparent 28%), radial-gradient(circle at 96% 51%, rgba(185, 0, 115, 0.12), transparent 31%), radial-gradient(circle at 10% 19%, rgba(217, 35, 135, 0.1), transparent 31%), radial-gradient(circle at 61% 100%, rgba(244, 122, 168, 0.1), transparent 34%), linear-gradient(118deg, rgb(255, 249, 248) 0%, rgb(255, 255, 255) 42%, rgb(255, 249, 252) 66%, rgb(255, 240, 246) 100%);}
+.dgw-web-hero::before, .dgw-web-hero::after{content: ""; position: absolute; pointer-events: none;}
+.dgw-web-hero::before{inset: 0px; z-index: 0; opacity: 0.12; background-image: radial-gradient(circle at 1px 1px, rgba(42, 21, 35, 0.16) 0px, rgba(42, 21, 35, 0.16) 0.55px, transparent 0.7px); background-size: 6px 6px; mask-image: radial-gradient(at 52% 44%, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.28) 55%, transparent 84%);}
+.dgw-web-hero::after{left: 52%; bottom: -270px; z-index: 0; width: min(1536px, 110vw); height: 560px; border-radius: 50%; filter: blur(28px); transform: translateX(-50%); background: radial-gradient(circle at 36% 48%, rgba(185, 0, 115, 0.12), transparent 43%), radial-gradient(circle at 64% 46%, rgba(239, 59, 159, 0.12), transparent 43%), radial-gradient(circle at 72% 63%, rgba(244, 122, 168, 0.08), transparent 39%);}
+.dgw-web-hero__art{position: absolute; inset: 0px; z-index: 0; overflow: hidden; pointer-events: none;}
+.dgw-web-art__brand-globe{position: absolute; top: 5.5%; right: 2.5%; z-index: 1; display: block; width: clamp(320px, 31vw, 525px); aspect-ratio: 1 / 1; opacity: 0.93; background: url("assets/web/wd/gradient-mesh-globe.webp") center center / contain no-repeat; filter: saturate(1.03) contrast(1.02) drop-shadow(rgba(117, 0, 66, 0.15) 0px 30px 66px); transform: rotate(-8deg); animation: 10.5s ease-in-out 0s infinite alternate none running dgwWebBrandGlobeFloat;}
+.dgw-web-art__brand-globe::after{content: ""; position: absolute; inset: 4%; border-radius: 50%; opacity: 0.72; mix-blend-mode: soft-light; background: radial-gradient(circle at 22% 69%, rgba(239, 59, 159, 0.22), transparent 31%), radial-gradient(circle at 52% 52%, rgba(185, 0, 115, 0.08), transparent 55%);}
+.dgw-web-art__brand-orbit{position: absolute; top: 13%; right: -1.5%; z-index: 1; width: clamp(390px, 38vw, 640px); height: clamp(210px, 20vw, 330px); border-width: 1px; border-style: solid; border-color: rgba(185, 0, 115, 0.18) rgba(185, 0, 115, 0.18) rgba(239, 59, 159, 0.18) transparent; border-image: none; border-radius: 50%; opacity: 0.72; filter: drop-shadow(rgba(201, 0, 124, 0.06) 0px 0px 9px); transform: rotate(-18deg);}
+.dgw-web-art__mesh{position: absolute; width: 280px; height: 280px; border-radius: 50%; opacity: 0.16; background-image: radial-gradient(circle, currentcolor 1px, transparent 1.4px); background-size: 8px 8px; mask-image: radial-gradient(circle, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 45%, transparent 72%);}
+.dgw-web-art__mesh--left{top: 9%; left: -6%; color: rgba(185, 0, 115, 0.34);}
+.dgw-web-art__mesh--right{right: -9%; bottom: 1%; color: rgba(239, 59, 159, 0.28);}
+.dgw-web-art__browser{position: absolute; top: 10.5%; left: 41%; width: min(41vw, 700px); height: min(57vh, 510px); border: 1px solid rgba(87, 36, 66, 0.1); border-radius: 30px; opacity: 0.48; background: linear-gradient(rgba(112, 47, 84, 0.03) 1px, transparent 1px) 0% 0% / 58px 58px, linear-gradient(90deg, rgba(112, 47, 84, 0.03) 1px, transparent 1px), rgba(255, 255, 255, 0.05); box-shadow: rgba(91, 27, 61, 0.035) 0px 28px 90px, rgba(255, 255, 255, 0.7) 0px 1px 0px inset;}
+.dgw-web-art__browser::before{content: ""; position: absolute; inset: 0px 0px auto; height: 34px; border-bottom: 1px solid rgba(87, 36, 66, 0.086); background: linear-gradient(90deg, rgba(255, 255, 255, 0.54), rgba(255, 255, 255, 0.1));}
+.dgw-web-art__browser::after{content: ""; position: absolute; inset: 34px 0px 0px; border-width: 0px 1px 1px; border-style: none solid solid; border-color: currentcolor rgba(201, 0, 124, 0.086) rgba(201, 0, 124, 0.086); border-image: none; background: linear-gradient(90deg, transparent 31.8%, rgba(201, 0, 124, 0.043) 32%, transparent 32.2%, transparent 65.8%, rgba(238, 214, 50, 0.05) 66%, transparent 66.2%), linear-gradient(rgba(255, 255, 255, 0.2), transparent 42%);}
+.dgw-web-art__code{position: absolute; z-index: 2; color: rgba(87, 36, 66, 0.12); font: 700 34px / 1 Manrope, sans-serif;}
+.dgw-web-art__code--one{top: 51%; left: 2.6%;}
+.dgw-web-hero__inner{position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0px, 0.92fr) minmax(0px, 1.08fr); align-items: center; gap: clamp(36px, 4vw, 64px); width: min(1460px, 100%); height: 100%; margin: 0px auto; transform: translateY(-28px);}
+.dgw-web-hero__content{position: relative; z-index: 3;}
+.dgw-web-hero h1, .dgw-web-hero__title{margin: 0px; max-width: 760px; color: var(--dgw-ink); font: 800 clamp(43px, 3.55vw, 63px) / 1 Manrope, ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.047em;}
+.dgw-web-title-line{display: block; width: fit-content; max-width: 100%; padding-bottom: 0.145em; margin-bottom: -0.105em; line-height: 1.075;}
+.dgw-web-title-line--dark{color: var(--dgw-ink) !important; -webkit-text-fill-color: var(--dgw-ink) !important;}
+.dgw-web-title-line--gradient, .dgw-web-title-line--combo > *{background: linear-gradient(96deg, rgb(185, 0, 115) 0%, rgb(215, 25, 135) 30%, rgb(239, 59, 159) 62%, rgb(241, 122, 158) 100%) text; color: transparent !important; -webkit-text-fill-color: transparent !important;}
+.dgw-web-title-line--combo{display: flex; align-items: baseline; gap: 0.26em; width: max-content; max-width: 100%; white-space: nowrap;}
+.dgw-web-title-line--combo > *{display: inline-block; flex: 0 0 auto; padding: 0px; margin: 0px; line-height: 1;}
+.dgw-web-title-line.is-scrambling{text-shadow: rgba(185, 0, 115, 0.14) 0px 0px 20px, rgba(239, 59, 159, 0.08) 0px 0px 34px;}
+.dgw-web-hero__lead{max-width: 585px; margin: 20px 0px 0px; color: var(--dgw-copy); font-size: clamp(15px, 1.1vw, 18px); font-weight: 500; line-height: 1.56; letter-spacing: -0.012em;}
+.dgw-web-hero__actions{display: flex; flex-wrap: wrap; gap: 13px; margin-top: 24px;}
+.dgw-web-hero__button{display: inline-flex; align-items: center; justify-content: center; min-height: 0px; padding: 20px 27px; border: 0px; border-radius: 100px; background: linear-gradient(100deg, rgb(7, 9, 13) 0%, rgb(103, 0, 51) 50%, rgb(255, 7, 133) 100%); box-shadow: rgba(115, 52, 255, 0.12) 0px 12px 28px; font: 700 16px / 1 Manrope, ui-sans-serif, system-ui, sans-serif; transition: transform 0.3s, box-shadow 0.3s; color: rgb(255, 255, 255) !important; text-decoration: none !important;}
+.dgw-web-hero__button:hover, .dgw-web-hero__button:focus-visible{outline: none; transform: translateY(-3px); box-shadow: rgba(115, 52, 255, 0.2) 0px 17px 35px;}
+.dgw-web-hero__benefits{display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 20px 0px 0px; padding: 0px; color: rgb(92, 80, 89); list-style: none; font-size: 13px; font-weight: 700;}
+.dgw-web-hero__benefits li{display: inline-flex; align-items: center; gap: 8px;}
+.dgw-web-hero__benefits li::before{content: "✓"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: rgb(143, 7, 93); background: linear-gradient(135deg, rgba(201, 0, 124, 0.1), rgba(238, 214, 50, 0.13)); box-shadow: rgba(201, 0, 124, 0.055) 0px 0px 0px 1px inset; font-size: 11px; font-weight: 900;}
+.dgw-web-hero__visual{position: relative; z-index: 2; width: 108%; min-height: clamp(490px, 68vh, 620px); margin-left: -4%; perspective: 1200px; transform-style: preserve-3d;}
+.dgw-web-hero__visual::before, .dgw-web-hero__visual::after{content: ""; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; filter: blur(16px);}
+.dgw-web-hero__visual::before{top: -12%; right: -8%; width: 440px; height: 440px; background: radial-gradient(circle at 42% 42%, rgba(185, 0, 115, 0.18), transparent 56%), radial-gradient(circle at 70% 64%, rgba(239, 59, 159, 0.13), transparent 59%);}
+.dgw-web-hero__visual::after{bottom: -12%; left: -11%; width: 400px; height: 400px; background: radial-gradient(circle at 45% 45%, rgba(239, 59, 159, 0.15), transparent 55%), radial-gradient(circle at 65% 63%, rgba(241, 122, 158, 0.1), transparent 60%);}
+.dgw-web-hero__video-card, .dgw-web-hero__photo-card, .dgw-web-hero__mini-card{position: absolute; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.82); background-color: rgb(236, 232, 248); box-shadow: rgba(44, 27, 78, 0.16) 0px 30px 70px, rgba(255, 255, 255, 0.64) 0px 1px 0px inset;}
+.dgw-web-hero__video-card{--dgw-video-glow-x: 50%; --dgw-video-glow-y: 50%; inset: 8% 9% 8% 4%; z-index: 3; border-radius: 28px; transform: rotate(-0.8deg); transform-origin: 50% 55%;}
+.dgw-web-hero__video-card::before{content: ""; position: absolute; inset: -1px; z-index: 2; border-radius: inherit; pointer-events: none; background: radial-gradient(240px circle at var(--dgw-video-glow-x) var(--dgw-video-glow-y), rgba(247, 129, 178, .22), rgba(239, 59, 159, .18) 25%, rgba(185, 0, 115, .13) 46%, transparent 77%); mix-blend-mode: screen;}
+.dgw-web-hero__video-card::after{content: ""; position: absolute; inset: 0px; z-index: 2; pointer-events: none; background: linear-gradient(to top, rgba(18, 13, 35, 0.64), rgba(18, 13, 35, 0.06) 54%, transparent 72%), linear-gradient(120deg, rgba(255, 255, 255, 0.13), transparent 34%);}
+.dgw-web-hero__video-card video{display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.96) contrast(1.02); transform: scale(1.015); transition: filter 0.42s; background: linear-gradient(135deg, rgb(52, 42, 89), rgb(212, 91, 182) 58%, rgb(245, 177, 121));}
+.dgw-web-hero__video-card:hover video{filter: saturate(1.04) contrast(1.04) brightness(1.025);}
+.dgw-web-hero__video-badge, .dgw-web-hero__video-caption{position: absolute; z-index: 4; color: rgb(255, 255, 255);}
+.dgw-web-hero__video-badge{top: 22px; left: 24px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 999px; background: rgba(20, 14, 38, 0.3); backdrop-filter: blur(14px); font-size: 10px; font-weight: 800; letter-spacing: 0.08em;}
+.dgw-web-hero__video-badge::before{content: ""; width: 7px; height: 7px; border-radius: 50%; background: rgb(255, 255, 255); box-shadow: rgba(255, 255, 255, 0.72) 0px 0px 12px;}
+.dgw-web-hero__video-caption{right: 34%; bottom: 27px; left: 28px; max-width: 430px;}
+.dgw-web-hero__video-caption small{display: block; margin-bottom: 8px; color: rgba(255, 255, 255, 0.72); font-size: 10px; font-weight: 800; letter-spacing: 0.12em;}
+.dgw-web-hero__video-caption strong{display: block; font-size: clamp(20px, 2vw, 30px); line-height: 1.08; letter-spacing: -0.035em;}
+.dgw-web-hero__photo-card, .dgw-web-hero__mini-card{background: linear-gradient(135deg, rgba(185, 0, 115, .16), rgba(239, 59, 159, .09)), var(--dgw-photo, none) center / cover no-repeat, linear-gradient(135deg, #ffe8f2, #fff3f8);}
+.dgw-web-hero__photo-card{top: 0px; right: 0px; z-index: 5; width: 29%; aspect-ratio: 4 / 5; border-radius: 24px; transform: rotate(3.8deg);}
+.dgw-web-hero__mini-card{bottom: 1%; left: -1%; width: 26%; aspect-ratio: 5 / 4; border-radius: 20px; transform: rotate(-3.2deg);}
+.dgw-web-hero__photo-card::after, .dgw-web-hero__mini-card::after{content: ""; position: absolute; inset: 0px; pointer-events: none; background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), transparent 42%);}
+.dgw-web-hero__floating-note{right: 3%; bottom: 4%; z-index: 6; width: min(230px, 31%); padding: 18px 19px; border: 1px solid rgba(92, 37, 68, 0.11); border-radius: 18px; color: rgb(59, 38, 52); background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(255, 250, 240, 0.76)); box-shadow: rgba(76, 26, 56, 0.1) 0px 19px 46px, rgba(255, 255, 255, 0.88) 0px 1px 0px inset;}
+.dgw-web-hero__floating-note small{display: block; margin-bottom: 6px; color: rgb(138, 104, 123); font-size: 9px; font-weight: 800; letter-spacing: 0.11em;}
+.dgw-web-hero__floating-note strong{display: block; font-size: 14px; line-height: 1.35;}
+.dgw-web-hero__floating-note span{display: block; height: 5px; margin-top: 12px; overflow: hidden; border-radius: 999px; background: rgba(91, 37, 68, 0.08);}
+.dgw-web-hero__floating-note span::before{content: ""; display: block; width: 76%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, rgb(185, 0, 115), rgb(239, 59, 159) 56%, rgb(241, 122, 158));}
+.dgw-web-hero__scroll-guide{position: absolute; left: 50%; bottom: clamp(14px, 2.4vh, 22px); z-index: 8; display: grid; justify-items: center; gap: 5px; transform: translateX(-50%); pointer-events: none;}
+.dgw-web-hero__scroll-guide{position: absolute; left: 50%; bottom: calc(clamp(14px, 2.4vh, 22px) + 18px); z-index: 8; display: grid; justify-items: center; gap: 5px; transform: translateX(-50%); pointer-events: none;}
+.dgw-web-hero__scroll-mouse{position: relative; display: block; width: 22px; height: 33px; border: 1.5px solid rgb(7, 9, 13); border-radius: 13px; background: rgba(255, 255, 255, 0.32); box-shadow: rgba(7, 9, 13, 0.12) 0px 8px 20px;}
+.dgw-web-hero__scroll-wheel{position: absolute; top: 6px; left: 50%; width: 3px; height: 7px; border-radius: 999px; background: linear-gradient(rgb(7, 9, 13), rgb(255, 7, 133)); transform: translateX(-50%); animation: 1.45s ease-in-out 0s infinite normal none running dgwWebScrollWheel;}
+.dgw-web-hero__scroll-chevron{display: block; width: 7px; height: 7px; border-right: 1.5px solid rgb(255, 7, 133); border-bottom: 1.5px solid rgb(255, 7, 133); transform: rotate(45deg); animation: 1.45s ease-in-out 0s infinite normal none running dgwWebScrollChevron;}
+.dgw-web-hero__scroll-guide{user-select: none;}
+.dgw-web-hero.is-dgw-reduced-motion :is(.dgw-web-hero__scroll-wheel, .dgw-web-hero__scroll-chevron, .dgw-web-art__brand-globe){animation: auto ease 0s 1 normal none running none !important;}
+.dgw-web-hero.is-dgw-reduced-motion :is(.dgw-web-hero__button, .dgw-web-hero__video-card video){transition: none !important;}
+.dgw-web-hero.is-dgw-reduced-motion .dgw-web-hero__video-card::before{display: none !important;}
+.dgw-web-hero.is-dgw-reduced-motion.is-dgw-responsive-ready :is(.dgw-web-title-line, .dgw-web-hero__lead, .dgw-web-hero__button, .dgw-web-hero__benefits li, .dgw-web-hero__video-card, .dgw-web-hero__photo-card, .dgw-web-hero__mini-card, .dgw-web-hero__floating-note){opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; transition: none !important;}
+@media (min-width: 1034px) and (max-width: 1536px){
+.dgw-web-hero__scroll-guide{bottom: calc(clamp(14px, 2.4vh, 22px) + 18px);}
+.dgw-web-hero{padding-top: clamp(110px, 12vh, 170px); padding-bottom: clamp(22px, 3vh, 34px);}
+.dgw-web-hero h1, .dgw-web-hero__title{font-size: clamp(41px, 3.25vw, 57px);}
+.dgw-web-hero__lead{margin-top: 16px; font-size: clamp(14px, 1vw, 16px); line-height: 1.5;}
+.dgw-web-hero__actions{margin-top: 20px;}
+.dgw-web-hero__benefits{margin-top: 16px;}
+.dgw-web-hero__visual{width: 106%; min-height: clamp(470px, 66vh, 575px); margin-left: -3%;}
+.dgw-web-hero__video-card{inset: 8% 9% 8% 4%;}
+.dgw-web-hero__photo-card{width: 28%;}
+.dgw-web-hero__floating-note{width: min(210px, 30%);}
+.dgw-web-art__brand-globe{top: 7%; right: 3.5%; width: clamp(285px, 28vw, 445px);}
+.dgw-web-art__brand-orbit{top: 14%; right: -0.5%; width: clamp(360px, 35vw, 550px); height: clamp(190px, 18vw, 285px);}
+.dgw-web-hero__button{font-size: 12px;}
+}
+@media (max-width: 1033px){
+.dgw-web-hero{height: auto; min-height: 0px; padding: clamp(110px, 12vh, 170px) 28px 74px;}
+.dgw-web-hero__inner{display: block; width: min(820px, 100%); height: auto; transform: none;}
+.dgw-web-hero__content{width: 100%; max-width: 760px;}
+.dgw-web-hero h1, .dgw-web-hero__title{max-width: 760px; font-size: clamp(48px, 7.1vw, 64px); line-height: 1.015;}
+.dgw-web-title-line{width: fit-content; max-width: 100%; padding-bottom: 0.1em; margin-bottom: -0.055em; line-height: 1.075;}
+.dgw-web-hero__lead{max-width: 650px; margin-top: 25px; font-size: 16px; line-height: 1.62;}
+.dgw-web-hero__actions{justify-content: flex-start; margin-top: 28px;}
+.dgw-web-hero__benefits{justify-content: flex-start; gap: 11px 24px; margin-top: 23px;}
+.dgw-web-hero__visual{width: 100%; min-height: 0px; height: clamp(470px, 64vw, 555px); margin: 58px auto 0px; perspective: none; transform: none;}
+.dgw-web-hero__video-card{inset: 4% 7% 7% 3%; border-radius: 27px; transform: rotate(-0.7deg); transform-style: flat;}
+.dgw-web-hero__photo-card{top: -1%; right: 0px; width: 28%; border-radius: 22px; transform: rotate(3.2deg);}
+.dgw-web-hero__mini-card{bottom: 0px; left: 0px; width: 25%; transform: rotate(-3.2deg);}
+.dgw-web-hero__floating-note{right: 1%; bottom: 2%; width: min(208px, 29%);}
+.dgw-web-hero__scroll-guide{display: none;}
+.dgw-web-hero__video-caption{right: 31%;}
+.dgw-web-art__brand-globe{top: auto; right: -11%; bottom: 42px; width: min(47vw, 390px); opacity: 0.22;}
+.dgw-web-art__brand-orbit{top: 41%; right: -18%; width: 70vw; height: 34vw; opacity: 0.34;}
+.dgw-web-art__browser{opacity: 0.25;}
+.dgw-web-art__mesh{opacity: 0.1;}
+.dgw-web-hero.is-dgw-responsive-ready .dgw-web-title-line, .dgw-web-hero.is-dgw-responsive-ready .dgw-web-hero__lead, .dgw-web-hero.is-dgw-responsive-ready .dgw-web-hero__button, .dgw-web-hero.is-dgw-responsive-ready .dgw-web-hero__benefits li, .dgw-web-hero.is-dgw-responsive-ready .dgw-web-hero__video-card, .dgw-web-hero.is-dgw-responsive-ready .dgw-web-hero__photo-card, .dgw-web-hero.is-dgw-responsive-ready .dgw-web-hero__mini-card, .dgw-web-hero.is-dgw-responsive-ready .dgw-web-hero__floating-note{opacity: 0;}
+.dgw-web-hero.is-dgw-responsive-ready .dgw-web-title-line{transform: translate3d(0px, 28px, 0px); clip-path: inset(0px 0px 96%); filter: blur(5px);}
+.dgw-web-hero.is-dgw-responsive-ready :is(.dgw-web-hero__lead, .dgw-web-hero__button, .dgw-web-hero__benefits li){transform: translate3d(0px, 20px, 0px); filter: blur(4px);}
+.dgw-web-hero.is-dgw-responsive-ready .dgw-web-hero__video-card{transform: translate3d(0px, 34px, 0px) scale(0.965) rotate(-1.4deg); clip-path: inset(0px 0px 12% round 27px); filter: blur(4px);}
+.dgw-web-hero.is-dgw-responsive-ready .dgw-web-hero__photo-card{transform: translate3d(36px, -18px, 0px) scale(0.9) rotate(8deg);}
+.dgw-web-hero.is-dgw-responsive-ready .dgw-web-hero__mini-card{transform: translate3d(-32px, 24px, 0px) scale(0.9) rotate(-8deg);}
+.dgw-web-hero.is-dgw-responsive-ready .dgw-web-hero__floating-note{transform: translate3d(26px, 20px, 0px) scale(0.92) rotate(2deg);}
+.dgw-web-hero.is-dgw-responsive-inview :is(.dgw-web-title-line, .dgw-web-hero__lead, .dgw-web-hero__button, .dgw-web-hero__benefits li, .dgw-web-hero__video-card, .dgw-web-hero__photo-card, .dgw-web-hero__mini-card, .dgw-web-hero__floating-note){opacity: 1; filter: none; clip-path: none; transition: opacity 0.7s, transform 0.86s cubic-bezier(0.22, 1, 0.36, 1), filter 0.64s, clip-path 0.86s cubic-bezier(0.22, 1, 0.36, 1);}
+.dgw-web-hero.is-dgw-responsive-inview .dgw-web-hero__video-card{transform: translate3d(0px, 0px, 0px) scale(1) rotate(-0.7deg);}
+.dgw-web-hero.is-dgw-responsive-inview .dgw-web-hero__photo-card{transform: translate3d(0px, 0px, 0px) scale(1) rotate(3.2deg);}
+.dgw-web-hero.is-dgw-responsive-inview .dgw-web-hero__mini-card{transform: translate3d(0px, 0px, 0px) scale(1) rotate(-3.2deg);}
+.dgw-web-hero.is-dgw-responsive-inview .dgw-web-hero__floating-note{transform: translate3d(0px, 0px, 0px) scale(1) rotate(0.4deg);}
+}
+@media (max-width: 768px){
+.dgw-web-hero{padding: clamp(110px, 12vh, 170px) clamp(16px, 2.35vw, 18px) clamp(52px, 7.55vw, 58px);}
+.dgw-web-hero h1, .dgw-web-hero__title{font-size: clamp(35px, 10.4vw, 49px); line-height: 1.02; letter-spacing: -0.046em;}
+.dgw-web-hero__lead{margin-top: 22px; font-size: clamp(14.5px, 1.96vw, 15px); line-height: 1.6;}
+.dgw-web-hero__actions{display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 25px;}
+.dgw-web-hero__button{width: max-content; max-width: 100%; min-height: 52px; padding: 16px 22px; font-size: 14px;}
+.dgw-web-hero__benefits{display: grid; grid-template-columns: 1fr; width: 100%; gap: 10px; margin-top: 22px;}
+.dgw-web-hero__benefits li{width: 100%; font-size: 12.5px;}
+.dgw-web-hero__visual{height: clamp(340px, 94vw, 405px); margin-top: 44px;}
+.dgw-web-hero__video-card{inset: 0px; border-radius: 22px; transform: none;}
+.dgw-web-hero__mini-card, .dgw-web-hero__floating-note{display: none;}
+.dgw-web-hero__photo-card{top: -14px; right: -5px; width: 34%; max-width: 130px; border-radius: 18px; transform: rotate(3deg);}
+.dgw-web-hero__video-badge{top: 14px; left: 14px; max-width: calc(66% - 8px); padding: 7px 9px; font-size: 7.5px;}
+.dgw-web-hero__video-caption{right: 17px; bottom: 17px; left: 17px; max-width: 78%;}
+.dgw-web-hero__video-caption small{display: none;}
+.dgw-web-hero__video-caption strong{font-size: clamp(18px, 5.6vw, 23px);}
+.dgw-web-art__brand-globe{right: -29%; bottom: -40px; width: min(74vw, 300px); opacity: 0.18;}
+.dgw-web-title-line--combo{gap: clamp(0.22em, 0.25vw, 0.26em); font-size: clamp(0.93em, 2vw, 1em);}
+.dgw-web-art__brand-orbit, .dgw-web-art__browser, .dgw-web-art__code{display: none;}
+}
+@keyframes dgwWebBrandGlobeFloat{ 
+  0% { translate: 0px; rotate: -1.2deg; }
+  100% { translate: -10px 12px; rotate: 1.5deg; }
+}
+@keyframes dgwWebScrollWheel{ 
+  0% { opacity: 0; transform: translate(-50%, 0px); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, 9px); }
+}
+@keyframes dgwWebScrollChevron{ 
+  0%, 35% { opacity: 0.35; transform: translateY(0px) rotate(45deg); }
+  100% { opacity: 1; transform: translateY(3px) rotate(45deg); }
+}
+.dgw-web-hero__ph { position: absolute; inset: 0; z-index: 0; border-radius: inherit; }
+.dgw-web-hero__video-card .dgw-web-hero__ph, .dgw-sugartia-transfer__incoming .dgw-web-hero__ph { background: repeating-linear-gradient(135deg, #1b0f1a 0 14px, #140a13 14px 28px) !important; }
+.dgw-web-hero__video-card .dgw-web-hero__ph svg, .dgw-sugartia-transfer__incoming .dgw-web-hero__ph svg { width: 64px; height: 64px; stroke: rgba(255, 255, 255, .22); }
+.dgw-web-hero__photo-card, .dgw-web-hero__mini-card { overflow: hidden; }
+
+/* ===== web-development.html SUGARTIA section (copied from webdev.css) ===== */
+.dgw-avenue__live-button{display: inline-flex; align-items: center; justify-content: center; min-height: 0px; padding: 20px 27px; border: 0px; border-radius: 100px; background: linear-gradient(100deg, rgb(7, 9, 13), rgb(103, 0, 51) 50%, rgb(255, 7, 133)); box-shadow: rgba(115, 52, 255, 0.12) 0px 12px 28px; font: 700 16px / 1 Manrope, sans-serif; transition: transform 0.3s, box-shadow 0.3s; color: rgb(255, 255, 255) !important; text-decoration: none !important;}
+.dgw-avenue__live-button:hover, .dgw-avenue__live-button:focus-visible{outline: none; transform: translateY(-3px); box-shadow: rgba(115, 52, 255, 0.2) 0px 17px 35px;}
+.dgw-avenue__live-button-icon{display: none;}
+.dgw-avenue__live-button-text{white-space: nowrap;}
+.dg-case, .dg-case *{box-sizing: border-box;}
+.dg-case{--sg-blue-deep: #04091d; --case-white: #f8f9ff; --case-muted: rgba(231, 234, 249, .70); position: relative; isolation: isolate; width: 100%; max-width: 100%; height: 500svh; min-height: 3800px; margin: 0px; overflow: visible; color: var(--case-white); background: var(--sg-blue-deep); font-family: Manrope, sans-serif;}
+.dg-case__pin{position: sticky; top: 0px; isolation: isolate; width: 100%; height: 100svh; min-height: 100svh; overflow: hidden;}
+.dg-case__pin::before{content: ""; position: absolute; inset: 0px; z-index: 0; pointer-events: none; opacity: 0.3; background-image: radial-gradient(circle, rgba(255, 255, 255, 0.23) 0px, rgba(255, 255, 255, 0.23) 1px, transparent 1.35px), radial-gradient(circle, rgba(238, 78, 170, 0.15) 0px, rgba(238, 78, 170, 0.15) 1px, transparent 1.5px), radial-gradient(circle, rgba(97, 211, 173, 0.1) 0px, rgba(97, 211, 173, 0.1) 1px, transparent 1.35px); background-size: 46px 46px, 87px 87px, 131px 131px; background-position: 0px 0px, 19px 31px, 61px 11px; mask-image: radial-gradient(circle at 50% 52%, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 35%, rgba(0, 0, 0, 0.28) 64%, transparent 94%);}
+.dg-case__pin::after{content: ""; position: absolute; inset: 0px; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(4, 9, 29, 0.42), transparent 27%, transparent 73%, rgba(4, 9, 29, 0.42)), linear-gradient(rgba(4, 9, 29, 0.18), transparent 20%, transparent 78%, rgba(4, 9, 29, 0.42));}
+.dg-case__crystals{position: absolute; inset: 0px; z-index: 2; width: 100%; height: 100%; pointer-events: none; opacity: 0.82;}
+.dg-case__ambient-cube{position: absolute; z-index: 3; width: clamp(26px, 2.5vw, 44px); aspect-ratio: 1 / 1; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 10px; pointer-events: none; opacity: 0.18; background: linear-gradient(145deg, rgba(255, 255, 255, 0.18), rgba(238, 78, 170, 0.04)); box-shadow: rgba(255, 255, 255, 0.06) 0px 0px 22px inset, rgba(0, 0, 0, 0.18) 0px 16px 40px; transform: rotate(18deg);}
+.dg-case__ambient-cube--1{left: 8%; top: 18%;}
+.dg-case__ambient-cube--2{right: 8%; top: 22%; width: 34px; transform: rotate(-24deg);}
+.dg-case__ambient-cube--3{left: 12%; bottom: 13%; width: 30px; transform: rotate(42deg);}
+.dg-case__ambient-cube--4{right: 13%; bottom: 16%; width: 42px; transform: rotate(12deg);}
+.dg-case__project-mark{position: absolute; z-index: 12; left: clamp(28px, 4.4vw, 78px); top: clamp(116px, 13.5vh, 132px); display: flex; align-items: center; gap: 14px; opacity: 0; visibility: hidden;}
+.dg-case__project-logo{display: block; width: clamp(136px, 10.2vw, 188px); max-height: 52px; object-fit: contain; object-position: left center;}
+.dg-case__project-mark::after{content: ""; width: 42px; height: 1px; background: linear-gradient(90deg, rgba(255, 242, 194, 0.72), transparent);}
+.dg-case__layout{position: relative; z-index: 8; width: min(1640px, 100% - clamp(120px, 12vw, 220px)); height: 100%; margin: 0px auto;}
+.dg-case__stories{position: absolute; inset: 0px; z-index: 11; pointer-events: none;}
+.dg-case__story{position: absolute; top: clamp(190px, 29vh, 310px); width: min(21.5vw, 370px); min-width: 0px; opacity: 0; visibility: hidden; pointer-events: none; transform: none; filter: blur(8px);}
+.dg-case__story[data-side="left"]{left: 0px;}
+.dg-case__story[data-side="right"]{right: 0px;}
+.dg-case__story.is-active{pointer-events: auto;}
+.dg-case__story-icon{display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 20px; border: 1px solid rgba(221, 225, 249, 0.16); border-radius: 18px; color: rgb(255, 255, 255); background: radial-gradient(circle at 27% 22%, rgba(255, 255, 255, 0.18), transparent 36%), linear-gradient(135deg, rgba(158, 35, 109, 0.34), rgba(45, 83, 175, 0.22)); box-shadow: rgba(0, 0, 0, 0.22) 0px 20px 46px;}
+.dg-case__story:nth-child(2) .dg-case__story-icon{background: linear-gradient(135deg, rgba(57, 168, 229, 0.32), rgba(97, 211, 173, 0.19));}
+.dg-case__story:nth-child(3) .dg-case__story-icon{background: linear-gradient(135deg, rgba(122, 97, 241, 0.34), rgba(58, 137, 230, 0.21));}
+.dg-case__story:nth-child(4) .dg-case__story-icon{background: linear-gradient(135deg, rgba(238, 78, 170, 0.36), rgba(255, 209, 102, 0.19));}
+.dg-case__story-icon svg{width: 25px; height: 25px; fill: none; stroke: currentcolor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;}
+.dg-case__story h2, .dg-case__story h3{margin: 0px; max-width: 100%; overflow: visible; color: rgb(255, 255, 255); font-size: clamp(32px, 2.35vw, 48px); font-weight: 790; line-height: 1.045; letter-spacing: -0.048em; text-wrap: balance; padding: 0.02em 0.06em 0.12em 0px;}
+.dg-case__scramble-line{display: block; min-height: 1.045em; overflow: visible;}
+.dg-case__story p{max-width: 100%; margin: 15px 0px 0px; color: var(--case-muted); font-size: clamp(14px, 0.9vw, 16px); line-height: 1.55;}
+.dg-case__cta-row{display: flex; align-items: center;}
+.dg-case__visual{position: absolute; z-index: 9; left: 50%; top: 50%; width: min(42vw, 760px); height: min(68vh, 660px); min-height: 460px; transform: translate(-50%, -50%); perspective: 1700px; pointer-events: none;}
+.dg-case__visual-parallax{position: absolute; inset: 0px; transform-style: preserve-3d;}
+.dg-case__browser-target{position: absolute; left: 0px; top: 10%; width: 100%; height: 72%; transform-style: preserve-3d; will-change: transform;}
+.dg-case__browser{position: absolute; inset: 0px; overflow: hidden; border: 1px solid rgba(213, 219, 248, 0.22); border-radius: 27px; background: rgb(7, 16, 39); box-shadow: rgba(0, 0, 0, 0.44) 0px 42px 100px, rgba(255, 255, 255, 0.027) 0px 0px 0px 1px inset, rgba(158, 35, 109, 0.14) 0px 0px 90px; transform-style: preserve-3d; transform-origin: 50% 50%; backface-visibility: hidden; will-change: transform, opacity;}
+.dg-case__browser::after{content: ""; position: absolute; inset: 0px; z-index: 12; pointer-events: none; border-radius: inherit; box-shadow: rgba(255, 255, 255, 0.02) 0px 0px 0px 1px inset, rgba(3, 7, 23, 0.16) 0px -36px 90px inset;}
+.dg-case__browser-bar{position: relative; z-index: 14; display: grid; grid-template-columns: 92px 1fr 92px; align-items: center; height: 48px; padding: 0px 15px; border-bottom: 1px solid rgba(213, 219, 248, 0.1); background: linear-gradient(rgb(11, 23, 55), rgb(8, 18, 44));}
+.dg-case__browser-dots{display: flex; gap: 7px;}
+.dg-case__browser-dots i{width: 8px; height: 8px; border-radius: 50%;}
+.dg-case__browser-dots i:nth-child(1){background: rgb(255, 101, 116);}
+.dg-case__browser-dots i:nth-child(2){background: rgb(255, 209, 102);}
+.dg-case__browser-dots i:nth-child(3){background: rgb(97, 211, 173);}
+.dg-case__address{justify-self: center; width: min(100%, 390px); padding: 7px 14px; overflow: hidden; border: 1px solid rgba(213, 219, 248, 0.1); border-radius: 8px; color: rgba(231, 234, 251, 0.52); background: rgba(255, 255, 255, 0.024); font-family: Manrope, sans-serif; font-size: 9px; text-align: center; text-overflow: ellipsis; white-space: nowrap;}
+.dg-case__browser-live{justify-self: end; color: rgba(231, 234, 251, 0.42); font-size: 8px; font-weight: 800; letter-spacing: 0.08em;}
+.dg-case__screen{position: absolute; inset: 48px 0px 0px; overflow: hidden; perspective: 1300px; background: radial-gradient(circle at 25% 20%, rgba(158, 35, 109, 0.2), transparent 28%), linear-gradient(145deg, rgb(7, 21, 61), rgb(8, 31, 95) 55%, rgb(13, 45, 120));}
+.dg-case__screen-stage{position: absolute; inset: 0px; transform-style: preserve-3d;}
+.dg-case__screen-card{position: absolute; inset: 0px; overflow: hidden; opacity: 0; visibility: hidden; background: radial-gradient(circle at 18% 18%, rgba(158, 35, 109, 0.24), transparent 30%), linear-gradient(145deg, rgb(7, 21, 61), rgb(8, 31, 95) 58%, rgb(13, 45, 120)); transform-style: preserve-3d; backface-visibility: hidden; will-change: transform, opacity, filter;}
+.dg-case__screen-card::before{content: ""; position: absolute; inset: 0px; z-index: 0; opacity: 0.16; background-image: linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px); background-size: 48px 48px;}
+.dg-case__screen-card::after{content: ""; position: absolute; left: 8%; right: 8%; bottom: 10%; z-index: 1; height: 34%; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 18px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0px, rgba(255, 255, 255, 0.14) 28%, transparent 28%, transparent 34%, rgba(255, 255, 255, 0.08) 34%, rgba(255, 255, 255, 0.08) 100%), linear-gradient(transparent 0px, transparent 27%, rgba(255, 255, 255, 0.07) 27%, rgba(255, 255, 255, 0.07) 31%, transparent 31%, transparent 62%, rgba(255, 255, 255, 0.06) 62%, rgba(255, 255, 255, 0.06) 66%, transparent 66%, transparent 100%); box-shadow: rgba(255, 255, 255, 0.08) 0px -92px 0px -58px, rgba(238, 78, 170, 0.1) 0px -142px 0px -62px;}
+.dg-case__screen-card img{position: relative; z-index: 2; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; opacity: 0; transform: scale(1.01); transition: opacity 0.38s;}
+.dg-case__screen-card img.is-loaded{opacity: 1;}
+.dg-case__screen-card img.is-broken{display: none;}
+.dg-case__device{position: absolute; z-index: 18; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.2); background: rgb(7, 13, 33); box-shadow: rgba(0, 0, 0, 0.44) 0px 28px 65px; opacity: 0; visibility: hidden; will-change: transform, opacity;}
+.dg-case__device img{display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; opacity: 0; transition: opacity 0.35s;}
+.dg-case__device img.is-loaded{opacity: 1;}
+.dg-case__device img.is-broken{display: none;}
+.dg-case__device--tablet{left: -5%; bottom: 3%; width: 30%; height: 43%; border-radius: 19px; transform: rotate(-5deg);}
+.dg-case__device--phone{right: -3%; top: 47%; width: 18%; height: 41%; border-radius: 22px; transform: rotate(5deg);}
+.dg-case__float-card{position: absolute; z-index: 19; min-width: 158px; padding: 15px 17px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 17px; color: rgb(255, 255, 255); background: linear-gradient(145deg, rgba(11, 27, 67, 0.9), rgba(91, 24, 75, 0.82)); box-shadow: rgba(0, 0, 0, 0.35) 0px 24px 58px; backdrop-filter: blur(12px); opacity: 0; visibility: hidden;}
+.dg-case__float-card--products{left: -3%; top: 12%;}
+.dg-case__float-card--recipes{right: -2%; bottom: 4%;}
+.dg-case__float-card small{display: block; margin-bottom: 5px; color: rgba(255, 255, 255, 0.55); font-size: 9px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;}
+.dg-case__float-card strong{display: block; max-width: 175px; font-size: 13px; line-height: 1.34;}
+.dg-case__mascot{position: absolute; z-index: 22; display: block; width: clamp(84px, 7.5vw, 132px); height: auto; object-fit: contain; opacity: 0; visibility: hidden; filter: drop-shadow(rgba(0, 0, 0, 0.34) 0px 22px 30px); transform-origin: 50% 80%;}
+.dg-case__mascot--1{right: -4%; bottom: 2%;}
+.dg-case__mascot--2{left: -5%; bottom: 5%;}
+.dg-case__mascot--3{right: -3%; bottom: 0px;}
+.dg-case__mascot--4{left: -4%; bottom: 2%; transform: scaleX(-1);}
+.dg-case__progress{position: absolute; z-index: 13; left: clamp(28px, 4.4vw, 78px); right: clamp(28px, 4.4vw, 78px); bottom: clamp(22px, 3.8vh, 42px); display: flex; align-items: center; gap: 18px;}
+.dg-case__progress-track{position: relative; display: block; height: 2px; flex: 1 1 0%; overflow: hidden; background: rgba(255, 255, 255, 0.1);}
+.dg-case__progress-fill{position: absolute; inset: 0px; display: block; background: linear-gradient(90deg, rgb(125, 92, 255), rgb(57, 168, 229), rgb(97, 211, 173), rgb(238, 78, 170), rgb(255, 209, 102)); transform: scaleX(0); transform-origin: left center;}
+.dg-case__progress-dots{display: flex; align-items: center; gap: 10px;}
+.dg-case__progress-dot{width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); transition: transform 0.3s, background 0.3s, box-shadow 0.3s;}
+.dg-case__progress-dot.is-active{background: rgb(255, 255, 255); transform: scale(1.65); box-shadow: rgba(255, 255, 255, 0.48) 0px 0px 18px;}
+.dg-case__pin{--mx: 50%; --my: 50%; contain: paint; background: radial-gradient(
+      680px circle at var(--mx) var(--my),
+      rgba(238, 78, 170, .14),
+      rgba(75, 119, 245, .075) 34%,
+      transparent 68%
+    ),
+    radial-gradient(circle at 75% 15%, rgba(158, 35, 109, .26), transparent 33%),
+    radial-gradient(circle at 18% 82%, rgba(45, 112, 230, .18), transparent 38%),
+    radial-gradient(circle at 51% 54%, rgba(255, 242, 194, .035), transparent 38%),
+    linear-gradient(138deg, #04091d 0%, #071538 55%, #160a2d 100%);}
+.dg-case__story{overflow: visible; clip-path: none; will-change: opacity, transform, filter;}
+.dg-case__cta-row{width: max-content; max-width: calc(100% + 20px); margin: 12px 0px -12px -10px; padding: 8px 10px 12px; overflow: visible;}
+.dg-case__browser{transition: border-color 0.42s, box-shadow 0.42s;}
+.dg-case__pin.is-dg-pointer-active .dg-case__browser{border-color: rgba(255, 242, 194, 0.26); box-shadow: rgba(0, 0, 0, 0.48) 0px 50px 112px, rgba(255, 255, 255, 0.043) 0px 0px 0px 1px, rgba(238, 78, 170, 0.15) 0px 0px 78px;}
+.dg-case__visual-parallax{will-change: transform; transition: filter 0.42s;}
+.dg-case__pin.is-dg-pointer-active .dg-case__visual-parallax{filter: drop-shadow(rgba(0, 0, 0, 0.2) 0px 30px 52px);}
+.dg-case__mascot{will-change: transform, translate;}
+[data-dg-case][data-dg-case-version="4"]{font-family: Manrope, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: radial-gradient(circle at 84% 16%, rgba(239, 59, 159, 0.19) 0%, rgba(239, 59, 159, 0.08) 19%, transparent 39%), radial-gradient(circle at 14% 76%, rgba(18, 53, 121, 0.22) 0%, rgba(18, 53, 121, 0.09) 22%, transparent 43%), radial-gradient(circle at 58% 93%, rgba(201, 0, 124, 0.12) 0%, transparent 36%), linear-gradient(118deg, rgb(7, 7, 14) 0%, rgb(9, 9, 20) 35%, rgb(16, 9, 25) 69%, rgb(22, 9, 26) 100%) !important;}
+[data-dg-case][data-dg-case-version="4"]::before, [data-dg-case][data-dg-case-version="4"] .dg-case__pin::before{background-image: none !important;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__pin::after{background: radial-gradient(circle at 74% 22%, rgba(239, 59, 159, 0.1), transparent 33%), radial-gradient(circle at 20% 74%, rgba(30, 68, 145, 0.1), transparent 38%) !important; opacity: 1 !important;}
+html body [data-dg-case][data-dg-case-version="4"] .dg-case__crystals, html body [data-dg-case][data-dg-case-version="4"] .dg-case__ambient-cube{display: none !important; opacity: 0 !important; visibility: hidden !important;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__project-mark{max-width: min(420px, 38vw); min-height: 42px; display: inline-flex !important; align-items: center !important; gap: 13px !important; width: auto !important; overflow: visible !important;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__project-mark > *{position: relative;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__project-mark::before, [data-dg-case][data-dg-case-version="4"] .dg-case__project-mark::after{content: none !important; display: none !important;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__story, [data-dg-case][data-dg-case-version="4"] .dg-case__story *{font-family: Manrope, ui-sans-serif, system-ui, sans-serif;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__story h2, [data-dg-case][data-dg-case-version="4"] .dg-case__story h3{color: rgb(255, 255, 255); font-weight: 800; letter-spacing: -0.045em;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__story p{color: rgba(255, 255, 255, 0.63); font-weight: 500;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__story-icon{box-shadow: rgba(201, 0, 124, 0.08) 0px 14px 36px, rgba(255, 255, 255, 0.1) 0px 1px 0px inset; border-color: rgba(239, 59, 159, 0.17) !important; background: linear-gradient(145deg, rgba(201, 0, 124, 0.22), rgba(18, 53, 121, 0.24)) !important;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__browser{border-color: rgba(239, 59, 159, 0.1) !important; box-shadow: rgba(0, 0, 0, 0.31) 0px 38px 100px, rgba(239, 59, 159, 0.043) 0px 0px 0px 1px, rgba(201, 0, 124, 0.043) 0px 0px 68px !important;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__browser-bar{background: linear-gradient(90deg, rgba(7, 8, 17, 0.96), rgba(20, 8, 22, 0.96)) !important;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__screen-card img, [data-dg-case][data-dg-case-version="4"] .dg-case__device img{filter: none !important;}
+.dg-case__responsive{display: none;}
+.dgw-sugartia-transfer{position: fixed; z-index: 10000; pointer-events: none; overflow: hidden; visibility: hidden; opacity: 0; box-shadow: rgba(0, 0, 0, 0.267) 0px 30px 80px; transform-origin: 50% 50%; font-family: Manrope, system-ui, sans-serif;}
+.dgw-sugartia-transfer .dg-case__browser, .dgw-sugartia-transfer .dgw-avenue__browser{position: absolute !important; inset: 0px !important; width: 100% !important; height: 100% !important; opacity: 1 !important; visibility: visible !important; transform: none !important;}
+.dgw-sugartia-transfer img{pointer-events: none;}
+.dgw-sugartia-backdrop{position: fixed; inset: 0px; z-index: 9999; pointer-events: none; opacity: 0; visibility: hidden; overflow: hidden;}
+.dgw-sugartia-transfer__incoming{position: absolute; inset: 48px 0px 0px; width: 100%; height: calc(100% - 48px); object-fit: cover; object-position: center top; opacity: 0;}
+.dg-case.is-dgw-leaving .dg-case__story, .dg-case.is-dgw-leaving .dg-case__project-mark, .dg-case.is-dgw-leaving .dg-case__device, .dg-case.is-dgw-leaving .dg-case__float-card, .dg-case.is-dgw-leaving .dg-case__mascot{opacity: 0 !important; pointer-events: none !important;}
+@media (min-width: 1034px) and (max-width: 1536px){
+.dgw-avenue__live-button{font-size: 12px;}
+.dg-case__visual{width: min(40vw, 620px); height: min(66vh, 610px);}
+.dg-case__layout{width: calc(100% - 64px);}
+.dg-case__story{width: 23vw;}
+.dg-case__story h2, .dg-case__story h3{font-size: clamp(26px, 2.6vw, 40px);}
+}
+@media (max-width: 1033px), (prefers-reduced-motion: reduce){
+.dg-case{width: 100%; height: auto; min-height: 0px; margin: 0px;}
+.dg-case__pin{position: relative; top: auto; height: auto; min-height: 0px; overflow: hidden; padding: 92px 28px 76px;}
+.dg-case__layout{width: min(760px, 100%); height: auto;}
+.dg-case__project-mark{position: relative; left: auto; top: auto; margin-bottom: 42px; opacity: 1 !important; visibility: visible !important;}
+.dg-case__stories{position: relative; inset: auto; display: grid; gap: 66px;}
+.dg-case__story, .dg-case__story[data-side="left"], .dg-case__story[data-side="right"]{position: relative; top: auto; left: auto; right: auto; width: 100%; pointer-events: auto; opacity: 1 !important; visibility: visible !important; transform: none !important; filter: none !important;}
+.dg-case__story::after{content: ""; display: block; width: 100%; height: 1px; margin-top: 54px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.16), transparent);}
+.dg-case__story:last-child::after{display: none;}
+.dg-case__visual{position: relative; left: auto; top: auto; width: 100%; height: 520px; min-height: 0px; margin: 48px auto 58px; transform: none;}
+.dg-case__visual-parallax{position: relative; height: 100%;}
+.dg-case__browser-target{left: 4%; width: 92%;}
+.dg-case__screen-card:first-child{opacity: 1 !important; visibility: visible !important; transform: none !important;}
+.dg-case__device, .dg-case__float-card, .dg-case__mascot, .dg-case__ambient-cube, .dg-case__progress{display: none;}
+.dg-case__crystals{opacity: 0.36;}
+[data-dg-case][data-dg-case-version="4"]{width: 100% !important; height: auto !important; min-height: 0px !important; overflow: clip !important;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__pin{position: relative !important; top: auto !important; width: 100% !important; height: auto !important; min-height: 0px !important; contain: none !important; overflow: hidden !important; padding: 76px 30px 92px !important;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__layout, [data-dg-case][data-dg-case-version="4"] .dg-case__progress{display: none !important;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__project-mark{min-height: 42px; position: relative !important; inset: auto !important; display: flex !important; width: min(940px, 100%) !important; max-width: 940px !important; margin: 0px auto 42px !important; opacity: 1 !important; visibility: visible !important;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__responsive{position: relative; z-index: 8; display: block; width: min(940px, 100%); margin: 0px auto;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-intro{position: relative; z-index: 6; max-width: 760px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-icon{width: 50px; height: 50px; margin: 0px 0px 18px; border-radius: 16px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-kicker{margin-bottom: 13px; color: rgba(241, 116, 165, 0.9); font-size: 10px; line-height: 1.2; font-weight: 800; letter-spacing: 0.12em;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-title{max-width: 760px; margin: 0px; color: rgb(255, 255, 255); font-size: clamp(42px, 6vw, 62px); line-height: 1; font-weight: 800; letter-spacing: -0.055em; text-wrap: balance;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-title span{display: block;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-intro-copy{max-width: 650px; margin: 20px 0px 0px; color: rgba(255, 255, 255, 0.64); font-size: 15px; line-height: 1.62; font-weight: 500;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-button{margin-top: 25px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-button{margin-top: 25px; width: fit-content; max-width: 100%;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-hero-visual{position: relative; z-index: 5; width: min(880px, 100%); aspect-ratio: 1.48 / 1; margin: 46px auto 76px; perspective: 1400px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-glow{position: absolute; z-index: -1; left: 50%; top: 47%; width: 88%; aspect-ratio: 1 / 1; border-radius: 50%; background: radial-gradient(circle, rgba(239, 59, 159, 0.24) 0%, rgba(201, 0, 124, 0.11) 38%, transparent 69%); filter: blur(34px); transform: translate(-50%, -50%); opacity: 0.72;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-browser{position: absolute; z-index: 5; left: 9%; top: 4%; width: 82%; height: 72%; overflow: hidden; border: 1px solid rgba(239, 59, 159, 0.14); border-radius: 24px; background: rgb(8, 9, 19); box-shadow: rgba(0, 0, 0, 0.46) 0px 38px 82px, rgba(201, 0, 124, 0.1) 0px 0px 54px, rgba(255, 255, 255, 0.043) 0px 1px 0px inset; transform: translateZ(0px);}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-browser-bar{display: grid; grid-template-columns: 70px minmax(0px, 1fr) 44px; align-items: center; height: 40px; padding: 0px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); background: linear-gradient(90deg, rgba(7, 8, 17, 0.98), rgba(20, 8, 22, 0.98));}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-browser-dots, [data-dg-case][data-dg-case-version="4"] .dg-case__rs-mini-bar > span{display: flex; gap: 5px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-browser-dots i, [data-dg-case][data-dg-case-version="4"] .dg-case__rs-mini-bar i{width: 6px; height: 6px; border-radius: 50%;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-browser-dots i:nth-child(1), [data-dg-case][data-dg-case-version="4"] .dg-case__rs-mini-bar i:nth-child(1){background: rgb(255, 101, 116);}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-browser-dots i:nth-child(2), [data-dg-case][data-dg-case-version="4"] .dg-case__rs-mini-bar i:nth-child(2){background: rgb(255, 209, 102);}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-browser-dots i:nth-child(3), [data-dg-case][data-dg-case-version="4"] .dg-case__rs-mini-bar i:nth-child(3){background: rgb(97, 211, 173);}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-address{overflow: hidden; color: rgba(255, 255, 255, 0.35); font: 7px / 1.2 Manrope, sans-serif; text-align: center; text-overflow: ellipsis; white-space: nowrap;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-live{justify-self: end; color: rgba(255, 255, 255, 0.28); font-size: 7px; font-weight: 800; letter-spacing: 0.08em;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-screen{position: absolute; inset: 40px 0px 0px; overflow: hidden; background: rgb(255, 255, 255);}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-screen img, [data-dg-case][data-dg-case-version="4"] .dg-case__rs-device img, [data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-media img{display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-device{position: absolute; z-index: 9; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.19); background: rgb(8, 9, 19); box-shadow: rgba(0, 0, 0, 0.46) 0px 28px 58px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-device--tablet{left: 1.5%; bottom: 6%; width: 27%; height: 47%; border-radius: 18px; transform: rotate(-5deg);}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-device--phone{right: 3%; bottom: 4%; width: 17%; height: 48%; border-radius: 19px; transform: rotate(5deg);}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-mascot{position: absolute; z-index: 12; right: 12%; bottom: -1%; width: clamp(76px, 9vw, 108px); height: auto; filter: drop-shadow(rgba(0, 0, 0, 0.36) 0px 20px 26px);}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlights{position: relative; display: grid; gap: 0px; border-top: 1px solid rgba(255, 255, 255, 0.1);}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight{position: relative; display: grid; grid-template-columns: minmax(0px, 0.78fr) minmax(0px, 1.22fr); align-items: center; gap: clamp(34px, 5.5vw, 62px); min-width: 0px; padding: 58px 0px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight--mobile .dg-case__rs-highlight-copy{grid-column: 2;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight--mobile .dg-case__rs-highlight-media{grid-area: 1 / 1;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-copy{position: relative; z-index: 4; min-width: 0px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-meta{display: flex; align-items: center; gap: 10px; margin-bottom: 18px; color: rgba(255, 255, 255, 0.32);}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-meta small{font-size: 9px; line-height: 1; font-weight: 800; letter-spacing: 0.12em;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-icon{width: 44px; height: 44px; margin: 0px 0px 16px; border-radius: 14px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight h3{max-width: 390px; margin: 0px; color: rgb(255, 255, 255); font-size: clamp(26px, 3.4vw, 38px); line-height: 1.07; font-weight: 800; letter-spacing: -0.045em; text-wrap: balance;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight p{max-width: 410px; margin: 14px 0px 0px; color: rgba(255, 255, 255, 0.58); font-size: 13px; line-height: 1.58; font-weight: 500;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-media{position: relative; min-width: 0px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-media--browser{aspect-ratio: 1.42 / 1;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-mini-browser{position: absolute; inset: 5% 0px 3%; overflow: hidden; border: 1px solid rgba(239, 59, 159, 0.12); border-radius: 20px; background: rgb(9, 10, 19); box-shadow: rgba(0, 0, 0, 0.36) 0px 28px 66px, rgba(201, 0, 124, 0.06) 0px 0px 44px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-mini-bar{display: flex; align-items: center; justify-content: space-between; height: 34px; padding: 0px 11px; border-bottom: 1px solid rgba(255, 255, 255, 0.055); background: linear-gradient(90deg, rgb(8, 9, 16), rgb(22, 10, 23));}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-mini-bar em{color: rgba(255, 255, 255, 0.26); font: 7px / 1 Manrope, sans-serif; letter-spacing: 0.03em;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-mini-browser > img{height: calc(100% - 34px);}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-media--devices{min-height: 330px; aspect-ratio: 1.25 / 1;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-device-stage-glow{position: absolute; left: 50%; top: 50%; width: 86%; aspect-ratio: 1 / 1; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(239, 59, 159, 0.18), rgba(18, 53, 121, 0.1) 40%, transparent 68%); filter: blur(26px);}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-tablet, [data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-phone{position: absolute; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.17); background: rgb(8, 9, 19); box-shadow: rgba(0, 0, 0, 0.43) 0px 28px 58px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-tablet{z-index: 3; left: 11%; top: 9%; width: 47%; height: 78%; border-radius: 18px; transform: rotate(-5deg);}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-phone{z-index: 4; right: 13%; top: 22%; width: 28%; height: 68%; border-radius: 20px; transform: rotate(5deg);}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-device-tag, [data-dg-case][data-dg-case-version="4"] .dg-case__rs-motion-chip{position: absolute; z-index: 7; display: inline-flex; align-items: center; min-height: 28px; padding: 0px 10px; border: 1px solid rgba(239, 59, 159, 0.15); border-radius: 999px; color: rgba(255, 255, 255, 0.57); background: rgba(12, 8, 16, 0.74); backdrop-filter: blur(8px); font-size: 8px; font-weight: 800; letter-spacing: 0.09em;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-device-tag{left: 4%; bottom: 7%;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-motion-frame{position: absolute; overflow: hidden; border: 1px solid rgba(239, 59, 159, 0.13); border-radius: 22px; box-shadow: rgba(0, 0, 0, 0.38) 0px 30px 68px, rgba(201, 0, 124, 0.07) 0px 0px 42px; transform: rotate(1.4deg);}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-motion-mascot{position: absolute; z-index: 6; right: 0px; bottom: 0px; width: clamp(76px, 9vw, 112px); height: auto; object-fit: contain; filter: drop-shadow(rgba(0, 0, 0, 0.38) 0px 18px 24px);}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-motion-chip{left: 4%; top: 2%;}
+[data-dg-case][data-dg-case-version="4"].dg-case--rs-js [data-dg-rs-reveal]{opacity: 0; visibility: hidden;}
+[data-dg-case][data-dg-case-version="4"].dg-case--rs-js [data-dg-rs-reveal="intro"]{transform: translate3d(0px, 28px, 0px); filter: blur(8px); transition: opacity 0.72s, visibility 0.72s, transform 0.92s cubic-bezier(0.22, 1, 0.36, 1), filter 0.78s;}
+[data-dg-case][data-dg-case-version="4"].dg-case--rs-js [data-dg-rs-reveal="hero-visual"]{transform: translate3d(0px, 34px, 0px) scale(0.965); filter: blur(6px); clip-path: inset(7% 4% round 30px); transition: opacity 0.78s 0.06s, visibility 0.78s 0.06s, transform 1.02s cubic-bezier(0.22, 1, 0.36, 1) 0.06s, filter 0.84s 0.06s, clip-path 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;}
+[data-dg-case][data-dg-case-version="4"].dg-case--rs-js [data-dg-rs-reveal="highlight-copy"]{transform: translate3d(0px, 24px, 0px); filter: blur(5px); transition: opacity 0.64s, visibility 0.64s, transform 0.82s cubic-bezier(0.22, 1, 0.36, 1), filter 0.68s;}
+[data-dg-case][data-dg-case-version="4"].dg-case--rs-js [data-dg-rs-reveal="media-right"]{transform: translate3d(28px, 18px, 0px) scale(0.97); filter: blur(6px); clip-path: inset(0px 0px 0px 22% round 24px); transition: opacity 0.68s 0.08s, visibility 0.68s 0.08s, transform 0.92s cubic-bezier(0.22, 1, 0.36, 1) 0.08s, filter 0.74s 0.08s, clip-path 0.94s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;}
+[data-dg-case][data-dg-case-version="4"].dg-case--rs-js [data-dg-rs-reveal="media-left"]{transform: translate3d(-28px, 18px, 0px) scale(0.97); filter: blur(6px); clip-path: inset(0px 22% 0px 0px round 24px); transition: opacity 0.68s 0.08s, visibility 0.68s 0.08s, transform 0.92s cubic-bezier(0.22, 1, 0.36, 1) 0.08s, filter 0.74s 0.08s, clip-path 0.94s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;}
+[data-dg-case][data-dg-case-version="4"].dg-case--rs-js [data-dg-rs-reveal].is-inview{opacity: 1; visibility: visible; transform: none; filter: none; clip-path: inset(0px);}
+[data-dg-case][data-dg-case-version="4"].dg-case--rs-js .dg-case__rs-device--tablet, [data-dg-case][data-dg-case-version="4"].dg-case--rs-js .dg-case__rs-device--phone, [data-dg-case][data-dg-case-version="4"].dg-case--rs-js .dg-case__rs-mascot{opacity: 0; transition: opacity 0.58s, transform 0.86s cubic-bezier(0.18, 1.38, 0.35, 1);}
+[data-dg-case][data-dg-case-version="4"].dg-case--rs-js .dg-case__rs-device--tablet{transform: translate3d(-28px, 30px, 0px) rotate(-9deg) scale(0.9);}
+[data-dg-case][data-dg-case-version="4"].dg-case--rs-js .dg-case__rs-device--phone{transform: translate3d(24px, 26px, 0px) rotate(10deg) scale(0.9);}
+[data-dg-case][data-dg-case-version="4"].dg-case--rs-js .dg-case__rs-mascot{transform: translate3d(0px, 20px, 0px) scale(0.74) rotate(7deg);}
+[data-dg-case][data-dg-case-version="4"].dg-case--rs-js .dg-case__rs-hero-visual.is-inview .dg-case__rs-device--tablet{opacity: 1; transform: rotate(-5deg) scale(1); transition-delay: 0.28s;}
+[data-dg-case][data-dg-case-version="4"].dg-case--rs-js .dg-case__rs-hero-visual.is-inview .dg-case__rs-device--phone{opacity: 1; transform: rotate(5deg) scale(1); transition-delay: 0.38s;}
+[data-dg-case][data-dg-case-version="4"].dg-case--rs-js .dg-case__rs-hero-visual.is-inview .dg-case__rs-mascot{opacity: 1; transform: scale(1) rotate(0deg); transition-delay: 0.5s;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-motion-mascot{animation: 4.8s ease-in-out 0s infinite alternate none running dgRsMascotFloat;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-media--motion > .dg-case__rs-motion-mascot{position: absolute !important; z-index: 8 !important; right: 14px !important; bottom: 14px !important; width: 72px !important; height: 72px !important; max-width: 72px !important; max-height: 72px !important; min-width: 0px !important; min-height: 0px !important; padding: 7px !important; object-fit: contain !important; object-position: center center !important; border: 1px solid rgba(239, 59, 159, 0.18) !important; border-radius: 18px !important; background: rgba(8, 8, 16, 0.78) !important; box-shadow: rgba(0, 0, 0, 0.34) 0px 14px 30px, rgba(201, 0, 124, 0.09) 0px 0px 22px !important; filter: none !important; transform-origin: 50% 50% !important;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-media--motion{aspect-ratio: 1.46 / 1 !important; overflow: visible !important;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-motion-frame{inset: 4% 3% 7% 0px !important; display: flex !important; align-items: center !important; justify-content: center !important; background: rgb(255, 255, 255) !important;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-motion-frame > img{display: block !important; width: 100% !important; height: 100% !important; max-width: 100% !important; max-height: 100% !important; object-fit: contain !important; object-position: center center !important; transform: none !important;}
+.dg-case__pin{--mx: 50%; --my: 48%;}
+.dg-case__visual-parallax{transform: none;}
+}
+@media (max-width: 768px){
+.dgw-avenue__live-button{width: 100%; min-height: 52px; padding: 16px 22px; font-size: 14px;}
+.dg-case__pin{padding: 78px 20px 62px;}
+.dg-case__project-logo{width: 145px;}
+.dg-case__story-icon{width: 50px; height: 50px; border-radius: 16px;}
+.dg-case__story h2, .dg-case__story h3{font-size: clamp(31px, 10vw, 43px);}
+.dg-case__story p{font-size: 15px;}
+.dg-case__visual{height: 390px; margin-top: 36px;}
+.dg-case__browser-target{left: 0px; top: 9%; width: 100%; height: 76%;}
+.dg-case__browser{border-radius: 18px;}
+.dg-case__browser-bar{grid-template-columns: 60px 1fr 55px; height: 42px; padding: 0px 10px;}
+.dg-case__screen{inset: 42px 0px 0px;}
+.dg-case__address{font-size: 7px; padding: 6px 8px;}
+.dg-case__browser-live{font-size: 6px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__project-mark{max-width: 82vw; gap: 9px !important;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__pin{padding: 62px 20px 74px !important;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__project-mark{margin-bottom: 34px !important;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-icon{width: 48px; height: 48px; margin-bottom: 17px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-kicker{margin-bottom: 11px; font-size: 9px; letter-spacing: 0.1em;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-title{max-width: 620px; font-size: clamp(34px, 9.2vw, 45px); line-height: 1.02;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-intro-copy{margin-top: 16px; font-size: 14px; line-height: 1.58;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-button{margin-top: 22px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-hero-visual{width: 100%; aspect-ratio: 1 / 1.02; margin: 40px auto 58px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-browser{left: 3%; top: 5%; width: 94%; height: 65%; border-radius: 18px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-browser-bar{grid-template-columns: 55px minmax(0px, 1fr) 34px; height: 34px; padding: 0px 9px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-screen{inset: 34px 0px 0px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-address{font-size: 6px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-live{font-size: 6px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-device--tablet{left: -1%; bottom: 6%; width: 33%; height: 46%; border-radius: 14px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-device--phone{right: 1%; bottom: 4%; width: 22%; height: 46%; border-radius: 16px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-mascot{right: 12%; width: 72px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight, [data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight--mobile{display: flex; flex-direction: column; gap: 28px; padding: 44px 0px 48px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight--mobile .dg-case__rs-highlight-copy, [data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight--mobile .dg-case__rs-highlight-media{grid-area: auto;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-copy{width: 100%;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-meta{margin-bottom: 15px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-icon{width: 42px; height: 42px; margin-bottom: 14px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight h3{max-width: 560px; font-size: clamp(25px, 7.3vw, 31px); line-height: 1.08;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight p{max-width: 600px; margin-top: 12px; font-size: 13px; line-height: 1.56;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-media{width: 100%;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-media--browser{aspect-ratio: 1.28 / 1;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-mini-browser{inset: 3% 0px 2%; border-radius: 16px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-media--devices{min-height: 0px; aspect-ratio: 1.12 / 1;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-tablet{left: 8%; top: 8%; width: 51%; height: 79%; border-radius: 15px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-phone{right: 10%; top: 21%; width: 31%; height: 68%; border-radius: 17px;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-device-tag{left: 1%; bottom: 5%;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-motion-mascot{width: 82px;}
+[data-dg-case][data-dg-case-version="4"].dg-case--rs-js [data-dg-rs-reveal="media-right"], [data-dg-case][data-dg-case-version="4"].dg-case--rs-js [data-dg-rs-reveal="media-left"]{transform: translate3d(0px, 26px, 0px) scale(0.975); clip-path: inset(7% 4% round 20px);}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-media--motion > .dg-case__rs-motion-mascot{right: 10px !important; bottom: 10px !important; width: 58px !important; height: 58px !important; max-width: 58px !important; max-height: 58px !important; padding: 6px !important; border-radius: 15px !important;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-highlight-media--motion{aspect-ratio: 1.34 / 1 !important;}
+[data-dg-case][data-dg-case-version="4"] .dg-case__rs-motion-frame{inset: 3% 1% 6% 0px !important; border-radius: 18px !important;}
+}
+@media (prefers-reduced-motion: reduce){
+.dg-case, .dg-case *{scroll-behavior: auto !important;}
+.dg-case__crystals{display: none;}
+.dg-case__story, .dg-case__screen-card, .dg-case__device, .dg-case__float-card, .dg-case__mascot{transition: none !important; animation: auto ease 0s 1 normal none running none !important;}
+[data-dg-case][data-dg-case-version="4"] [data-dg-rs-reveal], [data-dg-case][data-dg-case-version="4"] .dg-case__rs-device, [data-dg-case][data-dg-case-version="4"] .dg-case__rs-mascot, [data-dg-case][data-dg-case-version="4"] .dg-case__rs-motion-mascot{opacity: 1 !important; visibility: visible !important; transform: none !important; filter: none !important; clip-path: none !important; transition: none !important; animation: auto ease 0s 1 normal none running none !important;}
+}
+.dg-case__cta-row, .dgw-avenue__cta-row{ gap: 12px; }
+.dgw-avenue__rs-button.dgw-quote, .dg-case__rs-button.dgw-quote{ margin-left: 10px; }
+a.dgw-quote{ background: #fff; color: #17101a !important; box-shadow: inset 0 0 0 1.5px rgba(23, 16, 26, .12), 0 12px 26px -14px rgba(0, 0, 0, .55); }
+a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101a !important; }
+@media (max-width: 640px){
+.dgw-avenue__rs-button.dgw-quote, .dg-case__rs-button.dgw-quote{ margin-left: 0; margin-top: 12px; }
+}
+
+.dg-case__rs-highlight .dg-case__cta-row { display: flex; flex-wrap: wrap; gap: 12px; width: auto; max-width: 100%; margin: 18px 0 0; padding: 0; }
+.dg-case__rs-highlight .dg-case__cta-row .dgw-avenue__live-button { margin: 0; }
+/* second section background = the Avenue section of web-development.html (night gradient, pink glows, edge shade, ring reflection, drifting spheres) */
+.dgs-case { background: #07070d !important; }
+.dgs-case[data-dg-case][data-dg-case-version="4"] .dg-case__pin { background: radial-gradient(720px circle at 50% 50%, rgba(239, 59, 159, .115), rgba(201, 0, 124, .055) 39%, transparent 69%), radial-gradient(circle at 82% 12%, rgba(239, 59, 159, .17), transparent 31%), radial-gradient(circle at 12% 82%, rgba(201, 0, 124, .12), transparent 38%), radial-gradient(circle at 66% 88%, rgba(143, 195, 212, .075), transparent 30%), linear-gradient(135deg, #07070d, #0b0710 47%, #130815 74%, #180917) !important; }
+.dgs-case[data-dg-case][data-dg-case-version="4"] .dg-case__pin::after { background: linear-gradient(90deg, rgba(4, 3, 7, .66), transparent 27%, transparent 73%, rgba(13, 4, 12, .58)), linear-gradient(rgba(5, 3, 8, .24), transparent 22%, transparent 77%, rgba(5, 3, 8, .58)) !important; opacity: 1 !important; }
+.dgs-case[data-dg-case] .dg-case__pin::before, .dgs-case .dg-case__crystals, .dgs-case .dg-case__ambient-cube { display: none !important; }
+.dgs-case .dgs-story__spheres { z-index: 2; }
+/* the big ball on the dark section: stronger colour and a pink glow */
+.dgs-case .dgs-story__sphere--one { opacity: .72; filter: saturate(1.45) contrast(1.12) brightness(1.08) drop-shadow(0 0 70px rgba(239, 59, 159, .38)); }
+@media (max-width: 1033px) { .dgs-case .dgs-story__sphere--one { opacity: .4; } }
+.dgs-case__reflection { position: absolute; z-index: 2; left: 50%; top: 50%; width: min(72vw, 1220px); height: min(76vh, 760px); pointer-events: none; opacity: .1; transform: translate(-50%, -50%) rotate(-6deg); background: repeating-radial-gradient(transparent 0, transparent 36px, rgba(239, 59, 159, .07) 38px, rgba(239, 59, 159, .07) 39px, transparent 41px, transparent 70px); -webkit-mask-image: radial-gradient(#000 0, #000 34%, rgba(0, 0, 0, .45) 61%, transparent 84%); mask-image: radial-gradient(#000 0, #000 34%, rgba(0, 0, 0, .45) 61%, transparent 84%); }
+@media (max-width: 1033px) { .dgs-case__reflection { display: none; } }
+.dgs-case__mark { font-family: Manrope, sans-serif; font-size: clamp(15px, 1.1vw, 19px); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #fff; }
+.dg-case__screen-card > img, .dg-case__rs-screen > img, .dg-case__rs-mini-browser > img { width: 100%; height: 100%; object-fit: cover; }
+.dgs-case__fit img, .dgs-case__fit video { object-fit: contain !important; }
+.dg-case__screen-card > video, .dg-case__rs-screen > video, .dg-case__rs-mini-browser > video { display: block; width: 100%; height: 100%; object-fit: cover; }
 </style>
 <main class="dgs" style="--cat:#ff0785">
-  <section class="dgs-hero" data-dg-nav-theme="light">
-    <div class="dgs-orbs" aria-hidden="true"><span class="dgs-orb dgs-orb--1"></span><span class="dgs-orb dgs-orb--2"></span><span class="dgs-orb dgs-orb--3"></span></div>
-    <div class="dgs-wrap dgs-hero__in">
-      <div data-dgs-reveal>
-        <nav class="dgs-crumbs" aria-label="Διαδρομή"><a href="index.html">Αρχική</a><span aria-hidden="true">›</span><span aria-current="page">Υπηρεσίες</span><span aria-hidden="true">›</span><a href="service-web-development.html">Web Development</a><span aria-hidden="true">›</span><span aria-current="page">Τεχνική Υποστήριξη &amp; Συντήρηση</span></nav>
-        <p class="dgs-eye">Web Development</p>
-        <h1 class="dgs-h1">Τεχνική Υποστήριξη <em>&amp; Συντήρηση</em></h1>
-        <p class="dgs-lead">Φροντίζουμε το website σας να είναι πάντα ασφαλές, γρήγορο και ενημερωμένο, ώστε εσείς να ασχολείστε με την επιχείρησή σας</p>
-        <div class="dgs-acts"><a class="dgs-btn dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a><a class="dgs-btn dgs-btn--ghost" href="#dgs-next">Τι περιλαμβάνει</a></div>
+  <section id="dgs-hero" class="dgw-web-hero" data-dg-nav-theme="light" data-dgw-web-hero="" aria-labelledby="dgw-web-hero-title">
+  <div class="dgw-web-hero__art" aria-hidden="true">
+    <span class="dgw-web-art__brand-globe"></span>
+    <span class="dgw-web-art__brand-orbit"></span>
+    <span class="dgw-web-art__mesh dgw-web-art__mesh--left"></span>
+    <span class="dgw-web-art__mesh dgw-web-art__mesh--right"></span>
+    <span class="dgw-web-art__browser"></span>
+    <span class="dgw-web-art__code dgw-web-art__code--one">&lt;/&gt;</span>
+  </div>
+  <div class="dgw-web-hero__inner">
+    <div class="dgw-web-hero__content">
+      <nav class="dgs-crumbs dgw-web-hero__crumbs" aria-label="Διαδρομή"><a href="index.html">Αρχική</a><span aria-hidden="true">›</span><a href="service-web-development.html">Web Development</a><span aria-hidden="true">›</span><span aria-current="page">Τεχνική Υποστήριξη &amp; Συντήρηση</span></nav>
+      <h1 class="dgw-web-hero__title" id="dgw-web-hero-title" aria-label="Τεχνική Υποστήριξη &amp; Συντήρηση">
+        <span class="dgw-web-title-line dgw-web-title-line--dark" data-dgw-scramble-line="" aria-hidden="true">Τεχνική Υποστήριξη</span>
+        <span class="dgw-web-title-line dgw-web-title-line--gradient" data-dgw-scramble-line="" aria-hidden="true">&amp; Συντήρηση</span>
+      </h1>
+      <p class="dgw-web-hero__lead">Φροντίζουμε το website σας να είναι πάντα ασφαλές, γρήγορο και ενημερωμένο, ώστε εσείς να ασχολείστε με την επιχείρησή σας</p>
+      <div class="dgw-web-hero__actions">
+        <a class="dgw-web-hero__button dgw-web-hero__button--primary" href="#dgs-form">Ζητήστε προσφορά τώρα</a>
       </div>
-      <figure class="dgs-art" aria-hidden="true" data-dgs-reveal style="--i:2">
-        <div class="dgs-browser"><div class="dgs-browser__bar"><i></i><i></i><i></i></div><span class="dgs-browser__ph dgs-ph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M3.5 17l5-5 4 4 3-3 5 5"/></svg></span></div>
-        <span class="dgs-chip dgs-chip--1"><i></i>Backups</span><span class="dgs-chip dgs-chip--2"><i></i>SSL</span><span class="dgs-chip dgs-chip--3"><i></i>Monitoring 24/7</span>
-      </figure>
+      <ul class="dgw-web-hero__benefits" aria-label="Βασικά οφέλη">
+        <li>Backups</li>
+        <li>SSL</li>
+        <li>Monitoring 24/7</li>
+      </ul>
     </div>
-  </section>
-
-  <section class="dgs-sec dgs-story dgs-dark" data-dgs-story style="--n:2" data-dg-nav-theme="dark">
-    <div class="dgs-story__pin">
-      <div class="dgs-story__spheres" aria-hidden="true"><img class="dgs-story__sphere dgs-story__sphere--one" src="assets/web/wd/gradient-mesh-globe.webp" alt="" decoding="async" width="558" height="558"><img class="dgs-story__sphere dgs-story__sphere--two" src="assets/web/wd/gradient-mesh-globe.webp" alt="" decoding="async" width="558" height="558"></div>
-      <div class="dgs-wrap dgs-story__in">
-        <p class="dgs-story__label">Projects</p>
-        <div class="dgs-story__stage" aria-hidden="true">
-          <div class="dgs-story__frame is-on" data-i="0"><div class="dgs-browser__bar"><i></i><i></i><i></i></div><div class="dgs-story__media dgs-story__media--fit" style="background: linear-gradient(180deg, #235755, #114241 50%, #0f3a3a) left / 50% 100% no-repeat, linear-gradient(180deg, #0f3231, #0c302f 50%, #0d302f) right / 50% 100% no-repeat"><img src="assets/web/ermina-laptop.webp" alt="Ermina Extra Virgin Olive Oil" loading="lazy" decoding="async"></div></div>
-          <div class="dgs-story__frame" data-i="1"><div class="dgs-browser__bar"><i></i><i></i><i></i></div><div class="dgs-story__media dgs-story__media--fit" style="background: #001f60"><img style="object-fit: contain; object-position: 50% 18%" src="assets/web/sugartia-products.webp" alt="Sugartia website" loading="lazy" decoding="async"></div></div>
-
-
+    <div class="dgw-web-hero__visual" role="group" aria-label="Τεχνική Υποστήριξη &amp; Συντήρηση">
+      <div class="dgw-web-hero__video-card">
+        <span class="dgs-ph dgw-web-hero__ph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M3.5 17l5-5 4 4 3-3 5 5"/></svg></span>
+        <span class="dgw-web-hero__video-badge">ΤΕΧΝΙΚΉ ΥΠΟΣΤΉΡΙΞΗ &amp; ΣΥΝΤΉΡΗΣΗ DIGIGLOW</span>
+        <div class="dgw-web-hero__video-caption">
+          <small>BACKUPS • SSL • MONITORING 24/7</small>
+          <strong>Θέλετε να ξεχάσετε τα τεχνικά;</strong>
         </div>
-        <article class="dgs-story__txt is-on" data-i="0" data-side="left">
-          <div class="dgs-story__thumb"><div class="dgs-story__frame" data-i="0"><div class="dgs-browser__bar"><i></i><i></i><i></i></div><div class="dgs-story__media dgs-story__media--fit" style="background: linear-gradient(180deg, #235755, #114241 50%, #0f3a3a) left / 50% 100% no-repeat, linear-gradient(180deg, #0f3231, #0c302f 50%, #0d302f) right / 50% 100% no-repeat"><img src="assets/web/ermina-laptop.webp" alt="Ermina Extra Virgin Olive Oil" loading="lazy" decoding="async"></div></div></div>
-          <span class="dgs-story__ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span>
-          <p class="dgs-story__eye">Extra Virgin Olive Oil</p>
-          <h3>Ermina <em>EVOO</em></h3>
+      </div>
+    </div>
+  </div>
+  <div class="dgw-web-hero__scroll-guide" aria-hidden="true">
+    <span class="dgw-web-hero__scroll-mouse"><span class="dgw-web-hero__scroll-wheel"></span></span>
+    <span class="dgw-web-hero__scroll-chevron"></span>
+  </div>
+</section>
+
+  <section class="dg-case dgs-case" data-dg-nav-theme="dark" data-dg-case="" data-dgs-case="" data-dg-case-version="4" aria-label="Τεχνική Υποστήριξη &amp; Συντήρηση" style="height: 300svh; min-height: 2000px">
+  <div class="dg-case__pin">
+    <canvas class="dg-case__crystals" aria-hidden="true"></canvas>
+    <i class="dg-case__ambient-cube dg-case__ambient-cube--1" aria-hidden="true"></i>
+    <i class="dg-case__ambient-cube dg-case__ambient-cube--2" aria-hidden="true"></i>
+    <i class="dg-case__ambient-cube dg-case__ambient-cube--3" aria-hidden="true"></i>
+    <i class="dg-case__ambient-cube dg-case__ambient-cube--4" aria-hidden="true"></i>
+    <div class="dgs-case__reflection" aria-hidden="true"></div>
+    <div class="dgs-story__spheres" aria-hidden="true"><img class="dgs-story__sphere dgs-story__sphere--one" src="assets/web/wd/gradient-mesh-globe.webp" alt="" decoding="async" width="558" height="558"><img class="dgs-story__sphere dgs-story__sphere--two" src="assets/web/wd/gradient-mesh-globe.webp" alt="" decoding="async" width="558" height="558"></div>
+    <div class="dg-case__project-mark"><span class="dgs-case__mark">Τεχνική Υποστήριξη &amp; Συντήρηση</span></div>
+    <div class="dg-case__layout">
+      <div class="dg-case__stories">
+        <article class="dg-case__story is-active" data-case-frame="0" data-side="left">
+          <span class="dg-case__story-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span>
+          <h2>
+            <span class="dg-case__scramble-line" data-case-scramble="">Ermina</span>
+            <span class="dg-case__scramble-line" data-case-scramble=""><em>EVOO</em></span>
+          </h2>
           <p>Διαχείριση του website, reels, περιεχόμενο για τα social media και διαφημιστικές καμπάνιες για το ελαιόλαδο Ermina στην Αυστραλία</p>
-          <div class="dgs-story__acts"><a class="dgs-btn dgs-story__go" href="projects.html?f=support">Δείτε το project</a><a class="dgs-btn dgs-story__quote dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a></div>
+          <div class="dg-case__cta-row">
+<a class="dgw-avenue__live-button" href="projects.html?f=support" data-dgw-cursor-expand=""><span class="dgw-avenue__live-button-text">Δείτε το project</span></a>
+<a class="dgw-avenue__live-button dgw-quote" href="#dgs-form" data-dgw-cursor-expand=""><span class="dgw-avenue__live-button-text">Ζητήστε προσφορά</span></a>
+          </div>
         </article>
-        <article class="dgs-story__txt" data-i="1" data-side="right">
-          <div class="dgs-story__thumb"><div class="dgs-story__frame" data-i="1"><div class="dgs-browser__bar"><i></i><i></i><i></i></div><div class="dgs-story__media dgs-story__media--fit" style="background: #001f60"><img style="object-fit: contain; object-position: 50% 18%" src="assets/web/sugartia-products.webp" alt="Sugartia website" loading="lazy" decoding="async"></div></div></div>
-          <span class="dgs-story__ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5L5 13.5h6.5l-1 8 8.5-11h-6.5z"/></svg></span>
-          <p class="dgs-story__eye">Sugartia</p>
-          <h3>Ένα website <em>γεμάτο γεύση</em></h3>
+        <article class="dg-case__story" data-case-frame="1" data-side="right">
+          <span class="dg-case__story-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5L5 13.5h6.5l-1 8 8.5-11h-6.5z"/></svg></span>
+          <h3>
+            <span class="dg-case__scramble-line" data-case-scramble="">Ένα website</span>
+            <span class="dg-case__scramble-line" data-case-scramble=""><em>γεμάτο γεύση</em></span>
+          </h3>
           <p>Website για προϊόντα ζάχαρης και συνταγές, με συνεχή υποστήριξη και διαφημιστικές καμπάνιες</p>
-          <div class="dgs-story__acts"><a class="dgs-btn dgs-story__go" href="projects.html?f=support">Δείτε το project</a><a class="dgs-btn dgs-story__quote dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a></div>
+          <div class="dg-case__cta-row">
+<a class="dgw-avenue__live-button" href="projects.html?f=support" data-dgw-cursor-expand=""><span class="dgw-avenue__live-button-text">Δείτε το project</span></a>
+<a class="dgw-avenue__live-button dgw-quote" href="#dgs-form" data-dgw-cursor-expand=""><span class="dgw-avenue__live-button-text">Ζητήστε προσφορά</span></a>
+          </div>
         </article>
       </div>
-      <div class="dgs-wrap dgs-story__nav"><span class="dgs-story__bar"><i data-dgs-story-fill></i></span><span class="dgs-story__dots"><button type="button" class="dgs-story__dot is-on" data-i="0" aria-label="Βήμα 1"></button><button type="button" class="dgs-story__dot" data-i="1" aria-label="Βήμα 2"></button></span></div>
+      <div class="dg-case__visual" role="group" aria-label="Τεχνική Υποστήριξη &amp; Συντήρηση">
+        <div class="dg-case__visual-parallax">
+          <div class="dg-case__browser-target">
+            <div class="dg-case__browser">
+              <div class="dg-case__browser-bar">
+                <span class="dg-case__browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="dg-case__address">digiglowmedia.gr</span>
+                <span class="dg-case__browser-live">DIGIGLOW</span>
+              </div>
+              <div class="dg-case__screen">
+                <div class="dg-case__screen-stage">
+                  <div class="dg-case__screen-card dgs-case__fit" data-screen-frame="0" style="background: linear-gradient(180deg, #235755, #114241 50%, #0f3a3a) left / 50% 100% no-repeat, linear-gradient(180deg, #0f3231, #0c302f 50%, #0d302f) right / 50% 100% no-repeat"><img src="assets/web/ermina-laptop.webp" alt="Ermina Extra Virgin Olive Oil" loading="lazy" decoding="async"></div>
+                  <div class="dg-case__screen-card dgs-case__fit" data-screen-frame="1" style="background: #001f60"><img style="object-fit: contain; object-position: 50% 18%" src="assets/web/sugartia-products.webp" alt="Sugartia website" loading="lazy" decoding="async"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  </section>
+    <div class="dg-case__responsive" data-dg-rs-root="">
+      <header class="dg-case__rs-intro" data-dg-rs-reveal="intro">
+        <span class="dg-case__story-icon dg-case__rs-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span>
+        <div class="dg-case__rs-kicker">ΤΕΧΝΙΚΉ ΥΠΟΣΤΉΡΙΞΗ &amp; ΣΥΝΤΉΡΗΣΗ</div>
+        <h2 class="dg-case__rs-title">Ermina <em>EVOO</em></h2>
+        <p class="dg-case__rs-intro-copy">Διαχείριση του website, reels, περιεχόμενο για τα social media και διαφημιστικές καμπάνιες για το ελαιόλαδο Ermina στην Αυστραλία</p>
+<a class="dg-case__rs-button dgw-avenue__live-button" href="projects.html?f=support" data-dgw-cursor-expand=""><span class="dgw-avenue__live-button-text">Δείτε το project</span></a>
+<a class="dg-case__rs-button dgw-avenue__live-button dgw-quote" href="#dgs-form" data-dgw-cursor-expand=""><span class="dgw-avenue__live-button-text">Ζητήστε προσφορά</span></a>
+      </header>
+      <div class="dg-case__rs-hero-visual" data-dg-rs-reveal="hero-visual" role="group" aria-label="Τεχνική Υποστήριξη &amp; Συντήρηση">
+        <div class="dg-case__rs-glow" aria-hidden="true"></div>
+        <div class="dg-case__rs-browser">
+          <div class="dg-case__rs-browser-bar">
+            <span class="dg-case__rs-browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="dg-case__rs-address">digiglowmedia.gr</span>
+            <span class="dg-case__rs-live">DIGIGLOW</span>
+          </div>
+          <div class="dg-case__rs-screen"><img src="assets/web/ermina-laptop.webp" alt="Ermina Extra Virgin Olive Oil" loading="lazy" decoding="async"></div>
+        </div>
+      </div>
+      <div class="dg-case__rs-highlights">
+        <article class="dg-case__rs-highlight">
+          <div class="dg-case__rs-highlight-copy" data-dg-rs-reveal="highlight-copy">
+            <div class="dg-case__rs-highlight-meta"><small>ΤΕΧΝΙΚΉ ΥΠΟΣΤΉΡΙΞΗ &amp; ΣΥΝΤΉΡΗΣΗ</small></div>
+            <span class="dg-case__story-icon dg-case__rs-highlight-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2.5L5 13.5h6.5l-1 8 8.5-11h-6.5z"/></svg></span>
+            <h3>Ένα website <em>γεμάτο γεύση</em></h3>
+            <p>Website για προϊόντα ζάχαρης και συνταγές, με συνεχή υποστήριξη και διαφημιστικές καμπάνιες</p>
+            <div class="dg-case__cta-row">
+<a class="dg-case__rs-button dgw-avenue__live-button" href="projects.html?f=support" data-dgw-cursor-expand=""><span class="dgw-avenue__live-button-text">Δείτε το project</span></a>
+<a class="dg-case__rs-button dgw-avenue__live-button dgw-quote" href="#dgs-form" data-dgw-cursor-expand=""><span class="dgw-avenue__live-button-text">Ζητήστε προσφορά</span></a>
+            </div>
+          </div>
+          <div class="dg-case__rs-highlight-media dg-case__rs-highlight-media--browser" data-dg-rs-reveal="media-right">
+            <div class="dg-case__rs-mini-browser">
+              <div class="dg-case__rs-mini-bar"><span><i></i><i></i><i></i></span><em>digiglowmedia.gr</em></div>
+              <img style="object-fit: contain; object-position: 50% 18%" src="assets/web/sugartia-products.webp" alt="Sugartia website" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="dg-case__progress" aria-hidden="true">
+      <span class="dg-case__progress-track"><i class="dg-case__progress-fill"></i></span>
+      <span class="dg-case__progress-dots"><i class="dg-case__progress-dot is-active"></i><i class="dg-case__progress-dot"></i></span>
+    </div>
+  </div>
+</section>
 
   <section class="dgs-sec" id="dgs-next" data-dg-nav-theme="light">
     <div class="dgs-wrap">
@@ -3014,18 +3596,7 @@ body.dg-wd-menu-open::before {
     </div>
   </section>
 
-  <section class="dgs-sec dgs-tools-sec dgs-dark" data-dg-nav-theme="dark">
-    <div class="dgs-wrap">
-      <header class="dgs-head dgs-head--360" data-dgs-reveal><div><h2 class="dgs-h2">Με τι <em>δουλεύουμε</em></h2></div><div class="dgs-360" data-dgs-360 hidden><span class="dgs-360__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path class="dgs-360__orbit" d="M4 24a20 7 0 1 0 40 0a20 7 0 1 0 -40 0"/><circle r="2.6" class="dgs-360__dot"><animateMotion dur="2.4s" repeatCount="indefinite" path="M4 24a20 7 0 1 0 40 0a20 7 0 1 0 -40 0"/></circle><path d="M24 13.5l8.5 4.8v9.4L24 32.5l-8.5-4.8v-9.4z"/><path d="M15.5 18.3l8.5 4.8 8.5-4.8M24 23.1v9.4"/></svg></span><span class="dgs-360__txt"><b><em>360°</em> προβολή</b><small class="dgs-360__fine">Σύρετε τα εικονίδια για να τα γυρίσετε</small><small class="dgs-360__touch">Αγγίξτε και σύρετε για να τα γυρίσετε</small></span></div></header>
-    </div>
-    <div class="dgs-marquee" data-dgs-reveal>
-      <div class="dgs-marquee__row" style="--t:48s" data-dgs-marquee><ul class="dgs-marquee__track"><li class="dgs-mtool" style="--c:#21759B;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/wordpress.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">WordPress</span></li><li class="dgs-mtool" style="--c:#96588A;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/woocommerce.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">WooCommerce</span></li><li class="dgs-mtool" style="--c:#777BB4;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/php.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">PHP</span></li><li class="dgs-mtool" style="--c:#F7DF1E;--l:#000000;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/javascript.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">JavaScript</span></li><li class="dgs-mtool" style="--c:#3776AB;--l:#FFD43B;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/python.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Python</span></li><li class="dgs-mtool" style="--c:#00758F;--u:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%203c-4.4%200-8%201.4-8%203.2v11.6C4%2019.6%207.6%2021%2012%2021s8-1.4%208-3.2V6.2C20%204.4%2016.4%203%2012%203zm0%201.9c3.6%200%206%201%206%201.4s-2.4%201.4-6%201.4-6-1-6-1.4%202.4-1.4%206-1.4zM6%208.6c1.5.7%203.6%201%206%201s4.5-.3%206-1V12c0%20.4-2.4%201.4-6%201.4S6%2012.4%206%2012zm0%205.7c1.5.7%203.6%201%206%201s4.5-.3%206-1v3.5c0%20.4-2.4%201.4-6%201.4s-6-1-6-1.4z%22%2F%3E%3C%2Fsvg%3E')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">SQL</span></li><li class="dgs-mtool" style="--c:#ff0785;--u:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8.5%203a3%203%200%200%200-3%203v3.2c0%20.9-.6%201.6-1.5%201.8l-.9.2v1.6l.9.2c.9.2%201.5.9%201.5%201.8V18a3%203%200%200%200%203%203h1.5v-2.2H8.6a.9.9%200%200%201-.9-.9v-3.5c0-1.2-.6-2.2-1.6-2.4%201-.3%201.6-1.2%201.6-2.4V6.1c0-.5.4-.9.9-.9H10V3zm7%200H14v2.2h1.4c.5%200%20.9.4.9.9v3.5c0%201.2.6%202.1%201.6%202.4-1%20.2-1.6%201.2-1.6%202.4v3.5c0%20.5-.4.9-.9.9H14V21h1.5a3%203%200%200%200%203-3v-3.2c0-.9.6-1.6%201.5-1.8l.9-.2v-1.6l-.9-.2c-.9-.2-1.5-.9-1.5-1.8V6a3%203%200%200%200-3-3zM10%2011h1.6v1.8H10zm2.4%200H14v1.8h-1.6z%22%2F%3E%3C%2Fsvg%3E')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">API Integrations</span></li><li class="dgs-mtool" style="--c:#007ACC;--u:url('https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vscode/vscode-plain.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">VS Code</span></li><li class="dgs-mtool" style="--c:#34A853;--u:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M10.5%203a7.5%207.5%200%200%201%206%2012l4.3%204.3-1.6%201.6-4.3-4.3A7.5%207.5%200%201%201%2010.5%203zm0%202.2a5.3%205.3%200%201%200%200%2010.6%205.3%205.3%200%200%200%200-10.6zM7.4%2011.6h1.8v2.3H7.4zm2.6-2.3h1.8v4.6H10zm2.6-2.2h1.8v6.8h-1.8z%22%2F%3E%3C%2Fsvg%3E')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">SEO</span></li><li class="dgs-mtool" style="--c:#E37400;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/googleanalytics.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Google Analytics</span></li><li class="dgs-mtool" style="--c:#000000;--l:#FFFFFF;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/openai.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">ChatGPT</span></li><li class="dgs-mtool" style="--c:#D97757;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/claude.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Claude</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#21759B;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/wordpress.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">WordPress</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#96588A;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/woocommerce.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">WooCommerce</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#777BB4;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/php.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">PHP</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#F7DF1E;--l:#000000;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/javascript.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">JavaScript</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#3776AB;--l:#FFD43B;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/python.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Python</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#00758F;--u:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%203c-4.4%200-8%201.4-8%203.2v11.6C4%2019.6%207.6%2021%2012%2021s8-1.4%208-3.2V6.2C20%204.4%2016.4%203%2012%203zm0%201.9c3.6%200%206%201%206%201.4s-2.4%201.4-6%201.4-6-1-6-1.4%202.4-1.4%206-1.4zM6%208.6c1.5.7%203.6%201%206%201s4.5-.3%206-1V12c0%20.4-2.4%201.4-6%201.4S6%2012.4%206%2012zm0%205.7c1.5.7%203.6%201%206%201s4.5-.3%206-1v3.5c0%20.4-2.4%201.4-6%201.4s-6-1-6-1.4z%22%2F%3E%3C%2Fsvg%3E')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">SQL</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#ff0785;--u:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M8.5%203a3%203%200%200%200-3%203v3.2c0%20.9-.6%201.6-1.5%201.8l-.9.2v1.6l.9.2c.9.2%201.5.9%201.5%201.8V18a3%203%200%200%200%203%203h1.5v-2.2H8.6a.9.9%200%200%201-.9-.9v-3.5c0-1.2-.6-2.2-1.6-2.4%201-.3%201.6-1.2%201.6-2.4V6.1c0-.5.4-.9.9-.9H10V3zm7%200H14v2.2h1.4c.5%200%20.9.4.9.9v3.5c0%201.2.6%202.1%201.6%202.4-1%20.2-1.6%201.2-1.6%202.4v3.5c0%20.5-.4.9-.9.9H14V21h1.5a3%203%200%200%200%203-3v-3.2c0-.9.6-1.6%201.5-1.8l.9-.2v-1.6l-.9-.2c-.9-.2-1.5-.9-1.5-1.8V6a3%203%200%200%200-3-3zM10%2011h1.6v1.8H10zm2.4%200H14v1.8h-1.6z%22%2F%3E%3C%2Fsvg%3E')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">API Integrations</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#007ACC;--u:url('https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vscode/vscode-plain.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">VS Code</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#34A853;--u:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M10.5%203a7.5%207.5%200%200%201%206%2012l4.3%204.3-1.6%201.6-4.3-4.3A7.5%207.5%200%201%201%2010.5%203zm0%202.2a5.3%205.3%200%201%200%200%2010.6%205.3%205.3%200%200%200%200-10.6zM7.4%2011.6h1.8v2.3H7.4zm2.6-2.3h1.8v4.6H10zm2.6-2.2h1.8v6.8h-1.8z%22%2F%3E%3C%2Fsvg%3E')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">SEO</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#E37400;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/googleanalytics.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Google Analytics</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#000000;--l:#FFFFFF;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/openai.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">ChatGPT</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#D97757;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/claude.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Claude</span></li></ul></div>
-    </div>
-    <div class="dgs-wrap">
-    </div>
-  </section>
-
-  <section class="dgs-sec" data-dg-nav-theme="light">
+  <section class="dgs-sec dgs-dark" data-dg-nav-theme="dark">
     <div class="dgs-wrap">
       <header class="dgs-head" data-dgs-reveal><div><p class="dgs-eye">Web Development</p><h2 class="dgs-h2">Δείτε <em>επίσης</em></h2></div></header>
       <div class="dgs-scards">
@@ -3036,7 +3607,7 @@ body.dg-wd-menu-open::before {
     </div>
   </section>
 
-  <section class="dgs-sec dgs-dark" data-dg-nav-theme="dark">
+  <section class="dgs-sec" data-dg-nav-theme="light">
     <div class="dgs-wrap dgs-faq">
       <header class="dgs-head" style="margin:0" data-dgs-reveal><div><p class="dgs-eye">Συχνές ερωτήσεις</p><h2 class="dgs-h2">Ό,τι πρέπει <em>να γνωρίζετε</em></h2><div class="dgs-sec-cta dgs-sec-cta--left"><a class="dgs-btn dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a></div></div></header>
       <div class="dgs-faq__list">
@@ -3047,9 +3618,9 @@ body.dg-wd-menu-open::before {
     </div>
   </section>
 
-  <section class="dgs-sec" id="dgs-form" data-dg-nav-theme="light">
+  <section class="dgs-sec dgs-dark" id="dgs-form" data-dg-nav-theme="dark">
     <div class="dgs-wrap">
-      <div class="dgs-band dgs-cta" data-dg-nav-theme="dark" data-dgs-reveal>
+      <div class="dgs-cta" data-dg-nav-theme="dark" data-dgs-reveal>
         <div class="dgs-cta__txt">
           <p class="dgs-eye">Το επόμενο βήμα</p>
           <h2 class="dgs-h2">Θέλετε να ξεχάσετε τα τεχνικά;</h2>
@@ -3219,23 +3790,98 @@ body.dg-wd-menu-open::before {
   border-radius: 50%;
 }
 
-/* small newsletter (replaces the email link) */
+/* newsletter card (replaces the email link): dark glass card with a pink glow, envelope badge, field and gradient button */
 .dg-web-footer-v2__news {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   width: 100%;
-  max-width: 430px;
+  max-width: 470px;
   justify-self: end;
+  padding: 26px 26px 20px;
+  border: 1px solid rgba(255,255,255,.11);
+  border-radius: 24px;
+  background: linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02) 60%);
+  box-shadow: 0 34px 70px -34px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.dg-web-footer-v2__news::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -90px;
+  right: -70px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side,rgba(239,59,159,.38),rgba(239,59,159,0));
+  pointer-events: none;
+}
+
+.dg-web-footer-v2__news-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.dg-web-footer-v2__news-icon {
+  flex: 0 0 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: linear-gradient(135deg,#ff3d9e,#b5006d);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 12px 24px -10px rgba(239,59,159,.8);
+}
+
+.dg-web-footer-v2__news-icon svg,
+.dg-web-footer-v2__news-field svg,
+.dg-web-footer-v2__news-form button svg,
+.dg-web-footer-v2__news-trust svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dg-web-footer-v2__news-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.dg-web-footer-v2__news-kicker {
+  margin: 0 0 3px;
+  color: #e8e06a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
 }
 
 .dg-web-footer-v2__news-title {
-  margin: 0 0 8px;
+  margin: 0;
   color: #fff;
-  font-size: clamp(18px,1.35vw,22px);
-  font-weight: 650;
+  font-size: clamp(19px,1.45vw,23px);
+  font-weight: 700;
+  line-height: 1.2;
   letter-spacing: -.02em;
 }
 
+.dg-web-footer-v2__news-title span {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(96deg,#ef4a9f,#f17aa7);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
 .dg-web-footer-v2__news-text {
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   color: rgba(255,255,255,.62);
   font-size: 14px;
   line-height: 1.55;
@@ -3245,22 +3891,38 @@ body.dg-wd-menu-open::before {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 5px 5px 18px;
+  padding: 6px;
   border: 1px solid rgba(255,255,255,.13);
-  border-radius: 999px;
-  background: rgba(255,255,255,.045);
-  transition: border-color .3s ease,background .3s ease;
+  border-radius: 16px;
+  background: rgba(0,0,0,.28);
+  transition: border-color .3s ease,box-shadow .3s ease;
 }
 
 .dg-web-footer-v2__news-form:focus-within {
-  border-color: rgba(239,59,159,.55);
-  background: rgba(255,255,255,.065);
+  border-color: rgba(239,59,159,.6);
+  box-shadow: 0 0 0 4px rgba(239,59,159,.14);
 }
 
-.dg-web-footer-v2__news-form input {
+.dg-web-footer-v2__news-field {
   flex: 1;
   min-width: 0;
-  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 10px;
+  color: rgba(255,255,255,.5);
+}
+
+.dg-web-footer-v2__news-field svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.dg-web-footer-v2__news-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
   border: 0;
   outline: 0;
   background: transparent;
@@ -3269,27 +3931,36 @@ body.dg-wd-menu-open::before {
   font-size: 16px;
 }
 
-.dg-web-footer-v2__news-form input::placeholder {
+.dg-web-footer-v2__news-field input::placeholder {
   color: rgba(255,255,255,.45);
 }
 
 .dg-web-footer-v2__news-form button {
-  flex: 0 0 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  padding: 0;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
   border: 0;
-  border-radius: 50%;
+  border-radius: 12px;
   background: linear-gradient(135deg,#c9007c,#ef3b9f);
   color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
   cursor: pointer;
+  box-shadow: 0 10px 24px -10px rgba(239,59,159,.9);
   transition: transform .3s ease,box-shadow .3s ease;
 }
 
 .dg-web-footer-v2__news-form button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -10px rgba(239,59,159,1);
+}
+
+.dg-web-footer-v2__news-form button:hover svg {
   transform: translateX(2px);
-  box-shadow: 0 8px 22px -8px rgba(239,59,159,.8);
 }
 
 .dg-web-footer-v2__news-form button:focus-visible {
@@ -3297,20 +3968,37 @@ body.dg-wd-menu-open::before {
   outline-offset: 3px;
 }
 
-.dg-web-footer-v2__news-form svg {
-  width: 17px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.dg-web-footer-v2__news-form button svg {
+  width: 16px;
+  height: 16px;
+  transition: transform .3s ease;
+}
+
+.dg-web-footer-v2__news-trust {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  color: rgba(255,255,255,.5);
+  font-size: 12.5px;
+}
+
+.dg-web-footer-v2__news-trust svg {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
 }
 
 .dg-web-footer-v2__news-note {
   min-height: 1.4em;
-  margin: 10px 0 0 18px;
+  margin: 8px 0 0;
   color: var(--rose);
   font-size: 13px;
+}
+
+.dg-web-footer-v2__news-note:empty {
+  min-height: 0;
+  margin: 0;
 }
 
 .dg-web-footer-v2__news-sr {
@@ -3324,7 +4012,27 @@ body.dg-wd-menu-open::before {
 
 @media (max-width:1033px) {
   .dg-web-footer-v2__news {
-    justify-self: start;
+    justify-self: stretch;
+    max-width: 560px;
+  }
+}
+
+@media (max-width:420px) {
+  .dg-web-footer-v2__news {
+    padding: 22px 18px 18px;
+  }
+
+  .dg-web-footer-v2__news-form {
+    flex-wrap: wrap;
+  }
+
+  .dg-web-footer-v2__news-field {
+    flex-basis: 100%;
+  }
+
+  .dg-web-footer-v2__news-form button {
+    flex: 1 1 100%;
+    justify-content: center;
   }
 }
 
@@ -3558,13 +4266,23 @@ body.dg-wd-menu-open::before {
         </h2>
       </div>
       <div class="dg-web-footer-v2__news">
-        <p class="dg-web-footer-v2__news-title">Newsletter</p>
-        <p class="dg-web-footer-v2__news-text">Ιδέες και νέα για την ψηφιακή σας παρουσία, κατευθείαν στο email σας</p>
+        <div class="dg-web-footer-v2__news-head">
+          <span class="dg-web-footer-v2__news-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg></span>
+          <div>
+            <p class="dg-web-footer-v2__news-kicker">Newsletter</p>
+            <p class="dg-web-footer-v2__news-title">Ιδέες που φέρνουν <span>πελάτες</span></p>
+          </div>
+        </div>
+        <p class="dg-web-footer-v2__news-text">Πρακτικές συμβουλές για social media, διαφήμιση και websites, κατευθείαν στο email σας</p>
         <form class="dg-web-footer-v2__news-form" data-dg-newsletter novalidate>
           <label class="dg-web-footer-v2__news-sr" for="dgNewsEmail">Email για το newsletter</label>
-          <input id="dgNewsEmail" type="email" name="email" placeholder="Το email σας" autocomplete="email" required>
-          <button type="submit" aria-label="Εγγραφή στο newsletter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <span class="dg-web-footer-v2__news-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg>
+            <input id="dgNewsEmail" type="email" name="email" placeholder="Το email σας" autocomplete="email" required>
+          </span>
+          <button type="submit"><span>Εγγραφή</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </form>
+        <p class="dg-web-footer-v2__news-trust"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Χωρίς spam, διαγραφή με ένα κλικ</p>
         <p class="dg-web-footer-v2__news-note" data-dg-newsletter-note role="status" aria-live="polite"></p>
       </div>
     </div>
@@ -4025,6 +4743,441 @@ body.dg-wd-menu-open::before {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
   }, { rootMargin: "0px 0px -8% 0px" });
   items.forEach(function (el) { io.observe(el); });
+})();
+
+/* Category page hero: the same hero as web-development.html (pages-src/webdev), with placeholders instead of the video and photos.
+   Same behaviour as the hero part of webdev.js: scrambled title lines, GSAP entrance, scroll parallax and mouse parallax on desktop,
+   simple reveal on tablets/phones and with reduced motion. The styles are copied from webdev.css by build-services.js */
+(() => {
+  'use strict';
+  const hero = document.querySelector('[data-dgw-web-hero]');
+  if (!hero) return;
+  const alphabet = Array.from('ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ');
+  const tablet = matchMedia('(max-width: 1033px)');
+  const laptop = matchMedia('(min-width: 1034px) and (max-width: 1536px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  const syncMotion = () => hero.classList.toggle('is-dgw-reduced-motion', reduced.matches);
+  const modeCleanups = [];
+  let modeToken = 0;
+  const clearMode = () => { while (modeCleanups.length) modeCleanups.pop()(); };
+  const modeCleanup = task => modeCleanups.push(task);
+  const loadScript = (url, ready) => ready() ? Promise.resolve() : new Promise((resolve, reject) => {
+    const existing = [...document.scripts].find(item => item.src === url);
+    const node = existing || Object.assign(document.createElement('script'), {src: url, async: true});
+    let settled = false, timeout, poll;
+    const failed = () => finish(new Error('Animation library could not load'));
+    const finish = error => {
+      if (settled) return;
+      settled = true; clearTimeout(timeout); clearInterval(poll); node.removeEventListener('error', failed);
+      if (error) { if (!existing) node.remove(); reject(error); } else resolve();
+    };
+    timeout = setTimeout(() => finish(new Error('Animation library timed out')), 10000);
+    poll = setInterval(() => ready() && finish(), 50);
+    node.addEventListener('error', failed, {once: true});
+    if (!existing) document.head.append(node);
+  });
+  let libraries;
+  const loadLibraries = () => libraries ||= loadScript('https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js', () => !!window.gsap)
+    .then(() => loadScript('https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js', () => !!window.ScrollTrigger))
+    .catch(error => { libraries = null; throw error; });
+  const revealResponsive = () => {
+    hero.classList.add('is-dgw-responsive-ready');
+    const reveal = () => hero.classList.add('is-dgw-responsive-inview');
+    if (reduced.matches || !window.IntersectionObserver) requestAnimationFrame(reveal);
+    else {
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        reveal();
+        observer.disconnect();
+      }, {threshold: .08, rootMargin: '0px 0px -4%'});
+      observer.observe(hero);
+      modeCleanup(() => observer.disconnect());
+    }
+    modeCleanup(() => hero.classList.remove('is-dgw-responsive-ready', 'is-dgw-responsive-inview'));
+  };
+  const scrambleTitle = () => {
+    const lines = [...hero.querySelectorAll('[data-dgw-scramble-line]')];
+    let cancelled = false;
+    const originals = lines.map(line => [line, line.innerHTML]);
+    const keep = character => /\s|[.,·•:;!?&—–\-]/u.test(character);
+    lines.forEach((line, lineIndex) => {
+      const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      let node;
+      while (node = walker.nextNode()) nodes.push(node);
+      const values = nodes.map(item => item.nodeValue || '');
+      const finalText = values.join('').trim();
+      const finalCharacters = Array.from(finalText);
+      const write = value => {
+        let offset = 0;
+        nodes.forEach((item, index) => { item.nodeValue = value.slice(offset, offset + values[index].length); offset += values[index].length; });
+      };
+      const run = () => {
+        if (cancelled) return;
+        const width = Math.ceil(line.getBoundingClientRect().width);
+        if (width) line.style.minInlineSize = width + 3 + 'px';
+        line.classList.add('is-scrambling');
+        line.animate([{opacity: 0, filter: 'blur(7px)', transform: 'translateY(18px)'}, {opacity: 1, filter: 'none', transform: 'none'}], {duration: 430, delay: 120 + lineIndex * 165, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards'});
+        const begins = performance.now() + 120 + lineIndex * 165;
+        const duration = 1120 + lineIndex * 70;
+        const tick = now => {
+          if (cancelled) return;
+          const raw = Math.max(0, Math.min(1, (now - begins) / duration));
+          const shown = Math.floor((1 - (1 - raw) ** 3) * finalCharacters.length);
+          write(finalCharacters.map((character, index) => keep(character) || index < shown ? character : alphabet[Math.floor(Math.random() * alphabet.length)]).join(''));
+          if (raw < 1) requestAnimationFrame(tick);
+          else { write(finalText); line.classList.remove('is-scrambling'); line.style.removeProperty('min-inline-size'); }
+        };
+        requestAnimationFrame(tick);
+      };
+      document.fonts?.ready ? document.fonts.ready.then(run) : run();
+    });
+    modeCleanup(() => {
+      cancelled = true;
+      originals.forEach(([line, markup]) => { line.getAnimations().forEach(animation => animation.cancel()); line.innerHTML = markup; line.removeAttribute('style'); line.classList.remove('is-scrambling'); });
+    });
+  };
+  const animateDesktop = () => {
+    const gsap = window.gsap;
+    gsap.registerPlugin(window.ScrollTrigger);
+    const select = selector => hero.querySelector(selector);
+    const content = select('.dgw-web-hero__content');
+    const visual = select('.dgw-web-hero__visual');
+    const lead = select('.dgw-web-hero__lead');
+    const actions = select('.dgw-web-hero__actions');
+    const benefits = [...hero.querySelectorAll('.dgw-web-hero__benefits li')];
+    const videoCard = select('.dgw-web-hero__video-card');
+    /* the side photo cards and the note are not used on the category/service pages any more: missing ones become empty
+       lists, so every animation below simply skips them */
+    const topPhoto = select('.dgw-web-hero__photo-card') || [];
+    const bottomPhoto = select('.dgw-web-hero__mini-card') || [];
+    const note = select('.dgw-web-hero__floating-note') || [];
+    const art = [...hero.querySelectorAll('.dgw-web-hero__art > span')];
+    const scene = !!document.querySelector('[data-dgs-case]');
+    const context = gsap.context(() => {
+      const intro = gsap.timeline({defaults: {ease: 'power3.out'}})
+        .from(art, {autoAlpha: 0, scale: .94, stagger: .035, duration: .72}, 0)
+        .from(lead, {y: 18, autoAlpha: 0, duration: .52}, .8)
+        .from(actions, {y: 15, autoAlpha: 0, duration: .46}, .96)
+        .from(benefits, {y: 10, autoAlpha: 0, stagger: .06, duration: .38}, 1.08)
+        .from(videoCard, {y: 34, scale: .93, rotation: -3.4, autoAlpha: 0, duration: .9}, .18)
+        .from(topPhoto, {x: 70, y: -30, scale: .88, rotation: 10, autoAlpha: 0, duration: .8}, .4)
+        .from(bottomPhoto, {x: -64, y: 38, scale: .88, rotation: -10, autoAlpha: 0, duration: .8}, .5)
+        .from(note, {x: 46, y: 28, scale: .9, autoAlpha: 0, duration: .66}, .64);
+      /* on category pages the hero is part of the scroll section scene (case-web.js), which moves it instead of this
+         parallax: when the entrance ends the scene measures the card again, and scrolling during the entrance finishes it
+         at once so the two never fight */
+      if (scene) {
+        /* re-measure two frames later: refreshing inside the scroll event (before ScrollTrigger has read the new scroll
+           position) shifted every start point by the distance scrolled */
+        intro.eventCallback('onComplete', () => requestAnimationFrame(() => requestAnimationFrame(() => window.ScrollTrigger.refresh())));
+        const finish = () => { if (intro.progress() < 1) intro.progress(1); };
+        addEventListener('scroll', finish, {once: true, passive: true});
+        modeCleanup(() => removeEventListener('scroll', finish));
+      }
+      if (!scene) gsap.timeline({scrollTrigger: {trigger: hero, start: 'top top', end: 'bottom top', scrub: .8, invalidateOnRefresh: true}})
+        .to(content, {y: -34, autoAlpha: .68, ease: 'none'}, 0)
+        .to(visual, {y: -22, scale: .955, ease: 'none'}, 0)
+        .to(topPhoto, {xPercent: 15, yPercent: -8, ease: 'none'}, 0)
+        .to(bottomPhoto, {xPercent: -15, yPercent: 8, ease: 'none'}, 0)
+        .to(note, {yPercent: -17, ease: 'none'}, 0);
+    }, hero);
+    if (finePointer.matches) {
+      const quick = (target, property, duration) => target && target.nodeType ? gsap.quickTo(target, property, {duration, ease: 'power3.out'}) : () => {};
+      const setters = {
+        x: quick(videoCard, 'x', .55), y: quick(videoCard, 'y', .55), rx: quick(videoCard, 'rotationX', .68), ry: quick(videoCard, 'rotationY', .68),
+        tx: quick(topPhoto, 'x', .72), ty: quick(topPhoto, 'y', .72), bx: quick(bottomPhoto, 'x', .78), by: quick(bottomPhoto, 'y', .78), nx: quick(note, 'x', .66), ny: quick(note, 'y', .66)
+      };
+      const move = event => {
+        const bounds = visual.getBoundingClientRect();
+        const x = ((event.clientX - bounds.left) / bounds.width - .5) * 2;
+        const y = ((event.clientY - bounds.top) / bounds.height - .5) * 2;
+        setters.x(x * 5); setters.y(y * 4); setters.rx(-y * 2); setters.ry(x * 2.7); setters.tx(x * 15); setters.ty(y * 11); setters.bx(-x * 10); setters.by(-y * 8); setters.nx(x * 7); setters.ny(y * 5);
+        const cardBounds = videoCard.getBoundingClientRect();
+        videoCard.style.setProperty('--dgw-video-glow-x', Math.max(0, Math.min(100, (event.clientX - cardBounds.left) / cardBounds.width * 100)) + '%');
+        videoCard.style.setProperty('--dgw-video-glow-y', Math.max(0, Math.min(100, (event.clientY - cardBounds.top) / cardBounds.height * 100)) + '%');
+      };
+      const leave = () => { Object.values(setters).forEach(setter => setter(0)); videoCard.style.setProperty('--dgw-video-glow-x', '50%'); videoCard.style.setProperty('--dgw-video-glow-y', '50%'); };
+      visual.addEventListener('pointermove', move, {passive: true});
+      visual.addEventListener('pointerleave', leave, {passive: true});
+      modeCleanup(() => { visual.removeEventListener('pointermove', move); visual.removeEventListener('pointerleave', leave); });
+    }
+    modeCleanup(() => context.revert());
+  };
+  const mount = async () => {
+    const token = ++modeToken;
+    clearMode();
+    if (tablet.matches || reduced.matches) { revealResponsive(); return; }
+    try { await loadLibraries(); }
+    catch (error) { if (token === modeToken) { hero.classList.add('is-dgw-reduced-motion'); revealResponsive(); } return; }
+    if (token !== modeToken || !hero.isConnected) return;
+    scrambleTitle();
+    animateDesktop();
+  };
+  tablet.addEventListener('change', mount);
+  laptop.addEventListener('change', mount);
+  reduced.addEventListener('change', () => { syncMotion(); mount(); });
+  finePointer.addEventListener('change', mount);
+  document.fonts?.ready.then(() => window.ScrollTrigger?.refresh());
+  syncMotion();
+  mount();
+})();
+
+/* Category page second section = the SUGARTIA section of web-development.html (pages-src/webdev), with this category's 2 or 3 steps.
+   Same behaviour as the Sugartia part of webdev.js: pinned scroll, screens flip in 3D, story titles scramble, progress line,
+   mouse parallax, and the bridge that flies the hero card into this section's browser. Tablets/phones and reduced motion
+   get the stacked responsive version. The styles are copied from webdev.css by build-services.js */
+(() => {
+  'use strict';
+  const section = document.querySelector('[data-dgs-case]');
+  if (!section) return;
+  const hero = document.querySelector('[data-dgw-web-hero]');
+  const alphabet = Array.from('ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ');
+  const tablet = matchMedia('(max-width: 1033px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+  const cleanups = [];
+  let token = 0;
+  const clear = () => { while (cleanups.length) cleanups.pop()(); };
+  const later = task => cleanups.push(task);
+  section.querySelectorAll('img').forEach(image => {
+    const done = () => { image.classList.toggle('is-loaded', image.naturalWidth > 0); image.classList.toggle('is-broken', !image.naturalWidth); };
+    if (image.complete) done(); else { image.addEventListener('load', done, {once: true}); image.addEventListener('error', done, {once: true}); }
+  });
+  const loadScript = (url, ready) => ready() ? Promise.resolve() : new Promise((resolve, reject) => {
+    const existing = [...document.scripts].find(item => item.src === url);
+    const node = existing || Object.assign(document.createElement('script'), {src: url, async: true});
+    const poll = setInterval(() => { if (ready()) { clearInterval(poll); clearTimeout(stop); resolve(); } }, 50);
+    const stop = setTimeout(() => { clearInterval(poll); reject(new Error('Animation library timed out')); }, 10000);
+    if (!existing) document.head.append(node);
+  });
+  const loadLibraries = () => loadScript('https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js', () => !!window.gsap)
+    .then(() => loadScript('https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js', () => !!window.ScrollTrigger));
+
+  /* tablets, phones, reduced motion: stacked version, items reveal when seen */
+  const responsive = () => {
+    const items = [...section.querySelectorAll('[data-dg-rs-reveal]')];
+    section.classList.add('dg-case--rs-js');
+    if (reduced.matches || !window.IntersectionObserver) items.forEach(item => item.classList.add('is-inview'));
+    else {
+      const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; entry.target.classList.add('is-inview'); observer.unobserve(entry.target); }), {threshold: .15, rootMargin: '0px 0px -7%'});
+      items.forEach(item => observer.observe(item));
+      later(() => observer.disconnect());
+    }
+    later(() => { section.classList.remove('dg-case--rs-js'); items.forEach(item => item.classList.remove('is-inview')); });
+  };
+
+  const desktop = () => {
+    const gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
+    gsap.registerPlugin(ScrollTrigger);
+    const select = name => section.querySelector('.dg-case__' + name);
+    const pin = select('pin'), projectMark = select('project-mark'), browserTarget = select('browser-target'), browser = select('browser');
+    const stories = [...section.querySelectorAll('.dg-case__story')], screens = [...section.querySelectorAll('.dg-case__screen-card')];
+    const progressFill = select('progress-fill'), dots = [...section.querySelectorAll('.dg-case__progress-dot')];
+    const n = stories.length;
+    const originalText = new Map([...section.querySelectorAll('[data-case-scramble]')].map(node => [node, node.textContent]));
+    const pending = new Set();
+    let active = -1, disposed = false;
+    const activate = index => {
+      stories.forEach((story, i) => { story.classList.toggle('is-active', i === index); story.inert = i !== index; });
+      dots.forEach((dot, i) => dot.classList.toggle('is-active', i === index));
+      if (index === active) return;
+      active = index;
+      stories[index].querySelectorAll('[data-case-scramble]').forEach((node, line) => {
+        const text = originalText.get(node), characters = Array.from(text), start = performance.now() + line * 85;
+        const tick = now => {
+          if (disposed || active !== index) { node.textContent = text; return; }
+          const progress = Math.max(0, Math.min(1, (now - start) / 510));
+          const shown = Math.floor((1 - (1 - progress) ** 3) * characters.length);
+          node.textContent = characters.map((char, i) => i < shown || /[\s.,;:!?&]/u.test(char) ? char : alphabet[Math.random() * alphabet.length | 0]).join('');
+          if (progress < 1) { const id = requestAnimationFrame(time => { pending.delete(id); tick(time); }); pending.add(id); }
+        };
+        tick(performance.now());
+      });
+    };
+    const starts = stories.map((s, i) => i === 0 ? 0 : 2.1 + (i - 1));
+    const context = gsap.context(() => {
+      gsap.set(projectMark, {autoAlpha: 0, y: -12});
+      gsap.set(browserTarget, {scale: .985, rotationX: 1.2, rotationY: -2.8, transformPerspective: 1700});
+      gsap.set(browser, {autoAlpha: 1});
+      gsap.set(stories, {autoAlpha: 0, y: 20, filter: 'blur(8px)'});
+      screens.forEach((screen, index) => gsap.set(screen, {autoAlpha: index === 0 ? 1 : 0, rotationX: 0, rotationY: index === 0 ? 0 : 94, z: index === 0 ? 0 : -90, scale: index === 0 ? 1 : .94, filter: index === 0 ? 'blur(0px)' : 'blur(8px)', transformOrigin: '50% 50%', zIndex: index === 0 ? 3 : 1}));
+      const master = gsap.timeline({paused: true, defaults: {ease: 'none'}});
+      master.to(projectMark, {autoAlpha: 1, y: 0, duration: .25}, .02)
+        .to(stories[0], {autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .3}, .04)
+        .to(browserTarget, {scale: 1, rotationX: 0, rotationY: 0, duration: .40, ease: 'power2.out'}, 1.00)
+        .to(browserTarget, {y: '+=0', duration: .54}, 1.42);
+      /* each next step: the old story fades, the screen flips like a page (alternating sides), the new story comes in */
+      for (let i = 1; i < n; i += 1) {
+        const t = 1.8 + (i - 1), fromRight = i % 2 === 1;
+        master
+          .to(stories[i - 1], {autoAlpha: 0, y: -16, filter: 'blur(7px)', duration: .22, ease: 'power2.in'}, t)
+          .set(screens[i], {autoAlpha: 1, rotationY: fromRight ? 96 : -96, rotationX: 0, z: -110, scale: .94, filter: 'blur(9px)', transformOrigin: fromRight ? '100% 50%' : '0% 50%', zIndex: 3 + i}, t + .02)
+          .to(screens[i - 1], {rotationY: fromRight ? -96 : 96, z: -110, scale: .94, filter: 'blur(9px)', autoAlpha: 0, duration: .54, ease: 'power3.inOut', transformOrigin: fromRight ? '0% 50%' : '100% 50%'}, t + .02)
+          .to(screens[i], {rotationY: 0, z: 0, scale: 1, filter: 'blur(0px)', duration: .56, ease: 'power3.inOut'}, t + .04)
+          .to(browserTarget, {rotationY: fromRight ? 4.5 : -4.5, scale: 1.025, duration: .20, ease: 'power2.out'}, t + .04)
+          .to(browserTarget, {rotationY: 0, scale: 1, duration: .25, ease: 'power2.inOut'}, t + .24)
+          .to(stories[i], {autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .28, ease: 'power3.out'}, t + .3)
+          .to(browserTarget, {y: '+=0', duration: .52}, t + .48);
+      }
+      master.to(browserTarget, {y: '+=0', duration: .8}, 1.8 + (n - 1) + .2);
+      master.eventCallback('onUpdate', () => {
+        const t = master.time();
+        let index = 0;
+        starts.forEach((s, i) => { if (t >= s) index = i; });
+        activate(index);
+        gsap.set(progressFill, {scaleX: master.progress(), transformOrigin: '0% 50%'});
+      });
+      activate(0);
+
+      /* ONE SCENE (desktop): the hero lives inside this section's pinned frame (moved there by enterScene), so the hero leaving,
+         the card flying into the browser and the steps are all one scrubbed timeline on real elements. Scrolling back plays the
+         same frames in reverse, so nothing can jump. Phones/tablets keep the hero and the stacked section as separate blocks */
+      let timeline = master;
+      const sceneHero = hero && hero.parentElement === pin ? hero : null;
+      const heroBg = sceneHero && pin.querySelector('.dgs-scene-bg');
+      if (sceneHero && heroBg) {
+        const inHero = selector => sceneHero.querySelector(selector);
+        const card = inHero('.dgw-web-hero__video-card'), heroVisual = inHero('.dgw-web-hero__visual'), caseVisual = select('visual');
+        const content = inHero('.dgw-web-hero__content');
+        const extras = ['.dgw-web-hero__art', '.dgw-web-hero__scroll-guide', '.dgw-web-hero__photo-card', '.dgw-web-hero__mini-card', '.dgw-web-hero__floating-note'].map(inHero).filter(Boolean);
+        const progress = select('progress');
+        const fadeOwn = ['.dgw-web-hero__photo-card', '.dgw-web-hero__mini-card', '.dgw-web-hero__floating-note'].map(inHero).filter(Boolean);
+        /* where the card and the browser really are without the flight: read their real boxes on screen, then undo only the
+           flight transform of their wrapper (translate + scale around its origin; the CSS centring xPercent/yPercent of the
+           browser wrapper stays). Works at any scroll position, measured once per refresh */
+        const layoutPos = el => { let x = 0, y = 0, e = el; while (e && e !== pin) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } const p = pin.getBoundingClientRect(); return {x: p.left + x, y: p.top + y}; };
+        const unfly = (el, wrap) => {
+          const r = el.getBoundingClientRect(), w = layoutPos(wrap), get = key => +gsap.getProperty(wrap, key) || 0;
+          const sx = get('scaleX') || 1, sy = get('scaleY') || 1, tx = get('x'), ty = get('y'), xp = get('xPercent') / 100 * wrap.offsetWidth, yp = get('yPercent') / 100 * wrap.offsetHeight;
+          const [ox, oy] = getComputedStyle(wrap).transformOrigin.split(' ').map(parseFloat);
+          const Ox = w.x + ox, Oy = w.y + oy;
+          const cx = Ox + (r.left + r.width / 2 - Ox - xp - tx) / sx, cy = Oy + (r.top + r.height / 2 - Oy - yp - ty) / sy;
+          return {x: cx + xp, y: cy + yp, localX: cx - w.x, localY: cy - w.y, w: r.width / sx, h: r.height / sy};
+        };
+        let cached = null;
+        /* width and height are matched separately, so during the crossfade the browser has exactly the card's shape */
+        const geo = () => {
+          if (cached) return cached;
+          const c = unfly(card, heroVisual), b = unfly(browser, caseVisual);
+          return cached = {dx: c.x - b.x, dy: c.y - b.y, sx: c.w / b.w, sy: c.h / b.h, browserOrigin: b.localX + 'px ' + b.localY + 'px', cardOrigin: c.localX + 'px ' + c.localY + 'px'};
+        };
+        const forget = () => { cached = null; };
+        ScrollTrigger.addEventListener('refreshInit', forget);
+        later(() => ScrollTrigger.removeEventListener('refreshInit', forget));
+        /* the browser wrapper is centred by CSS translate(-50%, -50%); GSAP can misread that as pixels when the box has a
+           fractional size (e.g. 68vh on a 932px window), and the flight would then drop the browser off centre, so set it as % */
+        gsap.set(caseVisual, {xPercent: -50, yPercent: -50, x: 0, y: 0});
+        const H = master.duration() / n;
+        master.paused(false);
+        const fly = {duration: H, ease: 'power3.inOut'};
+        timeline = gsap.timeline({paused: true, defaults: {ease: 'none'}})
+          /* the hero text and the small cards leave first */
+          .fromTo(content, {autoAlpha: 1, y: 0}, {autoAlpha: 0, y: -40, duration: .36 * H, ease: 'power2.in', immediateRender: false}, 0)
+          /* the hero entrance animates the opacity of the cards and the note, so the scene fades them through its own CSS
+             variable (filter: opacity in services.css); sharing opacity made rewinding restore the entrance's hidden state */
+          .fromTo(extras.filter(el => !fadeOwn.includes(el)), {autoAlpha: 1}, {autoAlpha: 0, duration: .3 * H, immediateRender: false}, 0)
+          .fromTo(extras.filter(el => fadeOwn.includes(el)), {'--dgs-fade': 1}, {'--dgs-fade': 0, duration: .3 * H, immediateRender: false}, 0)
+          /* the real browser starts exactly on the hero card, both fly together to the browser's place and crossfade early */
+          .fromTo(caseVisual, {x: () => geo().dx, y: () => geo().dy, scaleX: () => geo().sx, scaleY: () => geo().sy, transformOrigin: () => geo().browserOrigin}, {x: 0, y: 0, scaleX: 1, scaleY: 1, ...fly}, 0)
+          .fromTo(heroVisual, {x: 0, y: 0, scaleX: 1, scaleY: 1, transformOrigin: () => geo().cardOrigin}, {x: () => -geo().dx, y: () => -geo().dy, scaleX: () => 1 / geo().sx, scaleY: () => 1 / geo().sy, ...fly}, 0)
+          .fromTo(caseVisual, {autoAlpha: 0}, {autoAlpha: 1, duration: .3 * H}, .08 * H)
+          /* starts at 0 (eased, so it is still ~95% at the old 10% start): a fade starting later was not rewound when the
+             scene jumped straight back to the top, which left the card hidden */
+          .fromTo(card, {'--dgs-fade': 1}, {'--dgs-fade': 0, duration: .4 * H, ease: 'power2.in', immediateRender: false}, 0)
+          /* the light hero background fades away and reveals the section's own dark background underneath */
+          .fromTo(heroBg, {autoAlpha: 1}, {autoAlpha: 0, duration: .62 * H}, .16 * H)
+          .fromTo(sceneHero, {'--dgs-scene-bg': 1}, {'--dgs-scene-bg': 0, duration: .62 * H}, .16 * H)
+          .fromTo(progress, {autoAlpha: 0}, {autoAlpha: 1, duration: .16 * H}, .84 * H)
+          .set(sceneHero, {autoAlpha: 0}, H)
+          .add(master, H);
+        /* the header reads the hero's theme while the hero is on top: light until its background is mostly gone */
+        /* the header only re-checks its colour on scroll, but this switch happens while the scrub is still catching up after
+           the scroll stopped, so tell the header to look again whenever it flips */
+        const theme = () => {
+          /* white header text only once the light hero background is mostly gone (at 50% the screen still reads light) */
+          const next = gsap.getProperty(heroBg, 'opacity') > .3 ? 'light' : 'dark';
+          if (sceneHero.dataset.dgNavTheme === next) return;
+          sceneHero.dataset.dgNavTheme = next;
+          window.dispatchEvent(new Event('scroll'));
+        };
+        timeline.eventCallback('onUpdate', theme);
+        later(() => { sceneHero.dataset.dgNavTheme = 'light'; });
+      }
+      /* start and end are read straight from the page (live scroll position), not from ScrollTrigger's cached scroll value,
+         which could be stale during a refresh and shift the whole scene so the hero card was already fading at the top */
+      const pageTop = () => section.getBoundingClientRect().top + (window.scrollY || document.documentElement.scrollTop || 0);
+      ScrollTrigger.create({trigger: section, start: () => pageTop(), end: () => pageTop() + section.offsetHeight - innerHeight, scrub: 1.1, animation: timeline, invalidateOnRefresh: true});
+      /* the scene now controls what is visible, so the "still loading" hiding can go */
+      section.classList.remove('dgs-scene-pending');
+    }, section);
+    if (finePointer.matches) {
+      const visual = select('visual-parallax');
+      const rx = gsap.quickTo(visual, 'rotationX', {duration: .65, ease: 'power3.out'}), ry = gsap.quickTo(visual, 'rotationY', {duration: .65, ease: 'power3.out'});
+      const move = event => { const rect = pin.getBoundingClientRect(), x = (event.clientX - rect.left) / rect.width, y = (event.clientY - rect.top) / rect.height; pin.style.setProperty('--dg-mx', x * 100 + '%'); pin.style.setProperty('--dg-my', y * 100 + '%'); rx((.5 - y) * 3); ry((x - .5) * 4); };
+      const enter = () => pin.classList.add('is-dg-pointer-active');
+      const leave = () => { pin.classList.remove('is-dg-pointer-active'); rx(0); ry(0); };
+      pin.addEventListener('pointermove', move, {passive: true}); pin.addEventListener('pointerenter', enter); pin.addEventListener('pointerleave', leave);
+      later(() => { pin.removeEventListener('pointermove', move); pin.removeEventListener('pointerenter', enter); pin.removeEventListener('pointerleave', leave); rx.tween.kill(); ry.tween.kill(); visual.style.removeProperty('transform'); pin.classList.remove('is-dg-pointer-active'); });
+    }
+    later(() => { disposed = true; pending.forEach(cancelAnimationFrame); context.revert(); originalText.forEach((text, node) => node.textContent = text); stories.forEach(story => { story.inert = false; story.classList.remove('is-active'); }); dots.forEach(dot => dot.classList.remove('is-active')); });
+  };
+
+  /* desktop: put the hero inside this section's pin (top layer) and make the section one screen taller for the hero part.
+     Done synchronously before the libraries load, so the page never shifts; undone for tablets/phones and if GSAP fails */
+  const scenePin = section.querySelector('.dg-case__pin');
+  const canScene = !!(hero && hero.nextElementSibling === section && scenePin);
+  const home = {height: section.style.height, minHeight: section.style.minHeight};
+  let sceneBg = null;
+  const enterScene = () => {
+    if (!canScene || hero.parentElement === scenePin) return;
+    const look = getComputedStyle(hero).background;
+    sceneBg = Object.assign(document.createElement('div'), {className: 'dgs-scene-bg'});
+    sceneBg.setAttribute('aria-hidden', 'true');
+    sceneBg.style.background = look;
+    sceneBg.style.backgroundColor = getComputedStyle(document.body).backgroundColor;
+    scenePin.prepend(hero, sceneBg);
+    hero.classList.add('dgs-scene-hero');
+    section.classList.add('dgs-scene');
+    /* until GSAP has loaded and the scene timeline exists, keep this section's own content (browser, stories, progress) hidden,
+       otherwise its browser showed next to the hero card for a moment after opening the page */
+    section.classList.add('dgs-scene-pending');
+    /* the header takes its colour at the very top from the first themed section, which is now this one (the hero is inside
+       it): mark the section light and its pin dark, so the hero and the dark part each report their own colour */
+    section.dataset.dgNavTheme = 'light';
+    scenePin.dataset.dgNavTheme = 'dark';
+    section.style.height = 'calc(' + (home.height || '100svh') + ' + 100svh)';
+    if (home.minHeight) section.style.minHeight = 'calc(' + home.minHeight + ' + 900px)';
+  };
+  const leaveScene = () => {
+    if (!canScene || hero.parentElement !== scenePin) return;
+    section.before(hero);
+    if (sceneBg) sceneBg.remove();
+    sceneBg = null;
+    hero.classList.remove('dgs-scene-hero');
+    hero.dataset.dgNavTheme = 'light';
+    section.classList.remove('dgs-scene', 'dgs-scene-pending');
+    section.dataset.dgNavTheme = 'dark';
+    delete scenePin.dataset.dgNavTheme;
+    section.style.height = home.height; section.style.minHeight = home.minHeight;
+  };
+
+  const mount = async () => {
+    const mine = ++token;
+    clear();
+    if (tablet.matches || reduced.matches) { leaveScene(); responsive(); return; }
+    enterScene();
+    try { await loadLibraries(); } catch (error) { if (mine === token) { leaveScene(); responsive(); } return; }
+    if (mine !== token) return;
+    desktop();
+    window.ScrollTrigger.refresh();
+  };
+  tablet.addEventListener('change', mount);
+  reduced.addEventListener('change', mount);
+  finePointer.addEventListener('change', mount);
+  window.addEventListener('load', () => window.ScrollTrigger?.refresh(), {once: true});
+  mount();
 })();
 </script>
 <button type="button" class="dg-top" aria-label="Πίσω στην αρχή" data-dg-top><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>

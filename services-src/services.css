@@ -946,3 +946,33 @@
   .dgs-scene-hero::after { opacity: var(--dgs-scene-bg, 1) !important; }
   .dgs-scene .dg-case__pin > .dgs-scene-bg { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
 }
+
+/* cards section: the icon holder of the 3rd card ("performance") gets its own glass ball from web-development.css; on the
+   category pages the .dgs-sv__glass layer draws that ball and fades it in with the icon, so the holder stays empty */
+.dgs-sv .dgw-services__icon { background: none !important; border-color: transparent !important; box-shadow: none !important; }
+
+/* one scene: the hero card, photo cards and note fade through --dgs-fade (set by case-web.js), separate from the opacity the
+   hero entrance animates, so scrolling back always brings them back */
+@media (min-width: 1034px) {
+  .dgs-scene-hero .dgw-web-hero__video-card,
+  .dgs-scene-hero .dgw-web-hero__photo-card,
+  .dgs-scene-hero .dgw-web-hero__mini-card,
+  .dgs-scene-hero .dgw-web-hero__floating-note { filter: opacity(var(--dgs-fade, 1)); }
+}
+
+/* 360 hint: the 3D cube icon (glossy faces) and the back half of its orbit, which runs behind the cube */
+.dgs-360__ico svg { width: 42px; height: 42px; filter: drop-shadow(0 4px 6px rgba(80, 0, 45, .35)); }
+.dgs-360__orbit--back { opacity: .45; }
+
+/* breadcrumb on service pages, above the hero title */
+.dgw-web-hero__crumbs { position: relative; z-index: 2; margin: 0 0 22px; gap: 10px; font-size: 13.5px; color: rgba(29, 18, 28, .58); }
+.dgw-web-hero__crumbs a { padding: 2px 0; border-bottom: 1px solid transparent; transition: color .25s, border-color .25s; }
+.dgw-web-hero__crumbs a:hover { color: #c9007c; border-bottom-color: rgba(201, 0, 124, .35); }
+.dgw-web-hero__crumbs [aria-current] { color: #c9007c; }
+
+/* one scene still loading (GSAP not ready yet): hide the scroll section's own content behind the hero (case-web.js removes this) */
+@media (min-width: 1034px) {
+  .dgs-scene-pending .dg-case__layout,
+  .dgs-scene-pending .dg-case__project-mark,
+  .dgs-scene-pending .dg-case__progress { visibility: hidden; }
+}

@@ -101,9 +101,11 @@
     const actions = select('.dgw-web-hero__actions');
     const benefits = [...hero.querySelectorAll('.dgw-web-hero__benefits li')];
     const videoCard = select('.dgw-web-hero__video-card');
-    const topPhoto = select('.dgw-web-hero__photo-card');
-    const bottomPhoto = select('.dgw-web-hero__mini-card');
-    const note = select('.dgw-web-hero__floating-note');
+    /* the side photo cards and the note are not used on the category/service pages any more: missing ones become empty
+       lists, so every animation below simply skips them */
+    const topPhoto = select('.dgw-web-hero__photo-card') || [];
+    const bottomPhoto = select('.dgw-web-hero__mini-card') || [];
+    const note = select('.dgw-web-hero__floating-note') || [];
     const art = [...hero.querySelectorAll('.dgw-web-hero__art > span')];
     const scene = !!document.querySelector('[data-dgs-case]');
     const context = gsap.context(() => {
@@ -120,7 +122,9 @@
          parallax: when the entrance ends the scene measures the card again, and scrolling during the entrance finishes it
          at once so the two never fight */
       if (scene) {
-        intro.eventCallback('onComplete', () => window.ScrollTrigger.refresh());
+        /* re-measure two frames later: refreshing inside the scroll event (before ScrollTrigger has read the new scroll
+           position) shifted every start point by the distance scrolled */
+        intro.eventCallback('onComplete', () => requestAnimationFrame(() => requestAnimationFrame(() => window.ScrollTrigger.refresh())));
         const finish = () => { if (intro.progress() < 1) intro.progress(1); };
         addEventListener('scroll', finish, {once: true, passive: true});
         modeCleanup(() => removeEventListener('scroll', finish));
@@ -133,7 +137,7 @@
         .to(note, {yPercent: -17, ease: 'none'}, 0);
     }, hero);
     if (finePointer.matches) {
-      const quick = (target, property, duration) => gsap.quickTo(target, property, {duration, ease: 'power3.out'});
+      const quick = (target, property, duration) => target && target.nodeType ? gsap.quickTo(target, property, {duration, ease: 'power3.out'}) : () => {};
       const setters = {
         x: quick(videoCard, 'x', .55), y: quick(videoCard, 'y', .55), rx: quick(videoCard, 'rotationX', .68), ry: quick(videoCard, 'rotationY', .68),
         tx: quick(topPhoto, 'x', .72), ty: quick(topPhoto, 'y', .72), bx: quick(bottomPhoto, 'x', .78), by: quick(bottomPhoto, 'y', .78), nx: quick(note, 'x', .66), ny: quick(note, 'y', .66)

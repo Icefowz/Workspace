@@ -7,7 +7,6 @@ const read = (f) => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
 const { categories, hideProjects = [] } = require(path.join(SRC, 'content.js'));
 
 const esc = (s) => String(s).replace(/&(?!amp;|lt;|gt;|quot;|#)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const pad = (n) => String(n).padStart(2, '0');
 const GO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
 const RIGHT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const fileOf = (p) => p.page || p.slug + '.html';
@@ -164,31 +163,22 @@ function projects() {
 
 const crumbs = (list) => `<nav class="dgs-crumbs" aria-label="Διαδρομή">${list.map((x, i) => (i ? '<span aria-hidden="true">›</span>' : '') + (x.href ? `<a href="${esc(x.href)}">${esc(x.t)}</a>` : `<span aria-current="page">${esc(x.t)}</span>`)).join('')}</nav>`;
 
-function hero(p, trail, eyebrow) {
-  const chips = (p.hero.chips || []).slice(0, 3).map((c, i) => `<span class="dgs-chip dgs-chip--${i + 1}"><i></i>${esc(c)}</span>`).join('');
-  return `  <section class="dgs-hero" data-dg-nav-theme="light">
-    <div class="dgs-orbs" aria-hidden="true"><span class="dgs-orb dgs-orb--1"></span><span class="dgs-orb dgs-orb--2"></span><span class="dgs-orb dgs-orb--3"></span></div>
-    <div class="dgs-wrap dgs-hero__in">
-      <div data-dgs-reveal>
-        ${crumbs(trail)}
-        <p class="dgs-eye">${esc(eyebrow)}</p>
-        <h1 class="dgs-h1">${esc(p.title)} <em>${esc(p.accent)}</em></h1>
-        <p class="dgs-lead">${esc(p.lead)}</p>
-        <div class="dgs-acts"><a class="dgs-btn dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a><a class="dgs-btn dgs-btn--ghost" href="#dgs-next">${p.children ? 'Οι υπηρεσίες' : 'Τι περιλαμβάνει'}</a></div>
-      </div>
-      <figure class="dgs-art" aria-hidden="true" data-dgs-reveal style="--i:2">
-        <div class="dgs-browser"><div class="dgs-browser__bar"><i></i><i></i><i></i></div>${p.hero.photo ? `<img src="${esc(p.hero.photo)}" alt=""${p.hero.position ? ` style="object-position: ${esc(p.hero.position)}"` : ''} fetchpriority="high">` : `<span class="dgs-browser__ph dgs-ph" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M3.5 17l5-5 4 4 3-3 5 5"/></svg></span>`}</div>
-        ${chips}
-      </figure>
-    </div>
-  </section>`;
-}
-
 /* Category hero = the hero of web-development.html (pages-src/webdev/body.html), same markup and classes, placeholders instead of the video and photos */
 const PH_SVG = '<svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="M3.5 17l5-5 4 4 3-3 5 5"/></svg>';
-function webHero(p) {
+function webHero(p, trail) {
   const chips = (p.hero.chips || []).slice(0, 3);
+  /* service pages: breadcrumb (Αρχική › category › service) above the title; category pages pass no trail */
+  const nav = trail ? `      ${crumbs(trail).replace('class="dgs-crumbs"', 'class="dgs-crumbs dgw-web-hero__crumbs"')}\n` : '';
+  /* category pages keep the two side picture cards and the "ΟΦΕΛΟΣ ΓΙΑ ΤΗΝ ΕΠΙΧΕΙΡΗΣΗ" note; service pages show only the centre card */
   const notes = (p.benefits || []).slice(0, 3).map((b) => esc(b.t)).join('<br>');
+  const extras = trail ? '' : `
+      <div class="dgw-web-hero__photo-card" role="img" aria-label="${esc(p.menuEl)}"><span class="dgs-ph dgw-web-hero__ph" aria-hidden="true">${PH_SVG}</span></div>
+      <div class="dgw-web-hero__mini-card" role="img" aria-label="${esc(p.menuEl)}"><span class="dgs-ph dgw-web-hero__ph" aria-hidden="true">${PH_SVG}</span></div>
+      <div class="dgw-web-hero__floating-note">
+        <small>ΟΦΕΛΟΣ ΓΙΑ ΤΗΝ ΕΠΙΧΕΙΡΗΣΗ</small>
+        <strong>${notes}</strong>
+        <span aria-hidden="true"></span>
+      </div>`;
   const line = (txt, kind) => `        <span class="dgw-web-title-line dgw-web-title-line--${kind}" data-dgw-scramble-line="" aria-hidden="true">${esc(txt)}</span>`;
   return `  <section id="dgs-hero" class="dgw-web-hero" data-dg-nav-theme="light" data-dgw-web-hero="" aria-labelledby="dgw-web-hero-title">
   <div class="dgw-web-hero__art" aria-hidden="true">
@@ -201,7 +191,7 @@ function webHero(p) {
   </div>
   <div class="dgw-web-hero__inner">
     <div class="dgw-web-hero__content">
-      <h1 class="dgw-web-hero__title" id="dgw-web-hero-title" aria-label="${esc(p.title + ' ' + p.accent)}">
+${nav}      <h1 class="dgw-web-hero__title" id="dgw-web-hero-title" aria-label="${esc(p.title + ' ' + p.accent)}">
 ${line(p.title, 'dark')}
 ${line(p.accent, 'gradient')}
       </h1>
@@ -221,14 +211,7 @@ ${chips.map((c) => `        <li>${esc(c)}</li>`).join('\n')}
           <small>${esc(chips.join(' • ').toUpperCase())}</small>
           <strong>${esc(p.heroCaption || p.cta.title)}</strong>
         </div>
-      </div>
-      <div class="dgw-web-hero__photo-card" role="img" aria-label="${esc(p.menuEl)}"><span class="dgs-ph dgw-web-hero__ph" aria-hidden="true">${PH_SVG}</span></div>
-      <div class="dgw-web-hero__mini-card" role="img" aria-label="${esc(p.menuEl)}"><span class="dgs-ph dgw-web-hero__ph" aria-hidden="true">${PH_SVG}</span></div>
-      <div class="dgw-web-hero__floating-note">
-        <small>ΟΦΕΛΟΣ ΓΙΑ ΤΗΝ ΕΠΙΧΕΙΡΗΣΗ</small>
-        <strong>${notes}</strong>
-        <span aria-hidden="true"></span>
-      </div>
+      </div>${extras}
     </div>
   </div>
   <div class="dgw-web-hero__scroll-guide" aria-hidden="true">
@@ -385,30 +368,8 @@ const SECTIONS = {
   story: (p, ctx) => {
     const steps = storySteps(p, ctx);
     if (steps.length < 2) return '';
-    if (p.children) return caseSection(p, steps);
-    const label = p.children ? 'Οι υπηρεσίες μας' : (ctx.used ? 'Projects' : p.menuEl);
-    const frame = (s, i) => `<div class="dgs-story__frame${i === 0 ? ' is-on' : ''}" data-i="${i}"><div class="dgs-browser__bar"><i></i><i></i><i></i></div><div class="dgs-story__media${s.fit ? ' dgs-story__media--fit' : ''}"${s.mediaStyle ? ` style="${s.mediaStyle}"` : ''}>${s.media}</div></div>`;
-    return `  <section class="dgs-sec dgs-story" data-dgs-story style="--n:${steps.length}">
-    <div class="dgs-story__pin">
-      <div class="dgs-story__spheres" aria-hidden="true"><img class="dgs-story__sphere dgs-story__sphere--one" src="assets/web/wd/gradient-mesh-globe.webp" alt="" decoding="async" width="558" height="558"><img class="dgs-story__sphere dgs-story__sphere--two" src="assets/web/wd/gradient-mesh-globe.webp" alt="" decoding="async" width="558" height="558"></div>
-      <div class="dgs-wrap dgs-story__in">
-        <p class="dgs-story__label">${esc(label)}</p>
-        <div class="dgs-story__stage" aria-hidden="true">
-${steps.map((s, i) => `          ${frame(s, i)}`).join('\n')}
-${steps.map((s, i) => s.chips.map((c, k) => `          <span class="dgs-story__chip dgs-story__chip--${k + 1}${i === 0 ? ' is-on' : ''}" data-i="${i}"><i></i>${esc(c)}</span>`).join('\n')).join('\n')}
-        </div>
-${steps.map((s, i) => `        <article class="dgs-story__txt${i === 0 ? ' is-on' : ''}" data-i="${i}" data-side="${i % 2 ? 'right' : 'left'}">
-          <div class="dgs-story__thumb">${frame(s, i).replace(' is-on', '')}</div>
-          <span class="dgs-story__ico" aria-hidden="true">${icon(s.icon)}</span>
-          ${s.eye ? `<p class="dgs-story__eye">${s.eye}</p>` : ''}
-          <h3>${s.title}</h3>
-          <p>${esc(s.text)}</p>
-          <div class="dgs-story__acts"><a class="dgs-btn dgs-story__go" href="${esc(s.primary[1])}">${esc(s.primary[0])}</a><a class="dgs-btn dgs-story__quote dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a></div>
-        </article>`).join('\n')}
-      </div>
-      <div class="dgs-wrap dgs-story__nav"><span class="dgs-story__bar"><i data-dgs-story-fill></i></span><span class="dgs-story__dots">${steps.map((s, i) => `<button type="button" class="dgs-story__dot${i === 0 ? ' is-on' : ''}" data-i="${i}" aria-label="Βήμα ${i + 1}"></button>`).join('')}</span></div>
-    </div>
-  </section>`;
+    /* category and service pages both use the web-development scroll section, so on desktop it joins the hero into one scene */
+    return caseSection(p, steps);
   },
   /* = the "Χτίζουμε ψηφιακές βάσεις" services section of web-development.html, with this category's services (2, 3 or 4 cards) */
   services: (c) => {
@@ -418,7 +379,7 @@ ${steps.map((s, i) => `        <article class="dgs-story__txt${i === 0 ? ' is-on
     const TOPS = { 1: [30], 2: [24, 50], 3: [23, 41, 67], 4: [17, 35, 55, 73] };
     const tops = TOPS[n] || kids.map((k, i) => 17 + i * (60 / Math.max(1, n - 1)));
     const route = 'M1320 800 C1160 790 1010 760 860 760 C790 760 740 845 740 955 C740 1080 760 1160 760 1260 C760 1370 705 1430 620 1430 C565 1430 545 1360 505 1320 C465 1280 210 1320 90 1360 C10 1387 -45 1430 -50 1510 C-60 1660 -20 1790 80 1860 C250 1975 520 1995 700 1985 C750 1980 780 1920 830 1920 C960 1920 1120 1920 1300 1920';
-    const pic = (ch) => (ch.icon3d || SVC_3D[ch.key]) ? `<img src="assets/services/icons/${esc(ch.icon3d || SVC_3D[ch.key])}.webp" alt="" width="240" height="240" loading="lazy" decoding="async">` : `<svg viewBox="0 0 24 24">${ICON[ch.icon || SVC_ICON[ch.key]] || ICON.star}</svg>`;
+    const pic = (ch) => (ch.icon3d || SVC_3D[ch.key]) ? `<img src="assets/services/icons/${esc(ch.icon3d || SVC_3D[ch.key])}.webp" alt="" width="240" height="240" loading="eager" decoding="async">` : `<svg viewBox="0 0 24 24">${ICON[ch.icon || SVC_ICON[ch.key]] || ICON.star}</svg>`;
     return `<section class="dgw-services dgs-sv dgs-sv--n${n}" id="dgs-next" data-dg-nav-theme="light" data-dgw-services="" data-dgs-sv="" aria-labelledby="dgw-services-title">
   <div class="dgw-services__pin">
     <div class="dgw-services__light" aria-hidden="true"></div>
@@ -463,28 +424,6 @@ ${p.includes.map((x) => `          <li class="dgs-board__item"><b class="dgs-boa
       </div>
     </div>
   </section>`,
-  benefits: (p) => `  <section class="dgs-sec">
-    <div class="dgs-wrap dgs-sticky">
-      <div class="dgs-sticky__head">
-${head('DigiGlow Media', esc(p.benefitsTitle || 'Γιατί να μας επιλέξετε'))}
-        <!--CTA-->
-      </div>
-      <div class="dgs-sticky__list">
-${p.benefits.map((b, i) => `        <div class="dgs-bigben" data-dgs-reveal><b class="dgs-ben__i">${icon(b.i)}</b><h3>${esc(b.t)}</h3><p>${esc(b.d)}</p></div>`).join('\n')}
-      </div>
-    </div>
-  </section>`,
-  steps: (p) => `  <section class="dgs-sec" data-dg-nav-theme="light">
-    <div class="dgs-wrap">
-${head('Η διαδικασία', `Πώς <em>δουλεύουμε</em>`)}
-      <div class="dgs-tl" data-dgs-tl style="--n:${p.steps.length}">
-        <span class="dgs-tl__line" aria-hidden="true"><i></i></span>
-        <ol class="dgs-tl__list">
-${p.steps.map((s, i) => `          <li class="dgs-tl__step" data-i="${i}"><b>${pad(i + 1)}</b><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></li>`).join('\n')}
-        </ol>
-      </div>
-    </div>
-  </section>`,
   tools: (p) => {
     const list = p.tools || (p.parent && p.parent.tools) || [];
     if (!list.length) return '';
@@ -492,7 +431,7 @@ ${p.steps.map((s, i) => `          <li class="dgs-tl__step" data-i="${i}"><b>${p
     const rows = [list];
     return `  <section class="dgs-sec dgs-tools-sec" data-dg-nav-theme="light">
     <div class="dgs-wrap">
-${head('', `Με τι <em>δουλεύουμε</em>`).replace('class="dgs-head"', 'class="dgs-head dgs-head--360"').replace('</header>', `<div class="dgs-360" data-dgs-360 hidden><span class="dgs-360__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path class="dgs-360__orbit" d="M4 24a20 7 0 1 0 40 0a20 7 0 1 0 -40 0"/><circle r="2.6" class="dgs-360__dot"><animateMotion dur="2.4s" repeatCount="indefinite" path="M4 24a20 7 0 1 0 40 0a20 7 0 1 0 -40 0"/></circle><path d="M24 13.5l8.5 4.8v9.4L24 32.5l-8.5-4.8v-9.4z"/><path d="M15.5 18.3l8.5 4.8 8.5-4.8M24 23.1v9.4"/></svg></span><span class="dgs-360__txt"><b><em>360°</em> προβολή</b><small class="dgs-360__fine">Σύρετε τα εικονίδια για να τα γυρίσετε</small><small class="dgs-360__touch">Αγγίξτε και σύρετε για να τα γυρίσετε</small></span></div></header>`)}
+${head('', `Με τι <em>δουλεύουμε</em>`).replace('class="dgs-head"', 'class="dgs-head dgs-head--360"').replace('</header>', `<div class="dgs-360" data-dgs-360 hidden><span class="dgs-360__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="dgs360Top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe0f1"/><stop offset="1" stop-color="#ff86c6"/></linearGradient><linearGradient id="dgs360Left" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3d9e"/><stop offset="1" stop-color="#b5006d"/></linearGradient><linearGradient id="dgs360Right" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9c0060"/><stop offset="1" stop-color="#4a002e"/></linearGradient><radialGradient id="dgs360Shade" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><path class="dgs-360__orbit dgs-360__orbit--back" d="M4 24a20 7 0 0 1 40 0"/><ellipse cx="24" cy="37.5" rx="10" ry="2.6" fill="url(#dgs360Shade)" stroke="none"/><g class="dgs-360__cube" stroke="none"><path d="M13.6 16.4L24 22.2v12.2L13.6 28.6z" fill="url(#dgs360Left)"/><path d="M24 22.2l10.4-5.8v12.2L24 34.4z" fill="url(#dgs360Right)"/><path d="M24 10.6l10.4 5.8L24 22.2 13.6 16.4z" fill="url(#dgs360Top)"/><path d="M13.6 16.4L24 22.2l10.4-5.8M24 22.2v12.2" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".7" stroke-linejoin="round"/><ellipse cx="21.2" cy="15.2" rx="3.6" ry="1.5" fill="#fff" fill-opacity=".7" transform="rotate(-28 21.2 15.2)"/></g><path class="dgs-360__orbit" d="M44 24a20 7 0 0 1 -40 0"/><circle r="2.6" class="dgs-360__dot"><animateMotion dur="2.4s" repeatCount="indefinite" path="M4 24a20 7 0 1 0 40 0a20 7 0 1 0 -40 0"/></circle></svg></span><span class="dgs-360__txt"><b><em>360°</em> προβολή</b><small class="dgs-360__fine">Σύρετε τα εικονίδια για να τα γυρίσετε</small><small class="dgs-360__touch">Αγγίξτε και σύρετε για να τα γυρίσετε</small></span></div></header>`)}
     </div>
     <div class="dgs-marquee" data-dgs-reveal>
 ${rows.map((r, k) => `      <div class="dgs-marquee__row${k ? ' dgs-marquee__row--rev' : ''}" style="--t:${Math.max(30, r.length * 4)}s" data-dgs-marquee><ul class="dgs-marquee__track">${r.map(item).join('')}${r.map(item).join('').replace(/<li /g, '<li aria-hidden="true" ')}</ul></div>`).join('\n')}
@@ -582,7 +521,7 @@ ${p.faq.map((f, i) => `        <details data-dgs-reveal style="--i:${i}"${i === 
 };
 
 /* 'steps' (Πώς δουλεύουμε) and 'benefits' (Τι κερδίζετε / Γιατί εμάς) were removed from every page on 2026-11-30; add them back here, or to one page with sections: [...], to show them again */
-const ORDER = { category: ['story', 'services', 'tools', 'projects', 'faq', 'cta'], child: ['story', 'includes', 'tools', 'projects', 'siblings', 'faq', 'cta'] };
+const ORDER = { category: ['story', 'services', 'tools', 'projects', 'faq', 'cta'], child: ['story', 'includes', 'projects', 'siblings', 'faq', 'cta'] }; /* the tools row stays on category pages only */
 
 /* "Ζητήστε προσφορά" button at the end of every section between the hero and the form */
 const CTA_BTN = `<a class="dgs-btn dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a>`;
@@ -602,7 +541,8 @@ function render(p, kind, ctx) {
   if (kind === 'category') trail.push({ t: p.menuEl }); else trail.push({ t: c.menuEl, href: c.file }, { t: p.menuEl });
   trail[1].href = undefined;
   ctx.used = null;
-  const parts = [kind === 'category' ? webHero(p) : hero(p, trail, c.menuEl)];
+  /* category and service pages share the web-development.html hero */
+  const parts = [webHero(p, kind === 'category' ? null : trail.filter((x) => x.t !== 'Υπηρεσίες'))];
   let k = 0;
   for (const s of order) {
     if (!SECTIONS[s]) throw new Error('unknown section ' + s);
@@ -616,7 +556,7 @@ function render(p, kind, ctx) {
   return `<main class="dgs" style="--cat:${esc(c.color || '#ff0785')}">\n${parts.filter(Boolean).join('\n\n')}\n</main>`;
 }
 
-const HERO_PH_CSS = '\n.dgw-web-hero__ph { position: absolute; inset: 0; z-index: 0; border-radius: inherit; }\n.dgw-web-hero__video-card .dgw-web-hero__ph, .dgw-sugartia-transfer__incoming .dgw-web-hero__ph { background: repeating-linear-gradient(135deg, #1b0f1a 0 14px, #140a13 14px 28px) !important; }\n.dgw-web-hero__video-card .dgw-web-hero__ph svg, .dgw-sugartia-transfer__incoming .dgw-web-hero__ph svg { width: 64px; height: 64px; stroke: rgba(255, 255, 255, .22); }\n.dgw-web-hero__photo-card, .dgw-web-hero__mini-card { overflow: hidden; }\n';
+const HERO_PH_CSS = '\n.dgw-web-hero__ph { position: absolute; inset: 0; z-index: 0; border-radius: inherit; }\n.dgw-web-hero__video-card .dgw-web-hero__ph { background: repeating-linear-gradient(135deg, #1b0f1a 0 14px, #140a13 14px 28px) !important; }\n.dgw-web-hero__video-card .dgw-web-hero__ph svg { width: 64px; height: 64px; stroke: rgba(255, 255, 255, .22); }\n.dgw-web-hero__photo-card, .dgw-web-hero__mini-card { overflow: hidden; }\n';
 
 /* Category pages: the project request form of the live digiglowmedia.gr website (dgpf.css, dgpf.js), with the category as the "Επιλογή" */
 const GLOBE = 'assets/web/wd/gradient-mesh-globe.webp';
@@ -779,7 +719,7 @@ ${sh.headerJs}
 
 <!-- ===== Service page ===== -->
 <style>
-${css}${body.includes('data-dgw-web-hero') ? '\n/* ===== web-development.html hero (copied from pages-src/webdev/webdev.css at build time) ===== */\n' + webHeroCss() + HERO_PH_CSS + (body.includes('data-dgs-case') ? '\n/* ===== web-development.html SUGARTIA section (copied from webdev.css) ===== */\n' + webHeroCss(/dg-case|dgw-sugartia-|dgw-avenue__live-button|dgw-quote/) + CASE_CSS : '') + (body.includes('data-dgs-sv') ? '\n/* ===== web-development.html services section (copied from webdev.css) ===== */\n' + webHeroCss(/dgw-services|dgw-avenue__live-button/) + SV_CSS : '') + (body.includes('dgpf-section') ? '\n/* ===== project request form (copied from the live website, dgpf.css) ===== */\n' + read(path.join(SRC, 'dgpf.css')) : '') : ''}</style>
+${css}${body.includes('data-dgw-web-hero') ? '\n/* ===== web-development.html hero (copied from pages-src/webdev/webdev.css at build time) ===== */\n' + webHeroCss() + HERO_PH_CSS + (body.includes('data-dgs-case') ? '\n/* ===== web-development.html SUGARTIA section (copied from webdev.css) ===== */\n' + webHeroCss(/dg-case|dgw-avenue__live-button|dgw-quote/) + CASE_CSS : '') + (body.includes('data-dgs-sv') ? '\n/* ===== web-development.html services section (copied from webdev.css) ===== */\n' + webHeroCss(/dgw-services|dgw-avenue__live-button/) + SV_CSS : '') + (body.includes('dgpf-section') ? '\n/* ===== project request form (copied from the live website, dgpf.css) ===== */\n' + read(path.join(SRC, 'dgpf.css')) : '') : ''}</style>
 ${body}
 
 <!-- ===== Shared footer (copied from index.html) ===== -->

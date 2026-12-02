@@ -117,6 +117,7 @@
         const content = inHero('.dgw-web-hero__content');
         const extras = ['.dgw-web-hero__art', '.dgw-web-hero__scroll-guide', '.dgw-web-hero__photo-card', '.dgw-web-hero__mini-card', '.dgw-web-hero__floating-note'].map(inHero).filter(Boolean);
         const progress = select('progress');
+        const fadeOwn = ['.dgw-web-hero__photo-card', '.dgw-web-hero__mini-card', '.dgw-web-hero__floating-note'].map(inHero).filter(Boolean);
         /* where the card and the browser really are without the flight: read their real boxes on screen, then undo only the
            flight transform of their wrapper (translate + scale around its origin; the CSS centring xPercent/yPercent of the
            browser wrapper stays). Works at any scroll position, measured once per refresh */
@@ -148,12 +149,17 @@
         timeline = gsap.timeline({paused: true, defaults: {ease: 'none'}})
           /* the hero text and the small cards leave first */
           .fromTo(content, {autoAlpha: 1, y: 0}, {autoAlpha: 0, y: -40, duration: .36 * H, ease: 'power2.in', immediateRender: false}, 0)
-          .fromTo(extras, {autoAlpha: 1}, {autoAlpha: 0, duration: .3 * H, immediateRender: false}, 0)
+          /* the hero entrance animates the opacity of the cards and the note, so the scene fades them through its own CSS
+             variable (filter: opacity in services.css); sharing opacity made rewinding restore the entrance's hidden state */
+          .fromTo(extras.filter(el => !fadeOwn.includes(el)), {autoAlpha: 1}, {autoAlpha: 0, duration: .3 * H, immediateRender: false}, 0)
+          .fromTo(extras.filter(el => fadeOwn.includes(el)), {'--dgs-fade': 1}, {'--dgs-fade': 0, duration: .3 * H, immediateRender: false}, 0)
           /* the real browser starts exactly on the hero card, both fly together to the browser's place and crossfade early */
           .fromTo(caseVisual, {x: () => geo().dx, y: () => geo().dy, scaleX: () => geo().sx, scaleY: () => geo().sy, transformOrigin: () => geo().browserOrigin}, {x: 0, y: 0, scaleX: 1, scaleY: 1, ...fly}, 0)
           .fromTo(heroVisual, {x: 0, y: 0, scaleX: 1, scaleY: 1, transformOrigin: () => geo().cardOrigin}, {x: () => -geo().dx, y: () => -geo().dy, scaleX: () => 1 / geo().sx, scaleY: () => 1 / geo().sy, ...fly}, 0)
           .fromTo(caseVisual, {autoAlpha: 0}, {autoAlpha: 1, duration: .3 * H}, .08 * H)
-          .fromTo(card, {autoAlpha: 1}, {autoAlpha: 0, duration: .3 * H, immediateRender: false}, .1 * H)
+          /* starts at 0 (eased, so it is still ~95% at the old 10% start): a fade starting later was not rewound when the
+             scene jumped straight back to the top, which left the card hidden */
+          .fromTo(card, {'--dgs-fade': 1}, {'--dgs-fade': 0, duration: .4 * H, ease: 'power2.in', immediateRender: false}, 0)
           /* the light hero background fades away and reveals the section's own dark background underneath */
           .fromTo(heroBg, {autoAlpha: 1}, {autoAlpha: 0, duration: .62 * H}, .16 * H)
           .fromTo(sceneHero, {'--dgs-scene-bg': 1}, {'--dgs-scene-bg': 0, duration: .62 * H}, .16 * H)
@@ -161,11 +167,24 @@
           .set(sceneHero, {autoAlpha: 0}, H)
           .add(master, H);
         /* the header reads the hero's theme while the hero is on top: light until its background is mostly gone */
-        const theme = () => { sceneHero.dataset.dgNavTheme = gsap.getProperty(heroBg, 'opacity') > .5 ? 'light' : 'dark'; };
+        /* the header only re-checks its colour on scroll, but this switch happens while the scrub is still catching up after
+           the scroll stopped, so tell the header to look again whenever it flips */
+        const theme = () => {
+          /* white header text only once the light hero background is mostly gone (at 50% the screen still reads light) */
+          const next = gsap.getProperty(heroBg, 'opacity') > .3 ? 'light' : 'dark';
+          if (sceneHero.dataset.dgNavTheme === next) return;
+          sceneHero.dataset.dgNavTheme = next;
+          window.dispatchEvent(new Event('scroll'));
+        };
         timeline.eventCallback('onUpdate', theme);
         later(() => { sceneHero.dataset.dgNavTheme = 'light'; });
       }
-      ScrollTrigger.create({trigger: section, start: 'top top', end: 'bottom bottom', scrub: 1.1, animation: timeline, invalidateOnRefresh: true});
+      /* start and end are read straight from the page (live scroll position), not from ScrollTrigger's cached scroll value,
+         which could be stale during a refresh and shift the whole scene so the hero card was already fading at the top */
+      const pageTop = () => section.getBoundingClientRect().top + (window.scrollY || document.documentElement.scrollTop || 0);
+      ScrollTrigger.create({trigger: section, start: () => pageTop(), end: () => pageTop() + section.offsetHeight - innerHeight, scrub: 1.1, animation: timeline, invalidateOnRefresh: true});
+      /* the scene now controls what is visible, so the "still loading" hiding can go */
+      section.classList.remove('dgs-scene-pending');
     }, section);
     if (finePointer.matches) {
       const visual = select('visual-parallax');
@@ -195,6 +214,13 @@
     scenePin.prepend(hero, sceneBg);
     hero.classList.add('dgs-scene-hero');
     section.classList.add('dgs-scene');
+    /* until GSAP has loaded and the scene timeline exists, keep this section's own content (browser, stories, progress) hidden,
+       otherwise its browser showed next to the hero card for a moment after opening the page */
+    section.classList.add('dgs-scene-pending');
+    /* the header takes its colour at the very top from the first themed section, which is now this one (the hero is inside
+       it): mark the section light and its pin dark, so the hero and the dark part each report their own colour */
+    section.dataset.dgNavTheme = 'light';
+    scenePin.dataset.dgNavTheme = 'dark';
     section.style.height = 'calc(' + (home.height || '100svh') + ' + 100svh)';
     if (home.minHeight) section.style.minHeight = 'calc(' + home.minHeight + ' + 900px)';
   };
@@ -205,7 +231,9 @@
     sceneBg = null;
     hero.classList.remove('dgs-scene-hero');
     hero.dataset.dgNavTheme = 'light';
-    section.classList.remove('dgs-scene');
+    section.classList.remove('dgs-scene', 'dgs-scene-pending');
+    section.dataset.dgNavTheme = 'dark';
+    delete scenePin.dataset.dgNavTheme;
     section.style.height = home.height; section.style.minHeight = home.minHeight;
   };
 

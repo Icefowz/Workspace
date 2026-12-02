@@ -54,6 +54,15 @@
     const cards = [...services.querySelectorAll('.dgw-services__card')];
     const glasses = cards.map(card => card.querySelector('.dgs-sv__glass'));
     const pics = cards.map(card => card.querySelector('.dgs-sv__glass > img, .dgs-sv__glass > svg'));
+    /* an icon counts as ready only when it is downloaded AND decoded (ready to paint); until then its glass ball stays hidden,
+       so a slow PC never shows an empty ball. When it becomes ready, the ball shows at the current scroll state */
+    const painted = pics.map(pic => !pic || pic.tagName !== 'IMG');
+    pics.forEach((pic, index) => {
+      if (painted[index]) return;
+      const done = () => { painted[index] = true; try { syncCards(); } catch (error) {} };
+      const decode = () => (pic.decode ? pic.decode() : Promise.resolve()).then(done, () => { if (pic.naturalWidth) done(); });
+      if (pic.complete && pic.naturalWidth) decode(); else pic.addEventListener('load', decode, {once: true});
+    });
     const routePath = services.querySelector('.dgw-services__route-guide');
     const routePaths = [...services.querySelectorAll('.dgw-services__route-guide,.dgw-services__route-glow,.dgw-services__route-base,.dgw-services__route-reflection,.dgw-services__route-progress')];
     const routeVisuals = [...services.querySelectorAll('.dgw-services__route-glow,.dgw-services__route-base,.dgw-services__route-reflection')];
@@ -125,8 +134,9 @@
       const inset = `${(1 - progress) * 100}%`;
       gsap.set(fill, {opacity: progress ? 1 : 0, clipPath: directions[index] < 0 ? `inset(0 0 0 ${inset})` : `inset(0 ${inset} 0 0)`});
       gsap.set(cards[index], {color: progress > .16 ? '#fff' : '#211823'});
-      const build = gsap.parseEase('power3.out')(clamp((routeState.value - start + .03) / .08));
-      if (glasses[index]) gsap.set(glasses[index], {opacity: build, scale: .45 + build * .55, transformOrigin: '50% 50%'});
+      /* the ball and its icon build in together, starting exactly when the card starts to fill (not before) */
+      const build = gsap.parseEase('power3.out')(clamp((routeState.value - start) / .08));
+      if (glasses[index]) gsap.set(glasses[index], {opacity: painted[index] ? build : 0, scale: .45 + build * .55, transformOrigin: '50% 50%'});
       if (pics[index]) gsap.set(pics[index], {rotation: (1 - build) * -120, scale: .6 + build * .4, transformOrigin: '50% 50%'});
     });
     const placeBall = () => {

@@ -2944,6 +2944,36 @@ body.dg-wd-menu-open::before {
   .dgs-scene .dg-case__pin > .dgs-scene-bg { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
 }
 
+/* cards section: the icon holder of the 3rd card ("performance") gets its own glass ball from web-development.css; on the
+   category pages the .dgs-sv__glass layer draws that ball and fades it in with the icon, so the holder stays empty */
+.dgs-sv .dgw-services__icon { background: none !important; border-color: transparent !important; box-shadow: none !important; }
+
+/* one scene: the hero card, photo cards and note fade through --dgs-fade (set by case-web.js), separate from the opacity the
+   hero entrance animates, so scrolling back always brings them back */
+@media (min-width: 1034px) {
+  .dgs-scene-hero .dgw-web-hero__video-card,
+  .dgs-scene-hero .dgw-web-hero__photo-card,
+  .dgs-scene-hero .dgw-web-hero__mini-card,
+  .dgs-scene-hero .dgw-web-hero__floating-note { filter: opacity(var(--dgs-fade, 1)); }
+}
+
+/* 360 hint: the 3D cube icon (glossy faces) and the back half of its orbit, which runs behind the cube */
+.dgs-360__ico svg { width: 42px; height: 42px; filter: drop-shadow(0 4px 6px rgba(80, 0, 45, .35)); }
+.dgs-360__orbit--back { opacity: .45; }
+
+/* breadcrumb on service pages, above the hero title */
+.dgw-web-hero__crumbs { position: relative; z-index: 2; margin: 0 0 22px; gap: 10px; font-size: 13.5px; color: rgba(29, 18, 28, .58); }
+.dgw-web-hero__crumbs a { padding: 2px 0; border-bottom: 1px solid transparent; transition: color .25s, border-color .25s; }
+.dgw-web-hero__crumbs a:hover { color: #c9007c; border-bottom-color: rgba(201, 0, 124, .35); }
+.dgw-web-hero__crumbs [aria-current] { color: #c9007c; }
+
+/* one scene still loading (GSAP not ready yet): hide the scroll section's own content behind the hero (case-web.js removes this) */
+@media (min-width: 1034px) {
+  .dgs-scene-pending .dg-case__layout,
+  .dgs-scene-pending .dg-case__project-mark,
+  .dgs-scene-pending .dg-case__progress { visibility: hidden; }
+}
+
 /* ===== web-development.html hero (copied from pages-src/webdev/webdev.css at build time) ===== */
 .dgw-web-hero, .dgw-web-hero *{box-sizing: border-box;}
 .dgw-web-hero{--dgw-ink: #1d121c; --dgw-copy: #625661; position: relative; isolation: isolate; width: 100%; min-height: 100svh; height: 100svh; overflow: hidden; padding: clamp(110px, 12vh, 170px) clamp(24px, 3vw, 48px) clamp(30px, 4vh, 52px); color: var(--dgw-ink); font-family: Manrope, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; background: radial-gradient(circle at 89% 12%, rgba(239, 59, 159, 0.18), transparent 28%), radial-gradient(circle at 96% 51%, rgba(185, 0, 115, 0.12), transparent 31%), radial-gradient(circle at 10% 19%, rgba(217, 35, 135, 0.1), transparent 31%), radial-gradient(circle at 61% 100%, rgba(244, 122, 168, 0.1), transparent 34%), linear-gradient(118deg, rgb(255, 249, 248) 0%, rgb(255, 255, 255) 42%, rgb(255, 249, 252) 66%, rgb(255, 240, 246) 100%);}
@@ -4953,17 +4983,17 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
       <div class="dgw-services__ball" aria-hidden="true"><img src="assets/web/wd/gradient-mesh-globe.webp" alt="" loading="eager" decoding="async" width="558" height="558" /></div>
       <article class="dgw-services__card dgw-services__card--cms" data-dgw-sv-card="cms" data-dgw-sv-reveal="right" style="--sv-top: 23%">
         <span class="dgw-services__fill" aria-hidden="true"></span>
-        <div class="dgw-services__icon dgs-sv__icon" aria-hidden="true"><span class="dgs-sv__glass"><img src="assets/services/icons/play.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span></div>
+        <div class="dgw-services__icon dgs-sv__icon" aria-hidden="true"><span class="dgs-sv__glass"><img src="assets/services/icons/play.webp" alt="" width="240" height="240" loading="eager" decoding="async"></span></div>
         <div class="dgw-services__copy"><h3>Video που πουλάει</h3><p>Περιεχόμενο που εξηγεί σε λίγα δευτερόλεπτα γιατί να σας επιλέξουν, σε site, social και παρουσιάσεις.</p></div>
       </article>
       <article class="dgw-services__card dgw-services__card--api" data-dgw-sv-card="api" data-dgw-sv-reveal="left" style="--sv-top: 41%">
         <span class="dgw-services__fill" aria-hidden="true"></span>
-        <div class="dgw-services__icon dgs-sv__icon" aria-hidden="true"><span class="dgs-sv__glass"><img src="assets/services/icons/video-camera.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span></div>
+        <div class="dgw-services__icon dgs-sv__icon" aria-hidden="true"><span class="dgs-sv__glass"><img src="assets/services/icons/video-camera.webp" alt="" width="240" height="240" loading="eager" decoding="async"></span></div>
         <div class="dgw-services__copy"><h3>Επαγγελματική εικόνα</h3><p>Κινηματογραφική ποιότητα που δείχνει το επίπεδο της εταιρείας σε πελάτες, συνεργάτες και υποψήφιους.</p></div>
       </article>
       <article class="dgw-services__card dgw-services__card--performance" data-dgw-sv-card="performance" data-dgw-sv-reveal="right" style="--sv-top: 67%">
         <span class="dgw-services__fill" aria-hidden="true"></span>
-        <div class="dgw-services__icon dgs-sv__icon" aria-hidden="true"><span class="dgs-sv__glass"><img src="assets/services/icons/camera.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span></div>
+        <div class="dgw-services__icon dgs-sv__icon" aria-hidden="true"><span class="dgs-sv__glass"><img src="assets/services/icons/camera.webp" alt="" width="240" height="240" loading="eager" decoding="async"></span></div>
         <div class="dgw-services__copy"><h3>Ένα γύρισμα, πολλές χρήσεις</h3><p>Από κάθε παραγωγή βγαίνουν spots, reels και φωτογραφίες, ώστε η επένδυση να αποδίδει περισσότερο.</p></div>
       </article>
       <div class="dgw-services__cta-wrap"><a class="dgw-avenue__live-button dgw-services__cta" href="#dgs-form" data-dgw-cursor-expand=""><span class="dgw-avenue__live-button-text">Ζητήστε προσφορά</span></a></div>
@@ -4973,7 +5003,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
 
   <section class="dgs-sec dgs-tools-sec dgs-dark" data-dg-nav-theme="dark">
     <div class="dgs-wrap">
-      <header class="dgs-head dgs-head--360" data-dgs-reveal><div><h2 class="dgs-h2">Με τι <em>δουλεύουμε</em></h2></div><div class="dgs-360" data-dgs-360 hidden><span class="dgs-360__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><path class="dgs-360__orbit" d="M4 24a20 7 0 1 0 40 0a20 7 0 1 0 -40 0"/><circle r="2.6" class="dgs-360__dot"><animateMotion dur="2.4s" repeatCount="indefinite" path="M4 24a20 7 0 1 0 40 0a20 7 0 1 0 -40 0"/></circle><path d="M24 13.5l8.5 4.8v9.4L24 32.5l-8.5-4.8v-9.4z"/><path d="M15.5 18.3l8.5 4.8 8.5-4.8M24 23.1v9.4"/></svg></span><span class="dgs-360__txt"><b><em>360°</em> προβολή</b><small class="dgs-360__fine">Σύρετε τα εικονίδια για να τα γυρίσετε</small><small class="dgs-360__touch">Αγγίξτε και σύρετε για να τα γυρίσετε</small></span></div></header>
+      <header class="dgs-head dgs-head--360" data-dgs-reveal><div><h2 class="dgs-h2">Με τι <em>δουλεύουμε</em></h2></div><div class="dgs-360" data-dgs-360 hidden><span class="dgs-360__ico" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><linearGradient id="dgs360Top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe0f1"/><stop offset="1" stop-color="#ff86c6"/></linearGradient><linearGradient id="dgs360Left" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff3d9e"/><stop offset="1" stop-color="#b5006d"/></linearGradient><linearGradient id="dgs360Right" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9c0060"/><stop offset="1" stop-color="#4a002e"/></linearGradient><radialGradient id="dgs360Shade" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><path class="dgs-360__orbit dgs-360__orbit--back" d="M4 24a20 7 0 0 1 40 0"/><ellipse cx="24" cy="37.5" rx="10" ry="2.6" fill="url(#dgs360Shade)" stroke="none"/><g class="dgs-360__cube" stroke="none"><path d="M13.6 16.4L24 22.2v12.2L13.6 28.6z" fill="url(#dgs360Left)"/><path d="M24 22.2l10.4-5.8v12.2L24 34.4z" fill="url(#dgs360Right)"/><path d="M24 10.6l10.4 5.8L24 22.2 13.6 16.4z" fill="url(#dgs360Top)"/><path d="M13.6 16.4L24 22.2l10.4-5.8M24 22.2v12.2" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".7" stroke-linejoin="round"/><ellipse cx="21.2" cy="15.2" rx="3.6" ry="1.5" fill="#fff" fill-opacity=".7" transform="rotate(-28 21.2 15.2)"/></g><path class="dgs-360__orbit" d="M44 24a20 7 0 0 1 -40 0"/><circle r="2.6" class="dgs-360__dot"><animateMotion dur="2.4s" repeatCount="indefinite" path="M4 24a20 7 0 1 0 40 0a20 7 0 1 0 -40 0"/></circle></svg></span><span class="dgs-360__txt"><b><em>360°</em> προβολή</b><small class="dgs-360__fine">Σύρετε τα εικονίδια για να τα γυρίσετε</small><small class="dgs-360__touch">Αγγίξτε και σύρετε για να τα γυρίσετε</small></span></div></header>
     </div>
     <div class="dgs-marquee" data-dgs-reveal>
       <div class="dgs-marquee__row" style="--t:72s" data-dgs-marquee><ul class="dgs-marquee__track"><li class="dgs-mtool" style="--c:#000000;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/sony.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Sony</span></li><li class="dgs-mtool" style="--c:#111111;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/blackmagicdesign.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Blackmagic</span></li><li class="dgs-mtool" style="--c:#000000;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/dji.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">DJI</span></li><li class="dgs-mtool" style="--c:#00005B;--l:#9999FF;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/adobepremierepro.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Premiere Pro</span></li><li class="dgs-mtool" style="--c:#00005B;--l:#9999FF;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/adobeaftereffects.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">After Effects</span></li><li class="dgs-mtool" style="--c:#233A51;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/davinciresolve.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">DaVinci Resolve</span></li><li class="dgs-mtool" style="--c:#00005B;--l:#9999FF;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/adobeaudition.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Audition</span></li><li class="dgs-mtool" style="--c:#011A6A;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/cinema4d.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Cinema 4D</span></li><li class="dgs-mtool" style="--c:#E87D0D;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/blender.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Blender</span></li><li class="dgs-mtool" style="--c:#0E1128;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/unrealengine.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Unreal Engine</span></li><li class="dgs-mtool" style="--c:#001E36;--l:#31A8FF;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/adobelightroom.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Lightroom</span></li><li class="dgs-mtool" style="--c:#111111;--u:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%206.5A2.5%202.5%200%200%201%206.5%204h8A2.5%202.5%200%200%201%2017%206.5v11a2.5%202.5%200%200%201-2.5%202.5h-8A2.5%202.5%200%200%201%204%2017.5zM9%209.2v5.6l4.6-2.8zM19.5%203l.7%201.8%201.8.7-1.8.7-.7%201.8-.7-1.8-1.8-.7%201.8-.7zM20%2014l.5%201.2%201.2.5-1.2.5-.5%201.2-.5-1.2-1.2-.5%201.2-.5z%22%2F%3E%3C%2Fsvg%3E')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Higgsfield</span></li><li class="dgs-mtool" style="--c:#FF0000;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/youtube.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">YouTube</span></li><li class="dgs-mtool" style="--c:#1AB7EA;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/vimeo.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Vimeo</span></li><li class="dgs-mtool" style="--c:#E1306C;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/instagram.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Instagram</span></li><li class="dgs-mtool" style="--c:#000000;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/tiktok.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">TikTok</span></li><li class="dgs-mtool" style="--c:#000000;--l:#FFFFFF;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/openai.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">ChatGPT</span></li><li class="dgs-mtool" style="--c:#D97757;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/claude.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Claude</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#000000;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/sony.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Sony</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#111111;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/blackmagicdesign.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Blackmagic</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#000000;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/dji.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">DJI</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#00005B;--l:#9999FF;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/adobepremierepro.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Premiere Pro</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#00005B;--l:#9999FF;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/adobeaftereffects.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">After Effects</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#233A51;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/davinciresolve.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">DaVinci Resolve</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#00005B;--l:#9999FF;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/adobeaudition.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Audition</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#011A6A;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/cinema4d.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Cinema 4D</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#E87D0D;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/blender.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Blender</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#0E1128;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/unrealengine.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Unreal Engine</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#001E36;--l:#31A8FF;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/adobelightroom.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Lightroom</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#111111;--u:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M4%206.5A2.5%202.5%200%200%201%206.5%204h8A2.5%202.5%200%200%201%2017%206.5v11a2.5%202.5%200%200%201-2.5%202.5h-8A2.5%202.5%200%200%201%204%2017.5zM9%209.2v5.6l4.6-2.8zM19.5%203l.7%201.8%201.8.7-1.8.7-.7%201.8-.7-1.8-1.8-.7%201.8-.7zM20%2014l.5%201.2%201.2.5-1.2.5-.5%201.2-.5-1.2-1.2-.5%201.2-.5z%22%2F%3E%3C%2Fsvg%3E')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Higgsfield</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#FF0000;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/youtube.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">YouTube</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#1AB7EA;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/vimeo.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Vimeo</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#E1306C;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/instagram.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Instagram</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#000000;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/tiktok.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">TikTok</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#000000;--l:#FFFFFF;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/openai.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">ChatGPT</span></li><li aria-hidden="true" class="dgs-mtool" style="--c:#D97757;--u:url('https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/claude.svg')"><span class="dgs-mtool__tile" aria-hidden="true"><b class="dgs-mtool__logo"><i></i></b></span><span class="dgs-mtool__name">Claude</span></li></ul></div>
@@ -5279,23 +5309,98 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
   border-radius: 50%;
 }
 
-/* small newsletter (replaces the email link) */
+/* newsletter card (replaces the email link): dark glass card with a pink glow, envelope badge, field and gradient button */
 .dg-web-footer-v2__news {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   width: 100%;
-  max-width: 430px;
+  max-width: 470px;
   justify-self: end;
+  padding: 26px 26px 20px;
+  border: 1px solid rgba(255,255,255,.11);
+  border-radius: 24px;
+  background: linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02) 60%);
+  box-shadow: 0 34px 70px -34px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.dg-web-footer-v2__news::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -90px;
+  right: -70px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side,rgba(239,59,159,.38),rgba(239,59,159,0));
+  pointer-events: none;
+}
+
+.dg-web-footer-v2__news-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.dg-web-footer-v2__news-icon {
+  flex: 0 0 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: linear-gradient(135deg,#ff3d9e,#b5006d);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 12px 24px -10px rgba(239,59,159,.8);
+}
+
+.dg-web-footer-v2__news-icon svg,
+.dg-web-footer-v2__news-field svg,
+.dg-web-footer-v2__news-form button svg,
+.dg-web-footer-v2__news-trust svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dg-web-footer-v2__news-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.dg-web-footer-v2__news-kicker {
+  margin: 0 0 3px;
+  color: #e8e06a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
 }
 
 .dg-web-footer-v2__news-title {
-  margin: 0 0 8px;
+  margin: 0;
   color: #fff;
-  font-size: clamp(18px,1.35vw,22px);
-  font-weight: 650;
+  font-size: clamp(19px,1.45vw,23px);
+  font-weight: 700;
+  line-height: 1.2;
   letter-spacing: -.02em;
 }
 
+.dg-web-footer-v2__news-title span {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(96deg,#ef4a9f,#f17aa7);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
 .dg-web-footer-v2__news-text {
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   color: rgba(255,255,255,.62);
   font-size: 14px;
   line-height: 1.55;
@@ -5305,22 +5410,38 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 5px 5px 18px;
+  padding: 6px;
   border: 1px solid rgba(255,255,255,.13);
-  border-radius: 999px;
-  background: rgba(255,255,255,.045);
-  transition: border-color .3s ease,background .3s ease;
+  border-radius: 16px;
+  background: rgba(0,0,0,.28);
+  transition: border-color .3s ease,box-shadow .3s ease;
 }
 
 .dg-web-footer-v2__news-form:focus-within {
-  border-color: rgba(239,59,159,.55);
-  background: rgba(255,255,255,.065);
+  border-color: rgba(239,59,159,.6);
+  box-shadow: 0 0 0 4px rgba(239,59,159,.14);
 }
 
-.dg-web-footer-v2__news-form input {
+.dg-web-footer-v2__news-field {
   flex: 1;
   min-width: 0;
-  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 10px;
+  color: rgba(255,255,255,.5);
+}
+
+.dg-web-footer-v2__news-field svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.dg-web-footer-v2__news-field input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
   border: 0;
   outline: 0;
   background: transparent;
@@ -5329,27 +5450,36 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
   font-size: 16px;
 }
 
-.dg-web-footer-v2__news-form input::placeholder {
+.dg-web-footer-v2__news-field input::placeholder {
   color: rgba(255,255,255,.45);
 }
 
 .dg-web-footer-v2__news-form button {
-  flex: 0 0 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  padding: 0;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
   border: 0;
-  border-radius: 50%;
+  border-radius: 12px;
   background: linear-gradient(135deg,#c9007c,#ef3b9f);
   color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
   cursor: pointer;
+  box-shadow: 0 10px 24px -10px rgba(239,59,159,.9);
   transition: transform .3s ease,box-shadow .3s ease;
 }
 
 .dg-web-footer-v2__news-form button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -10px rgba(239,59,159,1);
+}
+
+.dg-web-footer-v2__news-form button:hover svg {
   transform: translateX(2px);
-  box-shadow: 0 8px 22px -8px rgba(239,59,159,.8);
 }
 
 .dg-web-footer-v2__news-form button:focus-visible {
@@ -5357,20 +5487,37 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
   outline-offset: 3px;
 }
 
-.dg-web-footer-v2__news-form svg {
-  width: 17px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.dg-web-footer-v2__news-form button svg {
+  width: 16px;
+  height: 16px;
+  transition: transform .3s ease;
+}
+
+.dg-web-footer-v2__news-trust {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  color: rgba(255,255,255,.5);
+  font-size: 12.5px;
+}
+
+.dg-web-footer-v2__news-trust svg {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
 }
 
 .dg-web-footer-v2__news-note {
   min-height: 1.4em;
-  margin: 10px 0 0 18px;
+  margin: 8px 0 0;
   color: var(--rose);
   font-size: 13px;
+}
+
+.dg-web-footer-v2__news-note:empty {
+  min-height: 0;
+  margin: 0;
 }
 
 .dg-web-footer-v2__news-sr {
@@ -5384,7 +5531,27 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
 
 @media (max-width:1033px) {
   .dg-web-footer-v2__news {
-    justify-self: start;
+    justify-self: stretch;
+    max-width: 560px;
+  }
+}
+
+@media (max-width:420px) {
+  .dg-web-footer-v2__news {
+    padding: 22px 18px 18px;
+  }
+
+  .dg-web-footer-v2__news-form {
+    flex-wrap: wrap;
+  }
+
+  .dg-web-footer-v2__news-field {
+    flex-basis: 100%;
+  }
+
+  .dg-web-footer-v2__news-form button {
+    flex: 1 1 100%;
+    justify-content: center;
   }
 }
 
@@ -5618,13 +5785,23 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
         </h2>
       </div>
       <div class="dg-web-footer-v2__news">
-        <p class="dg-web-footer-v2__news-title">Newsletter</p>
-        <p class="dg-web-footer-v2__news-text">Ιδέες και νέα για την ψηφιακή σας παρουσία, κατευθείαν στο email σας</p>
+        <div class="dg-web-footer-v2__news-head">
+          <span class="dg-web-footer-v2__news-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg></span>
+          <div>
+            <p class="dg-web-footer-v2__news-kicker">Newsletter</p>
+            <p class="dg-web-footer-v2__news-title">Ιδέες που φέρνουν <span>πελάτες</span></p>
+          </div>
+        </div>
+        <p class="dg-web-footer-v2__news-text">Πρακτικές συμβουλές για social media, διαφήμιση και websites, κατευθείαν στο email σας</p>
         <form class="dg-web-footer-v2__news-form" data-dg-newsletter novalidate>
           <label class="dg-web-footer-v2__news-sr" for="dgNewsEmail">Email για το newsletter</label>
-          <input id="dgNewsEmail" type="email" name="email" placeholder="Το email σας" autocomplete="email" required>
-          <button type="submit" aria-label="Εγγραφή στο newsletter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <span class="dg-web-footer-v2__news-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg>
+            <input id="dgNewsEmail" type="email" name="email" placeholder="Το email σας" autocomplete="email" required>
+          </span>
+          <button type="submit"><span>Εγγραφή</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </form>
+        <p class="dg-web-footer-v2__news-trust"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Χωρίς spam, διαγραφή με ένα κλικ</p>
         <p class="dg-web-footer-v2__news-note" data-dg-newsletter-note role="status" aria-live="polite"></p>
       </div>
     </div>
@@ -6190,9 +6367,11 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
     const actions = select('.dgw-web-hero__actions');
     const benefits = [...hero.querySelectorAll('.dgw-web-hero__benefits li')];
     const videoCard = select('.dgw-web-hero__video-card');
-    const topPhoto = select('.dgw-web-hero__photo-card');
-    const bottomPhoto = select('.dgw-web-hero__mini-card');
-    const note = select('.dgw-web-hero__floating-note');
+    /* the side photo cards and the note are not used on the category/service pages any more: missing ones become empty
+       lists, so every animation below simply skips them */
+    const topPhoto = select('.dgw-web-hero__photo-card') || [];
+    const bottomPhoto = select('.dgw-web-hero__mini-card') || [];
+    const note = select('.dgw-web-hero__floating-note') || [];
     const art = [...hero.querySelectorAll('.dgw-web-hero__art > span')];
     const scene = !!document.querySelector('[data-dgs-case]');
     const context = gsap.context(() => {
@@ -6209,7 +6388,9 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
          parallax: when the entrance ends the scene measures the card again, and scrolling during the entrance finishes it
          at once so the two never fight */
       if (scene) {
-        intro.eventCallback('onComplete', () => window.ScrollTrigger.refresh());
+        /* re-measure two frames later: refreshing inside the scroll event (before ScrollTrigger has read the new scroll
+           position) shifted every start point by the distance scrolled */
+        intro.eventCallback('onComplete', () => requestAnimationFrame(() => requestAnimationFrame(() => window.ScrollTrigger.refresh())));
         const finish = () => { if (intro.progress() < 1) intro.progress(1); };
         addEventListener('scroll', finish, {once: true, passive: true});
         modeCleanup(() => removeEventListener('scroll', finish));
@@ -6222,7 +6403,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
         .to(note, {yPercent: -17, ease: 'none'}, 0);
     }, hero);
     if (finePointer.matches) {
-      const quick = (target, property, duration) => gsap.quickTo(target, property, {duration, ease: 'power3.out'});
+      const quick = (target, property, duration) => target && target.nodeType ? gsap.quickTo(target, property, {duration, ease: 'power3.out'}) : () => {};
       const setters = {
         x: quick(videoCard, 'x', .55), y: quick(videoCard, 'y', .55), rx: quick(videoCard, 'rotationX', .68), ry: quick(videoCard, 'rotationY', .68),
         tx: quick(topPhoto, 'x', .72), ty: quick(topPhoto, 'y', .72), bx: quick(bottomPhoto, 'x', .78), by: quick(bottomPhoto, 'y', .78), nx: quick(note, 'x', .66), ny: quick(note, 'y', .66)
@@ -6381,6 +6562,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
         const content = inHero('.dgw-web-hero__content');
         const extras = ['.dgw-web-hero__art', '.dgw-web-hero__scroll-guide', '.dgw-web-hero__photo-card', '.dgw-web-hero__mini-card', '.dgw-web-hero__floating-note'].map(inHero).filter(Boolean);
         const progress = select('progress');
+        const fadeOwn = ['.dgw-web-hero__photo-card', '.dgw-web-hero__mini-card', '.dgw-web-hero__floating-note'].map(inHero).filter(Boolean);
         /* where the card and the browser really are without the flight: read their real boxes on screen, then undo only the
            flight transform of their wrapper (translate + scale around its origin; the CSS centring xPercent/yPercent of the
            browser wrapper stays). Works at any scroll position, measured once per refresh */
@@ -6412,12 +6594,17 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
         timeline = gsap.timeline({paused: true, defaults: {ease: 'none'}})
           /* the hero text and the small cards leave first */
           .fromTo(content, {autoAlpha: 1, y: 0}, {autoAlpha: 0, y: -40, duration: .36 * H, ease: 'power2.in', immediateRender: false}, 0)
-          .fromTo(extras, {autoAlpha: 1}, {autoAlpha: 0, duration: .3 * H, immediateRender: false}, 0)
+          /* the hero entrance animates the opacity of the cards and the note, so the scene fades them through its own CSS
+             variable (filter: opacity in services.css); sharing opacity made rewinding restore the entrance's hidden state */
+          .fromTo(extras.filter(el => !fadeOwn.includes(el)), {autoAlpha: 1}, {autoAlpha: 0, duration: .3 * H, immediateRender: false}, 0)
+          .fromTo(extras.filter(el => fadeOwn.includes(el)), {'--dgs-fade': 1}, {'--dgs-fade': 0, duration: .3 * H, immediateRender: false}, 0)
           /* the real browser starts exactly on the hero card, both fly together to the browser's place and crossfade early */
           .fromTo(caseVisual, {x: () => geo().dx, y: () => geo().dy, scaleX: () => geo().sx, scaleY: () => geo().sy, transformOrigin: () => geo().browserOrigin}, {x: 0, y: 0, scaleX: 1, scaleY: 1, ...fly}, 0)
           .fromTo(heroVisual, {x: 0, y: 0, scaleX: 1, scaleY: 1, transformOrigin: () => geo().cardOrigin}, {x: () => -geo().dx, y: () => -geo().dy, scaleX: () => 1 / geo().sx, scaleY: () => 1 / geo().sy, ...fly}, 0)
           .fromTo(caseVisual, {autoAlpha: 0}, {autoAlpha: 1, duration: .3 * H}, .08 * H)
-          .fromTo(card, {autoAlpha: 1}, {autoAlpha: 0, duration: .3 * H, immediateRender: false}, .1 * H)
+          /* starts at 0 (eased, so it is still ~95% at the old 10% start): a fade starting later was not rewound when the
+             scene jumped straight back to the top, which left the card hidden */
+          .fromTo(card, {'--dgs-fade': 1}, {'--dgs-fade': 0, duration: .4 * H, ease: 'power2.in', immediateRender: false}, 0)
           /* the light hero background fades away and reveals the section's own dark background underneath */
           .fromTo(heroBg, {autoAlpha: 1}, {autoAlpha: 0, duration: .62 * H}, .16 * H)
           .fromTo(sceneHero, {'--dgs-scene-bg': 1}, {'--dgs-scene-bg': 0, duration: .62 * H}, .16 * H)
@@ -6425,11 +6612,24 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
           .set(sceneHero, {autoAlpha: 0}, H)
           .add(master, H);
         /* the header reads the hero's theme while the hero is on top: light until its background is mostly gone */
-        const theme = () => { sceneHero.dataset.dgNavTheme = gsap.getProperty(heroBg, 'opacity') > .5 ? 'light' : 'dark'; };
+        /* the header only re-checks its colour on scroll, but this switch happens while the scrub is still catching up after
+           the scroll stopped, so tell the header to look again whenever it flips */
+        const theme = () => {
+          /* white header text only once the light hero background is mostly gone (at 50% the screen still reads light) */
+          const next = gsap.getProperty(heroBg, 'opacity') > .3 ? 'light' : 'dark';
+          if (sceneHero.dataset.dgNavTheme === next) return;
+          sceneHero.dataset.dgNavTheme = next;
+          window.dispatchEvent(new Event('scroll'));
+        };
         timeline.eventCallback('onUpdate', theme);
         later(() => { sceneHero.dataset.dgNavTheme = 'light'; });
       }
-      ScrollTrigger.create({trigger: section, start: 'top top', end: 'bottom bottom', scrub: 1.1, animation: timeline, invalidateOnRefresh: true});
+      /* start and end are read straight from the page (live scroll position), not from ScrollTrigger's cached scroll value,
+         which could be stale during a refresh and shift the whole scene so the hero card was already fading at the top */
+      const pageTop = () => section.getBoundingClientRect().top + (window.scrollY || document.documentElement.scrollTop || 0);
+      ScrollTrigger.create({trigger: section, start: () => pageTop(), end: () => pageTop() + section.offsetHeight - innerHeight, scrub: 1.1, animation: timeline, invalidateOnRefresh: true});
+      /* the scene now controls what is visible, so the "still loading" hiding can go */
+      section.classList.remove('dgs-scene-pending');
     }, section);
     if (finePointer.matches) {
       const visual = select('visual-parallax');
@@ -6459,6 +6659,13 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
     scenePin.prepend(hero, sceneBg);
     hero.classList.add('dgs-scene-hero');
     section.classList.add('dgs-scene');
+    /* until GSAP has loaded and the scene timeline exists, keep this section's own content (browser, stories, progress) hidden,
+       otherwise its browser showed next to the hero card for a moment after opening the page */
+    section.classList.add('dgs-scene-pending');
+    /* the header takes its colour at the very top from the first themed section, which is now this one (the hero is inside
+       it): mark the section light and its pin dark, so the hero and the dark part each report their own colour */
+    section.dataset.dgNavTheme = 'light';
+    scenePin.dataset.dgNavTheme = 'dark';
     section.style.height = 'calc(' + (home.height || '100svh') + ' + 100svh)';
     if (home.minHeight) section.style.minHeight = 'calc(' + home.minHeight + ' + 900px)';
   };
@@ -6469,7 +6676,9 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
     sceneBg = null;
     hero.classList.remove('dgs-scene-hero');
     hero.dataset.dgNavTheme = 'light';
-    section.classList.remove('dgs-scene');
+    section.classList.remove('dgs-scene', 'dgs-scene-pending');
+    section.dataset.dgNavTheme = 'dark';
+    delete scenePin.dataset.dgNavTheme;
     section.style.height = home.height; section.style.minHeight = home.minHeight;
   };
 
@@ -6546,6 +6755,15 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
     const cards = [...services.querySelectorAll('.dgw-services__card')];
     const glasses = cards.map(card => card.querySelector('.dgs-sv__glass'));
     const pics = cards.map(card => card.querySelector('.dgs-sv__glass > img, .dgs-sv__glass > svg'));
+    /* an icon counts as ready only when it is downloaded AND decoded (ready to paint); until then its glass ball stays hidden,
+       so a slow PC never shows an empty ball. When it becomes ready, the ball shows at the current scroll state */
+    const painted = pics.map(pic => !pic || pic.tagName !== 'IMG');
+    pics.forEach((pic, index) => {
+      if (painted[index]) return;
+      const done = () => { painted[index] = true; try { syncCards(); } catch (error) {} };
+      const decode = () => (pic.decode ? pic.decode() : Promise.resolve()).then(done, () => { if (pic.naturalWidth) done(); });
+      if (pic.complete && pic.naturalWidth) decode(); else pic.addEventListener('load', decode, {once: true});
+    });
     const routePath = services.querySelector('.dgw-services__route-guide');
     const routePaths = [...services.querySelectorAll('.dgw-services__route-guide,.dgw-services__route-glow,.dgw-services__route-base,.dgw-services__route-reflection,.dgw-services__route-progress')];
     const routeVisuals = [...services.querySelectorAll('.dgw-services__route-glow,.dgw-services__route-base,.dgw-services__route-reflection')];
@@ -6617,8 +6835,9 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
       const inset = `${(1 - progress) * 100}%`;
       gsap.set(fill, {opacity: progress ? 1 : 0, clipPath: directions[index] < 0 ? `inset(0 0 0 ${inset})` : `inset(0 ${inset} 0 0)`});
       gsap.set(cards[index], {color: progress > .16 ? '#fff' : '#211823'});
-      const build = gsap.parseEase('power3.out')(clamp((routeState.value - start + .03) / .08));
-      if (glasses[index]) gsap.set(glasses[index], {opacity: build, scale: .45 + build * .55, transformOrigin: '50% 50%'});
+      /* the ball and its icon build in together, starting exactly when the card starts to fill (not before) */
+      const build = gsap.parseEase('power3.out')(clamp((routeState.value - start) / .08));
+      if (glasses[index]) gsap.set(glasses[index], {opacity: painted[index] ? build : 0, scale: .45 + build * .55, transformOrigin: '50% 50%'});
       if (pics[index]) gsap.set(pics[index], {rotation: (1 - build) * -120, scale: .6 + build * .4, transformOrigin: '50% 50%'});
     });
     const placeBall = () => {
