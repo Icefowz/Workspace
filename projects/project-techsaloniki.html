@@ -3360,6 +3360,14 @@ body.dg-wd-menu-open::before {
 @media (max-width: 1033px) { .dgp-form .dgpf-form-wrap { max-width: none; justify-self: stretch; } }
 @media (max-width: 480px) { .dgp-form .dgpf-row { grid-template-columns: minmax(0, 1fr); } .dgp-form .dgpf-card { padding: 18px; } }
 
+.dgp-gallery { margin-top: clamp(48px, 6vw, 80px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.dgp-gallery__t { font-size: clamp(22px, 2vw, 30px); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: clamp(20px, 2.4vw, 30px); }
+.dgp-gallery__grid { columns: 3; column-gap: 14px; }
+.dgp-gallery__grid figure { break-inside: avoid; margin: 0 0 14px; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); background: #1b1219; }
+.dgp-gallery__grid img, .dgp-gallery__grid video { display: block; width: 100%; height: auto; }
+@media (max-width: 1033px) { .dgp-gallery__grid { columns: 2; } }
+@media (max-width: 768px) { .dgp-gallery__grid { column-gap: 10px; } .dgp-gallery__grid figure { margin-bottom: 10px; border-radius: 14px; } }
+
 </style>
 
 <main class="dgp" data-dg-nav-theme="light">
@@ -3381,7 +3389,7 @@ body.dg-wd-menu-open::before {
           <div class="dgp-browser__bar"><i></i><i></i><i></i><span>techsaloniki.gr</span></div>
           <img src="assets/web/techsaloniki-loop-poster.jpg" alt="Το TechSaloniki" fetchpriority="high">
         </div>
-        <div class="dgp-phone"><img src="assets/web/techsaloniki-loop-poster.jpg" alt=""></div>
+        <div class="dgp-phone"><img src="assets/projects/techsaloniki/techsaloniki-reel-3.jpg" alt="Συνέντευξη με εκθέτη στο TechSaloniki"></div>
       </figure>
     </div>
   </section>
@@ -3415,11 +3423,11 @@ body.dg-wd-menu-open::before {
       <section class="dgp-sample" id="dgp-event" data-dgp-reveal>
         <figure>
           <div class="dgp-reel">
-            <figure><img src="assets/web/techsaloniki-loop-poster.jpg" alt="" loading="lazy"></figure>
-            <figure><video src="assets/web/techsaloniki-loop.mp4" poster="assets/web/techsaloniki-loop-poster.jpg" muted loop playsinline autoplay preload="none" aria-label="Video από το TechSaloniki" style="width:100%;height:100%;object-fit:cover;display:block"></video></figure>
-            <figure><img src="assets/web/techsaloniki-loop-poster.jpg" alt="" loading="lazy"></figure>
+            <figure><img src="assets/projects/techsaloniki/techsaloniki-reel-1.jpg" alt="" loading="lazy"></figure>
+            <figure><video src="assets/projects/techsaloniki/techsaloniki-reel-2.mp4" poster="assets/projects/techsaloniki/techsaloniki-reel-2.jpg" muted loop playsinline autoplay preload="none" aria-label="Video συνέντευξη με εκθέτη στο TechSaloniki" style="width:100%;height:100%;object-fit:cover;display:block"></video></figure>
+            <figure><img src="assets/projects/techsaloniki/techsaloniki-reel-3.jpg" alt="" loading="lazy"></figure>
           </div>
-          <figcaption class="dgp-note">Θέση δείγματος · κάλυψη του event</figcaption>
+          <figcaption class="dgp-note">Συνεντεύξεις με εκθέτες στο TechSaloniki 2025</figcaption>
         </figure>
         <div>
           <h3>Συνεντεύξεις σε πραγματικό χρόνο</h3>
@@ -3430,8 +3438,12 @@ body.dg-wd-menu-open::before {
 
       <section class="dgp-sample" id="dgp-ads" hidden>
         <figure>
-          <div class="dgp-shot"><img src="assets/web/techsaloniki-loop-poster.jpg" alt="" loading="lazy" decoding="async"></div>
-          <figcaption class="dgp-note">Θέση δείγματος · δημοσιότητα</figcaption>
+          <div class="dgp-reel">
+            <figure><img src="assets/projects/techsaloniki/techsaloniki-reel-4.jpg" alt="" loading="lazy"></figure>
+            <figure><video src="assets/projects/techsaloniki/techsaloniki-reel-5.mp4" poster="assets/projects/techsaloniki/techsaloniki-reel-5.jpg" muted loop playsinline autoplay preload="none" aria-label="Video συνέντευξη στο TechSaloniki" style="width:100%;height:100%;object-fit:cover;display:block"></video></figure>
+            <figure><img src="assets/projects/techsaloniki/techsaloniki-reel-1.jpg" alt="" loading="lazy"></figure>
+          </div>
+          <figcaption class="dgp-note">Περιεχόμενο από την έκθεση για τα μέσα και τα social media</figcaption>
         </figure>
         <div>
           <h3>Δημοσιότητα σε εθνικό επίπεδο</h3>
@@ -3439,6 +3451,16 @@ body.dg-wd-menu-open::before {
           <ul class="dgp-list"><li>Δελτία Τύπου</li><li>Συνεντεύξεις Τύπου</li><li>TV &amp; ραδιόφωνο</li><li>Χορηγίες</li></ul>
         </div>
       </section>
+      <div class="dgp-gallery" data-dgp-reveal>
+        <h3 class="dgp-gallery__t">Περισσότερα <span class="dgp-grad">από το έργο</span></h3>
+        <div class="dgp-gallery__grid">
+          <figure><video src="assets/projects/techsaloniki/techsaloniki-reel-1.mp4" poster="assets/projects/techsaloniki/techsaloniki-reel-1.jpg" muted loop playsinline autoplay preload="none" aria-label="Συνέντευξη με εκθέτη στο TechSaloniki"></video></figure>
+          <figure><video src="assets/projects/techsaloniki/techsaloniki-reel-2.mp4" poster="assets/projects/techsaloniki/techsaloniki-reel-2.jpg" muted loop playsinline autoplay preload="none" aria-label="Συνέντευξη με εκθέτη στο TechSaloniki"></video></figure>
+          <figure><video src="assets/projects/techsaloniki/techsaloniki-reel-3.mp4" poster="assets/projects/techsaloniki/techsaloniki-reel-3.jpg" muted loop playsinline autoplay preload="none" aria-label="Συνέντευξη με εκθέτη στο TechSaloniki"></video></figure>
+          <figure><video src="assets/projects/techsaloniki/techsaloniki-reel-4.mp4" poster="assets/projects/techsaloniki/techsaloniki-reel-4.jpg" muted loop playsinline autoplay preload="none" aria-label="Συνέντευξη με εκθέτη στο TechSaloniki"></video></figure>
+          <figure><video src="assets/projects/techsaloniki/techsaloniki-reel-5.mp4" poster="assets/projects/techsaloniki/techsaloniki-reel-5.jpg" muted loop playsinline autoplay preload="none" aria-label="Συνέντευξη με εκθέτη στο TechSaloniki"></video></figure>
+        </div>
+      </div>
     </div>
   </section>
 
