@@ -3908,6 +3908,13 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
   line-height: 1.4;
 }
 
+.dgpf-privacy a {
+  color: rgba(225, 228, 244, 0.72);
+  text-underline-offset: .2em;
+}
+
+.dgpf-privacy a:hover { color: #fff; }
+
 .dgpf-privacy svg {
   flex: 0 0 13px;
   width: 13px;
@@ -4567,7 +4574,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
         </form>
         <div class="dgpf-privacy">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="11" x="5" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          Τα στοιχεία σας παραμένουν ασφαλή και εμπιστευτικά
+          <span>Τα στοιχεία σας παραμένουν ασφαλή και εμπιστευτικά · <a href="/privacy-policy/">Πολιτική απορρήτου</a></span>
         </div>
       </div>
     </div>
@@ -4988,9 +4995,15 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
   transition: color .25s ease;
 }
 
+.dg-web-footer-v2__news-trust a {
+  color: rgba(255,255,255,.78);
+  text-underline-offset: .2em;
+}
+
 .dg-web-footer-v2__links a:hover,
 .dg-web-footer-v2__contact a:hover,
-.dg-web-footer-v2__bottom a:hover {
+.dg-web-footer-v2__bottom a:hover,
+.dg-web-footer-v2__news-trust a:hover {
   color: #fff;
 }
 
@@ -5210,7 +5223,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
           </span>
           <button type="submit"><span>Εγγραφή</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </form>
-        <p class="dg-web-footer-v2__news-trust"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Χωρίς spam, διαγραφή με ένα κλικ</p>
+        <p class="dg-web-footer-v2__news-trust"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Χωρίς spam, διαγραφή με ένα κλικ · <a href="/privacy-policy/" data-dg-footer-page="privacy">Πολιτική απορρήτου</a></p>
         <p class="dg-web-footer-v2__news-note" data-dg-newsletter-note role="status" aria-live="polite"></p>
       </div>
     </div>
@@ -5285,9 +5298,9 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
     <div class="dg-web-footer-v2__bottom">
       <span>© 2026 DigiGlow Media. All rights reserved.</span>
       <div class="dg-web-footer-v2__bottom-links">
-        <a href="/privacy-policy/">Privacy Policy</a>
-        <a href="/terms-of-use/">Terms of Use</a>
-        <a href="contact.html">Contact</a>
+        <a href="/privacy-policy/" data-dg-footer-page="privacy">Privacy Policy</a>
+        <a href="/cookie-policy/" data-dg-footer-page="cookies">Cookie Policy</a>
+        <a href="/terms-of-use/" data-dg-footer-page="terms">Terms &amp; Company Details</a>
       </div>
     </div>
   </div>
@@ -5326,6 +5339,9 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
       file: "blog.html",
       contact: "contact.html"
     },
+    privacy: { elSlug: "privacy-policy", enSlug: "privacy-policy-en", file: "privacy-policy.html", contact: "contact.html" },
+    cookies: { elSlug: "cookie-policy", enSlug: "cookie-policy-en", file: "cookie-policy.html", contact: "contact.html" },
+    terms: { elSlug: "terms-of-use", enSlug: "terms-of-use-en", file: "terms-of-use.html", contact: "contact.html" },
     "wd": { elSlug: "service-web-development", enSlug: "service-web-development-en", file: "service-web-development.html", contact: "contact.html?service=web" },
     "wd-sites": { elSlug: "websites-eshops", enSlug: "websites-eshops-en", file: "web-development.html", contact: "contact.html?service=web" },
     "wd-support": { elSlug: "service-web-development-support-maintenance", enSlug: "service-web-development-support-maintenance-en", file: "service-web-development-support-maintenance.html", contact: "contact.html?service=support" },

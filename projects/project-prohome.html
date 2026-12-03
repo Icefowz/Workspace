@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <base href="../">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pro Home | DigiGlow Media</title>
+<title>ProHome | DigiGlow Media</title>
 <meta name="description" content="Χώροι που εμπνέουν, σε κάθε οθόνη · reels, περιεχόμενο και καμπάνιες για την ProHome">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2038,7 +2038,8 @@ body.dg-wd-menu-open::before {
 .dgp-hero .dgp-kicker { color: rgba(255, 255, 255, 0.6); }
 .dgp-hero__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(30px, 5vw, 70px); align-items: center; }
 .dgp-logo { display: block; height: 46px; width: auto; margin: 22px 0 18px; opacity: 0.95; }
-.dgp-h1 { font-size: clamp(40px, 5.2vw, 86px); font-weight: 800; line-height: 0.92; letter-spacing: -0.02em; text-transform: uppercase; }
+.dgp-hero__in > div:first-child { container-type: inline-size; }
+.dgp-h1 { font-size: min(clamp(40px, 5.2vw, 86px), var(--fit, 999px)); font-weight: 800; line-height: 0.92; letter-spacing: -0.02em; text-transform: uppercase; }
 .dgp-h1 span { display: block; }
 .dgp-intro { margin: 24px 0 26px; max-width: 40ch; font-size: clamp(17px, 1.3vw, 20px); color: rgba(255, 255, 255, 0.78); }
 .dgp-tags { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -2167,7 +2168,7 @@ body.dg-wd-menu-open::before {
 }
 /* glow theme (the homepage Projects section white and pink glow) */
 .dgp { --webbg: radial-gradient(circle at 89% 12%, rgba(239, 59, 159, 0.18), rgba(239, 59, 159, 0) 28%), radial-gradient(circle at 96% 51%, rgba(185, 0, 115, 0.12), rgba(185, 0, 115, 0) 31%), radial-gradient(circle at 10% 19%, rgba(217, 35, 135, 0.1), rgba(217, 35, 135, 0) 31%), radial-gradient(circle at 61% 100%, rgba(244, 122, 168, 0.1), rgba(244, 122, 168, 0) 34%), linear-gradient(118deg, #fff9f8 0%, #ffffff 42%, #fff9fc 66%, #fff0f6 100%); background: #fff9f8; }
-.dgp-brief, .dgp-after, .dgp-ask, .dgp-related { position: relative; overflow: hidden; background: var(--webbg); }
+.dgp-brief, .dgp-after, .dgp-ask, .dgp-related { position: relative; overflow: hidden; background: #fffafb; }
 .dgp-brief::before, .dgp-after::before, .dgp-ask::before, .dgp-related::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(circle at 1px 1px, rgba(42, 21, 35, 0.16) 0, rgba(42, 21, 35, 0.16) 0.55px, rgba(42, 21, 35, 0) 0.7px) 0 0 / 6px 6px; opacity: 0.12; -webkit-mask-image: radial-gradient(at 52% 44%, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.28) 55%, rgba(0, 0, 0, 0) 84%); mask-image: radial-gradient(at 52% 44%, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.28) 55%, rgba(0, 0, 0, 0) 84%); }
 .dgp-brief::after, .dgp-after::after, .dgp-related::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: -230px; height: 520px; z-index: 0; pointer-events: none; background: radial-gradient(circle at 36% 48%, rgba(185, 0, 115, 0.12), rgba(185, 0, 115, 0) 43%), radial-gradient(circle at 64% 46%, rgba(239, 59, 159, 0.12), rgba(239, 59, 159, 0) 43%), radial-gradient(circle at 72% 63%, rgba(244, 122, 168, 0.08), rgba(244, 122, 168, 0) 39%); filter: blur(28px); }
 .dgp-after::before { -webkit-mask-image: radial-gradient(at 30% 50%, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.28) 55%, rgba(0, 0, 0, 0) 84%); mask-image: radial-gradient(at 30% 50%, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.28) 55%, rgba(0, 0, 0, 0) 84%); }
@@ -3000,6 +3001,13 @@ body.dg-wd-menu-open::before {
   line-height: 1.4;
 }
 
+.dgpf-privacy a {
+  color: rgba(225, 228, 244, 0.72);
+  text-underline-offset: .2em;
+}
+
+.dgpf-privacy a:hover { color: #fff; }
+
 .dgpf-privacy svg {
   flex: 0 0 13px;
   width: 13px;
@@ -3347,7 +3355,7 @@ body.dg-wd-menu-open::before {
       <div>
         <div class="dgp-kicker"><a href="projects.html">Έργα</a><span>/</span><span>Έπιπλα</span></div>
         <span class="dgp-logo" aria-hidden="true" style="height:22px"></span>
-        <h1 class="dgp-h1">Pro <span class="dgp-grad">Home</span></h1>
+        <h1 class="dgp-h1" style="--fit:22.32cqi">Pro<span class="dgp-grad" style="display:inline">Home</span></h1>
         <p class="dgp-intro">Χώροι που εμπνέουν, σε κάθε οθόνη · reels, περιεχόμενο και καμπάνιες για την ProHome</p>
         <div class="dgp-tags">
           <a class="dgp-tag" href="projects/project-prohome.html#dgp-work" data-show="reels">Reels</a>
@@ -3458,7 +3466,7 @@ body.dg-wd-menu-open::before {
             <p class="dgpf-card-subtitle">Συμπληρώστε τη φόρμα και θα επικοινωνήσουμε μαζί σας εντός <strong>24 ωρών</strong></p>
           </div>
         </div>
-        <p class="dgpf-service-tag"><span>Project</span><strong>Pro Home</strong></p>
+        <p class="dgpf-service-tag"><span>Project</span><strong>ProHome</strong></p>
         <form class="dgpf-form" action="https://digiglowmedia.gr/wp-admin/admin-ajax.php" method="post">
           <input type="hidden" name="action" value="digiglow_send_website_form">
           <div class="dgpf-honeypot" aria-hidden="true">
@@ -3518,7 +3526,7 @@ body.dg-wd-menu-open::before {
         </form>
         <div class="dgpf-privacy">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="11" x="5" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          Τα στοιχεία σας παραμένουν ασφαλή και εμπιστευτικά
+          <span>Τα στοιχεία σας παραμένουν ασφαλή και εμπιστευτικά · <a href="/privacy-policy/">Πολιτική απορρήτου</a></span>
         </div>
       </div>
     </div>
@@ -3567,8 +3575,23 @@ body.dg-wd-menu-open::before {
       if (on) { p.classList.remove("is-in"); void p.offsetWidth; p.classList.add("is-in"); }
     });
   }
-  btns.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.key); }); });
-  root.querySelectorAll("[data-show]").forEach(function (a) { a.addEventListener("click", function () { show(a.dataset.show); }); });
+  var keys = btns.map(function (b) { return b.dataset.key; }), work = document.getElementById("dgp-work"), timer = null, seen = false, hold = false;
+  function run() {
+    clearInterval(timer); timer = null;
+    if (keys.length > 1 && seen && !hold && !document.hidden) timer = setInterval(function () {
+      var on = btns.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0];
+      show(keys[(keys.indexOf(on ? on.dataset.key : keys[0]) + 1) % keys.length]);
+    }, 2000);
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.key); run(); }); });
+  root.querySelectorAll("[data-show]").forEach(function (a) { a.addEventListener("click", function () { show(a.dataset.show); run(); }); });
+  if (work && keys.length > 1) {
+    work.addEventListener("mouseenter", function () { hold = true; run(); });
+    work.addEventListener("mouseleave", function () { hold = false; run(); });
+    document.addEventListener("visibilitychange", run);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; run(); }, { threshold: 0.25 }).observe(work);
+    else { seen = true; run(); }
+  }
   var f = document.getElementById("dgpForm"), err = document.getElementById("dgpErr");
   if (!f) return; /* project pages use the service pages request form (dgpf.js) instead */
   f.querySelectorAll("[data-req] input, [data-req] textarea").forEach(function (i) { i.addEventListener("input", function () { i.parentNode.classList.remove("is-bad"); err.textContent = ""; }); });
@@ -4074,9 +4097,15 @@ body.dg-wd-menu-open::before {
   transition: color .25s ease;
 }
 
+.dg-web-footer-v2__news-trust a {
+  color: rgba(255,255,255,.78);
+  text-underline-offset: .2em;
+}
+
 .dg-web-footer-v2__links a:hover,
 .dg-web-footer-v2__contact a:hover,
-.dg-web-footer-v2__bottom a:hover {
+.dg-web-footer-v2__bottom a:hover,
+.dg-web-footer-v2__news-trust a:hover {
   color: #fff;
 }
 
@@ -4296,7 +4325,7 @@ body.dg-wd-menu-open::before {
           </span>
           <button type="submit"><span>Εγγραφή</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </form>
-        <p class="dg-web-footer-v2__news-trust"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Χωρίς spam, διαγραφή με ένα κλικ</p>
+        <p class="dg-web-footer-v2__news-trust"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Χωρίς spam, διαγραφή με ένα κλικ · <a href="/privacy-policy/" data-dg-footer-page="privacy">Πολιτική απορρήτου</a></p>
         <p class="dg-web-footer-v2__news-note" data-dg-newsletter-note role="status" aria-live="polite"></p>
       </div>
     </div>
@@ -4371,9 +4400,9 @@ body.dg-wd-menu-open::before {
     <div class="dg-web-footer-v2__bottom">
       <span>© 2026 DigiGlow Media. All rights reserved.</span>
       <div class="dg-web-footer-v2__bottom-links">
-        <a href="/privacy-policy/">Privacy Policy</a>
-        <a href="/terms-of-use/">Terms of Use</a>
-        <a href="contact.html">Contact</a>
+        <a href="/privacy-policy/" data-dg-footer-page="privacy">Privacy Policy</a>
+        <a href="/cookie-policy/" data-dg-footer-page="cookies">Cookie Policy</a>
+        <a href="/terms-of-use/" data-dg-footer-page="terms">Terms &amp; Company Details</a>
       </div>
     </div>
   </div>
@@ -4412,6 +4441,9 @@ body.dg-wd-menu-open::before {
       file: "blog.html",
       contact: "contact.html"
     },
+    privacy: { elSlug: "privacy-policy", enSlug: "privacy-policy-en", file: "privacy-policy.html", contact: "contact.html" },
+    cookies: { elSlug: "cookie-policy", enSlug: "cookie-policy-en", file: "cookie-policy.html", contact: "contact.html" },
+    terms: { elSlug: "terms-of-use", enSlug: "terms-of-use-en", file: "terms-of-use.html", contact: "contact.html" },
     "wd": { elSlug: "service-web-development", enSlug: "service-web-development-en", file: "service-web-development.html", contact: "contact.html?service=web" },
     "wd-sites": { elSlug: "websites-eshops", enSlug: "websites-eshops-en", file: "web-development.html", contact: "contact.html?service=web" },
     "wd-support": { elSlug: "service-web-development-support-maintenance", enSlug: "service-web-development-support-maintenance-en", file: "service-web-development-support-maintenance.html", contact: "contact.html?service=support" },

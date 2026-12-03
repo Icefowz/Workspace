@@ -819,6 +819,13 @@
   line-height: 1.4;
 }
 
+.dgpf-privacy a {
+  color: rgba(225, 228, 244, 0.72);
+  text-underline-offset: .2em;
+}
+
+.dgpf-privacy a:hover { color: #fff; }
+
 .dgpf-privacy svg {
   flex: 0 0 13px;
   width: 13px;

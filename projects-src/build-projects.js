@@ -56,8 +56,11 @@ const DGPF_CSS = read(W + 'services-src/dgpf.css') + `
 .dgp-form .dgpf-form-wrap :is(h2, h3, p, a, button, input, textarea, label) { font-family: "Manrope", sans-serif; }
 `, DGPF_JS = read(W + 'services-src/dgpf.js');
 const requestForm = (p) => FORM[0]
-  .replace(/<p class="dgpf-service-tag"><span>[^<]*<\/span><strong>[^<]*<\/strong><\/p>/, `<p class="dgpf-service-tag"><span>Project</span><strong>${strip(p.name + ' ' + p.accent)}</strong></p>`)
+  .replace(/<p class="dgpf-service-tag"><span>[^<]*<\/span><strong>[^<]*<\/strong><\/p>/, `<p class="dgpf-service-tag"><span>Project</span><strong>${strip(full(p))}</strong></p>`)
   .replace(/name="project-option" value="[^"]*"/, `name="project-option" value="project-${p.slug}"`);
+
+/* full client name: oneWord in content.js joins the two halves of the title into one word (ProHome, TechSaloniki) */
+const full = (p) => (p.oneWord ? p.name + p.accent : p.name + ' ' + p.accent);
 
 const ICONS = {
   pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
@@ -113,6 +116,29 @@ function sample(p, w, i) {
       </section>`;
 }
 
+/* gallery: every photo of the project from the old site (content.js "gallery"), under the samples of "Η δουλειά μας" */
+const GALLERY_CSS = `
+.dgp-gallery { margin-top: clamp(48px, 6vw, 80px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.dgp-gallery__t { font-size: clamp(22px, 2vw, 30px); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: clamp(20px, 2.4vw, 30px); }
+.dgp-gallery__grid { columns: 3; column-gap: 14px; }
+.dgp-gallery__grid figure { break-inside: avoid; margin: 0 0 14px; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); background: #1b1219; }
+.dgp-gallery__grid img, .dgp-gallery__grid video { display: block; width: 100%; height: auto; }
+@media (max-width: 1033px) { .dgp-gallery__grid { columns: 2; } }
+@media (max-width: 768px) { .dgp-gallery__grid { column-gap: 10px; } .dgp-gallery__grid figure { margin-bottom: 10px; border-radius: 14px; } }
+`;
+function gallery(p) {
+  if (!p.gallery || !p.gallery.length) return '';
+  return `
+      <div class="dgp-gallery" data-dgp-reveal>
+        <h3 class="dgp-gallery__t">Περισσότερα <span class="dgp-grad">από το έργο</span></h3>
+        <div class="dgp-gallery__grid">
+${p.gallery.map((g) => (g.video
+    ? `          <figure><video src="${g.video}" poster="${g.poster}" muted loop playsinline autoplay preload="none" aria-label="${attr(g.alt)}"></video></figure>`
+    : `          <figure><img src="${g.img}" alt="${attr(g.alt)}" loading="lazy" decoding="async"></figure>`)).join('\n')}
+        </div>
+      </div>`;
+}
+
 /* related: the projects that share the most tags with this one, then the next ones in the list */
 function related(p) {
   const mine = cardOf(p).tags;
@@ -128,13 +154,14 @@ function main(p) {
     <div class="dgp-wrap dgp-hero__in">
       <div>
         <div class="dgp-kicker"><a href="projects.html">Έργα</a><span>/</span><span>${p.kicker}</span></div>
-        ${p.logo ? `<img class="dgp-logo" src="${p.logo}" alt="${attr(p.name + ' ' + p.accent)}">` : '<span class="dgp-logo" aria-hidden="true" style="height:22px"></span>'}
-        <h1 class="dgp-h1">${p.name} <span class="dgp-grad">${p.accent}</span></h1>
+        ${p.logo ? `<img class="dgp-logo" src="${p.logo}" alt="${attr(full(p))}">` : '<span class="dgp-logo" aria-hidden="true" style="height:22px"></span>'}
+        <h1 class="dgp-h1" style="--fit:${(100 / (Math.max(...full(p).split(/\s+/).map((w) => w.length)) * 0.64)).toFixed(2)}cqi">${p.oneWord ? `${p.name}<span class="dgp-grad" style="display:inline">${p.accent}</span>` : `${p.name} <span class="dgp-grad">${p.accent}</span>`}</h1>
         <p class="dgp-intro">${p.intro}</p>
         <div class="dgp-tags">
 ${work.map((w) => `          <a class="dgp-tag" href="#dgp-work" data-show="${w.key}">${w.label}</a>`).join('\n')}
           <a class="dgp-tag" href="#dgp-after">${p.afterTag}</a>
-        </div>
+        </div>${p.live ? `
+        <a class="dgp-btn" href="${p.live}" target="_blank" rel="noopener" style="margin-top:26px">Live project ${ARROW}</a>` : ''}
       </div>
       <figure class="dgp-stage" data-dgp-reveal>
         <div class="dgp-browser">
@@ -169,7 +196,7 @@ ${work.map((w, i) => `          <button type="button" data-key="${w.key}" aria-c
         </div>` : ''}
       </div>
 
-${work.map((w, i) => sample(p, w, i)).join('\n\n')}
+${work.map((w, i) => sample(p, w, i)).join('\n\n')}${gallery(p)}
     </div>
   </section>
 
@@ -208,7 +235,7 @@ ${requestForm(p)}
 ${related(p).map((x) => `        <a href="${fileOf(x)}">
           <img src="${cardOf(x).img || x.hero}" alt="" loading="lazy" decoding="async">
           <span class="dgp-go" aria-hidden="true">${ARROW}</span>
-          <div><h3>${x.name} ${x.accent}</h3><p>${cardOf(x).desc}</p></div>
+          <div><h3>${full(x)}</h3><p>${cardOf(x).desc}</p></div>
         </a>`).join('\n')}
       </div>
     </div>
@@ -224,7 +251,7 @@ function page(p) {
 <meta charset="utf-8">
 <base href="../">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${strip(p.name + ' ' + p.accent)} | DigiGlow Media</title>
+<title>${strip(full(p))} | DigiGlow Media</title>
 <meta name="description" content="${attr(strip(p.intro))}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -241,7 +268,7 @@ ${headerJs}
 ${style}
 <style>
 /* ===== project request form (the service pages form, services-src/dgpf.css) ===== */
-${DGPF_CSS}
+${DGPF_CSS}${p.gallery ? GALLERY_CSS : ''}
 </style>
 
 ${main(p)}

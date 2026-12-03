@@ -5,7 +5,7 @@
 <base href="../">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Techstars Startup Weekend | DigiGlow Media</title>
-<meta name="description" content="Ένα σαββατοκύριακο για ιδέες · το website, η επικοινωνία και η κάλυψη του Techstars Startup Weekend Thessaloniki">
+<meta name="description" content="Μια παγκόσμια εμπειρία pre acceleration σε 54 ώρες · η πλήρης διοργάνωση του Techstars Startup Weekend Thessaloniki 2025">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
@@ -2038,7 +2038,8 @@ body.dg-wd-menu-open::before {
 .dgp-hero .dgp-kicker { color: rgba(255, 255, 255, 0.6); }
 .dgp-hero__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(30px, 5vw, 70px); align-items: center; }
 .dgp-logo { display: block; height: 46px; width: auto; margin: 22px 0 18px; opacity: 0.95; }
-.dgp-h1 { font-size: clamp(40px, 5.2vw, 86px); font-weight: 800; line-height: 0.92; letter-spacing: -0.02em; text-transform: uppercase; }
+.dgp-hero__in > div:first-child { container-type: inline-size; }
+.dgp-h1 { font-size: min(clamp(40px, 5.2vw, 86px), var(--fit, 999px)); font-weight: 800; line-height: 0.92; letter-spacing: -0.02em; text-transform: uppercase; }
 .dgp-h1 span { display: block; }
 .dgp-intro { margin: 24px 0 26px; max-width: 40ch; font-size: clamp(17px, 1.3vw, 20px); color: rgba(255, 255, 255, 0.78); }
 .dgp-tags { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -2167,7 +2168,7 @@ body.dg-wd-menu-open::before {
 }
 /* glow theme (the homepage Projects section white and pink glow) */
 .dgp { --webbg: radial-gradient(circle at 89% 12%, rgba(239, 59, 159, 0.18), rgba(239, 59, 159, 0) 28%), radial-gradient(circle at 96% 51%, rgba(185, 0, 115, 0.12), rgba(185, 0, 115, 0) 31%), radial-gradient(circle at 10% 19%, rgba(217, 35, 135, 0.1), rgba(217, 35, 135, 0) 31%), radial-gradient(circle at 61% 100%, rgba(244, 122, 168, 0.1), rgba(244, 122, 168, 0) 34%), linear-gradient(118deg, #fff9f8 0%, #ffffff 42%, #fff9fc 66%, #fff0f6 100%); background: #fff9f8; }
-.dgp-brief, .dgp-after, .dgp-ask, .dgp-related { position: relative; overflow: hidden; background: var(--webbg); }
+.dgp-brief, .dgp-after, .dgp-ask, .dgp-related { position: relative; overflow: hidden; background: #fffafb; }
 .dgp-brief::before, .dgp-after::before, .dgp-ask::before, .dgp-related::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(circle at 1px 1px, rgba(42, 21, 35, 0.16) 0, rgba(42, 21, 35, 0.16) 0.55px, rgba(42, 21, 35, 0) 0.7px) 0 0 / 6px 6px; opacity: 0.12; -webkit-mask-image: radial-gradient(at 52% 44%, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.28) 55%, rgba(0, 0, 0, 0) 84%); mask-image: radial-gradient(at 52% 44%, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.28) 55%, rgba(0, 0, 0, 0) 84%); }
 .dgp-brief::after, .dgp-after::after, .dgp-related::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: -230px; height: 520px; z-index: 0; pointer-events: none; background: radial-gradient(circle at 36% 48%, rgba(185, 0, 115, 0.12), rgba(185, 0, 115, 0) 43%), radial-gradient(circle at 64% 46%, rgba(239, 59, 159, 0.12), rgba(239, 59, 159, 0) 43%), radial-gradient(circle at 72% 63%, rgba(244, 122, 168, 0.08), rgba(244, 122, 168, 0) 39%); filter: blur(28px); }
 .dgp-after::before { -webkit-mask-image: radial-gradient(at 30% 50%, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.28) 55%, rgba(0, 0, 0, 0) 84%); mask-image: radial-gradient(at 30% 50%, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.28) 55%, rgba(0, 0, 0, 0) 84%); }
@@ -3000,6 +3001,13 @@ body.dg-wd-menu-open::before {
   line-height: 1.4;
 }
 
+.dgpf-privacy a {
+  color: rgba(225, 228, 244, 0.72);
+  text-underline-offset: .2em;
+}
+
+.dgpf-privacy a:hover { color: #fff; }
+
 .dgpf-privacy svg {
   flex: 0 0 13px;
   width: 13px;
@@ -3339,6 +3347,14 @@ body.dg-wd-menu-open::before {
 .dgp-form .dgpf-form-wrap, .dgp-form .dgpf-form-wrap *, .dgp-form .dgpf-form-wrap *::before, .dgp-form .dgpf-form-wrap *::after { box-sizing: border-box; }
 .dgp-form .dgpf-form-wrap :is(h2, h3, p, a, button, input, textarea, label) { font-family: "Manrope", sans-serif; }
 
+.dgp-gallery { margin-top: clamp(48px, 6vw, 80px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.dgp-gallery__t { font-size: clamp(22px, 2vw, 30px); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: clamp(20px, 2.4vw, 30px); }
+.dgp-gallery__grid { columns: 3; column-gap: 14px; }
+.dgp-gallery__grid figure { break-inside: avoid; margin: 0 0 14px; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); background: #1b1219; }
+.dgp-gallery__grid img, .dgp-gallery__grid video { display: block; width: 100%; height: auto; }
+@media (max-width: 1033px) { .dgp-gallery__grid { columns: 2; } }
+@media (max-width: 768px) { .dgp-gallery__grid { column-gap: 10px; } .dgp-gallery__grid figure { margin-bottom: 10px; border-radius: 14px; } }
+
 </style>
 
 <main class="dgp" data-dg-nav-theme="light">
@@ -3347,29 +3363,31 @@ body.dg-wd-menu-open::before {
       <div>
         <div class="dgp-kicker"><a href="projects.html">Έργα</a><span>/</span><span>Events</span></div>
         <img class="dgp-logo" src="assets/clients/startup-weekend-logo-3-lines_2.webp" alt="Techstars Startup Weekend">
-        <h1 class="dgp-h1">Techstars <span class="dgp-grad">Startup Weekend</span></h1>
-        <p class="dgp-intro">Ένα σαββατοκύριακο για ιδέες · το website, η επικοινωνία και η κάλυψη του Techstars Startup Weekend Thessaloniki</p>
+        <h1 class="dgp-h1" style="--fit:17.36cqi">Techstars <span class="dgp-grad">Startup Weekend</span></h1>
+        <p class="dgp-intro">Μια παγκόσμια εμπειρία pre acceleration σε 54 ώρες · η πλήρης διοργάνωση του Techstars Startup Weekend Thessaloniki 2025</p>
         <div class="dgp-tags">
           <a class="dgp-tag" href="projects/project-techstars-startup-weekend.html#dgp-work" data-show="web">Web Development</a>
           <a class="dgp-tag" href="projects/project-techstars-startup-weekend.html#dgp-work" data-show="event">Event</a>
+          <a class="dgp-tag" href="projects/project-techstars-startup-weekend.html#dgp-work" data-show="branding">Branding &amp; Print</a>
           <a class="dgp-tag" href="projects/project-techstars-startup-weekend.html#dgp-after">Επικοινωνία</a>
         </div>
+        <a class="dgp-btn" href="https://swthessaloniki.com/el/arxiki/" target="_blank" rel="noopener" style="margin-top:26px">Live project <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
       </div>
       <figure class="dgp-stage" data-dgp-reveal>
         <div class="dgp-browser">
-          <div class="dgp-browser__bar"><i></i><i></i><i></i><span>startupweekend.gr</span></div>
+          <div class="dgp-browser__bar"><i></i><i></i><i></i><span>swthessaloniki.com</span></div>
           <img src="assets/web/techstars-home.webp" alt="Το website του Techstars Startup Weekend" fetchpriority="high">
         </div>
-        <div class="dgp-phone"><img src="assets/web/techstars-home.webp" alt=""><b>Εγγραφή</b></div>
+        <div class="dgp-phone"><img src="assets/projects/techstars-startup-weekend/031-CALL-FOR-PARTICIPANTS-INSTAGRAM-1080x1350-1.webp" alt="Ανάρτηση για τη συμμετοχή στο Startup Weekend"><b>Εγγραφή</b></div>
       </figure>
     </div>
   </section>
 
   <div class="dgp-wrap dgp-facts" data-dgp-reveal>
     <dl>
-      <div><dt>Πελάτης</dt><dd>Techstars Startup Weekend</dd></div>
-      <div><dt>Ανάθεση</dt><dd>Website, επικοινωνία &amp; κάλυψη</dd></div>
-      <div><dt>Πόλη</dt><dd>Θεσσαλονίκη</dd></div>
+      <div><dt>Πελάτης</dt><dd>Techstars Startup Weekend Thessaloniki</dd></div>
+      <div><dt>Ανάθεση</dt><dd>Διοργάνωση, website &amp; επικοινωνία</dd></div>
+      <div><dt>Διάρκεια</dt><dd>54 ώρες</dd></div>
     </dl>
   </div>
 
@@ -3377,7 +3395,7 @@ body.dg-wd-menu-open::before {
     <i class="dgp-mesh dgp-mesh--l" aria-hidden="true"></i>
     <div class="dgp-wrap dgp-brief__in">
       <h2 class="dgp-h2" data-dgp-reveal>Το <span class="dgp-grad">ζητούμενο</span></h2>
-      <p data-dgp-reveal>Το Startup Weekend χρειαζόταν <strong>ένα σημείο όπου συμμετέχοντες, mentors και χορηγοί βρίσκουν ό,τι χρειάζονται</strong> · φτιάξαμε το website, τρέξαμε την επικοινωνία πριν από το event και καλύψαμε όλο το σαββατοκύριακο</p>
+      <p data-dgp-reveal>Το Techstars Startup Weekend Thessaloniki 2025 χρειαζόταν <strong>πλήρη υλοποίηση με τα παγκόσμια πρότυπα της Techstars</strong> · διαχειριστήκαμε όλη τη δομή του event, από τους συμμετέχοντες μέχρι τους mentors και τους κριτές, σύμφωνα με την επίσημη μεθοδολογία</p>
     </div>
   </section>
 
@@ -3388,51 +3406,100 @@ body.dg-wd-menu-open::before {
         <div class="dgp-switch" role="group" aria-label="Επιλογή παραδοτέου">
           <button type="button" data-key="web" aria-controls="dgp-web" aria-pressed="true">Web Development</button>
           <button type="button" data-key="event" aria-controls="dgp-event" aria-pressed="false">Event</button>
+          <button type="button" data-key="branding" aria-controls="dgp-branding" aria-pressed="false">Branding &amp; Print</button>
         </div>
       </div>
 
       <section class="dgp-sample" id="dgp-web" data-dgp-reveal>
         <figure>
           <div class="dgp-shot"><img src="assets/web/techstars-home.webp" alt="Το website του event" loading="lazy" decoding="async"></div>
-          <figcaption class="dgp-note">Θέση δείγματος · πρόγραμμα, mentors και χορηγοί</figcaption>
+          <figcaption class="dgp-note">Το website του Startup Weekend</figcaption>
         </figure>
         <div>
-          <h3>Όλο το event σε ένα site</h3>
-          <p>Πρόγραμμα, mentors, χορηγοί, workshops και εγγραφές οργανωμένα ώστε ο επισκέπτης να βρίσκει αμέσως αυτό που ψάχνει</p>
-          <ul class="dgp-list"><li>Πρόγραμμα</li><li>Mentors</li><li>Χορηγοί</li><li>Εγγραφές</li></ul>
+          <h3>Website και εγγραφές</h3>
+          <p>Αναπτύξαμε το website και το σύστημα εγγραφών και γράψαμε το περιεχόμενο, ώστε συμμετέχοντες, mentors και χορηγοί να βρίσκουν αμέσως ό,τι χρειάζονται</p>
+          <ul class="dgp-list"><li>Website</li><li>Εγγραφές</li><li>Copywriting</li><li>UI &amp; UX</li></ul>
         </div>
       </section>
 
       <section class="dgp-sample" id="dgp-event" hidden>
         <figure>
           <div class="dgp-reel">
-            <figure><img src="assets/web/techstars-home.webp" alt="" loading="lazy"></figure>
-            <figure><img src="assets/web/techstars-home.webp" alt="Κάλυψη του Startup Weekend" loading="lazy"><span class="dgp-play" aria-hidden="true"></span></figure>
-            <figure><img src="assets/web/techstars-home.webp" alt="" loading="lazy"></figure>
+            <figure><img src="assets/projects/techstars-startup-weekend/001-4S0A8650-scaled.webp" alt="" loading="lazy"></figure>
+            <figure><img src="assets/projects/techstars-startup-weekend/012-4S0A10522-scaled.webp" alt="Στιγμές από το Startup Weekend" loading="lazy"><span class="dgp-play" aria-hidden="true"></span></figure>
+            <figure><img src="assets/projects/techstars-startup-weekend/014-4S0A4938-scaled.webp" alt="" loading="lazy"></figure>
           </div>
-          <figcaption class="dgp-note">Θέση δείγματος · κάλυψη του event</figcaption>
+          <figcaption class="dgp-note">Στιγμές από τις 54 ώρες του event</figcaption>
         </figure>
         <div>
-          <h3>Επικοινωνία και κάλυψη</h3>
-          <p>Τρέξαμε την επικοινωνία πριν από το event και καλύψαμε τις παρουσιάσεις και τις στιγμές του σαββατοκύριακου</p>
-          <ul class="dgp-list"><li>Επικοινωνία</li><li>Social media</li><li>Φωτογραφία</li><li>Video</li></ul>
+          <h3>54 ώρες εντατικής δουλειάς</h3>
+          <p>Στο εντατικό πρόγραμμα των 54 ωρών δώσαμε πλήρη τεχνική και επιχειρησιακή υποστήριξη, με πιστοποιημένο facilitation, workshops και panel συζητήσεις</p>
+          <ul class="dgp-list"><li>Διοργάνωση</li><li>Mentors &amp; κριτές</li><li>Workshops</li><li>Panels</li></ul>
         </div>
       </section>
+
+      <section class="dgp-sample" id="dgp-branding" hidden>
+        <figure>
+          <div class="dgp-shot"><img src="assets/projects/techstars-startup-weekend/030-Tote-Bag-Mockup-3-scaled.webp" alt="Tote bag του Techstars Startup Weekend Thessaloniki" loading="lazy" decoding="async"></div>
+          <figcaption class="dgp-note">Branded υλικά του event</figcaption>
+        </figure>
+        <div>
+          <h3>Ένα event με ενιαία εικόνα</h3>
+          <p>Το branding του χώρου, τα προωθητικά υλικά και η οπτική ταυτότητα έδωσαν στο event ένα επαγγελματικό και συνεκτικό περιβάλλον, από τα t shirts μέχρι τα lanyards</p>
+          <ul class="dgp-list"><li>Branding χώρου</li><li>Προωθητικά υλικά</li><li>Social media</li><li>Merch</li></ul>
+        </div>
+      </section>
+      <div class="dgp-gallery" data-dgp-reveal>
+        <h3 class="dgp-gallery__t">Περισσότερα <span class="dgp-grad">από το έργο</span></h3>
+        <div class="dgp-gallery__grid">
+          <figure><img src="assets/projects/techstars-startup-weekend/001-4S0A8650-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/002-4S0A8668-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/003-4S0A8755-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/004-4S0A8796-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/005-4S0A9260-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/006-4S0A9313-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/007-4S0A9345-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/008-4S0A10069-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/009-4S0A10086-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/010-4S0A10146-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/011-4S0A10472-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/012-4S0A10522-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/013-4S0A10571-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/014-4S0A4938-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/015-4S0A5125-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/016-4S0A5191-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/017-4S0A5591-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/018-4S0A6341-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/019-Pwc.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/020-e5rghte-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/021-facilitator.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/022-Mens-T-Shirt-Mockup-1-black-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/023-Hell.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/024-LANYARD-MOCKUP-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/025-Techstars_SW-VOLUNTEERS-Instagram-1080x1350px.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/026-Tote-Bag-Mockup-1-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/027-Techstars_SW-SAVE-THE-DATE-eng.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/028-Mens-T-Shirt-Mockup-1-white-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/029-AI-Party-Instagram-1080x1350px-1.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/030-Tote-Bag-Mockup-3-scaled.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/techstars-startup-weekend/031-CALL-FOR-PARTICIPANTS-INSTAGRAM-1080x1350-1.webp" alt="Το Techstars Startup Weekend Thessaloniki 2025" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="dgp-sec dgp-after dgp-light" id="dgp-after">
     <i class="dgp-mesh dgp-mesh--r" aria-hidden="true"></i>
     <div class="dgp-wrap dgp-after__in">
-      <h2 class="dgp-h2" data-dgp-reveal>Μετά το <span class="dgp-grad">event</span></h2>
+      <h2 class="dgp-h2" data-dgp-reveal>Επικοινωνία και <span class="dgp-grad">απολογισμός</span></h2>
       <div data-dgp-reveal>
-        <p>Το υλικό της κάλυψης έμεινε διαθέσιμο για την επόμενη διοργάνωση και για την επικοινωνία των χορηγών</p>
-        <p>Το website συνεχίζει να παρουσιάζει το event και τους συνεργάτες του</p>
+        <p>Δημιουργήσαμε ένα ολοκληρωμένο οικοσύστημα επικοινωνίας, με περιεχόμενο website, δομημένα κείμενα, storytelling στα social media, συνέντευξη Τύπου και σχέσεις με τα μέσα</p>
+        <p>Το event ολοκληρώθηκε με αναλυτικό απολογισμό για την απόδοση, τα αποτελέσματα και τον αντίκτυπό του, ενισχύοντας τη θέση του ως σημαντική πρωτοβουλία καινοτομίας για το startup οικοσύστημα της περιοχής</p>
         <div class="dgp-chans">
           <div class="dgp-chan"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></i><b>Website</b><span>Event &amp; εγγραφές</span></div>
           <div class="dgp-chan"><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></i><b>Social media</b><span>Πριν &amp; μετά</span></div>
-          <div class="dgp-chan"><i><svg viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></i><b>Κάλυψη</b><span>Φωτογραφία &amp; video</span></div>
-          <div class="dgp-chan"><i><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5.2a3.3 3.3 0 0 1 0 6.6M18 14.8c2 .6 3.2 2.3 3.5 5.2"/></svg></i><b>Κοινότητα</b><span>Mentors &amp; χορηγοί</span></div>
+          <div class="dgp-chan"><i><svg viewBox="0 0 24 24"><path d="M3 11l15-6v14L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3"/></svg></i><b>Τύπος</b><span>Συνέντευξη Τύπου</span></div>
+          <div class="dgp-chan"><i><svg viewBox="0 0 24 24"><path d="M4 19l6-6 4 4 6.5-8"/><path d="M15 9h5.5v5.5"/></svg></i><b>Απολογισμός</b><span>Αποτελέσματα</span></div>
         </div>
       </div>
     </div>
@@ -3443,7 +3510,7 @@ body.dg-wd-menu-open::before {
       <div class="dgp-form" data-dgp-reveal>
         <div>
           <h2 class="dgp-h2">Οργανώνετε το δικό σας event;</h2>
-          <p>Πείτε μας τι χρειάζεστε · από το website του event μέχρι την επικοινωνία και την κάλυψη</p>
+          <p>Πείτε μας τι χρειάζεστε · από τη διοργάνωση και το website μέχρι την επικοινωνία και την κάλυψη</p>
         </div>
     <div class="dgpf-form-wrap">
       <div class="dgpf-card">
@@ -3518,7 +3585,7 @@ body.dg-wd-menu-open::before {
         </form>
         <div class="dgpf-privacy">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="11" x="5" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          Τα στοιχεία σας παραμένουν ασφαλή και εμπιστευτικά
+          <span>Τα στοιχεία σας παραμένουν ασφαλή και εμπιστευτικά · <a href="/privacy-policy/">Πολιτική απορρήτου</a></span>
         </div>
       </div>
     </div>
@@ -3567,8 +3634,23 @@ body.dg-wd-menu-open::before {
       if (on) { p.classList.remove("is-in"); void p.offsetWidth; p.classList.add("is-in"); }
     });
   }
-  btns.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.key); }); });
-  root.querySelectorAll("[data-show]").forEach(function (a) { a.addEventListener("click", function () { show(a.dataset.show); }); });
+  var keys = btns.map(function (b) { return b.dataset.key; }), work = document.getElementById("dgp-work"), timer = null, seen = false, hold = false;
+  function run() {
+    clearInterval(timer); timer = null;
+    if (keys.length > 1 && seen && !hold && !document.hidden) timer = setInterval(function () {
+      var on = btns.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0];
+      show(keys[(keys.indexOf(on ? on.dataset.key : keys[0]) + 1) % keys.length]);
+    }, 2000);
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.key); run(); }); });
+  root.querySelectorAll("[data-show]").forEach(function (a) { a.addEventListener("click", function () { show(a.dataset.show); run(); }); });
+  if (work && keys.length > 1) {
+    work.addEventListener("mouseenter", function () { hold = true; run(); });
+    work.addEventListener("mouseleave", function () { hold = false; run(); });
+    document.addEventListener("visibilitychange", run);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; run(); }, { threshold: 0.25 }).observe(work);
+    else { seen = true; run(); }
+  }
   var f = document.getElementById("dgpForm"), err = document.getElementById("dgpErr");
   if (!f) return; /* project pages use the service pages request form (dgpf.js) instead */
   f.querySelectorAll("[data-req] input, [data-req] textarea").forEach(function (i) { i.addEventListener("input", function () { i.parentNode.classList.remove("is-bad"); err.textContent = ""; }); });
@@ -4074,9 +4156,15 @@ body.dg-wd-menu-open::before {
   transition: color .25s ease;
 }
 
+.dg-web-footer-v2__news-trust a {
+  color: rgba(255,255,255,.78);
+  text-underline-offset: .2em;
+}
+
 .dg-web-footer-v2__links a:hover,
 .dg-web-footer-v2__contact a:hover,
-.dg-web-footer-v2__bottom a:hover {
+.dg-web-footer-v2__bottom a:hover,
+.dg-web-footer-v2__news-trust a:hover {
   color: #fff;
 }
 
@@ -4296,7 +4384,7 @@ body.dg-wd-menu-open::before {
           </span>
           <button type="submit"><span>Εγγραφή</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </form>
-        <p class="dg-web-footer-v2__news-trust"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Χωρίς spam, διαγραφή με ένα κλικ</p>
+        <p class="dg-web-footer-v2__news-trust"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Χωρίς spam, διαγραφή με ένα κλικ · <a href="/privacy-policy/" data-dg-footer-page="privacy">Πολιτική απορρήτου</a></p>
         <p class="dg-web-footer-v2__news-note" data-dg-newsletter-note role="status" aria-live="polite"></p>
       </div>
     </div>
@@ -4371,9 +4459,9 @@ body.dg-wd-menu-open::before {
     <div class="dg-web-footer-v2__bottom">
       <span>© 2026 DigiGlow Media. All rights reserved.</span>
       <div class="dg-web-footer-v2__bottom-links">
-        <a href="/privacy-policy/">Privacy Policy</a>
-        <a href="/terms-of-use/">Terms of Use</a>
-        <a href="contact.html">Contact</a>
+        <a href="/privacy-policy/" data-dg-footer-page="privacy">Privacy Policy</a>
+        <a href="/cookie-policy/" data-dg-footer-page="cookies">Cookie Policy</a>
+        <a href="/terms-of-use/" data-dg-footer-page="terms">Terms &amp; Company Details</a>
       </div>
     </div>
   </div>
@@ -4412,6 +4500,9 @@ body.dg-wd-menu-open::before {
       file: "blog.html",
       contact: "contact.html"
     },
+    privacy: { elSlug: "privacy-policy", enSlug: "privacy-policy-en", file: "privacy-policy.html", contact: "contact.html" },
+    cookies: { elSlug: "cookie-policy", enSlug: "cookie-policy-en", file: "cookie-policy.html", contact: "contact.html" },
+    terms: { elSlug: "terms-of-use", enSlug: "terms-of-use-en", file: "terms-of-use.html", contact: "contact.html" },
     "wd": { elSlug: "service-web-development", enSlug: "service-web-development-en", file: "service-web-development.html", contact: "contact.html?service=web" },
     "wd-sites": { elSlug: "websites-eshops", enSlug: "websites-eshops-en", file: "web-development.html", contact: "contact.html?service=web" },
     "wd-support": { elSlug: "service-web-development-support-maintenance", enSlug: "service-web-development-support-maintenance-en", file: "service-web-development-support-maintenance.html", contact: "contact.html?service=support" },

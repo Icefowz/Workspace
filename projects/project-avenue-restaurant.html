@@ -5,7 +5,7 @@
 <base href="../">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Avenue Restaurant | DigiGlow Media</title>
-<meta name="description" content="Από την οθόνη στο τραπέζι · η ιστοσελίδα, οι φωτογραφίες και τα έντυπα μενού ενός εστιατορίου">
+<meta name="description" content="Ψηφιακή στρατηγική για ένα premium εστιατόριο · θέση πολυτέλειας, εμπειρία που φαίνεται και ενιαία εικόνα online και στον χώρο">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
@@ -2038,7 +2038,8 @@ body.dg-wd-menu-open::before {
 .dgp-hero .dgp-kicker { color: rgba(255, 255, 255, 0.6); }
 .dgp-hero__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(30px, 5vw, 70px); align-items: center; }
 .dgp-logo { display: block; height: 46px; width: auto; margin: 22px 0 18px; opacity: 0.95; }
-.dgp-h1 { font-size: clamp(40px, 5.2vw, 86px); font-weight: 800; line-height: 0.92; letter-spacing: -0.02em; text-transform: uppercase; }
+.dgp-hero__in > div:first-child { container-type: inline-size; }
+.dgp-h1 { font-size: min(clamp(40px, 5.2vw, 86px), var(--fit, 999px)); font-weight: 800; line-height: 0.92; letter-spacing: -0.02em; text-transform: uppercase; }
 .dgp-h1 span { display: block; }
 .dgp-intro { margin: 24px 0 26px; max-width: 40ch; font-size: clamp(17px, 1.3vw, 20px); color: rgba(255, 255, 255, 0.78); }
 .dgp-tags { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -2167,7 +2168,7 @@ body.dg-wd-menu-open::before {
 }
 /* glow theme (the homepage Projects section white and pink glow) */
 .dgp { --webbg: radial-gradient(circle at 89% 12%, rgba(239, 59, 159, 0.18), rgba(239, 59, 159, 0) 28%), radial-gradient(circle at 96% 51%, rgba(185, 0, 115, 0.12), rgba(185, 0, 115, 0) 31%), radial-gradient(circle at 10% 19%, rgba(217, 35, 135, 0.1), rgba(217, 35, 135, 0) 31%), radial-gradient(circle at 61% 100%, rgba(244, 122, 168, 0.1), rgba(244, 122, 168, 0) 34%), linear-gradient(118deg, #fff9f8 0%, #ffffff 42%, #fff9fc 66%, #fff0f6 100%); background: #fff9f8; }
-.dgp-brief, .dgp-after, .dgp-ask, .dgp-related { position: relative; overflow: hidden; background: var(--webbg); }
+.dgp-brief, .dgp-after, .dgp-ask, .dgp-related { position: relative; overflow: hidden; background: #fffafb; }
 .dgp-brief::before, .dgp-after::before, .dgp-ask::before, .dgp-related::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(circle at 1px 1px, rgba(42, 21, 35, 0.16) 0, rgba(42, 21, 35, 0.16) 0.55px, rgba(42, 21, 35, 0) 0.7px) 0 0 / 6px 6px; opacity: 0.12; -webkit-mask-image: radial-gradient(at 52% 44%, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.28) 55%, rgba(0, 0, 0, 0) 84%); mask-image: radial-gradient(at 52% 44%, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.28) 55%, rgba(0, 0, 0, 0) 84%); }
 .dgp-brief::after, .dgp-after::after, .dgp-related::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: -230px; height: 520px; z-index: 0; pointer-events: none; background: radial-gradient(circle at 36% 48%, rgba(185, 0, 115, 0.12), rgba(185, 0, 115, 0) 43%), radial-gradient(circle at 64% 46%, rgba(239, 59, 159, 0.12), rgba(239, 59, 159, 0) 43%), radial-gradient(circle at 72% 63%, rgba(244, 122, 168, 0.08), rgba(244, 122, 168, 0) 39%); filter: blur(28px); }
 .dgp-after::before { -webkit-mask-image: radial-gradient(at 30% 50%, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.28) 55%, rgba(0, 0, 0, 0) 84%); mask-image: radial-gradient(at 30% 50%, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.28) 55%, rgba(0, 0, 0, 0) 84%); }
@@ -3000,6 +3001,13 @@ body.dg-wd-menu-open::before {
   line-height: 1.4;
 }
 
+.dgpf-privacy a {
+  color: rgba(225, 228, 244, 0.72);
+  text-underline-offset: .2em;
+}
+
+.dgpf-privacy a:hover { color: #fff; }
+
 .dgpf-privacy svg {
   flex: 0 0 13px;
   width: 13px;
@@ -3339,6 +3347,14 @@ body.dg-wd-menu-open::before {
 .dgp-form .dgpf-form-wrap, .dgp-form .dgpf-form-wrap *, .dgp-form .dgpf-form-wrap *::before, .dgp-form .dgpf-form-wrap *::after { box-sizing: border-box; }
 .dgp-form .dgpf-form-wrap :is(h2, h3, p, a, button, input, textarea, label) { font-family: "Manrope", sans-serif; }
 
+.dgp-gallery { margin-top: clamp(48px, 6vw, 80px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.dgp-gallery__t { font-size: clamp(22px, 2vw, 30px); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: clamp(20px, 2.4vw, 30px); }
+.dgp-gallery__grid { columns: 3; column-gap: 14px; }
+.dgp-gallery__grid figure { break-inside: avoid; margin: 0 0 14px; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); background: #1b1219; }
+.dgp-gallery__grid img, .dgp-gallery__grid video { display: block; width: 100%; height: auto; }
+@media (max-width: 1033px) { .dgp-gallery__grid { columns: 2; } }
+@media (max-width: 768px) { .dgp-gallery__grid { column-gap: 10px; } .dgp-gallery__grid figure { margin-bottom: 10px; border-radius: 14px; } }
+
 </style>
 
 <main class="dgp" data-dg-nav-theme="light">
@@ -3347,18 +3363,19 @@ body.dg-wd-menu-open::before {
       <div>
         <div class="dgp-kicker"><a href="projects.html">Έργα</a><span>/</span><span>Εστίαση</span></div>
         <img class="dgp-logo" src="assets/clients/avenue-logo-white.webp" alt="Avenue Restaurant">
-        <h1 class="dgp-h1">Avenue <span class="dgp-grad">Restaurant</span></h1>
-        <p class="dgp-intro">Από την οθόνη στο τραπέζι · η ιστοσελίδα, οι φωτογραφίες και τα έντυπα μενού ενός εστιατορίου</p>
+        <h1 class="dgp-h1" style="--fit:15.63cqi">Avenue <span class="dgp-grad">Restaurant</span></h1>
+        <p class="dgp-intro">Ψηφιακή στρατηγική για ένα premium εστιατόριο · θέση πολυτέλειας, εμπειρία που φαίνεται και ενιαία εικόνα online και στον χώρο</p>
         <div class="dgp-tags">
           <a class="dgp-tag" href="projects/project-avenue-restaurant.html#dgp-work" data-show="web">Web Development</a>
           <a class="dgp-tag" href="projects/project-avenue-restaurant.html#dgp-work" data-show="photo">Video &amp; Photo</a>
           <a class="dgp-tag" href="projects/project-avenue-restaurant.html#dgp-work" data-show="print">Branding &amp; Print</a>
           <a class="dgp-tag" href="projects/project-avenue-restaurant.html#dgp-after">Digital Marketing</a>
         </div>
+        <a class="dgp-btn" href="https://avenuethess.gr/en/" target="_blank" rel="noopener" style="margin-top:26px">Live project <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
       </div>
       <figure class="dgp-stage" data-dgp-reveal>
         <div class="dgp-browser">
-          <div class="dgp-browser__bar"><i></i><i></i><i></i><span>avenue-restaurant.gr</span></div>
+          <div class="dgp-browser__bar"><i></i><i></i><i></i><span>avenuethess.gr</span></div>
           <img src="assets/web/avenue-home.webp" alt="Η αρχική σελίδα του Avenue Restaurant" fetchpriority="high">
         </div>
         <div class="dgp-phone"><img src="assets/reels/poster-avenue.webp" alt="Πιάτο από το μενού του Avenue"><b>Κράτηση</b></div>
@@ -3369,7 +3386,7 @@ body.dg-wd-menu-open::before {
   <div class="dgp-wrap dgp-facts" data-dgp-reveal>
     <dl>
       <div><dt>Πελάτης</dt><dd>Avenue Restaurant</dd></div>
-      <div><dt>Ανάθεση</dt><dd>Ιστοσελίδα, παραγωγή &amp; επικοινωνία</dd></div>
+      <div><dt>Ανάθεση</dt><dd>Website, social media, διαφήμιση &amp; έντυπα</dd></div>
       <div><dt>Κύρια καμπάνια</dt><dd>Έως τον Φεβρουάριο 2026</dd></div>
     </dl>
   </div>
@@ -3378,7 +3395,7 @@ body.dg-wd-menu-open::before {
     <i class="dgp-mesh dgp-mesh--l" aria-hidden="true"></i>
     <div class="dgp-wrap dgp-brief__in">
       <h2 class="dgp-h2" data-dgp-reveal>Το <span class="dgp-grad">ζητούμενο</span></h2>
-      <p data-dgp-reveal>Το Avenue ήθελε ο επισκέπτης να παίρνει <strong>μια αίσθηση του εστιατορίου πριν περάσει την πόρτα του</strong> · η ομάδα μας ανέλαβε το site και τα κείμενά του, την παραγωγή περιεχομένου και τον σχεδιασμό των εντύπων, ώστε η εικόνα του χώρου να έχει συνέχεια σε κάθε επαφή</p>
+      <p data-dgp-reveal>Το Avenue χρειαζόταν <strong>μια ψηφιακή παρουσία στο ύψος της premium ταυτότητάς του</strong> · σχεδιάσαμε και αναπτύξαμε την ιστοσελίδα, δομήσαμε την εμπειρία του χρήστη και γράψαμε τα κείμενα ώστε να αποτυπώνουν τη θέση πολυτέλειας του brand</p>
     </div>
   </section>
 
@@ -3396,12 +3413,12 @@ body.dg-wd-menu-open::before {
       <section class="dgp-sample" id="dgp-web" data-dgp-reveal>
         <figure>
           <div class="dgp-shot"><img src="assets/web/avenue-home.webp" alt="Η ιστοσελίδα του Avenue σε desktop" loading="lazy" decoding="async"></div>
-          <figcaption class="dgp-note">Θέση δείγματος · οθόνες μενού και κράτησης</figcaption>
+          <figcaption class="dgp-note">Η ιστοσελίδα του Avenue</figcaption>
         </figure>
         <div>
-          <h3>Από το μενού στην κράτηση</h3>
-          <p>Σχεδιάσαμε την ιστοσελίδα και γράψαμε τα κείμενα, με έμφαση σε όσα χρειάζεται ο επισκέπτης για να γνωρίσει το εστιατόριο και να κλείσει τραπέζι</p>
-          <ul class="dgp-list"><li>UX &amp; σχεδιασμός</li><li>Κείμενα</li><li>Online κρατήσεις</li><li>Δίγλωσσο site</li></ul>
+          <h3>Μια ιστοσελίδα με αίσθηση πολυτέλειας</h3>
+          <p>Σχεδιάσαμε και αναπτύξαμε το website και γράψαμε τα κείμενά του, ώστε η εμπειρία του χρήστη και η επικοινωνία να αντανακλούν τη θέση του Avenue ως fine dining προορισμού</p>
+          <ul class="dgp-list"><li>UI &amp; UX design</li><li>Web development</li><li>Copywriting</li><li>Premium θέση</li></ul>
         </div>
       </section>
 
@@ -3409,33 +3426,37 @@ body.dg-wd-menu-open::before {
         <figure>
           <div class="dgp-reel">
             <figure><img src="assets/reels/poster-avenue.webp" alt="" loading="lazy"></figure>
-            <figure><img src="assets/reels/poster-avenue.webp" alt="Απόσπασμα από γύρισμα στο Avenue" loading="lazy"><span class="dgp-play" aria-hidden="true"></span></figure>
-            <figure><img src="assets/reels/poster-avenue.webp" alt="" loading="lazy"></figure>
+            <figure><video src="assets/projects/avenue-restaurant/avenue-reel.mp4" poster="assets/projects/avenue-restaurant/avenue-reel-poster.jpg" muted loop playsinline autoplay preload="none" aria-label="Reel για το Avenue" style="width:100%;height:100%;object-fit:cover;display:block"></video></figure>
+            <figure><img src="assets/projects/avenue-restaurant/002-xmas-newyear.webp" alt="" loading="lazy"></figure>
           </div>
-          <figcaption class="dgp-note">Θέση δείγματος · φωτογραφίες και απόσπασμα από γύρισμα</figcaption>
+          <figcaption class="dgp-note">Reels και αναρτήσεις για τα social media</figcaption>
         </figure>
         <div>
-          <h3>Η ατμόσφαιρα του Avenue σε εικόνες</h3>
-          <p>Με φωτογραφίσεις, βίντεο από εκδηλώσεις και σενάρια για τα social media, δημιουργήσαμε υλικό για την παρουσία του εστιατορίου στο Instagram και στο TikTok</p>
-          <ul class="dgp-list"><li>Φωτογράφιση πιάτων</li><li>Reels</li><li>Εκδηλώσεις</li><li>Σενάρια social</li></ul>
+          <h3>Η εμπειρία του Avenue σε εικόνες</h3>
+          <p>Συνδυάσαμε οπτική παραγωγή με σενάρια και storytelling, αναδεικνύοντας την εμπειρία του εστιατορίου στο Instagram και στο TikTok</p>
+          <ul class="dgp-list"><li>Φωτογράφιση</li><li>Video</li><li>Σενάρια</li><li>TikTok</li></ul>
         </div>
       </section>
 
       <section class="dgp-sample" id="dgp-print" hidden>
         <figure>
-          <div class="dgp-print" aria-hidden="true">
-            <div class="dgp-menu dgp-menu--a"><b>avenue</b><small>ΜΕΝΟΥ</small></div>
-            <div class="dgp-menu dgp-menu--b"><b>avenue</b><small>WINE LIST</small></div>
-            <div class="dgp-card">avenue</div>
-          </div>
-          <figcaption class="dgp-note">Θέση δείγματος · έντυπο μενού ή κάρτα στον χώρο</figcaption>
+          <div class="dgp-shot"><img src="assets/projects/avenue-restaurant/003-V1-Mockup-Generic-scaled.webp" alt="Οι επαγγελματικές κάρτες του Avenue" loading="lazy" decoding="async"></div>
+          <figcaption class="dgp-note">Επαγγελματικές κάρτες του Avenue</figcaption>
         </figure>
         <div>
-          <h3>Η ταυτότητα στο τραπέζι και στον χώρο</h3>
-          <p>Σχεδιάσαμε έντυπα μενού, επαγγελματικές κάρτες και roll ups · αυτές οι εφαρμογές έδωσαν συνέχεια στην εικόνα που συναντά ο επισκέπτης online</p>
-          <ul class="dgp-list"><li>Μενού</li><li>Κάρτες</li><li>Roll ups</li></ul>
+          <h3>Η ίδια εικόνα και εκτός οθόνης</h3>
+          <p>Μενού, επαγγελματικές κάρτες και roll up displays σχεδιάστηκαν ώστε η εικόνα του brand να έχει την ίδια συνέπεια και στον φυσικό χώρο</p>
+          <ul class="dgp-list"><li>Μενού</li><li>Κάρτες</li><li>Roll ups</li><li>Γραφιστικά</li></ul>
         </div>
       </section>
+      <div class="dgp-gallery" data-dgp-reveal>
+        <h3 class="dgp-gallery__t">Περισσότερα <span class="dgp-grad">από το έργο</span></h3>
+        <div class="dgp-gallery__grid">
+          <figure><img src="assets/projects/avenue-restaurant/002-xmas-newyear.webp" alt="Δουλειά της DigiGlow Media για το Avenue" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/avenue-restaurant/003-V1-Mockup-Generic-scaled.webp" alt="Δουλειά της DigiGlow Media για το Avenue" loading="lazy" decoding="async"></figure>
+          <figure><img src="assets/projects/avenue-restaurant/004-FLR2-eng-scaled.webp" alt="Δουλειά της DigiGlow Media για το Avenue" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -3444,10 +3465,10 @@ body.dg-wd-menu-open::before {
     <div class="dgp-wrap dgp-after__in">
       <h2 class="dgp-h2" data-dgp-reveal>Μετά το <span class="dgp-grad">λανσάρισμα</span></h2>
       <div data-dgp-reveal>
-        <p>Η προβολή του Avenue περιλάμβανε διαχείριση της παρουσίας του σε Google και TripAdvisor, social media και διαφημίσεις σε Google και Meta</p>
-        <p>Όταν ολοκληρώθηκε η κύρια καμπάνια τον Φεβρουάριο του 2026, η συνεργασία συνεχίστηκε με υποστήριξη ιστοσελίδας, γραφιστικά και επιμέλεια επικοινωνίας</p>
+        <p>Όλα τα ψηφιακά σημεία επαφής, μαζί με το Google My Business και το TripAdvisor, παρακολουθήθηκαν και βελτιστοποιήθηκαν για καλύτερη ορατότητα και διαχείριση φήμης · οι καμπάνιες σε Google και Meta στηρίχθηκαν σε δομημένα μηνύματα και πειστικά κείμενα</p>
+        <p>Η κύρια φάση της καμπάνιας ολοκληρώθηκε τον Φεβρουάριο του 2026 και η συνεργασία συνεχίζεται με υποστήριξη ιστοσελίδας, γραφιστικά και επιμέλεια επικοινωνίας, για μια εικόνα που μένει συνεπής μακροπρόθεσμα</p>
         <div class="dgp-chans">
-          <div class="dgp-chan"><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><b>Google &amp; TripAdvisor</b><span>Τοπική παρουσία</span></div>
+          <div class="dgp-chan"><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><b>Google &amp; TripAdvisor</b><span>Φήμη &amp; ορατότητα</span></div>
           <div class="dgp-chan"><i><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></i><b>Social media</b><span>Instagram, TikTok</span></div>
           <div class="dgp-chan"><i><svg viewBox="0 0 24 24"><path d="M3 11l15-6v14L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3"/></svg></i><b>Google &amp; Meta Ads</b><span>Διαφήμιση</span></div>
           <div class="dgp-chan"><i><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></i><b>Υποστήριξη</b><span>Site &amp; γραφιστικά</span></div>
@@ -3536,7 +3557,7 @@ body.dg-wd-menu-open::before {
         </form>
         <div class="dgpf-privacy">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="11" x="5" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-          Τα στοιχεία σας παραμένουν ασφαλή και εμπιστευτικά
+          <span>Τα στοιχεία σας παραμένουν ασφαλή και εμπιστευτικά · <a href="/privacy-policy/">Πολιτική απορρήτου</a></span>
         </div>
       </div>
     </div>
@@ -3585,8 +3606,23 @@ body.dg-wd-menu-open::before {
       if (on) { p.classList.remove("is-in"); void p.offsetWidth; p.classList.add("is-in"); }
     });
   }
-  btns.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.key); }); });
-  root.querySelectorAll("[data-show]").forEach(function (a) { a.addEventListener("click", function () { show(a.dataset.show); }); });
+  var keys = btns.map(function (b) { return b.dataset.key; }), work = document.getElementById("dgp-work"), timer = null, seen = false, hold = false;
+  function run() {
+    clearInterval(timer); timer = null;
+    if (keys.length > 1 && seen && !hold && !document.hidden) timer = setInterval(function () {
+      var on = btns.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0];
+      show(keys[(keys.indexOf(on ? on.dataset.key : keys[0]) + 1) % keys.length]);
+    }, 2000);
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.key); run(); }); });
+  root.querySelectorAll("[data-show]").forEach(function (a) { a.addEventListener("click", function () { show(a.dataset.show); run(); }); });
+  if (work && keys.length > 1) {
+    work.addEventListener("mouseenter", function () { hold = true; run(); });
+    work.addEventListener("mouseleave", function () { hold = false; run(); });
+    document.addEventListener("visibilitychange", run);
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; run(); }, { threshold: 0.25 }).observe(work);
+    else { seen = true; run(); }
+  }
   var f = document.getElementById("dgpForm"), err = document.getElementById("dgpErr");
   if (!f) return; /* project pages use the service pages request form (dgpf.js) instead */
   f.querySelectorAll("[data-req] input, [data-req] textarea").forEach(function (i) { i.addEventListener("input", function () { i.parentNode.classList.remove("is-bad"); err.textContent = ""; }); });
@@ -4092,9 +4128,15 @@ body.dg-wd-menu-open::before {
   transition: color .25s ease;
 }
 
+.dg-web-footer-v2__news-trust a {
+  color: rgba(255,255,255,.78);
+  text-underline-offset: .2em;
+}
+
 .dg-web-footer-v2__links a:hover,
 .dg-web-footer-v2__contact a:hover,
-.dg-web-footer-v2__bottom a:hover {
+.dg-web-footer-v2__bottom a:hover,
+.dg-web-footer-v2__news-trust a:hover {
   color: #fff;
 }
 
@@ -4314,7 +4356,7 @@ body.dg-wd-menu-open::before {
           </span>
           <button type="submit"><span>Εγγραφή</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </form>
-        <p class="dg-web-footer-v2__news-trust"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Χωρίς spam, διαγραφή με ένα κλικ</p>
+        <p class="dg-web-footer-v2__news-trust"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Χωρίς spam, διαγραφή με ένα κλικ · <a href="/privacy-policy/" data-dg-footer-page="privacy">Πολιτική απορρήτου</a></p>
         <p class="dg-web-footer-v2__news-note" data-dg-newsletter-note role="status" aria-live="polite"></p>
       </div>
     </div>
@@ -4389,9 +4431,9 @@ body.dg-wd-menu-open::before {
     <div class="dg-web-footer-v2__bottom">
       <span>© 2026 DigiGlow Media. All rights reserved.</span>
       <div class="dg-web-footer-v2__bottom-links">
-        <a href="/privacy-policy/">Privacy Policy</a>
-        <a href="/terms-of-use/">Terms of Use</a>
-        <a href="contact.html">Contact</a>
+        <a href="/privacy-policy/" data-dg-footer-page="privacy">Privacy Policy</a>
+        <a href="/cookie-policy/" data-dg-footer-page="cookies">Cookie Policy</a>
+        <a href="/terms-of-use/" data-dg-footer-page="terms">Terms &amp; Company Details</a>
       </div>
     </div>
   </div>
@@ -4430,6 +4472,9 @@ body.dg-wd-menu-open::before {
       file: "blog.html",
       contact: "contact.html"
     },
+    privacy: { elSlug: "privacy-policy", enSlug: "privacy-policy-en", file: "privacy-policy.html", contact: "contact.html" },
+    cookies: { elSlug: "cookie-policy", enSlug: "cookie-policy-en", file: "cookie-policy.html", contact: "contact.html" },
+    terms: { elSlug: "terms-of-use", enSlug: "terms-of-use-en", file: "terms-of-use.html", contact: "contact.html" },
     "wd": { elSlug: "service-web-development", enSlug: "service-web-development-en", file: "service-web-development.html", contact: "contact.html?service=web" },
     "wd-sites": { elSlug: "websites-eshops", enSlug: "websites-eshops-en", file: "web-development.html", contact: "contact.html?service=web" },
     "wd-support": { elSlug: "service-web-development-support-maintenance", enSlug: "service-web-development-support-maintenance-en", file: "service-web-development-support-maintenance.html", contact: "contact.html?service=support" },
