@@ -9,7 +9,7 @@ const I = {
 module.exports = [
   {
     slug: 'avenue-restaurant', live: 'https://avenuethess.gr/en/', eye: 'Website και στρατηγική', kicker: 'Εστίαση',
-    name: 'Avenue', accent: 'Restaurant', logo: 'assets/clients/avenue-logo-white.webp',
+    name: 'Avenue', accent: 'Restaurant',
     intro: 'Ψηφιακή στρατηγική για ένα premium εστιατόριο · θέση πολυτέλειας, εμπειρία που φαίνεται και ενιαία εικόνα online και στον χώρο',
     domain: 'avenuethess.gr', hero: 'assets/web/avenue-home.webp', heroAlt: 'Η αρχική σελίδα του Avenue Restaurant', phone: 'assets/reels/poster-avenue.webp', phoneAlt: 'Πιάτο από το μενού του Avenue', phoneLabel: 'Κράτηση',
     facts: [['Πελάτης', 'Avenue Restaurant'], ['Ανάθεση', 'Website, social media, διαφήμιση &amp; έντυπα'], ['Κύρια καμπάνια', 'Έως τον Φεβρουάριο 2026']],
@@ -32,7 +32,7 @@ module.exports = [
 
   {
     slug: 'sugartia', live: 'https://sugartia.gr/', eye: 'Sugartia', kicker: 'Τρόφιμα',
-    name: 'Sugartia', accent: 'Website', logo: 'assets/clients/sugartia_logo_white-1024x229.webp',
+    name: 'Sugartia', accent: 'Website',
     intro: 'Ένα website γεμάτο γεύση · προϊόντα ζάχαρης, συνταγές και καμπάνιες που φέρνουν το brand στην κουζίνα του καταναλωτή',
     domain: 'sugartia.gr', hero: 'assets/web/sugartia-products.webp', heroAlt: 'Τα προϊόντα της Sugartia', heroFit: true, phone: 'assets/web/sugartia-products.webp', phoneAlt: '', phoneLabel: 'Συνταγές',
     facts: [['Πελάτης', 'Sugartia'], ['Ανάθεση', 'Website, υποστήριξη &amp; διαφήμιση'], ['Κλάδος', 'Τρόφιμα']],
@@ -78,7 +78,7 @@ module.exports = [
 
   {
     slug: 'maxus-hellas', eye: 'Auto Thessaloniki 2025', kicker: 'Αυτοκίνητο',
-    name: 'Maxus', accent: 'Hellas', logo: 'assets/clients/maxus-08.webp',
+    name: 'Maxus', accent: 'Hellas',
     intro: 'Ένα brand αυτοκινήτου σε μια εθνική έκθεση · τα εγκαίνια του περιπτέρου της MAXUS Hellas στην 89η ΔΕΘ',
     domain: 'maxus.gr', hero: 'assets/projects/maxus-hellas/002-470.webp', heroAlt: 'Το MAXUS T60 στο περίπτερο της ΔΕΘ', phone: 'assets/projects/maxus-hellas/017-P1019481-scaled.webp', phoneAlt: 'Λεπτομέρεια από το MAXUS T60', phoneLabel: 'Test drive',
     facts: [['Πελάτης', 'MAXUS Hellas'], ['Ανάθεση', 'Event, δημοσιότητα &amp; κάλυψη'], ['Event', '89η ΔΕΘ']],
@@ -113,7 +113,7 @@ module.exports = [
 
   {
     slug: 'techstars-startup-weekend', live: 'https://swthessaloniki.com/el/arxiki/', eye: 'Website και event', kicker: 'Events',
-    name: 'Techstars', accent: 'Startup Weekend', logo: 'assets/clients/startup-weekend-logo-3-lines_2.webp',
+    name: 'Techstars', accent: 'Startup Weekend',
     intro: 'Μια παγκόσμια εμπειρία pre acceleration σε 54 ώρες · η πλήρης διοργάνωση του Techstars Startup Weekend Thessaloniki 2025',
     domain: 'swthessaloniki.com', hero: 'assets/web/techstars-home.webp', heroAlt: 'Το website του Techstars Startup Weekend', phone: 'assets/projects/techstars-startup-weekend/031-CALL-FOR-PARTICIPANTS-INSTAGRAM-1080x1350-1.webp', phoneAlt: 'Ανάρτηση για τη συμμετοχή στο Startup Weekend', phoneLabel: 'Εγγραφή',
     facts: [['Πελάτης', 'Techstars Startup Weekend Thessaloniki'], ['Ανάθεση', 'Διοργάνωση, website &amp; επικοινωνία'], ['Διάρκεια', '54 ώρες']],
@@ -180,7 +180,7 @@ module.exports = [
 
   {
     slug: 'the-place', eye: 'Brand ecosystem', kicker: 'Lifestyle',
-    name: 'The', accent: 'Place', logo: 'assets/clients/theplace-logo-white-300x218.webp',
+    name: 'The', accent: 'Place',
     intro: 'Ένα retail concept που έγινε ολοκληρωμένο brand ecosystem · από τη στρατηγική λανσαρίσματος μέχρι την εικόνα του καταστήματος',
     domain: 'theplace.gr', hero: 'assets/projects/the-place/005-MAGAZINE-2-scaled.webp', heroAlt: 'Το περιοδικό του The Place', phone: 'assets/projects/the-place/008-NIMA.webp', phoneAlt: 'Ανάρτηση του The Place για τη συνεργασία με τη NIMA', phoneLabel: 'Instagram',
     facts: [['Πελάτης', 'The Place'], ['Ανάθεση', 'Πλήρες marketing ecosystem'], ['Κλάδος', 'Πολυκατάστημα']],
@@ -265,13 +265,24 @@ module.exports = [
     slug: 'eeth-100', eye: 'Επαγγελματικό Επιμελητήριο Θεσσαλονίκης', kicker: 'Φορείς',
     name: 'ΕΕΘ', accent: '100 χρόνια',
     intro: 'Θεσμική επικοινωνία για τον επαγγελματία · καθημερινό περιεχόμενο, video και κάλυψη εκδηλώσεων για το Επαγγελματικό Επιμελητήριο Θεσσαλονίκης',
-    domain: 'epimelitirio.gr', hero: 'assets/web/eeth-100.webp', heroAlt: 'Τα 100 χρόνια του ΕΕΘ', phone: 'assets/web/eeth-100.webp', phoneAlt: '', phoneLabel: 'Εκδηλώσεις',
+    domain: 'epimelitirio.gr', hero: 'assets/web/eeth-100.webp', heroAlt: 'Τα 100 χρόνια του ΕΕΘ', phone: 'assets/projects/eeth-100/001-posts.webp', phoneAlt: 'Άρθρο του Προέδρου του ΕΕΘ', phoneLabel: 'Εκδηλώσεις',
     facts: [['Πελάτης', 'Επαγγελματικό Επιμελητήριο Θεσσαλονίκης'], ['Ανάθεση', 'Social media, video &amp; κάλυψη εκδηλώσεων'], ['Συνεργασία', 'Από το 2024']],
     brief: 'Από το 2024 <strong>διαχειριζόμαστε και αναπτύσσουμε τη στρατηγική ψηφιακής επικοινωνίας του Επιμελητηρίου</strong> · στηρίζουμε τον ρόλο του ως κεντρική πηγή ενημέρωσης για την επαγγελματική κοινότητα, με περιεχόμενο σχεδόν κάθε μέρα σε πολλές πλατφόρμες',
     work: [
-      { key: 'social', label: 'Social media', kind: 'shot', img: 'assets/web/eeth-100.webp', alt: 'Περιεχόμενο για το Επιμελητήριο', note: 'Θέση δείγματος · αναρτήσεις του Επιμελητηρίου', title: 'Ενημέρωση σχεδόν κάθε μέρα', text: 'Ένα δομημένο σύστημα περιεχομένου σε Facebook, Instagram, YouTube και TikTok φέρνει ειδήσεις, ανακοινώσεις και εξελίξεις που αφορούν άμεσα επαγγελματίες και επιχειρήσεις, με κείμενα σαφή, ακριβή και συνεπή', list: ['Facebook', 'Instagram', 'YouTube', 'TikTok'] },
-      { key: 'reels', label: 'Video', kind: 'reel', imgs: ['assets/web/eeth-100.webp'], alt: 'Video για το Επιμελητήριο', note: 'Θέση δείγματος · video', title: 'Ο Πρόεδρος μιλά στα μέλη', text: 'Η παραγωγή video είναι στο κέντρο της επικοινωνίας · δημιουργούμε επίσημα video με τον Πρόεδρο του Επιμελητηρίου για άμεση επικοινωνία με την επαγγελματική κοινότητα, και κινηματογραφούμε όπου χρειάζεται θεσμική παρουσία', list: ['Video Προέδρου', 'Γυρίσματα', 'Μοντάζ'] },
-      { key: 'event', label: 'Event', kind: 'shot', img: 'assets/web/eeth-100.webp', alt: '', note: 'Θέση δείγματος · εκδηλώσεις', title: 'Κάλυψη εκδηλώσεων', text: 'Καλύπτουμε τις εκδηλώσεις του Επιμελητηρίου με video και ενημέρωση σε πραγματικό χρόνο στα social media, και δημιουργούμε Facebook Events για σεμινάρια, συνέδρια και θεσμικές δράσεις', list: ['Κάλυψη', 'Social media live', 'Facebook Events'] },
+      { key: 'social', label: 'Social media', kind: 'shot', img: 'assets/projects/eeth-100/005-aade.webp', alt: 'Ανάρτηση του ΕΕΘ για παραπλανητικά SMS της ΑΑΔΕ', note: 'Ανάρτηση του Επιμελητηρίου', title: 'Ενημέρωση σχεδόν κάθε μέρα', text: 'Ένα δομημένο σύστημα περιεχομένου σε Facebook, Instagram, YouTube και TikTok φέρνει ειδήσεις, ανακοινώσεις και εξελίξεις που αφορούν άμεσα επαγγελματίες και επιχειρήσεις, με κείμενα σαφή, ακριβή και συνεπή', list: ['Facebook', 'Instagram', 'YouTube', 'TikTok'] },
+      { key: 'reels', label: 'Video', kind: 'reel', imgs: ['assets/projects/eeth-100/008-seminar.webp', 'assets/projects/eeth-100/001-posts.webp', 'assets/projects/eeth-100/003-dypa.webp'], alt: 'Ο Πρόεδρος του ΕΕΘ', note: 'Ο Πρόεδρος και το περιεχόμενο του Επιμελητηρίου', title: 'Ο Πρόεδρος μιλά στα μέλη', text: 'Η παραγωγή video είναι στο κέντρο της επικοινωνίας · δημιουργούμε επίσημα video με τον Πρόεδρο του Επιμελητηρίου για άμεση επικοινωνία με την επαγγελματική κοινότητα, και κινηματογραφούμε όπου χρειάζεται θεσμική παρουσία', list: ['Video Προέδρου', 'Γυρίσματα', 'Μοντάζ'] },
+      { key: 'event', label: 'Event', kind: 'shot', img: 'assets/projects/eeth-100/004-estiash-mockup.webp', alt: 'Πρόσκληση για εκδήλωση του ΕΕΘ σε tablet', note: 'Πρόσκληση για εκδήλωση του Επιμελητηρίου', title: 'Κάλυψη εκδηλώσεων', text: 'Καλύπτουμε τις εκδηλώσεις του Επιμελητηρίου με video και ενημέρωση σε πραγματικό χρόνο στα social media, και δημιουργούμε Facebook Events για σεμινάρια, συνέδρια και θεσμικές δράσεις', list: ['Κάλυψη', 'Social media live', 'Facebook Events'] },
+    ],
+    gallery: [
+      { img: 'assets/projects/eeth-100/001-posts.webp', alt: 'Άρθρο του Προέδρου του ΕΕΘ' },
+      { img: 'assets/projects/eeth-100/002-pylh-mockup.webp', alt: 'Ενημερωτικό υλικό του ΕΕΘ σε tablet' },
+      { img: 'assets/projects/eeth-100/003-dypa.webp', alt: 'Ανάρτηση του ΕΕΘ για τις Ημέρες Καριέρας της ΔΥΠΑ' },
+      { img: 'assets/projects/eeth-100/004-estiash-mockup.webp', alt: 'Πρόσκληση για την εκδήλωση Εστίαση Σήμερα' },
+      { img: 'assets/projects/eeth-100/005-aade.webp', alt: 'Ανάρτηση του ΕΕΘ για παραπλανητικά SMS της ΑΑΔΕ' },
+      { img: 'assets/projects/eeth-100/006-eksodikastikos-mockup.webp', alt: 'Ενημερωτικό υλικό του ΕΕΘ σε tablet' },
+      { img: 'assets/projects/eeth-100/007-efka.webp', alt: 'Ανάρτηση του ΕΕΘ για προθεσμία του e-ΕΦΚΑ' },
+      { img: 'assets/projects/eeth-100/008-seminar.webp', alt: 'Ανάρτηση για το σεμινάριο Social Media στην Πράξη' },
+      { img: 'assets/projects/eeth-100/009-franchise-mockup.webp', alt: 'Πρόσκληση για εκδήλωση franchise σε tablet' },
     ],
     afterTag: 'Επικοινωνία',
     after: { t: ['Συνεχής', 'επικοινωνία'], p: ['Η γραφιστική υποστήριξη καλύπτει προσκλήσεις, προωθητικά υλικά και περιεχόμενο για τις ψηφιακές πλατφόρμες, με συνεπή θεσμική εικόνα · όταν χρειάζεται, στοχευμένες καμπάνιες σε Google και Meta στηρίζουν ανακοινώσεις και εκδηλώσεις', 'Με συνεχή παραγωγή περιεχομένου, επικοινωνία του Προέδρου και σταθερή παρουσία σε πολλές πλατφόρμες, στηρίζουμε την αποστολή του Επιμελητηρίου να ενημερώνει, να εκπροσωπεί και να συνδέει την επαγγελματική κοινότητα'],
@@ -298,7 +309,7 @@ module.exports = [
 
   {
     slug: 'techpro-academy', eye: 'TechPro Academy', kicker: 'Εκπαίδευση',
-    name: 'TechPro', accent: 'Academy', logo: 'assets/clients/techpro_aacademy_logo_orange.webp',
+    name: 'TechPro', accent: 'Academy',
     intro: 'Περισσότεροι σπουδαστές για κάθε πρόγραμμα · περιεχόμενο και καμπάνιες για την TechPro Academy',
     domain: 'techproacademy.gr', hero: 'assets/web/techpro-loop-poster.jpg', heroAlt: 'Η TechPro Academy', phone: 'assets/web/techpro-loop-poster.jpg', phoneAlt: '', phoneLabel: 'Εγγραφή',
     facts: [['Πελάτης', 'TechPro Academy'], ['Ανάθεση', 'Social media &amp; ads'], ['Κλάδος', 'Εκπαίδευση']],
@@ -366,7 +377,7 @@ module.exports = [
 
   {
     slug: 'hotel-metropolitan', eye: 'Ξενοδοχείο', kicker: 'Φιλοξενία',
-    name: 'Hotel', accent: 'Metropolitan', logo: 'assets/clients/metropolitan_logo-300x93.webp',
+    name: 'Hotel', accent: 'Metropolitan',
     intro: 'Η διαμονή ξεκινά από το feed · καμπάνιες, reels και περιεχόμενο για το Hotel Metropolitan',
     domain: 'hotelmetropolitan.gr', hero: 'assets/web/metropolitan-loop-poster.jpg', heroAlt: 'Το Hotel Metropolitan', phone: 'assets/web/metropolitan-loop-poster.jpg', phoneAlt: '', phoneLabel: 'Κράτηση',
     facts: [['Πελάτης', 'Hotel Metropolitan'], ['Ανάθεση', 'Ads, reels &amp; social'], ['Κλάδος', 'Φιλοξενία']],
@@ -411,5 +422,46 @@ module.exports = [
     after: { t: ['Μετά το', 'λανσάρισμα'], p: ['Το website παρουσιάζει πλέον όλες τις δράσεις του κέντρου σε ένα σημείο', 'Τα αιτήματα των επισκεπτών φτάνουν οργανωμένα ανά υπηρεσία'],
       chans: [[I.globe, 'Website', 'Υπηρεσίες'], [I.mail, 'Αιτήματα', 'Ανά υπηρεσία'], [I.users, 'Επιχειρήσεις', 'Mentoring'], [I.support, 'Υποστήριξη', 'Site']] },
     ask: { t: 'Θέλετε website που οργανώνει τις υπηρεσίες σας;', p: 'Πείτε μας τι χρειάζεστε · μπορούμε να σχεδιάσουμε ένα site που οδηγεί τον επισκέπτη στο σωστό σημείο' },
+  },
+  {
+    slug: 'incareheart', eye: 'Ευρωπαϊκό έργο για την υγεία', kicker: 'Events',
+    name: 'InCare', accent: 'Heart', oneWord: true,
+    intro: 'Καινοτομία στην υγεία, ανοιχτή σε όλους · η οργάνωση του Open Pilot Day και της τελικής συνάντησης των εταίρων του INCAREHEART στη Θεσσαλονίκη',
+    domain: 'incareheart', hero: 'assets/projects/incareheart/005-group-photo.webp', heroAlt: 'Οι συμμετέχοντες του INCAREHEART Open Pilot Day', phone: 'assets/projects/incareheart/019-save-the-date.webp', phoneAlt: 'Το save the date του Open Pilot Day', phoneLabel: 'Open Pilot Day',
+    facts: [['Πελάτης', 'INCAREHEART'], ['Ανάθεση', 'Οργάνωση event &amp; επικοινωνία'], ['Event', 'Open Pilot Day']],
+    brief: 'Το INCAREHEART αναπτύσσει <strong>ολοκληρωμένες λύσεις φροντίδας για ασθενείς με χρόνια καρδιακή ανεπάρκεια</strong>, με ψηφιακή καινοτομία και συνεργασία ανάμεσα σε επαγγελματίες υγείας, ασθενείς και οικογένειες · αναλάβαμε όλη την οργάνωση του Open Pilot Day και της τελικής συνάντησης των εταίρων στη Θεσσαλονίκη',
+    work: [
+      { key: 'event', label: 'Event', kind: 'shot', img: 'assets/projects/incareheart/005-group-photo.webp', alt: 'Οι συμμετέχοντες του Open Pilot Day', note: 'Το Open Pilot Day στη Θεσσαλονίκη', title: 'Ένας χώρος για 60 συμμετέχοντες', text: 'Βρήκαμε και στήσαμε τεχνικά έναν χώρο για περίπου 60 άτομα, για παρουσιάσεις, συζητήσεις και συνεργατικές συναντήσεις · συντονίσαμε το catering, τη φιλοξενία και την εμπειρία των συμμετεχόντων', list: ['Χώρος', 'Τεχνική υποστήριξη', 'Catering', 'Φιλοξενία'] },
+      { key: 'panel', label: 'Panels', kind: 'shot', img: 'assets/projects/incareheart/013-panel.webp', alt: 'Panel συζήτησης στο Open Pilot Day', note: 'Panel συζήτησης με ειδικούς', title: 'Διάλογος με τους ειδικούς', text: 'Προετοιμάσαμε τα panels και στηρίξαμε τον συντονισμό τους, για δομημένο διάλογο ανάμεσα σε ειδικούς, ασθενείς και εταίρους του έργου', list: ['Panels', 'Συντονισμός', 'Ομιλητές'] },
+      { key: 'photo', label: 'Video &amp; Photo', kind: 'reel', video: 'assets/projects/incareheart/incareheart-loop.mp4', imgs: ['assets/projects/incareheart/014-speech.webp', 'assets/projects/incareheart/incareheart-loop-poster.jpg', 'assets/projects/incareheart/007-audience.webp'], alt: 'Animation του INCAREHEART Open Pilot Day', note: 'Video και φωτογραφίες από το event', title: 'Η ημέρα σε εικόνες', text: 'Φωτογραφίσαμε και βιντεοσκοπήσαμε το event · το υλικό στήριξε την επικοινωνία στα media και στα social media και τα παραδοτέα του έργου', list: ['Φωτογράφιση', 'Video', 'Social media'] },
+      { key: 'print', label: 'Έντυπα', kind: 'shot', img: 'assets/projects/incareheart/017-info-pack.webp', alt: 'Το info pack του Open Pilot Day', note: 'Το info pack του event', title: 'Υλικό επικοινωνίας', text: 'Σχεδιάσαμε save the date, πρόσκληση, ατζέντα, info pack, αφίσες και roll up, με ενιαία εικόνα για όλο το event', list: ['Save the date', 'Ατζέντα', 'Info pack', 'Roll up'] },
+    ],
+    gallery: [
+      { img: 'assets/projects/incareheart/001-speech-post.webp', alt: 'Ανάρτηση για την ομιλία για την τεχνητή νοημοσύνη στην ιατρική' },
+      { img: 'assets/projects/incareheart/002-corral-talk.webp', alt: 'Παρουσίαση στο Open Pilot Day' },
+      { img: 'assets/projects/incareheart/003-welcome-speech.webp', alt: 'Καλωσόρισμα στο Open Pilot Day' },
+      { img: 'assets/projects/incareheart/004-digital-solutions-talk.webp', alt: 'Παρουσίαση για ψηφιακές λύσεις στην υγεία' },
+      { img: 'assets/projects/incareheart/005-group-photo.webp', alt: 'Οι συμμετέχοντες του Open Pilot Day' },
+      { img: 'assets/projects/incareheart/006-team.webp', alt: 'Η ομάδα του INCAREHEART' },
+      { img: 'assets/projects/incareheart/007-audience.webp', alt: 'Το κοινό του Open Pilot Day' },
+      { img: 'assets/projects/incareheart/008-speakers.webp', alt: 'Ομιλήτριες στο Open Pilot Day' },
+      { img: 'assets/projects/incareheart/009-partner-meeting.webp', alt: 'Η τελική συνάντηση των εταίρων' },
+      { img: 'assets/projects/incareheart/010-flyer-mockup.webp', alt: 'Το flyer του Open Pilot Day' },
+      { img: 'assets/projects/incareheart/011-group-photo-2.webp', alt: 'Οι συμμετέχοντες του Open Pilot Day' },
+      { img: 'assets/projects/incareheart/012-audience-2.webp', alt: 'Το κοινό του Open Pilot Day' },
+      { img: 'assets/projects/incareheart/013-panel.webp', alt: 'Panel συζήτησης στο Open Pilot Day' },
+      { img: 'assets/projects/incareheart/014-speech.webp', alt: 'Ομιλία στο Open Pilot Day' },
+      { img: 'assets/projects/incareheart/015-poster-mockup.webp', alt: 'Οι αφίσες του Open Pilot Day' },
+      { img: 'assets/projects/incareheart/016-agenda.webp', alt: 'Η ατζέντα του Open Pilot Day' },
+      { img: 'assets/projects/incareheart/017-info-pack.webp', alt: 'Το info pack του Open Pilot Day' },
+      { img: 'assets/projects/incareheart/018-brochure.webp', alt: 'Το έντυπο του Open Pilot Day' },
+      { img: 'assets/projects/incareheart/019-save-the-date.webp', alt: 'Το save the date του Open Pilot Day' },
+      { img: 'assets/projects/incareheart/020-tablet-invitation.webp', alt: 'Η πρόσκληση σε tablet' },
+      { img: 'assets/projects/incareheart/021-roll-up.webp', alt: 'Το roll up του Open Pilot Day' },
+    ],
+    afterTag: 'Διάχυση',
+    after: { t: ['Προβολή και', 'αξιολόγηση'], p: ['Εξασφαλίσαμε προβολή στον Τύπο και ετοιμάσαμε υλικό διάχυσης για τα αποτελέσματα του έργου · μετά το event μοιράσαμε έρευνα ικανοποίησης στους συμμετέχοντες, για την αξιολόγηση και τις αναφορές', 'Με σωστό συντονισμό, τεχνική υλοποίηση και στοχευμένη διάχυση, στηρίξαμε τη συμμετοχή των εταίρων και την επικοινωνία της καινοτομίας του INCAREHEART'],
+      chans: [[I.calendar, 'Event', 'Open Pilot Day'], [I.users, 'Εταίροι', 'Τελική συνάντηση'], [I.camera, 'Κάλυψη', 'Φωτογραφία &amp; video'], [I.social, 'Διάχυση', 'Τύπος &amp; social media']] },
+    ask: { t: 'Οργανώνετε event για ένα ευρωπαϊκό έργο;', p: 'Πείτε μας τι χρειάζεστε · μπορούμε να αναλάβουμε τον χώρο, τη φιλοξενία, την επικοινωνία και την κάλυψη' },
   },
 ];

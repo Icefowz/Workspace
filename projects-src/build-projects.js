@@ -54,9 +54,23 @@ const DGPF_CSS = read(W + 'services-src/dgpf.css') + `
 .dgp-form .dgpf-form-wrap { --dgpf-ink: #11122f; --dgpf-muted: #6d7088; --dgpf-purple: #c32d81; --dgpf-line: linear-gradient(90deg, #c32d81 0%, #de469a 52%, #ee8bb4 100%); min-width: 0; }
 .dgp-form .dgpf-form-wrap, .dgp-form .dgpf-form-wrap *, .dgp-form .dgpf-form-wrap *::before, .dgp-form .dgpf-form-wrap *::after { box-sizing: border-box; }
 .dgp-form .dgpf-form-wrap :is(h2, h3, p, a, button, input, textarea, label) { font-family: "Manrope", sans-serif; }
+.dgp-form .dgpf-form-wrap { width: 100%; max-width: 460px; justify-self: end; align-self: center; }
+.dgp-form .dgpf-card { padding: 22px; border-radius: 22px; }
+.dgp-form .dgpf-form, .dgp-form .dgpf-row { gap: 10px; }
+.dgp-form .dgpf-field label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.dgp-form .dgpf-field input { height: 44px; }
+.dgp-form .dgpf-field textarea { min-height: 84px; padding: 12px 14px; }
+.dgp-form .dgpf-privacy { margin-top: 10px; }
+.dgp-form .dgpf-form-status:empty { display: none; }
+@media (max-width: 1033px) { .dgp-form .dgpf-form-wrap { max-width: none; justify-self: stretch; } }
+@media (max-width: 480px) { .dgp-form .dgpf-row { grid-template-columns: minmax(0, 1fr); } .dgp-form .dgpf-card { padding: 18px; } }
 `, DGPF_JS = read(W + 'services-src/dgpf.js');
 const requestForm = (p) => FORM[0]
-  .replace(/<p class="dgpf-service-tag"><span>[^<]*<\/span><strong>[^<]*<\/strong><\/p>/, `<p class="dgpf-service-tag"><span>Project</span><strong>${strip(full(p))}</strong></p>`)
+  .replace(/ *<div class="dgpf-card-topbar"[\s\S]*?PROJECT_REQUEST\.DG<\/div>\s*<\/div>\n/, '')
+  .replace(/ *<div class="dgpf-card-header">[\s\S]*?<\/p>\s*<\/div>\s*<\/div>\n/, '')
+  .replace(/ *<p class="dgpf-service-tag">[\s\S]*?<\/p>\n/, '')
+  .replace(/ *<span class="dgpf-submit-icon"[\s\S]*?<\/svg>\s*<\/span>\n/g, '')
+  .replace(/(<div class="dgpf-privacy">)\s*<svg[\s\S]*?<\/svg>/, '$1')
   .replace(/name="project-option" value="[^"]*"/, `name="project-option" value="project-${p.slug}"`);
 
 /* full client name: oneWord in content.js joins the two halves of the title into one word (ProHome, TechSaloniki) */
@@ -154,21 +168,21 @@ function main(p) {
     <div class="dgp-wrap dgp-hero__in">
       <div>
         <div class="dgp-kicker"><a href="projects.html">Έργα</a><span>/</span><span>${p.kicker}</span></div>
-        ${p.logo ? `<img class="dgp-logo" src="${p.logo}" alt="${attr(full(p))}">` : '<span class="dgp-logo" aria-hidden="true" style="height:22px"></span>'}
+        <span class="dgp-logo" aria-hidden="true" style="height:22px"></span>
         <h1 class="dgp-h1" style="--fit:${(100 / (Math.max(...full(p).split(/\s+/).map((w) => w.length)) * 0.64)).toFixed(2)}cqi">${p.oneWord ? `${p.name}<span class="dgp-grad" style="display:inline">${p.accent}</span>` : `${p.name} <span class="dgp-grad">${p.accent}</span>`}</h1>
         <p class="dgp-intro">${p.intro}</p>
         <div class="dgp-tags">
 ${work.map((w) => `          <a class="dgp-tag" href="#dgp-work" data-show="${w.key}">${w.label}</a>`).join('\n')}
           <a class="dgp-tag" href="#dgp-after">${p.afterTag}</a>
         </div>${p.live ? `
-        <a class="dgp-btn" href="${p.live}" target="_blank" rel="noopener" style="margin-top:26px">Live project ${ARROW}</a>` : ''}
+        <a class="dgp-btn dgp-btn--live" href="${p.live}" target="_blank" rel="noopener" style="margin-top:26px">Live project ${ARROW}</a>` : ''}
       </div>
       <figure class="dgp-stage" data-dgp-reveal>
         <div class="dgp-browser">
           <div class="dgp-browser__bar"><i></i><i></i><i></i><span>${p.domain}</span></div>
           <img src="${p.hero}" alt="${attr(p.heroAlt)}" fetchpriority="high"${imgPos(p.heroPos, p.heroFit)}>
         </div>
-        <div class="dgp-phone"><img src="${p.phone}" alt="${attr(p.phoneAlt)}"${imgPos(p.heroPos, p.heroFit)}><b>${p.phoneLabel}</b></div>
+        <div class="dgp-phone"><img src="${p.phone}" alt="${attr(p.phoneAlt)}"${imgPos(p.heroPos, p.heroFit)}></div>
       </figure>
     </div>
   </section>

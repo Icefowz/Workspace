@@ -2030,11 +2030,14 @@ body.dg-wd-menu-open::before {
 .dgp-btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 30px; border: 0; border-radius: 999px; background: var(--btn); color: #fff !important; font: 700 15px/1 var(--sans); text-decoration: none; cursor: pointer; box-shadow: 0 14px 30px -14px rgba(255, 7, 133, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.14); transition: transform 0.3s, box-shadow 0.3s; }
 .dgp-btn:hover { transform: translateY(-2px); box-shadow: 0 18px 36px -14px rgba(255, 7, 133, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.2); }
 .dgp-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.dgp-btn--live { background: linear-gradient(100deg, #07090d, #5c5826 50%, #e8e06a); box-shadow: 0 14px 30px -14px rgba(232, 224, 106, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+.dgp-btn--live:hover { box-shadow: 0 18px 36px -14px rgba(232, 224, 106, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.2); }
+.dgp-btn--live svg { stroke: #07090d; }
 .dgp-btn:focus-visible, .dgp-tag:focus-visible, .dgp-switch button:focus-visible, .dgp-more a:focus-visible { outline: 2px solid var(--mag); outline-offset: 3px; }
 .dgp-note { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.45); margin-top: 10px; }
 .dgp-light .dgp-note { color: var(--soft); }
 
-.dgp-hero { position: relative; background: radial-gradient(circle at 88% 8%, rgba(255, 7, 133, 0.28), transparent 34%), radial-gradient(circle at 4% 90%, rgba(103, 0, 51, 0.55), transparent 40%), var(--noir); color: #fff; padding: clamp(150px, 15vw, 200px) 0 clamp(60px, 7vw, 100px); }
+.dgp-hero { position: relative; background: linear-gradient(135deg, #07090d 0%, #670033 55%, #ff0785 100%); color: #fff; padding: clamp(150px, 15vw, 200px) 0 clamp(60px, 7vw, 100px); }
 .dgp-hero .dgp-kicker { color: rgba(255, 255, 255, 0.6); }
 .dgp-hero__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(30px, 5vw, 70px); align-items: center; }
 .dgp-logo { display: block; height: 46px; width: auto; margin: 22px 0 18px; opacity: 0.95; }
@@ -2071,12 +2074,12 @@ body.dg-wd-menu-open::before {
 .dgp-brief p { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.6; color: var(--ink); max-width: 56ch; }
 .dgp-brief p strong { background: linear-gradient(transparent 62%, rgba(232, 224, 106, 0.7) 62%); font-weight: 700; }
 
-.dgp-work { background: var(--noir); color: #fff; border-radius: clamp(28px, 4vw, 48px); margin: 0 clamp(8px, 1.4vw, 20px); background-image: radial-gradient(circle at 100% 0%, rgba(255, 7, 133, 0.22), transparent 36%); }
+.dgp-work { background: linear-gradient(135deg, #07090d 0%, #670033 55%, #ff0785 100%); color: #fff; border-radius: clamp(28px, 4vw, 48px); margin: 0 clamp(8px, 1.4vw, 20px); }
 .dgp-work__head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 22px; margin-bottom: clamp(30px, 4vw, 50px); }
 .dgp-switch { display: flex; flex-wrap: wrap; gap: 10px; padding: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
 .dgp-switch button { padding: 12px 20px; border: 0; border-radius: 999px; background: transparent; color: rgba(255, 255, 255, 0.75); font: 700 14px/1 var(--sans); cursor: pointer; transition: background 0.25s, color 0.25s; }
 .dgp-switch button:hover { color: #fff; }
-.dgp-switch button[aria-pressed="true"] { background: var(--btn); color: #fff; box-shadow: 0 10px 24px -12px rgba(255, 7, 133, 0.9); }
+.dgp-switch button[aria-pressed="true"] { background: #e8e06a; color: #07090d; box-shadow: 0 10px 24px -12px rgba(232, 224, 106, 0.7); }
 .dgp-sample { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 70px); align-items: center; }
 .dgp-sample[hidden] { display: none; }
 .dgp-sample.is-in { animation: dgpIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -3346,6 +3349,16 @@ body.dg-wd-menu-open::before {
 .dgp-form .dgpf-form-wrap { --dgpf-ink: #11122f; --dgpf-muted: #6d7088; --dgpf-purple: #c32d81; --dgpf-line: linear-gradient(90deg, #c32d81 0%, #de469a 52%, #ee8bb4 100%); min-width: 0; }
 .dgp-form .dgpf-form-wrap, .dgp-form .dgpf-form-wrap *, .dgp-form .dgpf-form-wrap *::before, .dgp-form .dgpf-form-wrap *::after { box-sizing: border-box; }
 .dgp-form .dgpf-form-wrap :is(h2, h3, p, a, button, input, textarea, label) { font-family: "Manrope", sans-serif; }
+.dgp-form .dgpf-form-wrap { width: 100%; max-width: 460px; justify-self: end; align-self: center; }
+.dgp-form .dgpf-card { padding: 22px; border-radius: 22px; }
+.dgp-form .dgpf-form, .dgp-form .dgpf-row { gap: 10px; }
+.dgp-form .dgpf-field label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.dgp-form .dgpf-field input { height: 44px; }
+.dgp-form .dgpf-field textarea { min-height: 84px; padding: 12px 14px; }
+.dgp-form .dgpf-privacy { margin-top: 10px; }
+.dgp-form .dgpf-form-status:empty { display: none; }
+@media (max-width: 1033px) { .dgp-form .dgpf-form-wrap { max-width: none; justify-self: stretch; } }
+@media (max-width: 480px) { .dgp-form .dgpf-row { grid-template-columns: minmax(0, 1fr); } .dgp-form .dgpf-card { padding: 18px; } }
 
 </style>
 
@@ -3354,7 +3367,7 @@ body.dg-wd-menu-open::before {
     <div class="dgp-wrap dgp-hero__in">
       <div>
         <div class="dgp-kicker"><a href="projects.html">Έργα</a><span>/</span><span>Φιλοξενία</span></div>
-        <img class="dgp-logo" src="assets/clients/metropolitan_logo-300x93.webp" alt="Hotel Metropolitan">
+        <span class="dgp-logo" aria-hidden="true" style="height:22px"></span>
         <h1 class="dgp-h1" style="--fit:13.02cqi">Hotel <span class="dgp-grad">Metropolitan</span></h1>
         <p class="dgp-intro">Η διαμονή ξεκινά από το feed · καμπάνιες, reels και περιεχόμενο για το Hotel Metropolitan</p>
         <div class="dgp-tags">
@@ -3368,7 +3381,7 @@ body.dg-wd-menu-open::before {
           <div class="dgp-browser__bar"><i></i><i></i><i></i><span>hotelmetropolitan.gr</span></div>
           <img src="assets/web/metropolitan-loop-poster.jpg" alt="Το Hotel Metropolitan" fetchpriority="high">
         </div>
-        <div class="dgp-phone"><img src="assets/web/metropolitan-loop-poster.jpg" alt=""><b>Κράτηση</b></div>
+        <div class="dgp-phone"><img src="assets/web/metropolitan-loop-poster.jpg" alt=""></div>
       </figure>
     </div>
   </section>
@@ -3455,18 +3468,6 @@ body.dg-wd-menu-open::before {
         </div>
     <div class="dgpf-form-wrap">
       <div class="dgpf-card">
-        <div class="dgpf-card-topbar" aria-hidden="true">
-          <div class="dgpf-card-dots"><span></span><span></span><span></span></div>
-          <div class="dgpf-card-meta">PROJECT_REQUEST.DG</div>
-        </div>
-        <div class="dgpf-card-header">
-          <div class="dgpf-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7Z"/></svg></div>
-          <div>
-            <h3 class="dgpf-card-title">Ξεκινήστε το project σας</h3>
-            <p class="dgpf-card-subtitle">Συμπληρώστε τη φόρμα και θα επικοινωνήσουμε μαζί σας εντός <strong>24 ωρών</strong></p>
-          </div>
-        </div>
-        <p class="dgpf-service-tag"><span>Project</span><strong>Hotel Metropolitan</strong></p>
         <form class="dgpf-form" action="https://digiglowmedia.gr/wp-admin/admin-ajax.php" method="post">
           <input type="hidden" name="action" value="digiglow_send_website_form">
           <div class="dgpf-honeypot" aria-hidden="true">
@@ -3510,22 +3511,15 @@ body.dg-wd-menu-open::before {
               <div class="dgpf-submit-gradient" aria-hidden="true"><div class="dgpf-submit-gradient-layer" style="animation-delay: 0s; animation-duration: 100s"></div><div class="dgpf-submit-gradient-layer" style="animation-delay: 0.15s; animation-duration: 63.8s"></div><div class="dgpf-submit-gradient-layer" style="animation-delay: 0.53s; animation-duration: 105.8s"></div><div class="dgpf-submit-gradient-layer" style="animation-delay: 0.45s; animation-duration: 71.4s"></div><div class="dgpf-submit-gradient-layer" style="animation-delay: 1.65s; animation-duration: 76.8s"></div><div class="dgpf-submit-gradient-layer" style="animation-delay: 1.6s; animation-duration: 116.8s"></div><div class="dgpf-submit-gradient-layer" style="animation-delay: 1.6s; animation-duration: 80.8s"></div></div>
               <button class="dgpf-submit" type="submit">
                 <span class="dgpf-submit-label">Ας ξεκινήσουμε το project σας</span>
-                <span class="dgpf-submit-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
-                </span>
               </button>
               <span class="dgpf-submit-overlay" aria-hidden="true">
                 <span class="dgpf-submit-label">Ας ξεκινήσουμε το project σας</span>
-                <span class="dgpf-submit-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
-                </span>
               </span>
             </div>
             <p class="dgpf-form-status" role="status" aria-live="polite"></p>
           </div>
         </form>
         <div class="dgpf-privacy">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="11" x="5" y="11" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
           <span>Τα στοιχεία σας παραμένουν ασφαλή και εμπιστευτικά · <a href="/privacy-policy/">Πολιτική απορρήτου</a></span>
         </div>
       </div>
