@@ -1,0 +1,333 @@
+/* Project pages content. One entry = one page: project-<slug>.html, built by build-projects.js with the design of project.html.
+   eye   = the small line above the title on the Projects page card (used to link that card to this page)
+   work  = the samples of "Η δουλειά μας": kind 'shot' (one image), 'reel' (3 vertical frames, video optional), 'print' (printed items with the brand word)
+   Visible copy: no dashes. Missing material shows as "Θέση δείγματος" so it can be replaced later. */
+const I = {
+  pin: 'pin', social: 'social', ads: 'ads', support: 'support', chart: 'chart', mail: 'mail', calendar: 'calendar', camera: 'camera', globe: 'globe', users: 'users',
+};
+
+module.exports = [
+  {
+    slug: 'avenue-restaurant', eye: 'Website και στρατηγική', kicker: 'Εστίαση',
+    name: 'Avenue', accent: 'Restaurant', logo: 'assets/clients/avenue-logo-white.webp',
+    intro: 'Από την οθόνη στο τραπέζι · η ιστοσελίδα, οι φωτογραφίες και τα έντυπα μενού ενός εστιατορίου',
+    domain: 'avenue-restaurant.gr', hero: 'assets/web/avenue-home.webp', heroAlt: 'Η αρχική σελίδα του Avenue Restaurant', phone: 'assets/reels/poster-avenue.webp', phoneAlt: 'Πιάτο από το μενού του Avenue', phoneLabel: 'Κράτηση',
+    facts: [['Πελάτης', 'Avenue Restaurant'], ['Ανάθεση', 'Ιστοσελίδα, παραγωγή &amp; επικοινωνία'], ['Κύρια καμπάνια', 'Έως τον Φεβρουάριο 2026']],
+    brief: 'Το Avenue ήθελε ο επισκέπτης να παίρνει <strong>μια αίσθηση του εστιατορίου πριν περάσει την πόρτα του</strong> · η ομάδα μας ανέλαβε το site και τα κείμενά του, την παραγωγή περιεχομένου και τον σχεδιασμό των εντύπων, ώστε η εικόνα του χώρου να έχει συνέχεια σε κάθε επαφή',
+    work: [
+      { key: 'web', label: 'Web Development', kind: 'shot', img: 'assets/web/avenue-home.webp', alt: 'Η ιστοσελίδα του Avenue σε desktop', note: 'Θέση δείγματος · οθόνες μενού και κράτησης', title: 'Από το μενού στην κράτηση', text: 'Σχεδιάσαμε την ιστοσελίδα και γράψαμε τα κείμενα, με έμφαση σε όσα χρειάζεται ο επισκέπτης για να γνωρίσει το εστιατόριο και να κλείσει τραπέζι', list: ['UX &amp; σχεδιασμός', 'Κείμενα', 'Online κρατήσεις', 'Δίγλωσσο site'] },
+      { key: 'photo', label: 'Video &amp; Photo', kind: 'reel', imgs: ['assets/reels/poster-avenue.webp'], alt: 'Απόσπασμα από γύρισμα στο Avenue', note: 'Θέση δείγματος · φωτογραφίες και απόσπασμα από γύρισμα', title: 'Η ατμόσφαιρα του Avenue σε εικόνες', text: 'Με φωτογραφίσεις, βίντεο από εκδηλώσεις και σενάρια για τα social media, δημιουργήσαμε υλικό για την παρουσία του εστιατορίου στο Instagram και στο TikTok', list: ['Φωτογράφιση πιάτων', 'Reels', 'Εκδηλώσεις', 'Σενάρια social'] },
+      { key: 'print', label: 'Branding &amp; Print', kind: 'print', brand: 'avenue', a: 'ΜΕΝΟΥ', b: 'WINE LIST', note: 'Θέση δείγματος · έντυπο μενού ή κάρτα στον χώρο', title: 'Η ταυτότητα στο τραπέζι και στον χώρο', text: 'Σχεδιάσαμε έντυπα μενού, επαγγελματικές κάρτες και roll ups · αυτές οι εφαρμογές έδωσαν συνέχεια στην εικόνα που συναντά ο επισκέπτης online', list: ['Μενού', 'Κάρτες', 'Roll ups'] },
+    ],
+    afterTag: 'Digital Marketing',
+    after: { t: ['Μετά το', 'λανσάρισμα'], p: ['Η προβολή του Avenue περιλάμβανε διαχείριση της παρουσίας του σε Google και TripAdvisor, social media και διαφημίσεις σε Google και Meta', 'Όταν ολοκληρώθηκε η κύρια καμπάνια τον Φεβρουάριο του 2026, η συνεργασία συνεχίστηκε με υποστήριξη ιστοσελίδας, γραφιστικά και επιμέλεια επικοινωνίας'],
+      chans: [[I.pin, 'Google &amp; TripAdvisor', 'Τοπική παρουσία'], [I.social, 'Social media', 'Instagram, TikTok'], [I.ads, 'Google &amp; Meta Ads', 'Διαφήμιση'], [I.support, 'Υποστήριξη', 'Site &amp; γραφιστικά']] },
+    ask: { t: 'Ετοιμάζετε το site του δικού σας εστιατορίου;', p: 'Πείτε μας τι χρειάζεστε · μπορούμε να ξεκινήσουμε από την ιστοσελίδα ή να αναλάβουμε και την προβολή της επιχείρησής σας' },
+  },
+
+  {
+    slug: 'sugartia', eye: 'Sugartia', kicker: 'Τρόφιμα',
+    name: 'Sugartia', accent: 'Website', logo: 'assets/clients/sugartia_logo_white-1024x229.webp',
+    intro: 'Ένα website γεμάτο γεύση · προϊόντα ζάχαρης, συνταγές και καμπάνιες που φέρνουν το brand στην κουζίνα του καταναλωτή',
+    domain: 'sugartia.gr', hero: 'assets/web/sugartia-products.webp', heroAlt: 'Τα προϊόντα της Sugartia', heroFit: true, phone: 'assets/web/sugartia-products.webp', phoneAlt: '', phoneLabel: 'Συνταγές',
+    facts: [['Πελάτης', 'Sugartia'], ['Ανάθεση', 'Website, υποστήριξη &amp; διαφήμιση'], ['Κλάδος', 'Τρόφιμα']],
+    brief: 'Η Sugartia ήθελε ένα site που <strong>παρουσιάζει κάθε προϊόν καθαρά και δίνει λόγο στον επισκέπτη να επιστρέφει</strong> · σχεδιάσαμε το website με κατάλογο προϊόντων και ενότητα συνταγών και το στηρίζουμε με συνεχή υποστήριξη και καμπάνιες',
+    work: [
+      { key: 'web', label: 'Web Development', kind: 'shot', img: 'assets/web/sugartia-products.webp', alt: 'Το website της Sugartia', note: 'Θέση δείγματος · σελίδες προϊόντων και συνταγών', title: 'Προϊόντα και συνταγές σε ένα site', text: 'Οργανώσαμε τα προϊόντα σε καθαρές κατηγορίες και δημιουργήσαμε ενότητα συνταγών που δείχνει πώς χρησιμοποιείται κάθε προϊόν στην πράξη', list: ['Κατάλογος προϊόντων', 'Συνταγές', 'Responsive σχεδιασμός', 'SEO βάση'] },
+      { key: 'ads', label: 'Ads', kind: 'reel', imgs: ['assets/web/sugartia-products.webp'], alt: 'Διαφημιστικό υλικό Sugartia', note: 'Θέση δείγματος · δημιουργικά καμπανιών', title: 'Καμπάνιες που ανοίγουν την όρεξη', text: 'Στήσαμε διαφημιστικές καμπάνιες σε Google και Meta που οδηγούν το κοινό στα προϊόντα και στις συνταγές του site', list: ['Meta Ads', 'Google Ads', 'Δημιουργικά', 'Αναφορές'] },
+      { key: 'support', label: 'Support', kind: 'shot', img: 'assets/web/sugartia-products.webp', alt: '', note: 'Θέση δείγματος · ενημερώσεις και νέο περιεχόμενο', title: 'Ένα site που μένει πάντα φρέσκο', text: 'Αναλαμβάνουμε ενημερώσεις, νέα προϊόντα και νέες συνταγές, ώστε η ομάδα της Sugartia να μην ασχολείται με τεχνικά θέματα', list: ['Ενημερώσεις', 'Νέο περιεχόμενο', 'Backups', 'Ασφάλεια'] },
+    ],
+    afterTag: 'Υποστήριξη',
+    after: { t: ['Μετά το', 'λανσάρισμα'], p: ['Το site συνεχίζει να εξελίσσεται με νέα προϊόντα και συνταγές, ενώ οι καμπάνιες τροφοδοτούν σταθερά την επισκεψιμότητα', 'Η συνεργασία περιλαμβάνει τεχνική υποστήριξη, διαφήμιση και μηνιαία εικόνα της απόδοσης'],
+      chans: [[I.ads, 'Google &amp; Meta Ads', 'Διαφήμιση'], [I.globe, 'Website', 'Προϊόντα &amp; συνταγές'], [I.support, 'Υποστήριξη', 'Συνεχής'], [I.chart, 'Αναφορές', 'Μηνιαίες']] },
+    ask: { t: 'Θέλετε site που πουλάει τα προϊόντα σας;', p: 'Πείτε μας τι χρειάζεστε · από τον κατάλογο προϊόντων μέχρι τις καμπάνιες που φέρνουν επισκέπτες' },
+  },
+
+  {
+    slug: 'zorpidis-travel', eye: 'Travel Services', kicker: 'Τουρισμός',
+    name: 'Zorpidis', accent: 'Travel',
+    intro: 'Ταξίδια που ξεκινούν από την πρώτη ματιά · branding, έντυπα και reels για τις εκδρομές της Zorpidis',
+    domain: 'zorpidis.gr', hero: 'assets/web/zorpidis-summer.jpg', heroAlt: 'Ταξιδιωτικό έντυπο της Zorpidis', heroFit: true, phone: 'assets/web/zorpidis-summer.jpg', phoneAlt: '', phoneLabel: 'Εκδρομές',
+    facts: [['Πελάτης', 'Zorpidis Travel'], ['Ανάθεση', 'Branding, έντυπα &amp; reels'], ['Κλάδος', 'Τουρισμός']],
+    brief: 'Η Zorpidis ήθελε <strong>κάθε εκδρομή να φαίνεται τόσο ελκυστική όσο είναι στην πραγματικότητα</strong> · σχεδιάσαμε την εικόνα, τα ταξιδιωτικά έντυπα και reels που κάνουν τον προορισμό να ζωντανεύει πριν από την κράτηση',
+    work: [
+      { key: 'branding', label: 'Branding &amp; Print', kind: 'print', brand: 'zorpidis', a: 'SUMMER', b: 'TRAVEL', note: 'Θέση δείγματος · ταξιδιωτικά έντυπα', title: 'Έντυπα που πουλάνε ταξίδια', text: 'Σχεδιάσαμε ενιαία εικόνα και ταξιδιωτικά έντυπα για κάθε σεζόν, με καθαρή παρουσίαση προορισμών, τιμών και προγράμματος', list: ['Branding', 'Ταξιδιωτικά έντυπα', 'Σεζόν', 'Αφίσες'] },
+      { key: 'reels', label: 'Reels', kind: 'reel', imgs: ['assets/web/zorpidis-summer.jpg'], alt: 'Reel για εκδρομή της Zorpidis', note: 'Θέση δείγματος · reels προορισμών', title: 'Ο προορισμός σε λίγα δευτερόλεπτα', text: 'Δημιουργήσαμε reels που δείχνουν την εμπειρία κάθε εκδρομής και φέρνουν ερωτήματα και κρατήσεις από τα social media', list: ['Reels', 'Σενάρια', 'Μοντάζ', 'Social media'] },
+    ],
+    afterTag: 'Social media',
+    after: { t: ['Μετά την', 'παράδοση'], p: ['Τα έντυπα και τα reels χρησιμοποιούνται σε κάθε κανάλι της εταιρείας, από το γραφείο μέχρι τα social media', 'Η ενιαία εικόνα κάνει κάθε νέα εκδρομή να αναγνωρίζεται αμέσως ως Zorpidis'],
+      chans: [[I.social, 'Social media', 'Instagram, Facebook'], [I.camera, 'Reels', 'Προορισμοί'], [I.mail, 'Έντυπα', 'Γραφείο &amp; εκθέσεις'], [I.users, 'Πελάτες', 'Ερωτήματα &amp; κρατήσεις']] },
+    ask: { t: 'Θέλετε τα ταξίδια σας να ξεχωρίζουν;', p: 'Πείτε μας τι χρειάζεστε · μπορούμε να αναλάβουμε την εικόνα, τα έντυπα και τα reels των προορισμών σας' },
+  },
+
+  {
+    slug: 'maxus-hellas', eye: 'Auto Thessaloniki 2025', kicker: 'Αυτοκίνητο',
+    name: 'Maxus', accent: 'Hellas', logo: 'assets/clients/maxus-08.webp',
+    intro: 'Ένα περίπτερο που τράβηξε τα βλέμματα · η οργάνωση του event της Maxus στην Auto Thessaloniki 2025',
+    domain: 'maxus.gr', hero: 'assets/web/maxus-t60.webp', heroAlt: 'Το Maxus T60 στην Auto Thessaloniki 2025', phone: 'assets/web/maxus-t60.webp', phoneAlt: '', phoneLabel: 'Test drive',
+    facts: [['Πελάτης', 'Maxus Hellas'], ['Ανάθεση', 'Οργάνωση event'], ['Event', 'Auto Thessaloniki 2025']],
+    brief: 'Η Maxus ήθελε <strong>η παρουσία της στην έκθεση να μείνει στη μνήμη των επισκεπτών</strong> · αναλάβαμε τον σχεδιασμό και την οργάνωση του event, από τον χώρο και το πρόγραμμα μέχρι την κάλυψη',
+    work: [
+      { key: 'event', label: 'Event', kind: 'shot', img: 'assets/web/maxus-t60.webp', alt: 'Το περίπτερο της Maxus', note: 'Θέση δείγματος · φωτογραφίες από το περίπτερο', title: 'Ο χώρος σχεδιασμένος για τα μοντέλα', text: 'Οργανώσαμε τον χώρο, το πρόγραμμα και τη φιλοξενία ώστε κάθε επισκέπτης να γνωρίσει τα μοντέλα από κοντά', list: ['Σχεδιασμός χώρου', 'Πρόγραμμα', 'Φιλοξενία', 'Συντονισμός'] },
+      { key: 'photo', label: 'Video &amp; Photo', kind: 'reel', imgs: ['assets/web/maxus-t60.webp'], alt: 'Κάλυψη του event της Maxus', note: 'Θέση δείγματος · κάλυψη του event', title: 'Η έκθεση σε εικόνες', text: 'Η κάλυψη του event έδωσε υλικό για τα social media και την επικοινωνία της Maxus μετά την έκθεση', list: ['Φωτογράφιση', 'Video', 'Social media'] },
+    ],
+    afterTag: 'Επικοινωνία',
+    after: { t: ['Μετά το', 'event'], p: ['Το υλικό από την έκθεση συνέχισε να δουλεύει στα social media και στην επικοινωνία της εταιρείας', 'Η παρουσία στην Auto Thessaloniki 2025 έδωσε στη Maxus νέες επαφές και ενδιαφέρον για test drive'],
+      chans: [[I.calendar, 'Event', 'Auto Thessaloniki'], [I.camera, 'Κάλυψη', 'Φωτογραφία &amp; video'], [I.social, 'Social media', 'Μετά το event'], [I.users, 'Επισκέπτες', 'Νέες επαφές']] },
+    ask: { t: 'Ετοιμάζετε τη δική σας παρουσία σε έκθεση;', p: 'Πείτε μας τι χρειάζεστε · μπορούμε να αναλάβουμε τον χώρο, το πρόγραμμα και την κάλυψη του event σας' },
+  },
+
+  {
+    slug: 'techstars-startup-weekend', eye: 'Website και event', kicker: 'Events',
+    name: 'Techstars', accent: 'Startup Weekend', logo: 'assets/clients/startup-weekend-logo-3-lines_2.webp',
+    intro: 'Ένα σαββατοκύριακο για ιδέες · το website, η επικοινωνία και η κάλυψη του Techstars Startup Weekend Thessaloniki',
+    domain: 'startupweekend.gr', hero: 'assets/web/techstars-home.webp', heroAlt: 'Το website του Techstars Startup Weekend', phone: 'assets/web/techstars-home.webp', phoneAlt: '', phoneLabel: 'Εγγραφή',
+    facts: [['Πελάτης', 'Techstars Startup Weekend'], ['Ανάθεση', 'Website, επικοινωνία &amp; κάλυψη'], ['Πόλη', 'Θεσσαλονίκη']],
+    brief: 'Το Startup Weekend χρειαζόταν <strong>ένα σημείο όπου συμμετέχοντες, mentors και χορηγοί βρίσκουν ό,τι χρειάζονται</strong> · φτιάξαμε το website, τρέξαμε την επικοινωνία πριν από το event και καλύψαμε όλο το σαββατοκύριακο',
+    work: [
+      { key: 'web', label: 'Web Development', kind: 'shot', img: 'assets/web/techstars-home.webp', alt: 'Το website του event', note: 'Θέση δείγματος · πρόγραμμα, mentors και χορηγοί', title: 'Όλο το event σε ένα site', text: 'Πρόγραμμα, mentors, χορηγοί, workshops και εγγραφές οργανωμένα ώστε ο επισκέπτης να βρίσκει αμέσως αυτό που ψάχνει', list: ['Πρόγραμμα', 'Mentors', 'Χορηγοί', 'Εγγραφές'] },
+      { key: 'event', label: 'Event', kind: 'reel', imgs: ['assets/web/techstars-home.webp'], alt: 'Κάλυψη του Startup Weekend', note: 'Θέση δείγματος · κάλυψη του event', title: 'Επικοινωνία και κάλυψη', text: 'Τρέξαμε την επικοινωνία πριν από το event και καλύψαμε τις παρουσιάσεις και τις στιγμές του σαββατοκύριακου', list: ['Επικοινωνία', 'Social media', 'Φωτογραφία', 'Video'] },
+    ],
+    afterTag: 'Επικοινωνία',
+    after: { t: ['Μετά το', 'event'], p: ['Το υλικό της κάλυψης έμεινε διαθέσιμο για την επόμενη διοργάνωση και για την επικοινωνία των χορηγών', 'Το website συνεχίζει να παρουσιάζει το event και τους συνεργάτες του'],
+      chans: [[I.globe, 'Website', 'Event &amp; εγγραφές'], [I.social, 'Social media', 'Πριν &amp; μετά'], [I.camera, 'Κάλυψη', 'Φωτογραφία &amp; video'], [I.users, 'Κοινότητα', 'Mentors &amp; χορηγοί']] },
+    ask: { t: 'Οργανώνετε το δικό σας event;', p: 'Πείτε μας τι χρειάζεστε · από το website του event μέχρι την επικοινωνία και την κάλυψη' },
+  },
+
+  {
+    slug: 'mpatsiolas-rice', eye: 'Ρύζι Χονδρικής', kicker: 'Αγροτικά προϊόντα',
+    name: 'Mpatsiolas', accent: 'Rice',
+    intro: 'Από το χωράφι στον συνεργάτη · website για την καλλιέργεια, την επεξεργασία και την πώληση ρυζιού χονδρικής',
+    domain: 'mpatsiolasrice.gr', hero: 'assets/web/mpatsiolas-mockup.webp', heroAlt: 'Το website της Mpatsiolas Rice', phone: 'assets/web/mpatsiolas-mockup.webp', phoneAlt: '', phoneLabel: 'Επικοινωνία',
+    facts: [['Πελάτης', 'Mpatsiolas Rice'], ['Ανάθεση', 'Website'], ['Κλάδος', 'Ρύζι χονδρικής']],
+    brief: 'Η Mpatsiolas Rice ήθελε <strong>να δείξει στους επαγγελματίες αγοραστές όλη τη διαδρομή του προϊόντος</strong> · σχεδιάσαμε ένα website που παρουσιάζει καλλιέργεια, επεξεργασία και ποικιλίες με τρόπο που εμπνέει εμπιστοσύνη',
+    work: [
+      { key: 'web', label: 'Web Development', kind: 'shot', img: 'assets/web/mpatsiolas-mockup.webp', alt: 'Το website σε desktop', note: 'Θέση δείγματος · σελίδες ποικιλιών και παραγωγής', title: 'Η διαδρομή του ρυζιού', text: 'Οργανώσαμε το site γύρω από την παραγωγή και τις ποικιλίες, με εύκολη επικοινωνία για παραγγελίες χονδρικής', list: ['UX &amp; σχεδιασμός', 'Ποικιλίες', 'Παραγωγή', 'Φόρμα χονδρικής'] },
+    ],
+    afterTag: 'Υποστήριξη',
+    after: { t: ['Μετά το', 'λανσάρισμα'], p: ['Το website λειτουργεί ως σημείο αναφοράς για συνεργάτες και αγοραστές χονδρικής', 'Οι ερωτήσεις για παραγγελίες φτάνουν πλέον οργανωμένα μέσα από τη φόρμα επικοινωνίας'],
+      chans: [[I.globe, 'Website', 'Παραγωγή &amp; ποικιλίες'], [I.mail, 'Αιτήματα', 'Χονδρική'], [I.pin, 'Google', 'Τοπική παρουσία'], [I.support, 'Υποστήριξη', 'Site']] },
+    ask: { t: 'Θέλετε site για την παραγωγή σας;', p: 'Πείτε μας τι χρειάζεστε · μπορούμε να παρουσιάσουμε τα προϊόντα σας σε επαγγελματίες και καταναλωτές' },
+  },
+
+  {
+    slug: 'the-place', eye: 'Brand ecosystem', kicker: 'Lifestyle',
+    name: 'The', accent: 'Place', logo: 'assets/clients/theplace-logo-white-300x218.webp',
+    intro: 'Ένα brand ecosystem με χαρακτήρα · ταυτότητα, reels και περιεχόμενο για τα social media',
+    domain: 'theplace.gr', hero: 'assets/web/theplace-magazine.webp', heroAlt: 'Έντυπο του The Place', phone: 'assets/web/theplace-magazine.webp', phoneAlt: '', phoneLabel: 'Instagram',
+    facts: [['Πελάτης', 'The Place'], ['Ανάθεση', 'Branding, reels &amp; social'], ['Κλάδος', 'Lifestyle']],
+    brief: 'Το The Place ήθελε <strong>μια εικόνα που αναγνωρίζεται σε κάθε σημείο επαφής</strong> · χτίσαμε ένα brand ecosystem με ενιαίο ύφος και το ζωντανέψαμε με reels και περιεχόμενο για τα social media',
+    work: [
+      { key: 'branding', label: 'Branding &amp; Print', kind: 'print', brand: 'the place', a: 'MAGAZINE', b: 'BRAND BOOK', note: 'Θέση δείγματος · εφαρμογές της ταυτότητας', title: 'Ένα ecosystem, μία φωνή', text: 'Σχεδιάσαμε την ταυτότητα και τις εφαρμογές της, από έντυπα και βιτρίνες μέχρι πρότυπα για τα social media', list: ['Ταυτότητα', 'Έντυπα', 'Βιτρίνες', 'Πρότυπα social'] },
+      { key: 'reels', label: 'Reels', kind: 'reel', imgs: ['assets/web/theplace-magazine.webp'], alt: 'Reel για το The Place', note: 'Θέση δείγματος · reels', title: 'Περιεχόμενο με χαρακτήρα', text: 'Reels και αναρτήσεις που μεταφέρουν το ύφος του brand στο Instagram και στο TikTok', list: ['Reels', 'Αναρτήσεις', 'Σενάρια', 'Social media'] },
+    ],
+    afterTag: 'Social media',
+    after: { t: ['Μετά την', 'παράδοση'], p: ['Η ταυτότητα εφαρμόζεται με συνέπεια σε κάθε νέο υλικό του The Place', 'Τα social media συνεχίζουν με σταθερή ροή περιεχομένου στο ίδιο ύφος'],
+      chans: [[I.social, 'Social media', 'Instagram, TikTok'], [I.camera, 'Reels', 'Περιεχόμενο'], [I.mail, 'Έντυπα', 'Εφαρμογές'], [I.chart, 'Αναφορές', 'Απόδοση']] },
+    ask: { t: 'Θέλετε ένα brand που ξεχωρίζει;', p: 'Πείτε μας τι χρειάζεστε · μπορούμε να ξεκινήσουμε από την ταυτότητα ή να αναλάβουμε και το περιεχόμενο' },
+  },
+
+  {
+    slug: 'manna', eye: 'Αφοί Κεραμάρη', kicker: 'Τρόφιμα',
+    name: 'Manna', accent: 'αλεύρι με ιστορία',
+    intro: 'Ένα αλεύρι με ιστορία, στα social media του σήμερα · καμπάνιες και περιεχόμενο για τα άλευρα Manna',
+    domain: 'manna.gr', hero: 'assets/web/manna-loop-poster.jpg', heroAlt: 'Περιεχόμενο για τα άλευρα Manna', phone: 'assets/web/manna-loop-poster.jpg', phoneAlt: '', phoneLabel: 'Συνταγές',
+    facts: [['Πελάτης', 'Αφοί Κεραμάρη'], ['Ανάθεση', 'Ads &amp; social media'], ['Brand', 'Manna']],
+    brief: 'Η Manna ήθελε <strong>να φέρει την παράδοσή της κοντά σε ένα νεότερο κοινό</strong> · δημιουργήσαμε περιεχόμενο για τα social media και καμπάνιες που δείχνουν το αλεύρι εκεί που ανήκει, στο σπιτικό ψήσιμο',
+    work: [
+      { key: 'social', label: 'Social media', kind: 'reel', video: 'assets/web/manna-loop.mp4', imgs: ['assets/web/manna-loop-poster.jpg'], alt: 'Video για τα άλευρα Manna', note: 'Θέση δείγματος · αναρτήσεις και video', title: 'Το ψήσιμο σε πρώτο πλάνο', text: 'Περιεχόμενο με συνταγές και στιγμές από την κουζίνα, που κάνει το προϊόν μέρος της καθημερινότητας', list: ['Αναρτήσεις', 'Video', 'Συνταγές', 'Σενάρια'] },
+      { key: 'ads', label: 'Ads', kind: 'shot', img: 'assets/web/manna-loop-poster.jpg', alt: '', note: 'Θέση δείγματος · δημιουργικά καμπανιών', title: 'Καμπάνιες που φτάνουν στην κουζίνα', text: 'Διαφημιστικές καμπάνιες σε Meta και Google με στόχο την αναγνωρισιμότητα και τη ζήτηση στα σημεία πώλησης', list: ['Meta Ads', 'Google Ads', 'Στόχευση', 'Αναφορές'] },
+    ],
+    afterTag: 'Αποτελέσματα',
+    after: { t: ['Η', 'συνέχεια'], p: ['Η παρουσία της Manna στα social media συνεχίζεται με σταθερό πρόγραμμα περιεχομένου', 'Οι καμπάνιες βελτιώνονται κάθε μήνα με βάση τα δεδομένα απόδοσης'],
+      chans: [[I.social, 'Social media', 'Instagram, Facebook'], [I.ads, 'Meta &amp; Google Ads', 'Διαφήμιση'], [I.camera, 'Video', 'Συνταγές'], [I.chart, 'Αναφορές', 'Μηνιαίες']] },
+    ask: { t: 'Θέλετε το προϊόν σας στα social media;', p: 'Πείτε μας τι χρειάζεστε · μπορούμε να αναλάβουμε περιεχόμενο και καμπάνιες για το brand σας' },
+  },
+
+  {
+    slug: 'porto-carras-casino', eye: 'Casino', kicker: 'Ψυχαγωγία',
+    name: 'Porto', accent: 'Carras Casino',
+    intro: 'Οι νύχτες της Χαλκιδικής σε κάθε feed · καμπάνιες και περιεχόμενο για τα social media του Porto Carras Casino',
+    domain: 'portocarras.com', hero: 'assets/web/porto-carras-night.webp', heroAlt: 'Το Porto Carras τη νύχτα', phone: 'assets/web/porto-carras-night.webp', phoneAlt: '', phoneLabel: 'Events',
+    facts: [['Πελάτης', 'Porto Carras Casino'], ['Ανάθεση', 'Ads &amp; social media'], ['Κλάδος', 'Ψυχαγωγία']],
+    brief: 'Το Porto Carras Casino ήθελε <strong>να μεταφέρει την ατμόσφαιρα των βραδιών του στο κοινό που δεν το έχει επισκεφθεί ακόμη</strong> · δημιουργήσαμε περιεχόμενο και καμπάνιες για τα events και την εμπειρία του χώρου',
+    work: [
+      { key: 'social', label: 'Social media', kind: 'reel', imgs: ['assets/web/porto-carras-night.webp'], alt: 'Περιεχόμενο για το Porto Carras Casino', note: 'Θέση δείγματος · αναρτήσεις και stories', title: 'Η ατμόσφαιρα σε κάθε ανάρτηση', text: 'Περιεχόμενο για events, βραδιές και την εμπειρία του χώρου, με ύφος που ταιριάζει σε ένα premium brand', list: ['Αναρτήσεις', 'Stories', 'Events', 'Σενάρια'] },
+      { key: 'ads', label: 'Ads', kind: 'shot', img: 'assets/web/porto-carras-night.webp', alt: '', note: 'Θέση δείγματος · δημιουργικά καμπανιών', title: 'Καμπάνιες για κάθε βραδιά', text: 'Διαφημιστικές καμπάνιες με στόχευση ανά event και κοινό, για να γεμίζει ο χώρος τις σημαντικές βραδιές', list: ['Meta Ads', 'Google Ads', 'Στόχευση', 'Αναφορές'] },
+    ],
+    afterTag: 'Αποτελέσματα',
+    after: { t: ['Η', 'συνέχεια'], p: ['Κάθε νέο event του Casino συνοδεύεται από περιεχόμενο και καμπάνια σχεδιασμένα για το κοινό του', 'Τα αποτελέσματα μετρώνται και οδηγούν τον σχεδιασμό της επόμενης βραδιάς'],
+      chans: [[I.social, 'Social media', 'Instagram, Facebook'], [I.ads, 'Meta &amp; Google Ads', 'Διαφήμιση'], [I.calendar, 'Events', 'Βραδιές'], [I.chart, 'Αναφορές', 'Απόδοση']] },
+    ask: { t: 'Θέλετε να γεμίζουν οι βραδιές σας;', p: 'Πείτε μας τι χρειάζεστε · μπορούμε να αναλάβουμε περιεχόμενο και καμπάνιες για τα events σας' },
+  },
+
+  {
+    slug: 'ermina-evoo', eye: 'Extra Virgin Olive Oil', kicker: 'Τρόφιμα',
+    name: 'Ermina', accent: 'EVOO',
+    intro: 'Ελληνικό ελαιόλαδο στην Αυστραλία · website, reels, social media και καμπάνιες για την Ermina',
+    domain: 'ermina.com.au', hero: 'assets/web/ermina-laptop.webp', heroAlt: 'Το website της Ermina', phone: 'assets/web/ermina-products.webp', phoneAlt: 'Τα προϊόντα της Ermina', phoneLabel: 'Shop',
+    facts: [['Πελάτης', 'Ermina EVOO'], ['Ανάθεση', 'Website, reels, social &amp; ads'], ['Αγορά', 'Αυστραλία']],
+    brief: 'Η Ermina ήθελε <strong>να συστήσει ένα ελληνικό ελαιόλαδο σε ένα κοινό στην άλλη άκρη του κόσμου</strong> · αναλάβαμε το website, το περιεχόμενο και τις καμπάνιες, με ενιαία εικόνα σε κάθε κανάλι',
+    work: [
+      { key: 'support', label: 'Support', kind: 'shot', img: 'assets/web/ermina-laptop.webp', alt: 'Το website της Ermina', note: 'Θέση δείγματος · σελίδες προϊόντων', title: 'Ένα site που δουλεύει κάθε μέρα', text: 'Διαχειριζόμαστε το website με ενημερώσεις, νέα προϊόντα και περιεχόμενο, ώστε να είναι πάντα έτοιμο για τις καμπάνιες', list: ['Διαχείριση site', 'Προϊόντα', 'Ενημερώσεις', 'Ασφάλεια'] },
+      { key: 'reels', label: 'Reels', kind: 'reel', imgs: ['assets/web/ermina-products.webp'], alt: 'Reel για την Ermina', note: 'Θέση δείγματος · reels', title: 'Η ιστορία πίσω από το μπουκάλι', text: 'Reels που δείχνουν την προέλευση, τη γεύση και τις χρήσεις του ελαιολάδου σε ένα κοινό που το γνωρίζει για πρώτη φορά', list: ['Reels', 'Σενάρια', 'Μοντάζ', 'Συνταγές'] },
+      { key: 'ads', label: 'Social &amp; Ads', kind: 'shot', img: 'assets/web/ermina-products.webp', alt: '', note: 'Θέση δείγματος · δημιουργικά καμπανιών', title: 'Καμπάνιες για νέα αγορά', text: 'Περιεχόμενο για τα social media και καμπάνιες με στόχευση στην Αυστραλία, που φέρνουν επισκέπτες και πωλήσεις στο site', list: ['Social media', 'Meta Ads', 'Google Ads', 'Αναφορές'] },
+    ],
+    afterTag: 'Αποτελέσματα',
+    after: { t: ['Η', 'συνέχεια'], p: ['Η συνεργασία συνεχίζεται με μηνιαίο περιεχόμενο, καμπάνιες και υποστήριξη του website', 'Κάθε μήνα βλέπουμε τα δεδομένα και προσαρμόζουμε τον σχεδιασμό για την αγορά της Αυστραλίας'],
+      chans: [[I.globe, 'Website', 'Διαχείριση'], [I.social, 'Social media', 'Instagram, Facebook'], [I.ads, 'Meta &amp; Google Ads', 'Αυστραλία'], [I.chart, 'Αναφορές', 'Μηνιαίες']] },
+    ask: { t: 'Θέλετε να ανοίξετε νέα αγορά;', p: 'Πείτε μας τι χρειάζεστε · από το website μέχρι το περιεχόμενο και τις καμπάνιες σε νέο κοινό' },
+  },
+
+  {
+    slug: 'eeth-100', eye: 'Επαγγελματικό Επιμελητήριο Θεσσαλονίκης', kicker: 'Φορείς',
+    name: 'ΕΕΘ', accent: '100 χρόνια',
+    intro: 'Έναν αιώνα δίπλα στον επαγγελματία · περιεχόμενο, reels και εκδηλώσεις για τα 100 χρόνια του Επιμελητηρίου',
+    domain: 'epimelitirio.gr', hero: 'assets/web/eeth-100.webp', heroAlt: 'Τα 100 χρόνια του ΕΕΘ', phone: 'assets/web/eeth-100.webp', phoneAlt: '', phoneLabel: 'Εκδηλώσεις',
+    facts: [['Πελάτης', 'Επαγγελματικό Επιμελητήριο Θεσσαλονίκης'], ['Ανάθεση', 'Social, reels &amp; εκδηλώσεις'], ['Αφορμή', '100 χρόνια']],
+    brief: 'Το Επιμελητήριο ήθελε <strong>τα 100 χρόνια του να γίνουν γιορτή για όλη την πόλη</strong> · δημιουργήσαμε περιεχόμενο, reels και την επικοινωνία των εκδηλώσεων της επετείου',
+    work: [
+      { key: 'social', label: 'Social media', kind: 'shot', img: 'assets/web/eeth-100.webp', alt: 'Περιεχόμενο για τα 100 χρόνια', note: 'Θέση δείγματος · αναρτήσεις της επετείου', title: 'Μια επέτειος σε κάθε ανάρτηση', text: 'Περιεχόμενο που αφηγείται την ιστορία του Επιμελητηρίου και καλεί τα μέλη και την πόλη στις εκδηλώσεις', list: ['Αναρτήσεις', 'Ιστορικό υλικό', 'Σενάρια', 'Πρόγραμμα'] },
+      { key: 'reels', label: 'Reels', kind: 'reel', imgs: ['assets/web/eeth-100.webp'], alt: 'Reel για την επέτειο', note: 'Θέση δείγματος · reels', title: 'Ιστορίες σε λίγα δευτερόλεπτα', text: 'Reels με πρόσωπα, στιγμές και την ιστορία του φορέα, για ένα κοινό κάθε ηλικίας', list: ['Reels', 'Συνεντεύξεις', 'Μοντάζ'] },
+      { key: 'event', label: 'Event', kind: 'shot', img: 'assets/web/eeth-100.webp', alt: '', note: 'Θέση δείγματος · εκδηλώσεις', title: 'Επικοινωνία εκδηλώσεων', text: 'Επικοινωνία και κάλυψη για τις εκδηλώσεις της επετείου, πριν, κατά και μετά από κάθε βραδιά', list: ['Προώθηση', 'Κάλυψη', 'Social media'] },
+    ],
+    afterTag: 'Επικοινωνία',
+    after: { t: ['Μετά την', 'επέτειο'], p: ['Το υλικό της επετείου μένει ως αρχείο για την ιστορία του Επιμελητηρίου', 'Τα social media του φορέα συνεχίζουν με πιο ζωντανή και σταθερή παρουσία'],
+      chans: [[I.social, 'Social media', 'Facebook, Instagram'], [I.camera, 'Reels', 'Ιστορίες'], [I.calendar, 'Εκδηλώσεις', 'Επέτειος'], [I.users, 'Μέλη', 'Κοινότητα']] },
+    ask: { t: 'Ετοιμάζετε μια επέτειο ή εκδήλωση;', p: 'Πείτε μας τι χρειάζεστε · μπορούμε να αναλάβουμε περιεχόμενο, reels και την επικοινωνία των εκδηλώσεών σας' },
+  },
+
+  {
+    slug: 'techsaloniki', eye: 'Thessaloniki', kicker: 'Events',
+    name: 'Tech', accent: 'Saloniki',
+    intro: 'Η τεχνολογία στο κέντρο της πόλης · event, περιεχόμενο και καμπάνιες για το TechSaloniki',
+    domain: 'techsaloniki.gr', hero: 'assets/web/techsaloniki-loop-poster.jpg', heroAlt: 'Το TechSaloniki', phone: 'assets/web/techsaloniki-loop-poster.jpg', phoneAlt: '', phoneLabel: 'Εισιτήρια',
+    facts: [['Πελάτης', 'TechSaloniki'], ['Ανάθεση', 'Event, social &amp; ads'], ['Πόλη', 'Θεσσαλονίκη']],
+    brief: 'Το TechSaloniki ήθελε <strong>να φέρει περισσότερους ανθρώπους της τεχνολογίας στο ίδιο σημείο</strong> · στηρίξαμε το event με περιεχόμενο, καμπάνιες και κάλυψη',
+    work: [
+      { key: 'event', label: 'Event', kind: 'reel', video: 'assets/web/techsaloniki-loop.mp4', imgs: ['assets/web/techsaloniki-loop-poster.jpg'], alt: 'Video από το TechSaloniki', note: 'Θέση δείγματος · κάλυψη του event', title: 'Το event σε κίνηση', text: 'Κάλυψη και περιεχόμενο που δείχνουν την ενέργεια του event και κάνουν τον επόμενο επισκέπτη να θέλει να είναι εκεί', list: ['Κάλυψη', 'Video', 'Φωτογραφία'] },
+      { key: 'ads', label: 'Social &amp; Ads', kind: 'shot', img: 'assets/web/techsaloniki-loop-poster.jpg', alt: '', note: 'Θέση δείγματος · δημιουργικά καμπανιών', title: 'Καμπάνιες για εγγραφές', text: 'Περιεχόμενο για τα social media και καμπάνιες με στόχο εγγραφές και συμμετοχή', list: ['Social media', 'Meta Ads', 'LinkedIn', 'Αναφορές'] },
+    ],
+    afterTag: 'Αποτελέσματα',
+    after: { t: ['Μετά το', 'event'], p: ['Το υλικό της κάλυψης τροφοδοτεί την επικοινωνία μέχρι την επόμενη διοργάνωση', 'Τα δεδομένα των καμπανιών βοηθούν να βρούμε ακόμη καλύτερα το κοινό του event'],
+      chans: [[I.calendar, 'Event', 'Θεσσαλονίκη'], [I.social, 'Social media', 'Πριν &amp; μετά'], [I.ads, 'Καμπάνιες', 'Εγγραφές'], [I.camera, 'Κάλυψη', 'Video']] },
+    ask: { t: 'Θέλετε περισσότερους συμμετέχοντες στο event σας;', p: 'Πείτε μας τι χρειάζεστε · μπορούμε να αναλάβουμε περιεχόμενο, καμπάνιες και κάλυψη' },
+  },
+
+  {
+    slug: 'techpro-academy', eye: 'TechPro Academy', kicker: 'Εκπαίδευση',
+    name: 'TechPro', accent: 'Academy', logo: 'assets/clients/techpro_aacademy_logo_orange.webp',
+    intro: 'Περισσότεροι σπουδαστές για κάθε πρόγραμμα · περιεχόμενο και καμπάνιες για την TechPro Academy',
+    domain: 'techproacademy.gr', hero: 'assets/web/techpro-loop-poster.jpg', heroAlt: 'Η TechPro Academy', phone: 'assets/web/techpro-loop-poster.jpg', phoneAlt: '', phoneLabel: 'Εγγραφή',
+    facts: [['Πελάτης', 'TechPro Academy'], ['Ανάθεση', 'Social media &amp; ads'], ['Κλάδος', 'Εκπαίδευση']],
+    brief: 'Η TechPro Academy ήθελε <strong>να φτάνει κάθε πρόγραμμα στους ανθρώπους που το χρειάζονται</strong> · δημιουργούμε περιεχόμενο και καμπάνιες που φέρνουν εγγραφές σε κάθε κύκλο',
+    work: [
+      { key: 'social', label: 'Social media', kind: 'reel', video: 'assets/web/techpro-loop.mp4', imgs: ['assets/web/techpro-loop-poster.jpg'], alt: 'Video για την TechPro Academy', note: 'Θέση δείγματος · αναρτήσεις και video', title: 'Τα προγράμματα σε πρώτο πλάνο', text: 'Περιεχόμενο που εξηγεί απλά τι μαθαίνει κανείς σε κάθε πρόγραμμα και πού μπορεί να τον οδηγήσει', list: ['Αναρτήσεις', 'Video', 'Σενάρια'] },
+      { key: 'ads', label: 'Ads', kind: 'shot', img: 'assets/web/techpro-loop-poster.jpg', alt: '', note: 'Θέση δείγματος · δημιουργικά καμπανιών', title: 'Καμπάνιες για κάθε κύκλο', text: 'Καμπάνιες με στόχευση ανά πρόγραμμα, που φέρνουν αιτήσεις στη σωστή στιγμή πριν από κάθε έναρξη', list: ['Meta Ads', 'Google Ads', 'Leads', 'Αναφορές'] },
+    ],
+    afterTag: 'Αποτελέσματα',
+    after: { t: ['Η', 'συνέχεια'], p: ['Κάθε νέος κύκλος σπουδών ξεκινά με καμπάνια και περιεχόμενο σχεδιασμένα για το κοινό του', 'Τα αποτελέσματα μετρώνται σε αιτήσεις, όχι μόνο σε προβολές'],
+      chans: [[I.social, 'Social media', 'Instagram, Facebook'], [I.ads, 'Meta &amp; Google Ads', 'Leads'], [I.users, 'Σπουδαστές', 'Αιτήσεις'], [I.chart, 'Αναφορές', 'Μηνιαίες']] },
+    ask: { t: 'Θέλετε περισσότερες εγγραφές;', p: 'Πείτε μας τι χρειάζεστε · μπορούμε να αναλάβουμε περιεχόμενο και καμπάνιες για τα προγράμματά σας' },
+  },
+
+  {
+    slug: 'prohome', eye: 'Έπιπλα και διακόσμηση', kicker: 'Έπιπλα',
+    name: 'Pro', accent: 'Home',
+    intro: 'Χώροι που εμπνέουν, σε κάθε οθόνη · reels, περιεχόμενο και καμπάνιες για την ProHome',
+    domain: 'prohome.gr', hero: 'assets/web/prohome-loop-poster.jpg', heroAlt: 'Η ProHome', phone: 'assets/web/prohome-loop-poster.jpg', phoneAlt: '', phoneLabel: 'Κατάστημα',
+    facts: [['Πελάτης', 'ProHome'], ['Ανάθεση', 'Reels, social &amp; ads'], ['Κλάδος', 'Έπιπλα και διακόσμηση']],
+    brief: 'Η ProHome ήθελε <strong>να δει ο πελάτης το έπιπλο μέσα στο δικό του σπίτι πριν το αγοράσει</strong> · δημιουργούμε reels και περιεχόμενο που δείχνουν τα προϊόντα σε πραγματικούς χώρους',
+    work: [
+      { key: 'reels', label: 'Reels', kind: 'reel', video: 'assets/web/prohome-loop.mp4', imgs: ['assets/web/prohome-loop-poster.jpg'], alt: 'Reel για την ProHome', note: 'Θέση δείγματος · reels', title: 'Το έπιπλο στον χώρο του', text: 'Reels για marketing που δείχνουν υλικά, λεπτομέρειες και συνδυασμούς σε έναν ολοκληρωμένο χώρο', list: ['Reels', 'Σενάρια', 'Γυρίσματα', 'Μοντάζ'] },
+      { key: 'ads', label: 'Social &amp; Ads', kind: 'shot', img: 'assets/web/prohome-loop-poster.jpg', alt: '', note: 'Θέση δείγματος · δημιουργικά καμπανιών', title: 'Από το feed στο κατάστημα', text: 'Περιεχόμενο για τα social media και καμπάνιες που φέρνουν επισκέψεις στο κατάστημα και στο site', list: ['Social media', 'Meta Ads', 'Τοπική στόχευση', 'Αναφορές'] },
+    ],
+    afterTag: 'Αποτελέσματα',
+    after: { t: ['Η', 'συνέχεια'], p: ['Κάθε νέα συλλογή συνοδεύεται από reels και καμπάνια', 'Οι καμπάνιες μετρώνται σε επισκέψεις και ερωτήματα για τα προϊόντα'],
+      chans: [[I.camera, 'Reels', 'Συλλογές'], [I.social, 'Social media', 'Instagram, Facebook'], [I.ads, 'Meta Ads', 'Τοπική στόχευση'], [I.pin, 'Κατάστημα', 'Επισκέψεις']] },
+    ask: { t: 'Θέλετε τα προϊόντα σας σε reels που πουλάνε;', p: 'Πείτε μας τι χρειάζεστε · μπορούμε να αναλάβουμε τα γυρίσματα, το περιεχόμενο και τις καμπάνιες' },
+  },
+
+  {
+    slug: 'farmakis-ilektrologika', eye: 'Ηλεκτρολογικά από το 1994', kicker: 'Λιανική',
+    name: 'Φαρμάκης', accent: 'Ηλεκτρολογικά',
+    intro: 'Τριάντα χρόνια εμπειρίας, με φρέσκια φωνή · reels, περιεχόμενο και καμπάνιες για τα Ηλεκτρολογικά Φαρμάκης',
+    domain: 'farmakis.gr', hero: 'assets/web/farmakis-mockup.webp', heroAlt: 'Τα Ηλεκτρολογικά Φαρμάκης', heroPos: '100% 50%', phone: 'assets/web/farmakis-mockup.webp', phoneAlt: '', phoneLabel: 'Κατάστημα',
+    facts: [['Πελάτης', 'Ηλεκτρολογικά Φαρμάκης'], ['Ανάθεση', 'Reels, social &amp; ads'], ['Από το', '1994']],
+    brief: 'Τα Ηλεκτρολογικά Φαρμάκης ήθελαν <strong>να δείξουν την εμπειρία τους με τρόπο που μιλά στο σημερινό κοινό</strong> · δημιουργούμε reels και περιεχόμενο με χρήσιμες συμβουλές και προϊόντα, μαζί με καμπάνιες που φέρνουν πελάτες',
+    work: [
+      { key: 'reels', label: 'Reels', kind: 'reel', imgs: ['assets/web/farmakis-mockup.webp'], alt: 'Reel για τα Ηλεκτρολογικά Φαρμάκης', note: 'Θέση δείγματος · reels', title: 'Συμβουλές που χτίζουν εμπιστοσύνη', text: 'Reels με πρακτικές συμβουλές και προϊόντα, που δείχνουν την τεχνογνωσία της ομάδας', list: ['Reels', 'Σενάρια', 'Γυρίσματα'] },
+      { key: 'ads', label: 'Social &amp; Ads', kind: 'shot', img: 'assets/web/farmakis-mockup.webp', alt: '', note: 'Θέση δείγματος · δημιουργικά καμπανιών', title: 'Περισσότεροι πελάτες στο κατάστημα', text: 'Περιεχόμενο για τα social media και τοπικές καμπάνιες με στόχο επισκέψεις και ερωτήματα', list: ['Social media', 'Meta Ads', 'Τοπική στόχευση'] },
+    ],
+    afterTag: 'Αποτελέσματα',
+    after: { t: ['Η', 'συνέχεια'], p: ['Η παρουσία στα social media συνεχίζεται με σταθερό πρόγραμμα reels και αναρτήσεων', 'Οι καμπάνιες προσαρμόζονται κάθε μήνα με βάση τα αποτελέσματα'],
+      chans: [[I.camera, 'Reels', 'Συμβουλές'], [I.social, 'Social media', 'Instagram, Facebook'], [I.ads, 'Meta Ads', 'Τοπική στόχευση'], [I.pin, 'Κατάστημα', 'Επισκέψεις']] },
+    ask: { t: 'Θέλετε το κατάστημά σας στα social media;', p: 'Πείτε μας τι χρειάζεστε · μπορούμε να αναλάβουμε reels, περιεχόμενο και καμπάνιες' },
+  },
+
+  {
+    slug: 'kypseli-ton-theon', eye: 'Μέλι από το 1958', kicker: 'Τρόφιμα',
+    name: 'Κυψέλη', accent: 'των Θεών',
+    intro: 'Μέλι από το 1958, με νέο κοινό · reels, περιεχόμενο και καμπάνιες για την Κυψέλη των Θεών',
+    domain: 'kypselitontheon.gr', hero: 'assets/web/kypseli-mockup.webp', heroAlt: 'Η Κυψέλη των Θεών', heroPos: '50% 45%', phone: 'assets/web/kypseli-mockup.webp', phoneAlt: '', phoneLabel: 'Shop',
+    facts: [['Πελάτης', 'Κυψέλη των Θεών'], ['Ανάθεση', 'Reels, social &amp; ads'], ['Από το', '1958']],
+    brief: 'Η Κυψέλη των Θεών ήθελε <strong>να μεταφέρει την παράδοση της οικογένειας σε ένα νέο κοινό</strong> · δημιουργούμε reels και περιεχόμενο από τη μελισσοκομία μέχρι το τραπέζι, μαζί με καμπάνιες που φέρνουν παραγγελίες',
+    work: [
+      { key: 'reels', label: 'Reels', kind: 'reel', imgs: ['assets/web/kypseli-mockup.webp'], alt: 'Reel για την Κυψέλη των Θεών', note: 'Θέση δείγματος · reels', title: 'Από την κυψέλη στο τραπέζι', text: 'Reels που δείχνουν τη φροντίδα πίσω από κάθε βάζο και τις χρήσεις του μελιού στην καθημερινότητα', list: ['Reels', 'Γυρίσματα', 'Συνταγές'] },
+      { key: 'ads', label: 'Social &amp; Ads', kind: 'shot', img: 'assets/web/kypseli-mockup.webp', alt: '', note: 'Θέση δείγματος · δημιουργικά καμπανιών', title: 'Καμπάνιες για παραγγελίες', text: 'Περιεχόμενο για τα social media και καμπάνιες με στόχο τις online παραγγελίες', list: ['Social media', 'Meta Ads', 'Google Ads', 'Αναφορές'] },
+    ],
+    afterTag: 'Αποτελέσματα',
+    after: { t: ['Η', 'συνέχεια'], p: ['Το περιεχόμενο ακολουθεί τις εποχές της μελισσοκομίας και τις γιορτές', 'Οι καμπάνιες μετρώνται σε παραγγελίες και νέους πελάτες'],
+      chans: [[I.camera, 'Reels', 'Παραγωγή'], [I.social, 'Social media', 'Instagram, Facebook'], [I.ads, 'Meta &amp; Google Ads', 'Παραγγελίες'], [I.chart, 'Αναφορές', 'Μηνιαίες']] },
+    ask: { t: 'Θέλετε το προϊόν σας να φτάσει σε νέο κοινό;', p: 'Πείτε μας τι χρειάζεστε · μπορούμε να αναλάβουμε reels, περιεχόμενο και καμπάνιες' },
+  },
+
+  {
+    slug: 'hotel-metropolitan', eye: 'Ξενοδοχείο', kicker: 'Φιλοξενία',
+    name: 'Hotel', accent: 'Metropolitan', logo: 'assets/clients/metropolitan_logo-300x93.webp',
+    intro: 'Η διαμονή ξεκινά από το feed · καμπάνιες, reels και περιεχόμενο για το Hotel Metropolitan',
+    domain: 'hotelmetropolitan.gr', hero: 'assets/web/metropolitan-loop-poster.jpg', heroAlt: 'Το Hotel Metropolitan', phone: 'assets/web/metropolitan-loop-poster.jpg', phoneAlt: '', phoneLabel: 'Κράτηση',
+    facts: [['Πελάτης', 'Hotel Metropolitan'], ['Ανάθεση', 'Ads, reels &amp; social'], ['Κλάδος', 'Φιλοξενία']],
+    brief: 'Το Hotel Metropolitan ήθελε <strong>περισσότερες απευθείας κρατήσεις, χωρίς να εξαρτάται μόνο από τις πλατφόρμες</strong> · δημιουργούμε reels και περιεχόμενο για την εμπειρία της διαμονής και καμπάνιες που οδηγούν στην κράτηση',
+    work: [
+      { key: 'ads', label: 'Ads', kind: 'shot', img: 'assets/web/metropolitan-loop-poster.jpg', alt: 'Καμπάνια για το Hotel Metropolitan', note: 'Θέση δείγματος · δημιουργικά καμπανιών', title: 'Καμπάνιες για απευθείας κρατήσεις', text: 'Καμπάνιες σε Google και Meta με στόχευση ανά εποχή και κοινό, που οδηγούν στο σύστημα κρατήσεων του ξενοδοχείου', list: ['Google Ads', 'Meta Ads', 'Εποχικότητα', 'Αναφορές'] },
+      { key: 'reels', label: 'Reels &amp; Social', kind: 'reel', video: 'assets/web/metropolitan-loop.mp4', imgs: ['assets/web/metropolitan-loop-poster.jpg'], alt: 'Reel για το Hotel Metropolitan', note: 'Θέση δείγματος · reels', title: 'Η εμπειρία πριν από την άφιξη', text: 'Reels και περιεχόμενο που δείχνουν δωμάτια, χώρους και την πόλη, για να νιώθει ο επισκέπτης ότι ήδη μένει εκεί', list: ['Reels', 'Αναρτήσεις', 'Stories', 'Γυρίσματα'] },
+    ],
+    afterTag: 'Αποτελέσματα',
+    after: { t: ['Η', 'συνέχεια'], p: ['Κάθε σεζόν έχει τη δική της καμπάνια και το δικό της περιεχόμενο', 'Τα αποτελέσματα μετρώνται σε απευθείας κρατήσεις και κόστος ανά κράτηση'],
+      chans: [[I.ads, 'Google &amp; Meta Ads', 'Κρατήσεις'], [I.camera, 'Reels', 'Εμπειρία'], [I.social, 'Social media', 'Instagram, Facebook'], [I.chart, 'Αναφορές', 'Ανά σεζόν']] },
+    ask: { t: 'Θέλετε περισσότερες απευθείας κρατήσεις;', p: 'Πείτε μας τι χρειάζεστε · μπορούμε να αναλάβουμε καμπάνιες, reels και περιεχόμενο για το κατάλυμά σας' },
+  },
+
+  {
+    slug: 'youth-climate-action-fund', eye: 'Bloomberg Philanthropies', kicker: 'Events',
+    name: 'Youth Climate', accent: 'Action Fund',
+    intro: 'Νέοι άνθρωποι, ιδέες για το κλίμα · η οργάνωση του Meet and Connect event για το Youth Climate Action Fund Thessaloniki',
+    domain: 'bloomberg.org', hero: 'assets/web/youth-climate-action-fund.webp', heroAlt: 'Το Youth Climate Action Fund Thessaloniki', heroPos: '100% 50%', phone: 'assets/web/youth-climate-action-fund.webp', phoneAlt: '', phoneLabel: 'Meet and Connect',
+    facts: [['Πελάτης', 'Bloomberg Philanthropies'], ['Ανάθεση', 'Οργάνωση event'], ['Πόλη', 'Θεσσαλονίκη']],
+    brief: 'Το Youth Climate Action Fund ήθελε <strong>να φέρει κοντά νέους ανθρώπους με ιδέες για το κλίμα</strong> · οργανώσαμε το Meet and Connect event, από τον χώρο και το πρόγραμμα μέχρι τη φιλοξενία των συμμετεχόντων',
+    work: [
+      { key: 'event', label: 'Event', kind: 'shot', img: 'assets/web/youth-climate-action-fund.webp', alt: 'Το Meet and Connect event', note: 'Θέση δείγματος · φωτογραφίες από το event', title: 'Ένας χώρος για γνωριμίες', text: 'Σχεδιάσαμε τον χώρο και τη ροή του προγράμματος ώστε οι συμμετέχοντες να γνωριστούν και να μοιραστούν ιδέες', list: ['Χώρος', 'Πρόγραμμα', 'Φιλοξενία', 'Συντονισμός'] },
+    ],
+    afterTag: 'Επικοινωνία',
+    after: { t: ['Μετά το', 'event'], p: ['Οι συμμετέχοντες έφυγαν με νέες επαφές και ιδέες για τα έργα τους', 'Το υλικό του event στηρίζει την επικοινωνία του προγράμματος στη Θεσσαλονίκη'],
+      chans: [[I.calendar, 'Event', 'Meet and Connect'], [I.users, 'Συμμετέχοντες', 'Νέοι'], [I.camera, 'Κάλυψη', 'Φωτογραφία'], [I.globe, 'Πρόγραμμα', 'Θεσσαλονίκη']] },
+    ask: { t: 'Οργανώνετε event για τον φορέα σας;', p: 'Πείτε μας τι χρειάζεστε · μπορούμε να αναλάβουμε τον χώρο, το πρόγραμμα και τη φιλοξενία' },
+  },
+
+  {
+    slug: 'diavalkaniko', eye: 'Κέντρο Επιχειρηματικής Ανάπτυξης', kicker: 'Επιχειρήσεις',
+    name: 'Διαβαλκανικό', accent: 'website',
+    intro: 'Όλες οι υπηρεσίες ενός κέντρου, καθαρά οργανωμένες · website για κατάρτιση, συμβουλευτική, mentoring και στελέχωση',
+    domain: 'diavalkaniko.gr', hero: 'assets/web/diavalkaniko-laptop.webp', heroAlt: 'Το website του Διαβαλκανικού', phone: 'assets/web/diavalkaniko-laptop.webp', phoneAlt: '', phoneLabel: 'Επικοινωνία',
+    facts: [['Πελάτης', 'Διαβαλκανικό Κέντρο'], ['Ανάθεση', 'Website'], ['Κλάδος', 'Επιχειρηματική ανάπτυξη']],
+    brief: 'Το Διαβαλκανικό είχε πολλές υπηρεσίες και ήθελε <strong>ο επισκέπτης να βρίσκει γρήγορα αυτή που τον αφορά</strong> · σχεδιάσαμε ένα website με καθαρή δομή για κατάρτιση, συμβουλευτική, mentoring και στελέχωση',
+    work: [
+      { key: 'web', label: 'Web Development', kind: 'shot', img: 'assets/web/diavalkaniko-laptop.webp', alt: 'Το website σε desktop', note: 'Θέση δείγματος · σελίδες υπηρεσιών', title: 'Κάθε υπηρεσία στη θέση της', text: 'Οργανώσαμε τις υπηρεσίες σε καθαρές ενότητες με εύκολη πλοήγηση και φόρμες επικοινωνίας για κάθε ανάγκη', list: ['UX &amp; σχεδιασμός', 'Δομή υπηρεσιών', 'Φόρμες', 'Responsive'] },
+    ],
+    afterTag: 'Υποστήριξη',
+    after: { t: ['Μετά το', 'λανσάρισμα'], p: ['Το website παρουσιάζει πλέον όλες τις δράσεις του κέντρου σε ένα σημείο', 'Τα αιτήματα των επισκεπτών φτάνουν οργανωμένα ανά υπηρεσία'],
+      chans: [[I.globe, 'Website', 'Υπηρεσίες'], [I.mail, 'Αιτήματα', 'Ανά υπηρεσία'], [I.users, 'Επιχειρήσεις', 'Mentoring'], [I.support, 'Υποστήριξη', 'Site']] },
+    ask: { t: 'Θέλετε website που οργανώνει τις υπηρεσίες σας;', p: 'Πείτε μας τι χρειάζεστε · μπορούμε να σχεδιάσουμε ένα site που οδηγεί τον επισκέπτη στο σωστό σημείο' },
+  },
+];

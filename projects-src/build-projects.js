@@ -1,0 +1,284 @@
+/* Project pages builder: one page per entry of content.js -> projects/project-<slug>.html in Workspace.
+   Design = project.html (the Avenue page): its <style> and <script> are used as they are, and the markup below follows it section by section
+   (hero, facts, brief, work samples, after, ask form, related projects).
+   Header, footer and header scripts are copied from index.html, like pages-src/build-pages.js.
+   It also links each card's "Δείτε το project" button on pages-src/projects/body.html to its page.
+   Order: node services-src/build-services.js, node projects-src/build-projects.js, node pages-src/build-pages.js, node blog-src/build-blog.js */
+const fs = require('fs');
+const path = require('path');
+const S = __dirname + '/', W = path.resolve(__dirname, '..') + '/';
+const read = (f) => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
+const PROJECTS = require('./content.js');
+
+/* shared header and footer from index.html (same cuts as build-pages.js) */
+const all = read(W + 'index.html');
+const L = all.split('\n');
+const find = (re, from = 0) => { for (let i = from; i < L.length; i++) if (re.test(L[i])) return i; throw new Error('not found ' + re); };
+const hdrStart = find(/^<header id="dgmHeader"/), hdrEnd = find(/^<\/header>/, hdrStart);
+const hdrCssStart = find(/^<style>/, hdrEnd), hdrCssEnd = find(/^<\/style>/, hdrCssStart);
+const hdrJsStart = find(/^<script>/, hdrCssEnd), hdrJsEnd = find(/^<\/script>/, hdrJsStart);
+const ftStart = find(/^<!-- DigiGlow footer -->/), ftEnd = find(/^<\/script>/, find(/^<div class="dg-web-footer-v2"/, ftStart));
+const cur = '<a class="is-current" href="https://digiglowmedia.gr/" aria-current="page" data-dg-page-link="home">';
+const header = L.slice(hdrStart, hdrEnd + 1).join('\n').replace(cur, '<a href="https://digiglowmedia.gr/" data-dg-page-link="home">');
+const headerCss = L.slice(hdrCssStart, hdrCssEnd + 1).join('\n');
+const headerJs = L.slice(hdrJsStart, hdrJsEnd + 1).join('\n');
+const footer = L.slice(ftStart, ftEnd + 1).join('\n');
+const a = all.indexOf('/* Υπηρεσίες pop-out toggle (header menu + footer) */');
+const svcJs = all.slice(a, all.indexOf('})();', a) + 5);
+const tb = all.indexOf('<button type="button" class="dg-top"');
+const top = all.slice(tb, all.indexOf('</script>', tb) + 9);
+
+/* the design: style + script of project.html */
+const tpl = read(S + 'project.html');
+const style = tpl.match(/<style>[\s\S]*?<\/style>/)[0];
+const script = tpl.match(/<script[^>]*>[\s\S]*?<\/script>/)[0];
+
+/* the Projects page cards: image, tags and short text for "Συναφή έργα" */
+const BODY = W + 'pages-src/projects/body.html';
+const cards = [...read(BODY).matchAll(/<article class="dgw-c[^"]*" data-c="([^"]*)"[^>]*>([\s\S]*?)<\/article>/g)].map(([, c, h]) => ({
+  tags: c.split(/\s+/).filter(Boolean),
+  eye: ((h.match(/<p class="dgw-c__eye">([^<]+)/) || [])[1] || '').trim(),
+  img: (h.match(/(?:poster|src)="([^"]+\.(?:webp|jpe?g|png))"/) || [])[1] || '',
+  desc: ((h.match(/<\/h2><p>([\s\S]*?)<\/p>/) || h.match(/<p>([\s\S]*?)<\/p>/) || [])[1] || ''),
+}));
+const cardOf = (p) => cards.find((c) => c.eye === p.eye) || { tags: [], img: p.hero, desc: '' };
+
+/* the form card = the request card of the service pages (dgpf: admin-ajax + Turnstile), cut from a built category page so it stays identical.
+   It sits inside the project page's own "ask" section (title and text from content.js). The tag shows the project,
+   project-option sends "project-<slug>", the Meta pixel event is "project-lead" (data-dgpf-lead on the section). */
+const SVC = read(W + 'service-web-development.html');
+const FORM = SVC.match(/ *<div class="dgpf-form-wrap">[\s\S]*?<script src="https:\/\/challenges\.cloudflare\.com[^"]*"[^>]*><\/script>/);
+if (!FORM) throw new Error('dgpf form card not found in service-web-development.html, run services-src/build-services.js first');
+const DGPF_CSS = read(W + 'services-src/dgpf.css') + `
+/* the card outside .dgpf-section: the variables and box sizing that section gives it (same as .dgs-cta in services.css) */
+.dgp-form .dgpf-form-wrap { --dgpf-ink: #11122f; --dgpf-muted: #6d7088; --dgpf-purple: #c32d81; --dgpf-line: linear-gradient(90deg, #c32d81 0%, #de469a 52%, #ee8bb4 100%); min-width: 0; }
+.dgp-form .dgpf-form-wrap, .dgp-form .dgpf-form-wrap *, .dgp-form .dgpf-form-wrap *::before, .dgp-form .dgpf-form-wrap *::after { box-sizing: border-box; }
+.dgp-form .dgpf-form-wrap :is(h2, h3, p, a, button, input, textarea, label) { font-family: "Manrope", sans-serif; }
+`, DGPF_JS = read(W + 'services-src/dgpf.js');
+const requestForm = (p) => FORM[0]
+  .replace(/<p class="dgpf-service-tag"><span>[^<]*<\/span><strong>[^<]*<\/strong><\/p>/, `<p class="dgpf-service-tag"><span>Project</span><strong>${strip(p.name + ' ' + p.accent)}</strong></p>`)
+  .replace(/name="project-option" value="[^"]*"/, `name="project-option" value="project-${p.slug}"`);
+
+const ICONS = {
+  pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  social: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/>',
+  ads: '<path d="M3 11l15-6v14L3 13z"/><path d="M7 13v5a2 2 0 0 0 4 0v-3"/>',
+  support: '<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>',
+  chart: '<path d="M4 19l6-6 4 4 6.5-8"/><path d="M15 9h5.5v5.5"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>',
+  calendar: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  camera: '<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
+  users: '<circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 5.2a3.3 3.3 0 0 1 0 6.6M18 14.8c2 .6 3.2 2.3 3.5 5.2"/>',
+};
+const ARROW = '<svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+const attr = (s) => String(s || '').replace(/&(?!amp;|#?\w+;)/g, '&amp;').replace(/"/g, '&quot;');
+/* the pages live in Workspace/projects/; every link to them is written from the site root (projects/project-<slug>.html) */
+const DIR = 'projects/';
+const fileOf = (p) => `${DIR}project-${p.slug}.html`;
+
+function sample(p, w, i) {
+  const id = `dgp-${w.key}`;
+  let fig;
+  if (w.kind === 'reel') {
+    const im = w.imgs || [p.hero];
+    const pick = (k) => im[k % im.length];
+    const mid = w.video
+      ? `<figure><video src="${w.video}" poster="${pick(1)}" muted loop playsinline autoplay preload="none" aria-label="${attr(w.alt)}" style="width:100%;height:100%;object-fit:cover;display:block"></video></figure>`
+      : `<figure><img src="${pick(1)}" alt="${attr(w.alt)}" loading="lazy"><span class="dgp-play" aria-hidden="true"></span></figure>`;
+    fig = `<div class="dgp-reel">
+            <figure><img src="${pick(0)}" alt="" loading="lazy"></figure>
+            ${mid}
+            <figure><img src="${pick(2)}" alt="" loading="lazy"></figure>
+          </div>`;
+  } else if (w.kind === 'print') {
+    fig = `<div class="dgp-print" aria-hidden="true">
+            <div class="dgp-menu dgp-menu--a"><b>${w.brand}</b><small>${w.a}</small></div>
+            <div class="dgp-menu dgp-menu--b"><b>${w.brand}</b><small>${w.b}</small></div>
+            <div class="dgp-card">${w.brand}</div>
+          </div>`;
+  } else {
+    fig = `<div class="dgp-shot"><img src="${w.img || p.hero}" alt="${attr(w.alt)}" loading="lazy" decoding="async"></div>`;
+  }
+  return `      <section class="dgp-sample" id="${id}"${i ? ' hidden' : ' data-dgp-reveal'}>
+        <figure>
+          ${fig}
+          <figcaption class="dgp-note">${w.note}</figcaption>
+        </figure>
+        <div>
+          <h3>${w.title}</h3>
+          <p>${w.text}</p>
+          <ul class="dgp-list">${w.list.map((x) => `<li>${x}</li>`).join('')}</ul>
+        </div>
+      </section>`;
+}
+
+/* related: the projects that share the most tags with this one, then the next ones in the list */
+function related(p) {
+  const mine = cardOf(p).tags;
+  return PROJECTS.filter((x) => x !== p).map((x, i) => ({ x, i, s: cardOf(x).tags.filter((t) => mine.includes(t)).length }))
+    .sort((m, n) => n.s - m.s || m.i - n.i).slice(0, 2).map((o) => o.x);
+}
+
+function main(p) {
+  const imgPos = (pos, fit) => (fit ? ' style="object-fit: contain; background: #fff"' : pos ? ` style="object-position: ${pos}"` : '');
+  const work = p.work;
+  return `<main class="dgp" data-dg-nav-theme="light">
+  <section class="dgp-hero" data-dg-nav-theme="dark">
+    <div class="dgp-wrap dgp-hero__in">
+      <div>
+        <div class="dgp-kicker"><a href="projects.html">Έργα</a><span>/</span><span>${p.kicker}</span></div>
+        ${p.logo ? `<img class="dgp-logo" src="${p.logo}" alt="${attr(p.name + ' ' + p.accent)}">` : '<span class="dgp-logo" aria-hidden="true" style="height:22px"></span>'}
+        <h1 class="dgp-h1">${p.name} <span class="dgp-grad">${p.accent}</span></h1>
+        <p class="dgp-intro">${p.intro}</p>
+        <div class="dgp-tags">
+${work.map((w) => `          <a class="dgp-tag" href="#dgp-work" data-show="${w.key}">${w.label}</a>`).join('\n')}
+          <a class="dgp-tag" href="#dgp-after">${p.afterTag}</a>
+        </div>
+      </div>
+      <figure class="dgp-stage" data-dgp-reveal>
+        <div class="dgp-browser">
+          <div class="dgp-browser__bar"><i></i><i></i><i></i><span>${p.domain}</span></div>
+          <img src="${p.hero}" alt="${attr(p.heroAlt)}" fetchpriority="high"${imgPos(p.heroPos, p.heroFit)}>
+        </div>
+        <div class="dgp-phone"><img src="${p.phone}" alt="${attr(p.phoneAlt)}"${imgPos(p.heroPos, p.heroFit)}><b>${p.phoneLabel}</b></div>
+      </figure>
+    </div>
+  </section>
+
+  <div class="dgp-wrap dgp-facts" data-dgp-reveal>
+    <dl>
+${p.facts.map(([t, d]) => `      <div><dt>${t}</dt><dd>${d}</dd></div>`).join('\n')}
+    </dl>
+  </div>
+
+  <section class="dgp-sec dgp-brief dgp-light">
+    <i class="dgp-mesh dgp-mesh--l" aria-hidden="true"></i>
+    <div class="dgp-wrap dgp-brief__in">
+      <h2 class="dgp-h2" data-dgp-reveal>Το <span class="dgp-grad">ζητούμενο</span></h2>
+      <p data-dgp-reveal>${p.brief}</p>
+    </div>
+  </section>
+
+  <section class="dgp-sec dgp-work" id="dgp-work" data-dg-nav-theme="dark">
+    <div class="dgp-wrap">
+      <div class="dgp-work__head" data-dgp-reveal>
+        <h2 class="dgp-h2">Η δουλειά <span class="dgp-grad">μας</span></h2>
+${work.length > 1 ? `        <div class="dgp-switch" role="group" aria-label="Επιλογή παραδοτέου">
+${work.map((w, i) => `          <button type="button" data-key="${w.key}" aria-controls="dgp-${w.key}" aria-pressed="${!i}">${w.label}</button>`).join('\n')}
+        </div>` : ''}
+      </div>
+
+${work.map((w, i) => sample(p, w, i)).join('\n\n')}
+    </div>
+  </section>
+
+  <section class="dgp-sec dgp-after dgp-light" id="dgp-after">
+    <i class="dgp-mesh dgp-mesh--r" aria-hidden="true"></i>
+    <div class="dgp-wrap dgp-after__in">
+      <h2 class="dgp-h2" data-dgp-reveal>${p.after.t[0]} <span class="dgp-grad">${p.after.t[1]}</span></h2>
+      <div data-dgp-reveal>
+${p.after.p.map((x) => `        <p>${x}</p>`).join('\n')}
+        <div class="dgp-chans">
+${p.after.chans.map(([ic, b, s]) => `          <div class="dgp-chan"><i><svg viewBox="0 0 24 24">${ICONS[ic]}</svg></i><b>${b}</b><span>${s}</span></div>`).join('\n')}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dgp-sec dgp-ask" id="dgs-form" data-dgpf-lead="project-lead">
+    <div class="dgp-wrap">
+      <div class="dgp-form" data-dgp-reveal>
+        <div>
+          <h2 class="dgp-h2">${p.ask.t}</h2>
+          <p>${p.ask.p}</p>
+        </div>
+${requestForm(p)}
+      </div>
+    </div>
+  </section>
+
+  <section class="dgp-sec dgp-light dgp-related" style="padding-top:0">
+    <div class="dgp-wrap">
+      <div class="dgp-head-row" data-dgp-reveal>
+        <h2 class="dgp-h2">Συναφή <span class="dgp-grad">έργα</span></h2>
+        <a class="dgp-link" href="projects.html">Όλα τα έργα</a>
+      </div>
+      <div class="dgp-more" data-dgp-reveal>
+${related(p).map((x) => `        <a href="${fileOf(x)}">
+          <img src="${cardOf(x).img || x.hero}" alt="" loading="lazy" decoding="async">
+          <span class="dgp-go" aria-hidden="true">${ARROW}</span>
+          <div><h3>${x.name} ${x.accent}</h3><p>${cardOf(x).desc}</p></div>
+        </a>`).join('\n')}
+      </div>
+    </div>
+  </section>
+</main>`;
+}
+
+const strip = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+function page(p) {
+  return `<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${strip(p.name + ' ' + p.accent)} | DigiGlow Media</title>
+<meta name="description" content="${attr(strip(p.intro))}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+<style>html{scroll-behavior:smooth}body{margin:0;background:#fffafb}</style>
+</head>
+<body>
+<!-- ===== Shared header (copied from index.html) ===== -->
+${headerCss}
+${header}
+${headerJs}
+
+<!-- ===== Project page (design: projects-src/project.html) ===== -->
+${style}
+<style>
+/* ===== project request form (the service pages form, services-src/dgpf.css) ===== */
+${DGPF_CSS}
+</style>
+
+${main(p)}
+
+${script}
+<script>
+${DGPF_JS}
+</script>
+
+<!-- ===== Shared footer (copied from index.html) ===== -->
+${footer}
+
+<script>
+${svcJs}
+</script>
+${top}
+</body>
+</html>
+`;
+}
+
+for (const p of PROJECTS) {
+  if (!cards.some((c) => c.eye === p.eye)) console.log('no card on the Projects page for', p.slug);
+  /* <base href="../"> makes every path resolve from the site root; links inside the page (#...) point at the page itself so they still only scroll */
+  const html = page(p).replace(/href="#/g, `href="${fileOf(p)}#`);
+  fs.mkdirSync(W + DIR, { recursive: true });
+  fs.writeFileSync(W + fileOf(p), html);
+  console.log(fileOf(p), Math.round(html.length / 1024) + ' KB');
+}
+
+/* link the cards of the Projects page source to their pages (pages-src/build-pages.js then rebuilds projects.html) */
+let body = read(BODY), linked = 0;
+body = body.replace(/(<article class="dgw-c[^"]*"[^>]*>[\s\S]*?<p class="dgw-c__eye">)([^<]+)(<\/p>[\s\S]*?<a class="dgw-c__btn" href=")([^"]*)(")/g, (m, a1, eye, a2, href, a3) => {
+  const p = PROJECTS.find((x) => x.eye === eye.trim());
+  if (!p) return m;
+  linked++;
+  return a1 + eye + a2 + fileOf(p) + a3;
+});
+fs.writeFileSync(BODY, body);
+console.log(`linked ${linked} cards on the Projects page, now run node pages-src/build-pages.js`);

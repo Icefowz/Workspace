@@ -157,7 +157,8 @@ function projects() {
     const title = (h.match(/<h2[^>]*>([\s\S]*?)<\/h2>/) || [])[1] || '';
     const eye = (h.match(/<p class="dgw-c__eye">([\s\S]*?)<\/p>/) || [])[1] || '';
     const desc = (h.match(/<\/h2>\s*<p>([\s\S]*?)<\/p>/) || [])[1] || '';
-    return { tags: tags.split(/\s+/), cls, media, style, title, eye, desc, fit, placeholder: /picsum\.photos/.test(media) };
+    const href = ((h.match(/<a class="dgw-c__btn" href="([^"#][^"]*)"/) || [])[1]) || '';
+    return { tags: tags.split(/\s+/), cls, media, style, title, eye, desc, fit, href, placeholder: /picsum\.photos/.test(media) };
   }).filter((p) => !p.placeholder && p.title && !hideProjects.some((n) => (p.title + ' ' + p.eye).toLowerCase().includes(n.toLowerCase())));
 }
 
@@ -356,7 +357,7 @@ function storySteps(p, ctx) {
     const list = pickProjects(p, ctx).slice(0, 3);
     if (list.length >= 2) {
       ctx.used = list;
-      return list.map((x, i) => ({ eye: x.eye, title: x.title, text: x.desc, media: x.media.trim(), mediaStyle: x.style, fit: x.fit, chips: [], primary: ['Δείτε το project', 'projects.html?f=' + tagOf(p)], icon: STORY_ICONS[i] }));
+      return list.map((x, i) => ({ eye: x.eye, title: x.title, text: x.desc, media: x.media.trim(), mediaStyle: x.style, fit: x.fit, chips: [], primary: ['Δείτε το project', x.href || 'projects.html?f=' + tagOf(p)], icon: STORY_ICONS[i] }));
     }
   }
   const ch = p.story || [];
@@ -453,7 +454,7 @@ ${head('', used.length ? `Περισσότερα <em>projects</em>` : `Projects 
     </div>
     <div class="dgs-carousel" data-dgs-carousel data-dgs-focus>
       <div class="dgs-carousel__track" tabindex="0" aria-label="Projects">
-${list.map((x, i) => `        <article class="dgs-proj dgs-proj--slide${((x.cls || '').match(/dgw-c--(phone|logo|toplogo|erm)\b/g) || []).map((c) => ' ' + c.replace('dgw-c--', 'dgs-proj--')).join('')}" data-dg-nav-theme="dark"><div class="dgs-proj__m"${x.style ? ` style="${x.style}"` : ''}>${x.media.trim()}</div><a href="projects.html?f=${esc(tag || '')}"><small>${x.eye}</small><h3>${x.title}</h3><span class="dgs-proj__info">${x.desc ? `<span class="dgs-proj__desc">${x.desc}</span>` : ''}<span class="dgs-proj__tags">${tags(x)}</span><span class="dgs-proj__go">Δείτε το project ${RIGHT}</span></span></a></article>`).join('\n')}
+${list.map((x, i) => `        <article class="dgs-proj dgs-proj--slide${((x.cls || '').match(/dgw-c--(phone|logo|toplogo|erm)\b/g) || []).map((c) => ' ' + c.replace('dgw-c--', 'dgs-proj--')).join('')}" data-dg-nav-theme="dark"><div class="dgs-proj__m"${x.style ? ` style="${x.style}"` : ''}>${x.media.trim()}</div><a href="${x.href ? esc(x.href) : `projects.html?f=${esc(tag || '')}`}"><small>${x.eye}</small><h3>${x.title}</h3><span class="dgs-proj__info">${x.desc ? `<span class="dgs-proj__desc">${x.desc}</span>` : ''}<span class="dgs-proj__tags">${tags(x)}</span><span class="dgs-proj__go">Δείτε το project ${RIGHT}</span></span></a></article>`).join('\n')}
       </div>
     </div>
     <div class="dgs-wrap">
@@ -736,6 +737,7 @@ for (const c of categories) {
   out[c.file] = page(sh, c, render(c, 'category', ctx));
   for (const ch of c.children) if (!ch.page && !ch.noPage) out[ch.file] = page(sh, ch, render(ch, 'child', ctx));
 }
+
 for (const [f, html] of Object.entries(out)) {
   if (/[.!](?=<\/(p|h[1-3]|summary|li|small|span)>)/.test((html.match(/<main class="dgs"[\s\S]*?<\/main>/) || [''])[0])) console.log('note: ' + f + ' has a full stop at the end of a text');
   const words = ((html.match(/<main class="dgs"[\s\S]*?<\/main>/) || [''])[0]).replace(/<[^>]+>/g, '\n').split('\n').filter((l) => /[–—]|(?<!\d)-|-(?!\d)/.test(l));
