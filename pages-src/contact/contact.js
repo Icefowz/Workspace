@@ -81,4 +81,5 @@
   form.querySelector("[data-dgc-again]").addEventListener("click", function () { form.reset(); form.classList.remove("is-done"); done.hidden = true; err.textContent = ""; });
   var pre = { reels: "Reels & Video", web: "Website", eshop: "E-shop", branding: "Branding", social: "Social Media", ads: "Καμπάνιες", support: "Support", hosting: "Hosting" }[new URLSearchParams(window.location.search).get("service")];
   if (pre) form.querySelectorAll('input[name="services[]"]').forEach(function (c) { if (c.value === pre) { c.checked = true; c.dispatchEvent(new Event("change", { bubbles: true })); } });
+  if (!/(^|\.)digiglowmedia\.gr$/.test(location.hostname)) document.querySelectorAll("[data-dgc-file]").forEach(function (a) { a.href = a.getAttribute("data-dgc-file"); });
 })();
