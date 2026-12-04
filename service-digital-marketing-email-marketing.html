@@ -2639,6 +2639,18 @@ body.dg-wd-menu-open::before {
 .dgs-cta > .dgpf-orb--bottom-right { left: 16%; right: auto; bottom: -40px; }
 .dgs-cta > .dgpf-orb--left { left: -20px; top: auto; bottom: 26%; }
 
+/* FAQ on pages without projects (.dgs-faq--fill from build-services.js): black to pink gradient on the intro panel (eyebrow, title, button) and on the question cards */
+.dgs-faq--fill { --faq-bg: linear-gradient(135deg, #07090d 0%, #3a0020 48%, #8a0a4b 78%, #ff0785 100%); }
+.dgs-faq--fill > .dgs-head { flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(30px, 3.6vw, 52px); border-radius: 26px; background: var(--faq-bg); box-shadow: 0 30px 60px -34px rgba(103, 0, 51, .75); }
+.dgs-faq--fill > .dgs-head .dgs-eye { color: var(--yel); }
+.dgs-faq--fill > .dgs-head .dgs-h2 { color: #fff; }
+.dgs .dgs-faq--fill > .dgs-head .dgs-h2 em { background: linear-gradient(96deg, #ff4fae 0%, #ff7cc0 45%, #ffc0dc 100%); -webkit-background-clip: text; background-clip: text; }
+.dgs .dgs-faq--fill > .dgs-head .dgs-btn.dgs-quote { background: #fff !important; color: var(--wine) !important; }
+.dgs .dgs-faq--fill > .dgs-head .dgs-btn.dgs-quote::after { background: linear-gradient(110deg, transparent 30%, rgba(255, 7, 133, .22) 50%, transparent 70%); }
+.dgs-faq--fill details { background: var(--faq-bg); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 20px 40px -30px rgba(103, 0, 51, .7); }
+.dgs-faq--fill details[open] { box-shadow: inset 0 0 0 1.5px var(--yel), 0 24px 46px -28px rgba(255, 7, 133, .6); }
+.dgs-faq--fill details summary { color: #fff; }
+.dgs-faq--fill details p { color: rgba(255, 255, 255, .78); }
 /* ===== web-development.html hero (copied from pages-src/webdev/webdev.css at build time) ===== */
 .dgw-web-hero, .dgw-web-hero *{box-sizing: border-box;}
 .dgw-web-hero{--dgw-ink: #1d121c; --dgw-copy: #625661; position: relative; isolation: isolate; width: 100%; min-height: 100svh; height: 100svh; overflow: hidden; padding: clamp(110px, 12vh, 170px) clamp(24px, 3vw, 48px) clamp(30px, 4vh, 52px); color: var(--dgw-ink); font-family: Manrope, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; background: radial-gradient(circle at 89% 12%, rgba(239, 59, 159, 0.18), transparent 28%), radial-gradient(circle at 96% 51%, rgba(185, 0, 115, 0.12), transparent 31%), radial-gradient(circle at 10% 19%, rgba(217, 35, 135, 0.1), transparent 31%), radial-gradient(circle at 61% 100%, rgba(244, 122, 168, 0.1), transparent 34%), linear-gradient(118deg, rgb(255, 249, 248) 0%, rgb(255, 255, 255) 42%, rgb(255, 249, 252) 66%, rgb(255, 240, 246) 100%);}
@@ -4465,7 +4477,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
   </section>
 
   <section class="dgs-sec" data-dg-nav-theme="light">
-    <div class="dgs-wrap dgs-faq">
+    <div class="dgs-wrap dgs-faq dgs-faq--fill">
       <header class="dgs-head" style="margin:0" data-dgs-reveal><div><p class="dgs-eye">Συχνές ερωτήσεις</p><h2 class="dgs-h2">Ό,τι πρέπει <em>να γνωρίζετε</em></h2><div class="dgs-sec-cta dgs-sec-cta--left"><a class="dgs-btn dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a></div></div></header>
       <div class="dgs-faq__list">
         <details data-dgs-reveal style="--i:0" open><summary>Ποια πλατφόρμα χρησιμοποιείτε;<i class="dgs-plus" aria-hidden="true"></i></summary><p>Δουλεύουμε κυρίως με Mailchimp και Brevo και προτείνουμε ό,τι ταιριάζει στο μέγεθος της λίστας σας</p></details>
@@ -4475,7 +4487,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
     </div>
   </section>
 
-  <section class="dgs-sec dgs-dark" id="dgs-form" data-dgpf-lead="dm-email-lead" data-dg-nav-theme="dark">
+  <section class="dgs-sec dgs-dark" id="dgs-form" data-dg-nav-theme="dark">
     <div class="dgs-wrap">
       <div class="dgs-cta" data-dg-nav-theme="dark" data-dgs-reveal>
         <div class="dgpf-orb dgpf-orb--top-right" aria-hidden="true"><img src="assets/web/wd/gradient-mesh-globe.webp" alt=""></div>
@@ -5093,11 +5105,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
         </h2>
       </div>
       <div class="dg-web-footer-v2__news">
-        <div class="dg-web-footer-v2__news-head">
-          <p class="dg-web-footer-v2__news-kicker">Newsletter</p>
-          <p class="dg-web-footer-v2__news-title">Ιδέες που φέρνουν <span>πελάτες</span></p>
-        </div>
-        <p class="dg-web-footer-v2__news-text">Πρακτικές συμβουλές για social media, διαφήμιση και websites, κατευθείαν στο email σας</p>
+        <p class="dg-web-footer-v2__news-text">Συμβουλές για social media, διαφήμιση και websites στο email σας</p>
         <form class="dg-web-footer-v2__news-form" data-dg-newsletter novalidate>
           <label class="dg-web-footer-v2__news-sr" for="dgNewsEmail">Email για το newsletter</label>
           <span class="dg-web-footer-v2__news-field">
@@ -5885,7 +5893,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
 })();
 
 /* Project request form script, copied from the live digiglowmedia.gr website form (dgpf).
-   Only change: it looks for the form inside #dgs-form (the section id the category pages use) and the Meta pixel event name comes from the section */
+   Changes: it looks for the form inside #dgs-form (the section id the category pages use), and the Meta pixel lead event was removed (no tracking) */
 (() => {
   const form = document.querySelector("#dgs-form .dgpf-form");
   if (!form || form.dataset.mailReady === "true") return;
@@ -5895,7 +5903,6 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
   const status = form.querySelector(".dgpf-form-status");
   const labels = form.querySelectorAll(".dgpf-submit-label");
   const defaultLabel = labels[0]?.textContent || "Ας ξεκινήσουμε το project σας";
-  const leadEvent = form.closest("[data-dgpf-lead]")?.dataset.dgpfLead || "web-development-lead";
 
   const setStatus = (message = "", type = "") => {
     status.textContent = message;
@@ -5938,10 +5945,6 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
           ? `Η αποστολή απέτυχε (κωδικός ${response.status}). Δοκιμάστε ξανά.`
           : "Η αποστολή απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.";
         throw new Error(result?.data?.message || fallback);
-      }
-
-      if (typeof fbq === "function") {
-        fbq("trackCustom", leadEvent);
       }
 
       form.reset();

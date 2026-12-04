@@ -45,7 +45,7 @@ const cardOf = (p) => cards.find((c) => c.eye === p.eye) || { tags: [], img: p.h
 
 /* the form card = the request card of the service pages (dgpf: admin-ajax + Turnstile), cut from a built category page so it stays identical.
    It sits inside the project page's own "ask" section (title and text from content.js). The tag shows the project,
-   project-option sends "project-<slug>", the Meta pixel event is "project-lead" (data-dgpf-lead on the section). */
+   project-option sends "project-<slug>". */
 const SVC = read(W + 'service-web-development.html');
 const FORM = SVC.match(/ *<div class="dgpf-form-wrap">[\s\S]*?<script src="https:\/\/challenges\.cloudflare\.com[^"]*"[^>]*><\/script>/);
 if (!FORM) throw new Error('dgpf form card not found in service-web-development.html, run services-src/build-services.js first');
@@ -238,7 +238,7 @@ ${p.after.chans.map(([ic, b, s]) => `          <div class="dgp-chan"><i><svg vie
   </section>
   </div>
 
-  <section class="dgp-sec dgp-ask" id="dgs-form" data-dgpf-lead="project-lead">
+  <section class="dgp-sec dgp-ask" id="dgs-form">
     <div class="dgp-wrap">
       <div class="dgp-form" data-dgp-reveal>
         <div>

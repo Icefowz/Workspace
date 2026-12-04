@@ -639,3 +639,16 @@
 .dgs-cta > .dgpf-orb--top-right { top: -90px; right: -60px; }
 .dgs-cta > .dgpf-orb--bottom-right { left: 16%; right: auto; bottom: -40px; }
 .dgs-cta > .dgpf-orb--left { left: -20px; top: auto; bottom: 26%; }
+
+/* FAQ on pages without projects (.dgs-faq--fill from build-services.js): black to pink gradient on the intro panel (eyebrow, title, button) and on the question cards */
+.dgs-faq--fill { --faq-bg: linear-gradient(135deg, #07090d 0%, #3a0020 48%, #8a0a4b 78%, #ff0785 100%); }
+.dgs-faq--fill > .dgs-head { flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(30px, 3.6vw, 52px); border-radius: 26px; background: var(--faq-bg); box-shadow: 0 30px 60px -34px rgba(103, 0, 51, .75); }
+.dgs-faq--fill > .dgs-head .dgs-eye { color: var(--yel); }
+.dgs-faq--fill > .dgs-head .dgs-h2 { color: #fff; }
+.dgs .dgs-faq--fill > .dgs-head .dgs-h2 em { background: linear-gradient(96deg, #ff4fae 0%, #ff7cc0 45%, #ffc0dc 100%); -webkit-background-clip: text; background-clip: text; }
+.dgs .dgs-faq--fill > .dgs-head .dgs-btn.dgs-quote { background: #fff !important; color: var(--wine) !important; }
+.dgs .dgs-faq--fill > .dgs-head .dgs-btn.dgs-quote::after { background: linear-gradient(110deg, transparent 30%, rgba(255, 7, 133, .22) 50%, transparent 70%); }
+.dgs-faq--fill details { background: var(--faq-bg); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 20px 40px -30px rgba(103, 0, 51, .7); }
+.dgs-faq--fill details[open] { box-shadow: inset 0 0 0 1.5px var(--yel), 0 24px 46px -28px rgba(255, 7, 133, .6); }
+.dgs-faq--fill details summary { color: #fff; }
+.dgs-faq--fill details p { color: rgba(255, 255, 255, .78); }

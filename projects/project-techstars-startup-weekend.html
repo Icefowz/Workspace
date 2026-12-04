@@ -3607,7 +3607,7 @@ body.dg-wd-menu-open::before {
   </section>
   </div>
 
-  <section class="dgp-sec dgp-ask" id="dgs-form" data-dgpf-lead="project-lead">
+  <section class="dgp-sec dgp-ask" id="dgs-form">
     <div class="dgp-wrap">
       <div class="dgp-form" data-dgp-reveal>
         <div>
@@ -3789,7 +3789,7 @@ body.dg-wd-menu-open::before {
 </script>
 <script>
 /* Project request form script, copied from the live digiglowmedia.gr website form (dgpf).
-   Only change: it looks for the form inside #dgs-form (the section id the category pages use) and the Meta pixel event name comes from the section */
+   Changes: it looks for the form inside #dgs-form (the section id the category pages use), and the Meta pixel lead event was removed (no tracking) */
 (() => {
   const form = document.querySelector("#dgs-form .dgpf-form");
   if (!form || form.dataset.mailReady === "true") return;
@@ -3799,7 +3799,6 @@ body.dg-wd-menu-open::before {
   const status = form.querySelector(".dgpf-form-status");
   const labels = form.querySelectorAll(".dgpf-submit-label");
   const defaultLabel = labels[0]?.textContent || "Ας ξεκινήσουμε το project σας";
-  const leadEvent = form.closest("[data-dgpf-lead]")?.dataset.dgpfLead || "web-development-lead";
 
   const setStatus = (message = "", type = "") => {
     status.textContent = message;
@@ -3842,10 +3841,6 @@ body.dg-wd-menu-open::before {
           ? `Η αποστολή απέτυχε (κωδικός ${response.status}). Δοκιμάστε ξανά.`
           : "Η αποστολή απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.";
         throw new Error(result?.data?.message || fallback);
-      }
-
-      if (typeof fbq === "function") {
-        fbq("trackCustom", leadEvent);
       }
 
       form.reset();
@@ -4389,11 +4384,7 @@ body.dg-wd-menu-open::before {
         </h2>
       </div>
       <div class="dg-web-footer-v2__news">
-        <div class="dg-web-footer-v2__news-head">
-          <p class="dg-web-footer-v2__news-kicker">Newsletter</p>
-          <p class="dg-web-footer-v2__news-title">Ιδέες που φέρνουν <span>πελάτες</span></p>
-        </div>
-        <p class="dg-web-footer-v2__news-text">Πρακτικές συμβουλές για social media, διαφήμιση και websites, κατευθείαν στο email σας</p>
+        <p class="dg-web-footer-v2__news-text">Συμβουλές για social media, διαφήμιση και websites στο email σας</p>
         <form class="dg-web-footer-v2__news-form" data-dg-newsletter novalidate>
           <label class="dg-web-footer-v2__news-sr" for="dgNewsEmail">Email για το newsletter</label>
           <span class="dg-web-footer-v2__news-field">

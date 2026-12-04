@@ -477,8 +477,8 @@ ${card(c, 'Όλη η κατηγορία', c.menuEl, sibs.length)}
     </div>
   </section>`;
   },
-  faq: (p) => `  <section class="dgs-sec" data-dg-nav-theme="light">
-    <div class="dgs-wrap dgs-faq">
+  faq: (p, ctx) => `  <section class="dgs-sec" data-dg-nav-theme="light">
+    <div class="dgs-wrap dgs-faq${ctx.hasProj ? '' : ' dgs-faq--fill'}">
 ${head('Συχνές ερωτήσεις', `Ό,τι πρέπει <em>να γνωρίζετε</em>`).replace('class="dgs-head"', 'class="dgs-head" style="margin:0"')}
       <div class="dgs-faq__list">
 ${p.faq.map((f, i) => `        <details data-dgs-reveal style="--i:${i}"${i === 0 ? ' open' : ''}><summary>${esc(f.q)}<i class="dgs-plus" aria-hidden="true"></i></summary><p>${esc(f.a)}</p></details>`).join('\n')}
@@ -489,7 +489,7 @@ ${p.faq.map((f, i) => `        <details data-dgs-reveal style="--i:${i}"${i === 
      (text on the left) with the same live request card on the right (dgpf.css, dgpf.js) */
   cta: (p, ctx) => {
     if (p.children) return dgpfForm(p);
-    return `  <section class="dgs-sec" id="dgs-form" data-dgpf-lead="${esc(p.key)}-lead">
+    return `  <section class="dgs-sec" id="dgs-form">
     <div class="dgs-wrap">
       <div class="${ctx.dark ? '' : 'dgs-band '}dgs-cta" data-dg-nav-theme="dark" data-dgs-reveal>
         <div class="dgpf-orb dgpf-orb--top-right" aria-hidden="true"><img src="${GLOBE}" alt=""></div>
@@ -530,15 +530,17 @@ function render(p, kind, ctx) {
   const trail = [{ t: 'Αρχική', href: 'index.html' }, { t: 'Υπηρεσίες' }];
   if (kind === 'category') trail.push({ t: p.menuEl }); else trail.push({ t: c.menuEl, href: c.file }, { t: p.menuEl });
   trail[1].href = undefined;
-  ctx.used = null;
+  ctx.used = null; ctx.hasProj = false;
   /* category and service pages share the web-development.html hero */
   const parts = [webHero(p, kind === 'category' ? null : trail.filter((x) => x.t !== 'Υπηρεσίες'))];
   let k = 0;
   for (const s of order) {
     if (!SECTIONS[s]) throw new Error('unknown section ' + s);
     ctx.dark = k % 2 === 0;
+    ctx.hasProj = !!(ctx.hasProj || (ctx.used && ctx.used.length)); /* projects shown in the pinned scroll */
     let html = SECTIONS[s](p, ctx);
     if (!html) continue;
+    if (s === 'projects') ctx.hasProj = true; /* the FAQ gets the gradient fill only on pages without projects */
     if (!['cta', 'story', 'tools'].includes(s) && !html.includes('data-dgs-sv')) html = addCta(s, html);
     parts.push(html.replace(/<section class="dgs-sec([^"]*)"([^>]*)>/, (m, cls, rest) => `<section class="dgs-sec${cls}${ctx.dark ? ' dgs-dark' : ''}"${rest.replace(/\s*data-dg-nav-theme="[^"]*"/, '')} data-dg-nav-theme="${ctx.dark ? 'dark' : 'light'}">`));
     k++;
@@ -551,7 +553,7 @@ const HERO_PH_CSS = '\n.dgw-web-hero__ph { position: absolute; inset: 0; z-index
 /* Category pages: the project request form of the live digiglowmedia.gr website (dgpf.css, dgpf.js), with the category as the "Επιλογή" */
 const GLOBE = 'assets/web/wd/gradient-mesh-globe.webp';
 function dgpfForm(p) {
-  return `<section class="dgpf-section" id="dgs-form" data-dg-nav-theme="light" data-dgpf-lead="${esc(p.key)}-lead">
+  return `<section class="dgpf-section" id="dgs-form" data-dg-nav-theme="light">
   <div class="dgpf-orb dgpf-orb--top-right" aria-hidden="true"><img src="${GLOBE}" alt=""></div>
   <div class="dgpf-orb dgpf-orb--bottom-right" aria-hidden="true"><img src="${GLOBE}" alt=""></div>
   <div class="dgpf-orb dgpf-orb--left" aria-hidden="true"><img src="${GLOBE}" alt=""></div>

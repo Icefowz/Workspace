@@ -1,5 +1,5 @@
 /* Project request form script, copied from the live digiglowmedia.gr website form (dgpf).
-   Only change: it looks for the form inside #dgs-form (the section id the category pages use) and the Meta pixel event name comes from the section */
+   Changes: it looks for the form inside #dgs-form (the section id the category pages use), and the Meta pixel lead event was removed (no tracking) */
 (() => {
   const form = document.querySelector("#dgs-form .dgpf-form");
   if (!form || form.dataset.mailReady === "true") return;
@@ -9,7 +9,6 @@
   const status = form.querySelector(".dgpf-form-status");
   const labels = form.querySelectorAll(".dgpf-submit-label");
   const defaultLabel = labels[0]?.textContent || "Ας ξεκινήσουμε το project σας";
-  const leadEvent = form.closest("[data-dgpf-lead]")?.dataset.dgpfLead || "web-development-lead";
 
   const setStatus = (message = "", type = "") => {
     status.textContent = message;
@@ -52,10 +51,6 @@
           ? `Η αποστολή απέτυχε (κωδικός ${response.status}). Δοκιμάστε ξανά.`
           : "Η αποστολή απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.";
         throw new Error(result?.data?.message || fallback);
-      }
-
-      if (typeof fbq === "function") {
-        fbq("trackCustom", leadEvent);
       }
 
       form.reset();
