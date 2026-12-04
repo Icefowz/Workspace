@@ -2104,37 +2104,19 @@ body.dg-wd-menu-open::before {
 
 /* 3. office */
 .dgc-office { position: relative; padding: 0 0 clamp(90px, 10vw, 140px); }
-.dgc-office__in { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: stretch; }
+.dgc-office__in { display: block; }
 .dgc-photo { position: relative; margin: 0; min-height: 420px; border-radius: 30px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(103, 0, 51, 0.6); }
 .dgc-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .dgc-photo:hover img { transform: scale(1.04); }
 .dgc-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(7, 0, 5, 0.85)); }
 .dgc-photo figcaption { position: absolute; left: 24px; right: 24px; bottom: 22px; z-index: 1; color: #fff; font-size: clamp(18px, 1.7vw, 24px); font-weight: 800; line-height: 1.2; }
 
-/* services table: every service and what it includes, chips link to the service pages */
-.dgc-svc { position: relative; display: flex; flex-direction: column; padding: clamp(26px, 3.2vw, 42px); border-radius: 30px; background: linear-gradient(135deg, #07090d, #670033 55%, #ff0785); color: #fff; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(103, 0, 51, 0.6); }
-.dgc-svc::before { content: ""; position: absolute; right: -90px; top: -90px; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 7, 133, 0.32), transparent 68%); pointer-events: none; }
-.dgc-svc__eye { position: relative; margin: 0 0 10px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--yel); }
-.dgc-svc__t { position: relative; margin: 0 0 clamp(18px, 2.4vw, 28px); font-size: clamp(24px, 2.5vw, 36px); font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
-.dgc-svc__t span { background: linear-gradient(90deg, #ff0785, #e8e06a); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.dgc-svc__table { position: relative; width: 100%; border-collapse: collapse; }
-.dgc-svc__table thead th { padding: 0 0 10px; font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); text-align: left; }
-.dgc-svc__table tbody tr { border-top: 1px solid rgba(255, 255, 255, 0.09); transition: background 0.25s; }
-.dgc-svc__table tbody tr:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.09); }
-.dgc-svc__table tbody tr:hover { background: rgba(255, 255, 255, 0.045); }
-.dgc-svc__table th[scope="row"], .dgc-svc__table td { padding: 12px 0; vertical-align: middle; text-align: left; }
-.dgc-svc__table th[scope="row"] { width: 38%; padding-right: 14px; }
-.dgc-svc__cat { display: inline-flex; align-items: center; gap: 12px; color: #fff; font-size: clamp(14px, 1.1vw, 16px); font-weight: 800; line-height: 1.2; text-decoration: none; }
-.dgc-svc__ico { flex: 0 0 38px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); color: #ff5fae; transition: background 0.25s, color 0.25s; }
-.dgc-svc__ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.dgc-svc__table tr:hover .dgc-svc__ico, .dgc-svc__cat:focus-visible .dgc-svc__ico { background: var(--yel); color: var(--ink); }
-.dgc-svc__cat:hover span:last-child { color: var(--yel); }
-.dgc-svc__chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.dgc-svc__chip { padding: 6px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13); color: rgba(255, 255, 255, 0.86); font-size: 12.5px; font-weight: 600; line-height: 1.2; white-space: nowrap; text-decoration: none; transition: background 0.2s, color 0.2s; }
-a.dgc-svc__chip:hover, a.dgc-svc__chip:focus-visible { background: var(--yel); color: var(--ink); box-shadow: none; }
-.dgc-svc a:focus-visible { outline: 2px solid var(--yel); outline-offset: 3px; }
 .dgc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.dgc-info { display: flex; flex-direction: column; }
+/* address and hours on the left, the map on the right */
+.dgc-info { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto auto 1fr; column-gap: clamp(24px, 4vw, 56px); }
+.dgc-info > h2, .dgc-info > .dgc-dl, .dgc-info > .dgc-link { grid-column: 1; }
+.dgc-info > .dgc-map { grid-column: 2; grid-row: 1 / span 3; min-height: 380px; }
+.dgc-info > .dgc-link { align-self: start; }
 .dgc-dl { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; margin: 26px 0; }
 .dgc-dl div { padding-top: 14px; border-top: 1px solid rgba(103, 0, 51, 0.15); }
 .dgc-dl dt { margin-bottom: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--wine); }
@@ -2152,17 +2134,13 @@ a.dgc-svc__chip:hover, a.dgc-svc__chip:focus-visible { background: var(--yel); c
 
 /* responsive */
 @media (max-width: 1033px) {
-  .dgc-office__in { grid-template-columns: 1fr; }
+  .dgc-info { display: flex; flex-direction: column; }
+  .dgc-info > .dgc-map { min-height: 300px; }
   .dgc-photo { min-height: 320px; }
   .dgc-orb--3 { display: none; }
 }
 @media (max-width: 640px) {
   .dgc-fields, .dgc-dl { grid-template-columns: 1fr; }
-  .dgc-svc__table thead { display: none; }
-  .dgc-svc__table, .dgc-svc__table tbody, .dgc-svc__table tr, .dgc-svc__table th[scope="row"], .dgc-svc__table td { display: block; width: 100%; }
-  .dgc-svc__table th[scope="row"] { padding: 14px 0 8px; }
-  .dgc-svc__table td { padding: 0 0 14px; }
-  .dgc-svc__chip { white-space: normal; }
   .dgc-chip span { padding: 11px 16px; font-size: 14px; }
   .dgc-nav { flex-wrap: wrap; }
   .dgc-err { order: 3; flex-basis: 100%; }
@@ -2293,48 +2271,6 @@ a.dgc-svc__chip:hover, a.dgc-svc__chip:focus-visible { background: var(--yel); c
   <!-- 3. OFFICE -->
   <section class="dgc-office" id="dgc-office" aria-labelledby="dgc-office-t">
     <div class="dgc-wrap dgc-office__in">
-      <div class="dgc-svc" data-dgc-reveal>
-        <p class="dgc-svc__eye">8 υπηρεσίες · 30 παραδοτέα</p>
-        <h3 class="dgc-svc__t">Όλα όσα <span>κάνουμε</span></h3>
-        <table class="dgc-svc__table">
-          <caption class="dgc-sr">Οι υπηρεσίες της DigiGlow Media</caption>
-          <thead><tr><th scope="col">Υπηρεσία</th><th scope="col">Τι περιλαμβάνει</th></tr></thead>
-          <tbody>
-            <tr>
-              <th scope="row"><a class="dgc-svc__cat" href="/service-web-development/" data-dgc-file="service-web-development.html"><span class="dgc-svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span>Web Development</span></a></th>
-              <td><div class="dgc-svc__chips"><span class="dgc-svc__chip">Εταιρικά websites</span><span class="dgc-svc__chip">E-shops</span><span class="dgc-svc__chip">Landing pages</span><a class="dgc-svc__chip" href="/service-web-development-support-maintenance/" data-dgc-file="service-web-development-support-maintenance.html">Υποστήριξη &amp; συντήρηση</a><span class="dgc-svc__chip">Hosting</span></div></td>
-            </tr>
-            <tr>
-              <th scope="row"><a class="dgc-svc__cat" href="/service-digital-marketing/" data-dgc-file="service-digital-marketing.html"><span class="dgc-svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span>Digital Marketing</span></a></th>
-              <td><div class="dgc-svc__chips"><a class="dgc-svc__chip" href="/service-digital-marketing-seo/" data-dgc-file="service-digital-marketing-seo.html">SEO</a><a class="dgc-svc__chip" href="/service-digital-marketing-google-meta-ads/" data-dgc-file="service-digital-marketing-google-meta-ads.html">Google &amp; Meta Ads</a><span class="dgc-svc__chip">Social media</span><a class="dgc-svc__chip" href="/service-digital-marketing-email-marketing/" data-dgc-file="service-digital-marketing-email-marketing.html">Email marketing</a></div></td>
-            </tr>
-            <tr>
-              <th scope="row"><a class="dgc-svc__cat" href="/service-film-production/" data-dgc-file="service-film-production.html"><span class="dgc-svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg></span><span>Film Production</span></a></th>
-              <td><div class="dgc-svc__chips"><span class="dgc-svc__chip">Reels</span><a class="dgc-svc__chip" href="/service-film-production-commercial-spots/" data-dgc-file="service-film-production-commercial-spots.html">Διαφημιστικά spots</a><a class="dgc-svc__chip" href="/service-film-production-exhibition-conference-videos/" data-dgc-file="service-film-production-exhibition-conference-videos.html">Video για εκθέσεις</a><a class="dgc-svc__chip" href="/service-film-production-photo-video-coverage/" data-dgc-file="service-film-production-photo-video-coverage.html">Φωτογράφιση &amp; κάλυψη</a></div></td>
-            </tr>
-            <tr>
-              <th scope="row"><a class="dgc-svc__cat" href="/service-branding/" data-dgc-file="service-branding.html"><span class="dgc-svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><span>Branding &amp; Design</span></a></th>
-              <td><div class="dgc-svc__chips"><a class="dgc-svc__chip" href="/service-branding-corporate-identity/" data-dgc-file="service-branding-corporate-identity.html">Λογότυπο &amp; ταυτότητα</a><a class="dgc-svc__chip" href="/service-branding-graphic-design/" data-dgc-file="service-branding-graphic-design.html">Graphic design</a><a class="dgc-svc__chip" href="/service-branding-ux-ui-design/" data-dgc-file="service-branding-ux-ui-design.html">UX/UI design</a><span class="dgc-svc__chip">Συσκευασίες</span></div></td>
-            </tr>
-            <tr>
-              <th scope="row"><a class="dgc-svc__cat" href="/service-event-management/" data-dgc-file="service-event-management.html"><span class="dgc-svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span>Event Management</span></a></th>
-              <td><div class="dgc-svc__chips"><a class="dgc-svc__chip" href="/service-event-management-conferences-exhibitions/" data-dgc-file="service-event-management-conferences-exhibitions.html">Συνέδρια &amp; εκθέσεις</a><a class="dgc-svc__chip" href="/service-event-management-corporate-events/" data-dgc-file="service-event-management-corporate-events.html">Εταιρικά events</a><span class="dgc-svc__chip">Hybrid events</span></div></td>
-            </tr>
-            <tr>
-              <th scope="row"><a class="dgc-svc__cat" href="/service-pr-communication/" data-dgc-file="service-pr-communication.html"><span class="dgc-svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg></span><span>PR &amp; Communication</span></a></th>
-              <td><div class="dgc-svc__chips"><a class="dgc-svc__chip" href="/service-pr-communication-communication-strategy/" data-dgc-file="service-pr-communication-communication-strategy.html">Στρατηγική επικοινωνίας</a><a class="dgc-svc__chip" href="/service-pr-communication-media-relations/" data-dgc-file="service-pr-communication-media-relations.html">Media relations</a><span class="dgc-svc__chip">Δελτία Τύπου</span><span class="dgc-svc__chip">Media training</span></div></td>
-            </tr>
-            <tr>
-              <th scope="row"><a class="dgc-svc__cat" href="/service-business-marketing-strategy/" data-dgc-file="service-business-marketing-strategy.html"><span class="dgc-svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span><span>Business &amp; Marketing Strategy</span></a></th>
-              <td><div class="dgc-svc__chips"><span class="dgc-svc__chip">Επιχειρηματικό πλάνο</span><span class="dgc-svc__chip">Στρατηγική marketing</span><span class="dgc-svc__chip">Έρευνα αγοράς</span></div></td>
-            </tr>
-            <tr>
-              <th scope="row"><a class="dgc-svc__cat" href="/service-offline-advertising/" data-dgc-file="service-offline-advertising.html"><span class="dgc-svc__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="11" rx="1.5"/><path d="M8 15v6M16 15v6"/></svg></span><span>Offline Advertising</span></a></th>
-              <td><div class="dgc-svc__chips"><a class="dgc-svc__chip" href="/service-offline-advertising-outdoor-transit-advertising/" data-dgc-file="service-offline-advertising-outdoor-transit-advertising.html">Υπαίθρια διαφήμιση</a><a class="dgc-svc__chip" href="/service-offline-advertising-promotions-brand-activations/" data-dgc-file="service-offline-advertising-promotions-brand-activations.html">Brand activations</a><a class="dgc-svc__chip" href="/service-offline-advertising-tv-radio-advertising/" data-dgc-file="service-offline-advertising-tv-radio-advertising.html">TV &amp; ραδιόφωνο</a></div></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
       <div class="dgc-info" data-dgc-reveal>
         <h2 id="dgc-office-t">Θα σας περιμένουμε</h2>
         <dl class="dgc-dl">

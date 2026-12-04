@@ -362,7 +362,7 @@ function storySteps(p, ctx) {
   }
   const ch = p.story || [];
   const imgs = ['assets/services/story-analysis.svg', p.hero.image, 'assets/services/story-results.svg'];
-  return ch.slice(0, 3).map((s, i) => ({ eye: '', title: esc(s.t), text: s.d, media: `<img src="${esc(s.image || imgs[i])}" alt="" loading="lazy" decoding="async">`, chips: s.chips || [], primary: ['Τι περιλαμβάνει', '#dgs-next'], icon: STORY_ICONS[i] }));
+  return ch.slice(0, 3).map((s, i) => ({ eye: '', title: esc(s.t), text: s.d, media: `<img src="${esc(s.image || imgs[i])}" alt="" loading="lazy" decoding="async">`, chips: s.chips || [], primary: null, icon: STORY_ICONS[i] }));
 }
 
 const SECTIONS = {
