@@ -3693,9 +3693,8 @@ body.dg-wd-menu-open::before {
     });
   }
   /* the work tabs as a slider: the next sample every 5 s, with a bar filling inside the active tab.
-     It runs while a sample is on screen (phones and long pages too), keeps going when the mouse is over it, pauses
-     only while a tab has keyboard focus, stops for good once the visitor picks a tab, and does not
-     run at all with "reduce motion". The samples keep the height of the tallest one so the gallery below never jumps. */
+     It runs all the time while a sample is on screen (phones and long pages too); a click on a tab
+     shows that sample and the timer starts again from it. It does not run at all with "reduce motion". The samples keep the height of the tallest one so the gallery below never jumps. */
   var STEP = 5000;
   var keys = btns.map(function (b) { return b.dataset.key; }), sw = root.querySelector(".dgp-switch");
   var panels = keys.map(function (k) { return document.getElementById("dgp-" + k); }).filter(Boolean);
@@ -3710,7 +3709,7 @@ body.dg-wd-menu-open::before {
   }
   /* the next sample takes the place of the one on screen, so it counts as on screen too */
   function swap(key) { visible["dgp-" + key] = visible["dgp-" + current()]; show(key); }
-  function pick(key) { stopped = true; swap(key); run(); }
+  function pick(key) { swap(key); run(); }
   btns.forEach(function (b) { b.addEventListener("click", function () { pick(b.dataset.key); }); });
   root.querySelectorAll("[data-show]").forEach(function (a) { a.addEventListener("click", function () { pick(a.dataset.show); }); });
   /* same height for every sample: measure each one while it is shown for a moment */
@@ -3726,8 +3725,6 @@ body.dg-wd-menu-open::before {
     var lt; window.addEventListener("resize", function () { clearTimeout(lt); lt = setTimeout(level, 200); });
     window.addEventListener("load", level);
     root.querySelectorAll(".dgp-sample img").forEach(function (i) { if (!i.complete) i.addEventListener("load", level, { once: true }); });
-    var pause = function () { hold = true; run(); }, resume = function () { hold = false; run(); };
-    if (sw) { sw.addEventListener("focusin", pause); sw.addEventListener("focusout", resume); }
     document.addEventListener("visibilitychange", run);
     if ("IntersectionObserver" in window) {
       /* restart only when the slider comes on or goes off screen, not when one sample swaps for the next */

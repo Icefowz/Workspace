@@ -3197,11 +3197,6 @@ body.dg-wd-menu-open::before {
     color: rgba(244, 238, 241, 0.86);
   }
 
-  /* service titles = links to the service pages; in the tunnel only the visible (.on) service takes clicks */
-  .dgn .dgn-tun__go { color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 3px no-repeat; transition: background-size 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), text-shadow 0.35s; }
-  .dgn .dgn-tun__go:hover, .dgn .dgn-tun__go:focus-visible { background-size: 100% 3px; text-shadow: 0 0 30px rgba(255, 79, 174, 0.7); outline: none; }
-  .dgn-tgl .dgn-tun__it.on .dgn-tun__go { pointer-events: auto; }
-  .dgn-tgl .dgn-tun__it:not(.on) .dgn-tun__go { visibility: hidden; }
   .dgn .dgn-tun__cta { margin-top: 40px; transition: transform 0.3s, box-shadow 0.3s; }
   .dgn-tgl .dgn-tun__cta { position: absolute; left: 50%; top: calc(50% + clamp(84px, 10vw, 128px)); margin: 0; transform: translateX(-50%); pointer-events: auto; }
   .dgn .dgn-tun__cta:hover { box-shadow: 0 12px 30px -10px rgba(255, 63, 164, 0.75); }
@@ -3407,7 +3402,7 @@ body.dg-wd-menu-open::before {
   .dgn .dgn-webbg--cont { left: calc(50% - var(--pj-w, 100vw) / 2); right: auto; width: var(--pj-w, 100vw); top: calc(-1 * var(--pj-h1, 0px)); -webkit-mask-image: linear-gradient(#000 calc(100% - 260px), transparent); mask-image: linear-gradient(#000 calc(100% - 260px), transparent); }
   /* Q&A: sticky intro on the left, one-open accordion rows on the right */
   .dgn section.dgn-bento .dgn-faq { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 2fr); align-items: start; gap: clamp(28px, 4vw, 72px); padding-top: clamp(24px, 3vw, 48px); padding-bottom: clamp(12px, 2vw, 28px); }
-  .dgn section.dgn-bento > .dg-clients-strip:not(.dg-testi) { margin-top: 0; } /* clients now open the section right under the projects */
+  .dgn section.dgn-bento > .dg-clients-strip:not(.dg-svcs) { margin-top: 0; } /* clients now open the section right under the projects */
   .dgn .dgn-webbg--team { height: 100%; -webkit-mask-image: linear-gradient(transparent, #000 90px, #000 calc(100% - 90px), transparent); mask-image: linear-gradient(transparent, #000 90px, #000 calc(100% - 90px), transparent); }
   .dgn section.dgn-bento { overflow: clip; padding-bottom: clamp(40px, 5vw, 72px); } /* clip (not hidden) so the Q&A intro can stay sticky */
   .dgn section.dgn-bento .dgn-faq > .dgn-faq__l { position: sticky; top: clamp(110px, 14vh, 140px); }
@@ -3475,7 +3470,7 @@ body.dg-wd-menu-open::before {
     <div class="dgn-tun__veil" aria-hidden="true"></div>
     <div class="dgn-wrap dgn-tun__in">
       <div class="dgn-tun__intro"><p class="dgn-kick">Υπηρεσίες</p><h2 class="dgn-h2">Μπείτε στον <em>πυρήνα</em> της δουλειάς μας</h2></div>
-      <ol class="dgn-tun__list"><li class="dgn-tun__it"><h3><a class="dgn-tun__go" href="service-business-marketing-strategy.html">Strategy</a> &amp; <a class="dgn-tun__go" href="service-branding.html">Branding</a></h3><p>Από τη στρατηγική marketing μέχρι τον σχεδιασμό της εταιρικής ταυτότητας, δίνουμε στο brand σας τη θέση που του αξίζει</p></li><li class="dgn-tun__it"><h3><a class="dgn-tun__go" href="service-digital-marketing.html">Online Marketing</a></h3><p>Google Ads, Meta Ads, διαχείριση Social Media και SEO για προβολή που φέρνει αποτελέσματα</p></li><li class="dgn-tun__it"><h3><a class="dgn-tun__go" href="service-offline-advertising.html">Offline Marketing</a></h3><p>Τηλεόραση, ραδιόφωνο, outdoor και έντυπη διαφήμιση, το μήνυμά σας παντού</p></li><li class="dgn-tun__it"><h3><a class="dgn-tun__go" href="service-web-development.html">Web Development</a></h3><p>Αναπτύσσουμε websites και e-shops που προσφέρουν άριστη εμπειρία και μετρήσιμα αποτελέσματα</p></li><li class="dgn-tun__it"><h3><a class="dgn-tun__go" href="service-pr-communication.html">PR &amp; Communication</a></h3><p>Στρατηγική επικοινωνία, σχέσεις με τον Τύπο και δράσεις δημοσιότητας που ενισχύουν την εικόνα της επιχείρησής σας</p></li><li class="dgn-tun__it"><h3><a class="dgn-tun__go" href="service-event-management.html">Event Management</a></h3><p>Συνέδρια, εκθέσεις, επιστημονικές ημερίδες και εταιρικές εκδηλώσεις, από τη διοργάνωση μέχρι την προβολή τους</p></li><li class="dgn-tun__it"><h3><a class="dgn-tun__go" href="service-film-production.html">Film Production</a></h3><p>Διαφημιστικά spots, εταιρικά βίντεο και παραγωγές για εκθέσεις, συνέδρια και Social Media</p></li></ol><a class="dgn-btn dgn-shine dgn-tun__cta" href="contact.html">Επικοινωνία</a>
+      <ol class="dgn-tun__list"><li class="dgn-tun__it"><h3>Strategy &amp; Branding</h3><p>Από τη στρατηγική marketing μέχρι τον σχεδιασμό της εταιρικής ταυτότητας, δίνουμε στο brand σας τη θέση που του αξίζει</p></li><li class="dgn-tun__it"><h3>Online Marketing</h3><p>Google Ads, Meta Ads, διαχείριση Social Media και SEO για προβολή που φέρνει αποτελέσματα</p></li><li class="dgn-tun__it"><h3>Offline Marketing</h3><p>Τηλεόραση, ραδιόφωνο, outdoor και έντυπη διαφήμιση, το μήνυμά σας παντού</p></li><li class="dgn-tun__it"><h3>Web Development</h3><p>Αναπτύσσουμε websites και e-shops που προσφέρουν άριστη εμπειρία και μετρήσιμα αποτελέσματα</p></li><li class="dgn-tun__it"><h3>PR &amp; Communication</h3><p>Στρατηγική επικοινωνία, σχέσεις με τον Τύπο και δράσεις δημοσιότητας που ενισχύουν την εικόνα της επιχείρησής σας</p></li><li class="dgn-tun__it"><h3>Event Management</h3><p>Συνέδρια, εκθέσεις, επιστημονικές ημερίδες και εταιρικές εκδηλώσεις, από τη διοργάνωση μέχρι την προβολή τους</p></li><li class="dgn-tun__it"><h3>Film Production</h3><p>Διαφημιστικά spots, εταιρικά βίντεο και παραγωγές για εκθέσεις, συνέδρια και Social Media</p></li></ol><a class="dgn-btn dgn-shine dgn-tun__cta" href="contact.html">Επικοινωνία</a>
     </div>
   </section>
   </div>
@@ -4156,78 +4151,113 @@ body.dg-wd-menu-open::before {
       <a class="dgn-btn dgn-btn--ghost dgn-sc__more" href="about.html">Δείτε περισσότερα</a>
     </div>
     </div>
-<section class="dg-clients-strip dg-testi" aria-labelledby="dg-testi-title">
+<section class="dg-clients-strip dg-svcs" aria-labelledby="dg-svcs-title">
   <div class="dg-clients-strip__head">
     <div>
-      <div class="dg-clients-strip__eyebrow">Client testimonials</div>
-      <h2 class="dg-clients-strip__title" id="dg-testi-title">What our clients <span class="dg-clients-strip__title-accent">say about us</span></h2>
+      <h2 class="dg-clients-strip__title" id="dg-svcs-title">Οι <span class="dg-clients-strip__title-accent">υπηρεσίες μας</span></h2>
     </div>
   </div>
   <div class="dg-clients-marquee" data-dg-clients-marquee>
     <div class="dg-clients-marquee__track">
       <div class="dg-clients-marquee__group">
-        <figure class="dg-testi__card" tabindex="0">
-          <div class="dg-testi__stars" aria-label="5 αστέρια"><i></i><i></i><i></i><i></i><i></i></div>
-          <blockquote class="dg-testi__quote">[Κείμενο κριτικής πελάτη. Δύο ή τρεις προτάσεις για τη συνεργασία μας και το αποτέλεσμα.]</blockquote>
-          <figcaption class="dg-testi__who"><span class="dg-testi__av" aria-hidden="true"></span><span><b>[Όνομα πελάτη]</b></span></figcaption>
-        </figure>
-        <figure class="dg-testi__card" tabindex="0">
-          <div class="dg-testi__stars" aria-label="5 αστέρια"><i></i><i></i><i></i><i></i><i></i></div>
-          <blockquote class="dg-testi__quote">[Κείμενο κριτικής πελάτη. Δύο ή τρεις προτάσεις για τη συνεργασία μας και το αποτέλεσμα.]</blockquote>
-          <figcaption class="dg-testi__who"><span class="dg-testi__av" aria-hidden="true"></span><span><b>[Όνομα πελάτη]</b></span></figcaption>
-        </figure>
-        <figure class="dg-testi__card" tabindex="0">
-          <div class="dg-testi__stars" aria-label="5 αστέρια"><i></i><i></i><i></i><i></i><i></i></div>
-          <blockquote class="dg-testi__quote">[Κείμενο κριτικής πελάτη. Δύο ή τρεις προτάσεις για τη συνεργασία μας και το αποτέλεσμα.]</blockquote>
-          <figcaption class="dg-testi__who"><span class="dg-testi__av" aria-hidden="true"></span><span><b>[Όνομα πελάτη]</b></span></figcaption>
-        </figure>
-        <figure class="dg-testi__card" tabindex="0">
-          <div class="dg-testi__stars" aria-label="5 αστέρια"><i></i><i></i><i></i><i></i><i></i></div>
-          <blockquote class="dg-testi__quote">[Κείμενο κριτικής πελάτη. Δύο ή τρεις προτάσεις για τη συνεργασία μας και το αποτέλεσμα.]</blockquote>
-          <figcaption class="dg-testi__who"><span class="dg-testi__av" aria-hidden="true"></span><span><b>[Όνομα πελάτη]</b></span></figcaption>
-        </figure>
-        <figure class="dg-testi__card" tabindex="0">
-          <div class="dg-testi__stars" aria-label="5 αστέρια"><i></i><i></i><i></i><i></i><i></i></div>
-          <blockquote class="dg-testi__quote">[Κείμενο κριτικής πελάτη. Δύο ή τρεις προτάσεις για τη συνεργασία μας και το αποτέλεσμα.]</blockquote>
-          <figcaption class="dg-testi__who"><span class="dg-testi__av" aria-hidden="true"></span><span><b>[Όνομα πελάτη]</b></span></figcaption>
-        </figure>
-        <figure class="dg-testi__card" tabindex="0">
-          <div class="dg-testi__stars" aria-label="5 αστέρια"><i></i><i></i><i></i><i></i><i></i></div>
-          <blockquote class="dg-testi__quote">[Κείμενο κριτικής πελάτη. Δύο ή τρεις προτάσεις για τη συνεργασία μας και το αποτέλεσμα.]</blockquote>
-          <figcaption class="dg-testi__who"><span class="dg-testi__av" aria-hidden="true"></span><span><b>[Όνομα πελάτη]</b></span></figcaption>
-        </figure>
+        <a class="dg-svc__card" href="service-web-development.html">
+          <span class="dg-svc__ico" aria-hidden="true"><img src="assets/services/icons/computer.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+          <b class="dg-svc__name">Web Development</b>
+          <span class="dg-svc__txt">Websites και eshops που φορτώνουν γρήγορα, δείχνουν υπέροχα σε κάθε οθόνη και φέρνουν πελάτες</span>
+          <span class="dg-svc__go">Δείτε την υπηρεσία <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="dg-svc__card" href="service-digital-marketing.html">
+          <span class="dg-svc__ico" aria-hidden="true"><img src="assets/services/icons/target.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+          <b class="dg-svc__name">Digital Marketing</b>
+          <span class="dg-svc__txt">Social media, διαφημίσεις, SEO και email που μετράνε σε πραγματικά αποτελέσματα</span>
+          <span class="dg-svc__go">Δείτε την υπηρεσία <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="dg-svc__card" href="service-business-marketing-strategy.html">
+          <span class="dg-svc__ico" aria-hidden="true"><img src="assets/services/icons/chess.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+          <b class="dg-svc__name">Business &amp; Marketing Strategy</b>
+          <span class="dg-svc__txt">Στρατηγική και έρευνα αγοράς για επενδύσεις με καθαρή κατεύθυνση και λιγότερο ρίσκο</span>
+          <span class="dg-svc__go">Δείτε την υπηρεσία <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="dg-svc__card" href="service-branding.html">
+          <span class="dg-svc__ico" aria-hidden="true"><img src="assets/services/icons/crown.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+          <b class="dg-svc__name">Branding &amp; Design</b>
+          <span class="dg-svc__txt">Εταιρική ταυτότητα και design που σας ξεχωρίζουν από την πρώτη ματιά</span>
+          <span class="dg-svc__go">Δείτε την υπηρεσία <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="dg-svc__card" href="service-pr-communication.html">
+          <span class="dg-svc__ico" aria-hidden="true"><img src="assets/services/icons/megaphone.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+          <b class="dg-svc__name">PR &amp; Communication</b>
+          <span class="dg-svc__txt">Στρατηγική επικοινωνία και σχέσεις με τα μέσα που χτίζουν φήμη και εμπιστοσύνη</span>
+          <span class="dg-svc__go">Δείτε την υπηρεσία <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="dg-svc__card" href="service-offline-advertising.html">
+          <span class="dg-svc__ico" aria-hidden="true"><img src="assets/services/icons/map-pin.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+          <b class="dg-svc__name">Offline Advertising</b>
+          <span class="dg-svc__txt">Τηλεόραση, ραδιόφωνο, outdoor και προωθητικές ενέργειες εκεί που κινείται το κοινό σας</span>
+          <span class="dg-svc__go">Δείτε την υπηρεσία <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="dg-svc__card" href="service-event-management.html">
+          <span class="dg-svc__ico" aria-hidden="true"><img src="assets/services/icons/calendar.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+          <b class="dg-svc__name">Event Management</b>
+          <span class="dg-svc__txt">Συνέδρια, εκθέσεις και εταιρικά events από την ιδέα μέχρι την τελευταία λεπτομέρεια</span>
+          <span class="dg-svc__go">Δείτε την υπηρεσία <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="dg-svc__card" href="service-film-production.html">
+          <span class="dg-svc__ico" aria-hidden="true"><img src="assets/services/icons/video-camera.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+          <b class="dg-svc__name">Film Production</b>
+          <span class="dg-svc__txt">Διαφημιστικά spots, video και φωτογραφική κάλυψη με κινηματογραφική ποιότητα</span>
+          <span class="dg-svc__go">Δείτε την υπηρεσία <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
       </div>
       <div class="dg-clients-marquee__group" aria-hidden="true">
-        <figure class="dg-testi__card">
-          <div class="dg-testi__stars" aria-label="5 αστέρια"><i></i><i></i><i></i><i></i><i></i></div>
-          <blockquote class="dg-testi__quote">[Κείμενο κριτικής πελάτη. Δύο ή τρεις προτάσεις για τη συνεργασία μας και το αποτέλεσμα.]</blockquote>
-          <figcaption class="dg-testi__who"><span class="dg-testi__av" aria-hidden="true"></span><span><b>[Όνομα πελάτη]</b></span></figcaption>
-        </figure>
-        <figure class="dg-testi__card">
-          <div class="dg-testi__stars" aria-label="5 αστέρια"><i></i><i></i><i></i><i></i><i></i></div>
-          <blockquote class="dg-testi__quote">[Κείμενο κριτικής πελάτη. Δύο ή τρεις προτάσεις για τη συνεργασία μας και το αποτέλεσμα.]</blockquote>
-          <figcaption class="dg-testi__who"><span class="dg-testi__av" aria-hidden="true"></span><span><b>[Όνομα πελάτη]</b></span></figcaption>
-        </figure>
-        <figure class="dg-testi__card">
-          <div class="dg-testi__stars" aria-label="5 αστέρια"><i></i><i></i><i></i><i></i><i></i></div>
-          <blockquote class="dg-testi__quote">[Κείμενο κριτικής πελάτη. Δύο ή τρεις προτάσεις για τη συνεργασία μας και το αποτέλεσμα.]</blockquote>
-          <figcaption class="dg-testi__who"><span class="dg-testi__av" aria-hidden="true"></span><span><b>[Όνομα πελάτη]</b></span></figcaption>
-        </figure>
-        <figure class="dg-testi__card">
-          <div class="dg-testi__stars" aria-label="5 αστέρια"><i></i><i></i><i></i><i></i><i></i></div>
-          <blockquote class="dg-testi__quote">[Κείμενο κριτικής πελάτη. Δύο ή τρεις προτάσεις για τη συνεργασία μας και το αποτέλεσμα.]</blockquote>
-          <figcaption class="dg-testi__who"><span class="dg-testi__av" aria-hidden="true"></span><span><b>[Όνομα πελάτη]</b></span></figcaption>
-        </figure>
-        <figure class="dg-testi__card">
-          <div class="dg-testi__stars" aria-label="5 αστέρια"><i></i><i></i><i></i><i></i><i></i></div>
-          <blockquote class="dg-testi__quote">[Κείμενο κριτικής πελάτη. Δύο ή τρεις προτάσεις για τη συνεργασία μας και το αποτέλεσμα.]</blockquote>
-          <figcaption class="dg-testi__who"><span class="dg-testi__av" aria-hidden="true"></span><span><b>[Όνομα πελάτη]</b></span></figcaption>
-        </figure>
-        <figure class="dg-testi__card">
-          <div class="dg-testi__stars" aria-label="5 αστέρια"><i></i><i></i><i></i><i></i><i></i></div>
-          <blockquote class="dg-testi__quote">[Κείμενο κριτικής πελάτη. Δύο ή τρεις προτάσεις για τη συνεργασία μας και το αποτέλεσμα.]</blockquote>
-          <figcaption class="dg-testi__who"><span class="dg-testi__av" aria-hidden="true"></span><span><b>[Όνομα πελάτη]</b></span></figcaption>
-        </figure>
+        <a class="dg-svc__card" href="service-web-development.html" tabindex="-1">
+          <span class="dg-svc__ico" aria-hidden="true"><img src="assets/services/icons/computer.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+          <b class="dg-svc__name">Web Development</b>
+          <span class="dg-svc__txt">Websites και eshops που φορτώνουν γρήγορα, δείχνουν υπέροχα σε κάθε οθόνη και φέρνουν πελάτες</span>
+          <span class="dg-svc__go">Δείτε την υπηρεσία <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="dg-svc__card" href="service-digital-marketing.html" tabindex="-1">
+          <span class="dg-svc__ico" aria-hidden="true"><img src="assets/services/icons/target.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+          <b class="dg-svc__name">Digital Marketing</b>
+          <span class="dg-svc__txt">Social media, διαφημίσεις, SEO και email που μετράνε σε πραγματικά αποτελέσματα</span>
+          <span class="dg-svc__go">Δείτε την υπηρεσία <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="dg-svc__card" href="service-business-marketing-strategy.html" tabindex="-1">
+          <span class="dg-svc__ico" aria-hidden="true"><img src="assets/services/icons/chess.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+          <b class="dg-svc__name">Business &amp; Marketing Strategy</b>
+          <span class="dg-svc__txt">Στρατηγική και έρευνα αγοράς για επενδύσεις με καθαρή κατεύθυνση και λιγότερο ρίσκο</span>
+          <span class="dg-svc__go">Δείτε την υπηρεσία <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="dg-svc__card" href="service-branding.html" tabindex="-1">
+          <span class="dg-svc__ico" aria-hidden="true"><img src="assets/services/icons/crown.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+          <b class="dg-svc__name">Branding &amp; Design</b>
+          <span class="dg-svc__txt">Εταιρική ταυτότητα και design που σας ξεχωρίζουν από την πρώτη ματιά</span>
+          <span class="dg-svc__go">Δείτε την υπηρεσία <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="dg-svc__card" href="service-pr-communication.html" tabindex="-1">
+          <span class="dg-svc__ico" aria-hidden="true"><img src="assets/services/icons/megaphone.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+          <b class="dg-svc__name">PR &amp; Communication</b>
+          <span class="dg-svc__txt">Στρατηγική επικοινωνία και σχέσεις με τα μέσα που χτίζουν φήμη και εμπιστοσύνη</span>
+          <span class="dg-svc__go">Δείτε την υπηρεσία <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="dg-svc__card" href="service-offline-advertising.html" tabindex="-1">
+          <span class="dg-svc__ico" aria-hidden="true"><img src="assets/services/icons/map-pin.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+          <b class="dg-svc__name">Offline Advertising</b>
+          <span class="dg-svc__txt">Τηλεόραση, ραδιόφωνο, outdoor και προωθητικές ενέργειες εκεί που κινείται το κοινό σας</span>
+          <span class="dg-svc__go">Δείτε την υπηρεσία <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="dg-svc__card" href="service-event-management.html" tabindex="-1">
+          <span class="dg-svc__ico" aria-hidden="true"><img src="assets/services/icons/calendar.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+          <b class="dg-svc__name">Event Management</b>
+          <span class="dg-svc__txt">Συνέδρια, εκθέσεις και εταιρικά events από την ιδέα μέχρι την τελευταία λεπτομέρεια</span>
+          <span class="dg-svc__go">Δείτε την υπηρεσία <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="dg-svc__card" href="service-film-production.html" tabindex="-1">
+          <span class="dg-svc__ico" aria-hidden="true"><img src="assets/services/icons/video-camera.webp" alt="" width="240" height="240" loading="lazy" decoding="async"></span>
+          <b class="dg-svc__name">Film Production</b>
+          <span class="dg-svc__txt">Διαφημιστικά spots, video και φωτογραφική κάλυψη με κινηματογραφική ποιότητα</span>
+          <span class="dg-svc__go">Δείτε την υπηρεσία <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
       </div>
     </div>
   </div>
@@ -4605,35 +4635,38 @@ body.dg-wd-menu-open::before {
 }
 
 /* ==========================================================
-   TESTIMONIALS (same strip, quote cards)
+   SERVICES (same strip, one card per service page; replaced the client reviews)
    ========================================================== */
-.dg-testi { --dgcm-duration: 70s; }
-.dg-testi__card {
+.dg-svcs { --dgcm-duration: 80s; }
+.dg-svc__card {
   position: relative;
-  width: clamp(320px, 26vw, 400px);
+  width: clamp(300px, 24vw, 370px);
   flex: 0 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 12px;
   margin: 0;
   padding: 26px 28px 24px;
   border: 1px solid var(--dgcm-line);
   border-radius: 20px;
+  color: var(--dgcm-text);
+  text-decoration: none;
   outline: none;
   background: radial-gradient(circle at 50% 0%, rgba(255,255,255,.036), transparent 48%), var(--dgcm-panel);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 18px 46px rgba(0,0,0,.18);
   transition: transform .30s cubic-bezier(.22,.61,.36,1), border-color .30s ease, background .30s ease;
 }
-.dg-testi__card::before { content: "\201C"; position: absolute; top: 6px; right: 22px; font: 800 86px/1 Georgia, serif; color: var(--dgcm-pink); opacity: .22; pointer-events: none; }
-.dg-testi__card:hover, .dg-testi__card:focus-visible { transform: translateY(-5px); border-color: rgba(225,74,154,.31); background: var(--dgcm-panel-hover); }
-.dg-testi__stars { display: flex; gap: 4px; }
-.dg-testi__stars i { width: 14px; height: 14px; background: #e8e06a; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
-.dg-testi__quote { flex: 1; margin: 0; color: rgba(247,245,248,.86); font-size: 15px; line-height: 1.6; }
-.dg-testi__who { display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid var(--dgcm-line); }
-.dg-testi__av { flex: none; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #07090d, #670033 55%, #ff0785); box-shadow: 0 0 0 2px rgba(255,255,255,.08); }
-.dg-testi__who b { display: block; color: var(--dgcm-text); font-size: 14px; font-weight: 800; }
-.dg-testi__who small { display: block; margin-top: 2px; color: var(--dgcm-muted); font-size: 12.5px; }
-@media (max-width: 768px) { .dg-testi__card { width: 290px; padding: 22px 22px 20px; } }
+.dg-svc__card:hover, .dg-svc__card:focus-visible { transform: translateY(-5px); border-color: rgba(225,74,154,.31); background: var(--dgcm-panel-hover); }
+.dg-svc__card:focus-visible { box-shadow: 0 0 0 2px #e14a9a, 0 18px 46px rgba(0,0,0,.18); }
+.dg-svc__ico { display: block; width: 64px; height: 64px; margin-bottom: 4px; }
+.dg-svc__ico img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 14px rgba(0,0,0,.35)); transition: transform .4s cubic-bezier(.22,.61,.36,1); }
+.dg-svc__card:hover .dg-svc__ico img { transform: translateY(-3px) rotate(-6deg) scale(1.06); }
+.dg-svc__name { display: block; font-size: 21px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; }
+.dg-svc__txt { flex: 1; color: rgba(247,245,248,.78); font-size: 15px; line-height: 1.55; }
+.dg-svc__go { display: inline-flex; align-items: center; gap: 8px; padding-top: 14px; border-top: 1px solid var(--dgcm-line); color: #ff7cc0; font-size: 14px; font-weight: 700; }
+.dg-svc__go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
+.dg-svc__card:hover .dg-svc__go svg { transform: translateX(4px); }
+@media (max-width: 768px) { .dg-svc__card { width: 280px; padding: 22px 22px 20px; } }
 
 @media (prefers-reduced-motion: reduce) {
   .dg-clients-marquee {
