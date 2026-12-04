@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot test | DigiGlow Media</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* test page for the 3D robot (assets/robot/dg-robot.js): not linked from the site */
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font-family: Manrope, system-ui, sans-serif; color: #17101a; background: radial-gradient(circle at 85% 10%, rgba(239, 59, 159, .16), transparent 34%), radial-gradient(circle at 8% 92%, rgba(185, 0, 115, .1), transparent 40%), #fffafb; }
+.wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 60px 0; }
+h1 { margin: 0 0 6px; font-size: clamp(32px, 3.4vw, 52px); font-weight: 800; letter-spacing: -.047em; }
+h1 em { font-style: normal; background: linear-gradient(96deg, #b90073, #d71987 30%, #ef3b9f 62%, #f17a9e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { margin: 0 0 34px; color: #5b4c56; }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; align-items: center; }
+.robot { height: 560px; }
+.card { padding: 34px; border-radius: 26px; color: #fff; background: radial-gradient(circle at 94% 2%, rgba(222, 70, 154, .1), transparent 32%), linear-gradient(145deg, #111113, #0a0a0d 52%, #050507); box-shadow: 0 34px 88px rgba(0, 0, 0, .3); }
+.card h2 { margin: 0 0 22px; font-size: 24px; letter-spacing: -.03em; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+label { display: grid; gap: 7px; margin-bottom: 14px; font-size: 13px; font-weight: 700; color: rgba(242, 243, 255, .86); }
+input, textarea { width: 100%; padding: 14px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 11px; color: #fff; font: 500 14px/1.4 Manrope, sans-serif; background: #19191d; outline: none; }
+input:focus, textarea:focus { border-color: #de469a; box-shadow: 0 0 0 4px rgba(195, 45, 129, .15); }
+textarea { min-height: 110px; resize: vertical; }
+button { width: 100%; min-height: 56px; border: 1px solid #fff; border-radius: 11px; color: #fff; font: 800 15px/1 Manrope, sans-serif; letter-spacing: .04em; background: #050204; box-shadow: inset 0 0 10px 9px #ff0785; cursor: pointer; transition: transform .3s; }
+button:hover { transform: scale(1.02); }
+.status { min-height: 1.4em; margin: 14px 0 0; font-size: 14px; color: #ffc0dc; }
+.status.is-success { color: #9be22d; }
+.tests { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+.tests b { width: 100%; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #5b4c56; }
+.tests span { padding: 9px 16px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px rgba(23, 16, 26, .12); font-size: 13px; font-weight: 700; cursor: pointer; }
+@media (max-width: 900px) { .stage { grid-template-columns: 1fr; } .robot { height: 400px; } .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Το <em>robot</em> μας</h1>
+  <p class="lead">Δοκιμαστική σελίδα: κουνήστε τον κέρσορα, γράψτε σε ένα πεδίο, περάστε πάνω από το κουμπί, στείλτε τη φόρμα κενή ή συμπληρωμένη</p>
+  <div class="stage">
+    <div class="robot" id="robot"></div>
+    <form class="card" id="form" novalidate>
+      <h2>Ξεκινήστε το project σας</h2>
+      <div class="row">
+        <label>Όνομα *<input required autocomplete="given-name"></label>
+        <label>Email *<input type="email" required autocomplete="email"></label>
+      </div>
+      <label>Πείτε μας λίγα λόγια<textarea></textarea></label>
+      <button type="submit">Ας ξεκινήσουμε το project σας</button>
+      <p class="dgpf-form-status status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="tests"><b>Δοκιμή διαθέσεων</b><span data-m="idle">Ηρεμία</span><span data-m="focus">Προσοχή</span><span data-m="happy">Χαρά</span><span data-m="worried">Ανησυχία</span><span data-m="celebrate">Επιτυχία</span></div>
+</div>
+<script type="module">
+import { mountRobot } from './assets/robot/dg-robot.js';
+const form = document.getElementById('form');
+const robot = await mountRobot(document.getElementById('robot'), { form });
+const status = form.querySelector('.dgpf-form-status');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  status.className = 'dgpf-form-status status';
+  if (!form.reportValidity()) { status.textContent = 'Συμπληρώστε τα υποχρεωτικά πεδία'; return; }
+  status.textContent = 'Το αίτημα στάλθηκε, θα σας απαντήσουμε σύντομα';
+  status.className = 'dgpf-form-status status is-success';
+});
+document.querySelectorAll('.tests span').forEach((s) => s.addEventListener('click', () => robot.set(s.dataset.m, form.querySelector('input'))));
+window.__robot = robot;
+const m = new URLSearchParams(location.search).get('mood'); /* robot-demo.html?mood=happy shows one face, for checks */
+if (m) robot.set(m, form.querySelector('input'));
+</script>
+</body>
+</html>

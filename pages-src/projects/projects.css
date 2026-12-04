@@ -27,7 +27,7 @@
 .dgw-c__tags .dgw-c__tag { position: static; }
 .dgw-c__tag i { margin-right: -6px; font-style: normal; color: #ff3fa4; }
 .dgw-c__body { position: absolute; left: 30px; right: 30px; bottom: 28px; z-index: 2; }
-.dgw-c__eye { margin: 0 0 12px; color: rgba(255, 210, 232, .6); font-family: var(--mono); font-size: 10.5px; letter-spacing: .24em; text-transform: uppercase; }
+.dgw-c__eye { margin: 0 0 12px; color: #e8e06a; font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; text-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 0 14px rgba(0, 0, 0, .45); } /* brand yellow, readable on every photo */
 .dgw-c h2 { margin: 0; color: #fff; font-size: clamp(28px, 3.2vw, 50px); font-weight: 800; line-height: .98; letter-spacing: -.015em; text-transform: uppercase; }
 .dgw-c h2 em { display: block; color: #e8e06a; font-style: normal; text-shadow: 0 0 2px rgba(232, 224, 106, .45), 0 0 16px rgba(0, 0, 0, .55), 0 0 34px rgba(0, 0, 0, .35); }
 .dgw-c__body > p:not(.dgw-c__eye) { max-width: 46ch; margin: 14px 0 0; color: rgba(244, 238, 241, .74); font-size: 15px; line-height: 1.55; }

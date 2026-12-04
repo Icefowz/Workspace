@@ -43,6 +43,7 @@ Build order after changes: services, projects, pages, blog. (services reads the 
 - The old `project-template` and `digiglow-noir-plugin` folders were deleted.
 
 ## Open points (only do them if the user asks)
+- 3D robot SAMPLE, kept for later: `assets/robot/dg-robot.js` (Three.js from jsDelivr, built from shapes in code, modelled on the user's robot drawing) and the test page `robot-demo.html` (not linked anywhere). It follows the cursor, looks at the focused field, smiles and waves on the send button, looks worried on missing fields, celebrates on success (`mountRobot(el, { form })`, hooks into the dgpf form status). Not placed on any site form yet; do not delete the test page or place it until the user asks.
 - The user said the project page design (from another agent) has "a lot of mistakes". They rejected a full rebuild; ask them which specific things to fix and fix them one by one.
 - Project content in `projects-src/content.js` is drafted from the cards; domains in the browser mockups are guesses; samples reuse one image and show "Θέση δείγματος" notes.
 - The 3 "Νέο project" placeholder cards have no page.

@@ -139,6 +139,15 @@ const GALLERY_CSS = `
 .dgp-gallery__grid img, .dgp-gallery__grid video { display: block; width: 100%; height: auto; }
 @media (max-width: 1033px) { .dgp-gallery__grid { columns: 2; } }
 @media (max-width: 768px) { .dgp-gallery__grid { column-gap: 10px; } .dgp-gallery__grid figure { margin-bottom: 10px; border-radius: 14px; } }
+/* 3D tilt: the picture under the cursor tilts toward it, with a soft glare that follows the cursor (mouse devices only;
+   the angles and glare position come from the gallery tilt script in project.html as --rx, --ry, --gx, --gy) */
+@media (hover: hover) and (pointer: fine) {
+  .dgp-gallery__grid figure { position: relative; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--ts, 1)); transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s; }
+  .dgp-gallery__grid figure.is-tilt { transition: transform 0.12s linear, box-shadow 0.4s; box-shadow: 0 24px 44px -26px rgba(103, 0, 51, 0.55), 0 0 0 1px rgba(23, 16, 26, 0.08); }
+  .dgp-gallery__grid figure::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.4s; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0) 55%); }
+  .dgp-gallery__grid figure.is-tilt::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .dgp-gallery__grid figure { transform: none !important; } .dgp-gallery__grid figure::after { display: none; } }
 `;
 function gallery(p) {
   if (!p.gallery || !p.gallery.length) return '';
@@ -164,10 +173,10 @@ function main(p) {
   const imgPos = (pos, fit) => (fit ? ' style="object-fit: contain; background: #fff"' : pos ? ` style="object-position: ${pos}"` : '');
   const work = p.work;
   return `<main class="dgp" data-dg-nav-theme="light">
-  <section class="dgp-hero" data-dg-nav-theme="dark">
+  <section class="dgp-hero dgp-light" data-dg-nav-theme="light">
     <div class="dgp-wrap dgp-hero__in">
       <div>
-        <div class="dgp-kicker"><a href="projects.html">Έργα</a><span>/</span><span>${p.kicker}</span></div>
+        <nav class="dgp-crumbs" aria-label="Διαδρομή"><a href="index.html">Αρχική</a><span aria-hidden="true">›</span><a href="projects.html">Τα Project μας</a><span aria-hidden="true">›</span><span aria-current="page">${full(p)}</span></nav>
         <span class="dgp-logo" aria-hidden="true" style="height:22px"></span>
         <h1 class="dgp-h1" style="--fit:${(100 / (Math.max(...full(p).split(/\s+/).map((w) => w.length)) * 0.64)).toFixed(2)}cqi">${p.oneWord ? `${p.name}<span class="dgp-grad" style="display:inline">${p.accent}</span>` : `${p.name} <span class="dgp-grad">${p.accent}</span>`}</h1>
         <p class="dgp-intro">${p.intro}</p>
@@ -187,13 +196,14 @@ ${work.map((w) => `          <a class="dgp-tag" href="#dgp-work" data-show="${w.
     </div>
   </section>
 
+
+  <div class="dgp-band" data-dg-nav-theme="dark">
   <div class="dgp-wrap dgp-facts" data-dgp-reveal>
     <dl>
 ${p.facts.map(([t, d]) => `      <div><dt>${t}</dt><dd>${d}</dd></div>`).join('\n')}
     </dl>
   </div>
-
-  <section class="dgp-sec dgp-brief dgp-light">
+  <section class="dgp-sec dgp-brief dgp-dark" data-dg-nav-theme="dark">
     <i class="dgp-mesh dgp-mesh--l" aria-hidden="true"></i>
     <div class="dgp-wrap dgp-brief__in">
       <h2 class="dgp-h2" data-dgp-reveal>Το <span class="dgp-grad">ζητούμενο</span></h2>
@@ -201,7 +211,7 @@ ${p.facts.map(([t, d]) => `      <div><dt>${t}</dt><dd>${d}</dd></div>`).join('\
     </div>
   </section>
 
-  <section class="dgp-sec dgp-work" id="dgp-work" data-dg-nav-theme="dark">
+  <section class="dgp-sec dgp-work dgp-light" id="dgp-work" data-dg-nav-theme="light">
     <div class="dgp-wrap">
       <div class="dgp-work__head" data-dgp-reveal>
         <h2 class="dgp-h2">Η δουλειά <span class="dgp-grad">μας</span></h2>
@@ -214,7 +224,7 @@ ${work.map((w, i) => sample(p, w, i)).join('\n\n')}${gallery(p)}
     </div>
   </section>
 
-  <section class="dgp-sec dgp-after dgp-light" id="dgp-after">
+  <section class="dgp-sec dgp-after dgp-dark" id="dgp-after" data-dg-nav-theme="dark">
     <i class="dgp-mesh dgp-mesh--r" aria-hidden="true"></i>
     <div class="dgp-wrap dgp-after__in">
       <h2 class="dgp-h2" data-dgp-reveal>${p.after.t[0]} <span class="dgp-grad">${p.after.t[1]}</span></h2>
@@ -226,6 +236,7 @@ ${p.after.chans.map(([ic, b, s]) => `          <div class="dgp-chan"><i><svg vie
       </div>
     </div>
   </section>
+  </div>
 
   <section class="dgp-sec dgp-ask" id="dgs-form" data-dgpf-lead="project-lead">
     <div class="dgp-wrap">
@@ -248,7 +259,6 @@ ${requestForm(p)}
       <div class="dgp-more" data-dgp-reveal>
 ${related(p).map((x) => `        <a href="${fileOf(x)}">
           <img src="${cardOf(x).img || x.hero}" alt="" loading="lazy" decoding="async">
-          <span class="dgp-go" aria-hidden="true">${ARROW}</span>
           <div><h3>${full(x)}</h3><p>${cardOf(x).desc}</p></div>
         </a>`).join('\n')}
       </div>

@@ -2082,6 +2082,13 @@ body.dg-wd-menu-open::before {
 .dgp-switch button { padding: 12px 20px; border: 0; border-radius: 999px; background: transparent; color: rgba(255, 255, 255, 0.75); font: 700 14px/1 var(--sans); cursor: pointer; transition: background 0.25s, color 0.25s; }
 .dgp-switch button:hover { color: #fff; }
 .dgp-switch button[aria-pressed="true"] { background: #e8e06a; color: #07090d; box-shadow: 0 10px 24px -12px rgba(232, 224, 106, 0.7); }
+/* slider: the yellow fills the active tab from left to right until the next sample (5 s, the STEP of the script);
+   when the slider is paused or stopped the active tab is fully yellow */
+.dgp-switch button { position: relative; overflow: hidden; isolation: isolate; }
+.dgp-switch button::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: #e8e06a; transform: scaleX(0); transform-origin: 0 50%; opacity: 0; pointer-events: none; }
+.dgp-switch.is-timing button[aria-pressed="true"] { background: rgba(232, 224, 106, 0.28); }
+.dgp-switch.is-timing button[aria-pressed="true"]::after { opacity: 1; animation: dgpTabTime 5s linear forwards; }
+@keyframes dgpTabTime { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .dgp-sample { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 70px); align-items: center; }
 .dgp-sample[hidden] { display: none; }
 .dgp-sample.is-in { animation: dgpIn 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -2182,6 +2189,75 @@ body.dg-wd-menu-open::before {
 .dgp-mesh--r { right: -40px; bottom: 10%; background-image: radial-gradient(circle, rgba(239, 59, 159, 0.28) 1px, transparent 1.4px); }
 .dgp-facts dl { box-shadow: 0 30px 60px -36px rgba(103, 0, 51, 0.35), 0 0 0 1px rgba(23, 16, 26, 0.08); }
 .dgp-chan { box-shadow: 0 0 0 1px rgba(23, 16, 26, 0.08), 0 18px 36px -28px rgba(103, 0, 51, 0.35); }
+/* titles = the titles of the rest of the site (service pages, web-development.html): normal case, extra bold, tight letters,
+   pink gradient words (deep pink on light sections, light pink on dark ones) */
+.dgp .dgp-h1, .dgp .dgp-h2, .dgp .dgp-sample h3, .dgp .dgp-gallery__t, .dgp .dgp-more h3 { font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 800; text-transform: none; letter-spacing: -0.047em; }
+.dgp .dgp-h1 { font-size: min(clamp(43px, 3.55vw, 63px), var(--fit, 999px)); line-height: 1.015; }
+.dgp .dgp-h2 { font-size: clamp(36px, 3.4vw, 58px); line-height: 1.075; }
+.dgp .dgp-form .dgp-h2 { font-size: clamp(30px, 2.8vw, 46px); }
+.dgp .dgp-sample h3 { letter-spacing: -0.03em; }
+.dgp .dgp-more h3 { letter-spacing: -0.03em; }
+.dgp .dgp-grad { background: linear-gradient(96deg, #b90073 0%, #d71987 30%, #ef3b9f 62%, #f17a9e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-bottom: 0.08em; }
+.dgp .dgp-hero .dgp-grad, .dgp .dgp-work .dgp-grad { background: linear-gradient(96deg, #ff4fae 0%, #ff7cc0 45%, #ffc0dc 100%); -webkit-background-clip: text; background-clip: text; }
+@media (max-width: 768px) { .dgp .dgp-h1 { font-size: min(clamp(35px, 10.4vw, 49px), var(--fit, 999px)); line-height: 1.02; letter-spacing: -0.046em; } .dgp .dgp-h2 { font-size: clamp(32px, 9vw, 44px); letter-spacing: -0.046em; } }
+
+/* ===== swapped colours of the first three sections: hero light (like the brief was), brief dark (like the hero was), work card light ===== */
+.dgp { --darkbg: linear-gradient(135deg, #07090d 0%, #670033 55%, #ff0785 100%); --lightbg: radial-gradient(circle at 88% 10%, rgba(239, 59, 159, 0.16), rgba(239, 59, 159, 0) 34%), radial-gradient(circle at 6% 92%, rgba(185, 0, 115, 0.1), rgba(185, 0, 115, 0) 40%), #fffafb; }
+/* 1 hero: light */
+.dgp .dgp-hero { background: var(--lightbg); color: var(--ink); }
+.dgp .dgp-hero .dgp-kicker { color: var(--soft); }
+.dgp .dgp-hero .dgp-intro { color: var(--soft); }
+.dgp .dgp-hero .dgp-tag { border-color: rgba(23, 16, 26, 0.14); background: #fff; box-shadow: 0 10px 22px -18px rgba(103, 0, 51, 0.5); }
+.dgp .dgp-hero .dgp-tag:hover { border-color: rgba(255, 7, 133, 0.55); background: #fff2f8; }
+/* 2 brief: dark */
+.dgp .dgp-brief { background: var(--darkbg); color: #fff; }
+.dgp .dgp-brief::before { display: none; }
+.dgp .dgp-brief::after { background: radial-gradient(circle at 36% 48%, rgba(232, 224, 106, 0.1), rgba(232, 224, 106, 0) 43%), radial-gradient(circle at 64% 46%, rgba(255, 7, 133, 0.22), rgba(255, 7, 133, 0) 43%); }
+.dgp .dgp-brief .dgp-mesh--l { background-image: radial-gradient(circle, rgba(255, 255, 255, 0.5) 1px, transparent 1.4px); }
+.dgp .dgp-brief p { color: rgba(255, 255, 255, 0.86); }
+.dgp .dgp-brief p strong { color: #fff; background: linear-gradient(transparent 62%, rgba(232, 224, 106, 0.42) 62%); }
+/* 3 work card: light */
+.dgp .dgp-work { background: var(--lightbg); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(23, 16, 26, 0.07), 0 30px 70px -50px rgba(103, 0, 51, 0.45); }
+.dgp .dgp-work .dgp-switch { background: rgba(23, 16, 26, 0.05); box-shadow: inset 0 0 0 1px rgba(23, 16, 26, 0.08); }
+.dgp .dgp-work .dgp-switch button { color: var(--soft); }
+.dgp .dgp-work .dgp-switch button:hover { color: var(--ink); }
+.dgp .dgp-work .dgp-switch button[aria-pressed="true"] { color: #07090d; }
+.dgp .dgp-work .dgp-sample p { color: var(--soft); }
+.dgp .dgp-work .dgp-list li { background: rgba(103, 0, 51, 0.06); border-color: rgba(103, 0, 51, 0.18); color: var(--wine); }
+.dgp .dgp-work .dgp-shot, .dgp .dgp-work .dgp-reel figure { box-shadow: 0 34px 70px -40px rgba(103, 0, 51, 0.55), 0 0 0 1px rgba(23, 16, 26, 0.08); }
+.dgp .dgp-work .dgp-gallery { border-top-color: rgba(23, 16, 26, 0.1); }
+.dgp .dgp-work .dgp-gallery__grid figure { background: #f4eaef; box-shadow: 0 0 0 1px rgba(23, 16, 26, 0.08); }
+/* title gradients follow the background: deep pink on light, light pink on dark */
+.dgp .dgp-hero .dgp-grad, .dgp .dgp-work .dgp-grad { background: linear-gradient(96deg, #b90073 0%, #d71987 30%, #ef3b9f 62%, #f17a9e 100%); -webkit-background-clip: text; background-clip: text; }
+.dgp .dgp-brief .dgp-grad { background: linear-gradient(96deg, #ff4fae 0%, #ff7cc0 45%, #ffc0dc 100%); -webkit-background-clip: text; background-clip: text; }
+
+/* the dark band behind the brief and the work card: the space around the light card (corners, sides, below) is dark too */
+.dgp .dgp-band { position: relative; display: flow-root; background: var(--darkbg); padding-bottom: clamp(8px, 1.4vw, 20px); } /* flow-root: the facts card keeps overlapping the hero, the dark starts where the hero ends */
+.dgp .dgp-band .dgp-brief { background: transparent; }
+
+/* Αποτελέσματα inside the dark band, after the light work card: hero light, band dark (with the light card), then form and related light before the dark footer */
+.dgp .dgp-band { padding-bottom: 0; }
+.dgp .dgp-band .dgp-after { background: transparent; color: #fff; }
+.dgp .dgp-band .dgp-after::before { display: none; }
+.dgp .dgp-band .dgp-after::after { background: radial-gradient(circle at 36% 48%, rgba(232, 224, 106, 0.1), rgba(232, 224, 106, 0) 43%), radial-gradient(circle at 64% 46%, rgba(255, 7, 133, 0.22), rgba(255, 7, 133, 0) 43%); }
+.dgp .dgp-band .dgp-mesh--r { background-image: radial-gradient(circle, rgba(255, 255, 255, 0.45) 1px, transparent 1.4px); }
+.dgp .dgp-band .dgp-after .dgp-grad { background: linear-gradient(96deg, #ff4fae 0%, #ff7cc0 45%, #ffc0dc 100%); -webkit-background-clip: text; background-clip: text; }
+.dgp .dgp-band .dgp-after p { color: rgba(255, 255, 255, 0.88); }
+.dgp .dgp-band .dgp-after p + p { color: rgba(255, 255, 255, 0.66); }
+.dgp .dgp-band .dgp-after .dgp-chan { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4), 0 22px 40px -26px rgba(0, 0, 0, 0.7); }
+.dgp .dgp-band .dgp-after .dgp-chan b { color: var(--ink); }
+/* the form section now starts after the dark band: give it its own top space */
+.dgp .dgp-ask { padding-top: clamp(70px, 9vw, 130px); }
+/* the dark band a bit darker: deeper wine in the middle, less bright pink at the bottom right (was #670033 / #ff0785) */
+.dgp .dgp-band { background: linear-gradient(135deg, #07090d 0%, #4e0027 55%, #c9006a 100%); }
+
+/* breadcrumb in the hero = the one of the service pages (Αρχική › Projects › project) */
+.dgp-crumbs { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 22px; font: 600 13.5px/1.4 var(--sans); color: rgba(29, 18, 28, 0.58); }
+.dgp-crumbs a { color: inherit; text-decoration: none; padding: 2px 0; border-bottom: 1px solid transparent; transition: color 0.25s, border-color 0.25s; }
+.dgp-crumbs a:hover { color: #c9007c; border-bottom-color: rgba(201, 0, 124, 0.35); }
+.dgp-crumbs span[aria-hidden] { opacity: 0.5; }
+.dgp-crumbs [aria-current] { color: #c9007c; }
+.dgp-crumbs a:focus-visible { outline: 2px solid var(--mag); outline-offset: 3px; }
 </style>
 <style>
 /* ===== project request form (the service pages form, services-src/dgpf.css) ===== */
@@ -3365,10 +3441,10 @@ body.dg-wd-menu-open::before {
 </style>
 
 <main class="dgp" data-dg-nav-theme="light">
-  <section class="dgp-hero" data-dg-nav-theme="dark">
+  <section class="dgp-hero dgp-light" data-dg-nav-theme="light">
     <div class="dgp-wrap dgp-hero__in">
       <div>
-        <div class="dgp-kicker"><a href="projects.html">Έργα</a><span>/</span><span>Επιχειρήσεις</span></div>
+        <nav class="dgp-crumbs" aria-label="Διαδρομή"><a href="index.html">Αρχική</a><span aria-hidden="true">›</span><a href="projects.html">Τα Project μας</a><span aria-hidden="true">›</span><span aria-current="page">Διαβαλκανικό website</span></nav>
         <span class="dgp-logo" aria-hidden="true" style="height:22px"></span>
         <h1 class="dgp-h1" style="--fit:13.02cqi">Διαβαλκανικό <span class="dgp-grad">website</span></h1>
         <p class="dgp-intro">Όλες οι υπηρεσίες ενός κέντρου, καθαρά οργανωμένες · website για κατάρτιση, συμβουλευτική, mentoring και στελέχωση</p>
@@ -3388,6 +3464,8 @@ body.dg-wd-menu-open::before {
     </div>
   </section>
 
+
+  <div class="dgp-band" data-dg-nav-theme="dark">
   <div class="dgp-wrap dgp-facts" data-dgp-reveal>
     <dl>
       <div><dt>Πελάτης</dt><dd>Διαβαλκανικό Κέντρο</dd></div>
@@ -3395,8 +3473,7 @@ body.dg-wd-menu-open::before {
       <div><dt>Κλάδος</dt><dd>Επιχειρηματική ανάπτυξη</dd></div>
     </dl>
   </div>
-
-  <section class="dgp-sec dgp-brief dgp-light">
+  <section class="dgp-sec dgp-brief dgp-dark" data-dg-nav-theme="dark">
     <i class="dgp-mesh dgp-mesh--l" aria-hidden="true"></i>
     <div class="dgp-wrap dgp-brief__in">
       <h2 class="dgp-h2" data-dgp-reveal>Το <span class="dgp-grad">ζητούμενο</span></h2>
@@ -3404,7 +3481,7 @@ body.dg-wd-menu-open::before {
     </div>
   </section>
 
-  <section class="dgp-sec dgp-work" id="dgp-work" data-dg-nav-theme="dark">
+  <section class="dgp-sec dgp-work dgp-light" id="dgp-work" data-dg-nav-theme="light">
     <div class="dgp-wrap">
       <div class="dgp-work__head" data-dgp-reveal>
         <h2 class="dgp-h2">Η δουλειά <span class="dgp-grad">μας</span></h2>
@@ -3425,7 +3502,7 @@ body.dg-wd-menu-open::before {
     </div>
   </section>
 
-  <section class="dgp-sec dgp-after dgp-light" id="dgp-after">
+  <section class="dgp-sec dgp-after dgp-dark" id="dgp-after" data-dg-nav-theme="dark">
     <i class="dgp-mesh dgp-mesh--r" aria-hidden="true"></i>
     <div class="dgp-wrap dgp-after__in">
       <h2 class="dgp-h2" data-dgp-reveal>Μετά το <span class="dgp-grad">λανσάρισμα</span></h2>
@@ -3441,6 +3518,7 @@ body.dg-wd-menu-open::before {
       </div>
     </div>
   </section>
+  </div>
 
   <section class="dgp-sec dgp-ask" id="dgs-form" data-dgpf-lead="project-lead">
     <div class="dgp-wrap">
@@ -3521,12 +3599,10 @@ body.dg-wd-menu-open::before {
       <div class="dgp-more" data-dgp-reveal>
         <a href="projects/project-avenue-restaurant.html">
           <img src="assets/web/avenue-night.webp" alt="" loading="lazy" decoding="async">
-          <span class="dgp-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
           <div><h3>Avenue Restaurant</h3><p>Website και ψηφιακή στρατηγική που οδηγούν τον επισκέπτη στην κράτηση</p></div>
         </a>
         <a href="projects/project-sugartia.html">
           <img src="assets/web/sugartia-products.webp" alt="" loading="lazy" decoding="async">
-          <span class="dgp-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
           <div><h3>Sugartia Website</h3><p>Website για προϊόντα ζάχαρης και συνταγές, με συνεχή υποστήριξη και διαφημιστικές καμπάνιες</p></div>
         </a>
       </div>
@@ -3552,22 +3628,67 @@ body.dg-wd-menu-open::before {
       if (on) { p.classList.remove("is-in"); void p.offsetWidth; p.classList.add("is-in"); }
     });
   }
-  var keys = btns.map(function (b) { return b.dataset.key; }), work = document.getElementById("dgp-work"), timer = null, seen = false, hold = false;
+  /* the work tabs as a slider: the next sample every 5 s, with a bar filling inside the active tab.
+     It runs while a sample is on screen (phones and long pages too), keeps going when the mouse is over it, pauses
+     only while a tab has keyboard focus, stops for good once the visitor picks a tab, and does not
+     run at all with "reduce motion". The samples keep the height of the tallest one so the gallery below never jumps. */
+  var STEP = 5000;
+  var keys = btns.map(function (b) { return b.dataset.key; }), sw = root.querySelector(".dgp-switch");
+  var panels = keys.map(function (k) { return document.getElementById("dgp-" + k); }).filter(Boolean);
+  var timer = null, hold = false, stopped = calm, visible = {};
+  function current() { var on = btns.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0]; return on ? on.dataset.key : keys[0]; }
+  function seen() { return panels.some(function (p) { return !p.hidden && visible[p.id]; }) || !!visible.all; }
   function run() {
-    clearInterval(timer); timer = null;
-    if (keys.length > 1 && seen && !hold && !document.hidden) timer = setInterval(function () {
-      var on = btns.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0];
-      show(keys[(keys.indexOf(on ? on.dataset.key : keys[0]) + 1) % keys.length]);
-    }, 2000);
+    clearTimeout(timer); timer = null;
+    var go = keys.length > 1 && !stopped && !hold && !document.hidden && seen();
+    if (sw) { sw.classList.remove("is-timing"); void sw.offsetWidth; sw.classList.toggle("is-timing", go); }
+    if (go) timer = setTimeout(function () { swap(keys[(keys.indexOf(current()) + 1) % keys.length]); run(); }, STEP);
   }
-  btns.forEach(function (b) { b.addEventListener("click", function () { show(b.dataset.key); run(); }); });
-  root.querySelectorAll("[data-show]").forEach(function (a) { a.addEventListener("click", function () { show(a.dataset.show); run(); }); });
-  if (work && keys.length > 1) {
-    work.addEventListener("mouseenter", function () { hold = true; run(); });
-    work.addEventListener("mouseleave", function () { hold = false; run(); });
+  /* the next sample takes the place of the one on screen, so it counts as on screen too */
+  function swap(key) { visible["dgp-" + key] = visible["dgp-" + current()]; show(key); }
+  function pick(key) { stopped = true; swap(key); run(); }
+  btns.forEach(function (b) { b.addEventListener("click", function () { pick(b.dataset.key); }); });
+  root.querySelectorAll("[data-show]").forEach(function (a) { a.addEventListener("click", function () { pick(a.dataset.show); }); });
+  /* same height for every sample: measure each one while it is shown for a moment */
+  function level() {
+    if (panels.length < 2) return;
+    var tallest = 0;
+    panels.forEach(function (p) { p.style.minHeight = ""; });
+    panels.forEach(function (p) { var h = p.hidden; p.hidden = false; tallest = Math.max(tallest, p.offsetHeight); p.hidden = h; });
+    panels.forEach(function (p) { p.style.minHeight = tallest + "px"; });
+  }
+  if (panels.length > 1) {
+    level();
+    var lt; window.addEventListener("resize", function () { clearTimeout(lt); lt = setTimeout(level, 200); });
+    window.addEventListener("load", level);
+    root.querySelectorAll(".dgp-sample img").forEach(function (i) { if (!i.complete) i.addEventListener("load", level, { once: true }); });
+    var pause = function () { hold = true; run(); }, resume = function () { hold = false; run(); };
+    if (sw) { sw.addEventListener("focusin", pause); sw.addEventListener("focusout", resume); }
     document.addEventListener("visibilitychange", run);
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; run(); }, { threshold: 0.25 }).observe(work);
-    else { seen = true; run(); }
+    if ("IntersectionObserver" in window) {
+      /* restart only when the slider comes on or goes off screen, not when one sample swaps for the next */
+      var was = false;
+      var vo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.target.hidden) visible[e.target.id] = e.isIntersecting; }); var now = seen(); if (now !== was) { was = now; run(); } }, { threshold: 0.35 });
+      panels.forEach(function (p) { vo.observe(p); });
+    } else { visible.all = true; run(); }
+  }
+  /* gallery 3D tilt: the picture under the cursor tilts toward it (up to 7 degrees) and a soft glare follows the cursor;
+     mouse devices only, nothing with "reduce motion"; the look is in the gallery CSS (--rx, --ry, --gx, --gy, .is-tilt) */
+  if (!calm && window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    root.querySelectorAll(".dgp-gallery__grid figure").forEach(function (fig) {
+      var raf = 0, ev = null;
+      function apply() {
+        raf = 0; if (!ev) return;
+        var r = fig.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+        fig.style.setProperty("--ry", ((x - 0.5) * 14).toFixed(2) + "deg");
+        fig.style.setProperty("--rx", ((0.5 - y) * 14).toFixed(2) + "deg");
+        fig.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
+        fig.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+      }
+      fig.addEventListener("pointerenter", function () { fig.classList.add("is-tilt"); fig.style.setProperty("--ts", "1.03"); });
+      fig.addEventListener("pointermove", function (e) { ev = e; if (!raf) raf = requestAnimationFrame(apply); });
+      fig.addEventListener("pointerleave", function () { ev = null; fig.classList.remove("is-tilt"); ["--rx", "--ry", "--ts"].forEach(function (k) { fig.style.removeProperty(k); }); });
+    });
   }
   var f = document.getElementById("dgpForm"), err = document.getElementById("dgpErr");
   if (!f) return; /* project pages use the service pages request form (dgpf.js) instead */
