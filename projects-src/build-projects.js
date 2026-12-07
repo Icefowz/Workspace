@@ -6,6 +6,7 @@
    Order: node services-src/build-services.js, node projects-src/build-projects.js, node pages-src/build-pages.js, node blog-src/build-blog.js */
 const fs = require('fs');
 const path = require('path');
+const EXT = require('../pages-src/externalize.js');
 const S = __dirname + '/', W = path.resolve(__dirname, '..') + '/';
 const read = (f) => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
 const PROJECTS = require('./content.js');
@@ -322,9 +323,11 @@ for (const p of PROJECTS) {
   /* <base href="../"> makes every path resolve from the site root; links inside the page (#...) point at the page itself so they still only scroll */
   const html = page(p).replace(/href="#/g, `href="${fileOf(p)}#`);
   fs.mkdirSync(W + DIR, { recursive: true });
-  fs.writeFileSync(W + fileOf(p), html);
-  console.log(fileOf(p), Math.round(html.length / 1024) + ' KB');
+  const out = EXT.externalize(html);
+  fs.writeFileSync(W + fileOf(p), out);
+  console.log(fileOf(p), Math.round(out.length / 1024) + ' KB');
 }
+EXT.prune();
 
 /* link the cards of the Projects page source to their pages (pages-src/build-pages.js then rebuilds projects.html) */
 let body = read(BODY), linked = 0;

@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const EXT = require('../pages-src/externalize.js');
 
 const SRC = __dirname;
 const W = path.resolve(SRC, '..');
@@ -844,9 +845,11 @@ for (const [f, html] of Object.entries(out)) {
   if (/[.!](?=<\/(p|h[1-3]|summary|li|small|span)>)/.test((html.match(/<main class="dgs"[\s\S]*?<\/main>/) || [''])[0])) console.log('note: ' + f + ' has a full stop at the end of a text');
   const words = ((html.match(/<main class="dgs"[\s\S]*?<\/main>/) || [''])[0]).replace(/<[^>]+>/g, '\n').split('\n').filter((l) => /[–—]|(?<!\d)-|-(?!\d)/.test(l));
   if (words.length) console.log('note: ' + f + ' has a dash in: ' + words.map((l) => l.trim()).join(' | '));
-  fs.writeFileSync(path.join(W, f), html);
-  console.log(f, Math.round(html.length / 1024) + ' KB');
+  const page = EXT.externalize(html);
+  fs.writeFileSync(path.join(W, f), page);
+  console.log(f, Math.round(page.length / 1024) + ' KB');
 }
+EXT.prune();
 /* old bundle files that no page uses any more are build leftovers: remove them */
 for (const f of fs.readdirSync(BUNDLE)) if (!bundles.has(f)) fs.unlinkSync(path.join(BUNDLE, f));
 console.log('menu and page links updated in index.html, now rebuild the other pages so they get the new menu');

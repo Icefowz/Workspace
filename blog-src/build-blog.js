@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const EXT = require('../pages-src/externalize.js');
 
 const SRC = __dirname;
 const W = path.resolve(SRC, '..');
@@ -185,6 +186,8 @@ for (const f of fs.readdirSync(W)) {
   }
 }
 for (const [f, html] of Object.entries(out)) {
-  fs.writeFileSync(path.join(W, f), html);
-  console.log(f, Math.round(html.length / 1024) + ' KB');
+  const page = EXT.externalize(html);
+  fs.writeFileSync(path.join(W, f), page);
+  console.log(f, Math.round(page.length / 1024) + ' KB');
 }
+EXT.prune();

@@ -77,3 +77,7 @@ The projects section takes 3 cards from `projects.html` whose filter tags includ
 To choose the projects yourself, add `projects: ['Sugartia', 'Avenue', 'Mpatsiolas']` to a category or service (names as they appear on the cards).
 
 Visible copy has no full stops or dashes. The build prints a note if a text ends with a full stop.
+
+## Shared CSS and JS files
+
+All four builders (services, pages, projects, blog) pass every page through `pages-src/externalize.js` before writing it. Each inline <style> or <script> over 1.5 KB (header, menu, footer, page code) is saved as `assets/shared/<hash>.css|js` and linked in the same spot, so scripts run in the same order. Pages with the same block share one file and the browser caches it. `url(assets/...)` in that CSS becomes `url(../../assets/...)`, and `url()` inside CSS variables in the HTML starts from the root (`/assets/`). After each build, files that no page links any more are removed. index.html, 404.html and thank-you.html are not built, so they keep their code inline. Upload `assets/shared/` (and `assets/services/bundle/`, `assets/fonts/`) together with the pages.

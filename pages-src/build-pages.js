@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const EXT = require('./externalize.js');
 const S = __dirname + '/', W = path.resolve(__dirname, '..') + '/';
 const dry = process.argv.includes('--dry');
 const all = fs.readFileSync(W + 'index.html', 'utf8').replace(/\r\n/g, '\n');
@@ -83,6 +84,8 @@ const pages = {
 };
 for (const [f, html] of Object.entries(pages)) {
   const out = dry ? S + 'dry-' + f : W + f;
-  fs.writeFileSync(out, html);
-  console.log(out.split('/').pop(), Math.round(html.length / 1024) + ' KB');
+  const page = EXT.externalize(html);
+  fs.writeFileSync(out, page);
+  console.log(out.split('/').pop(), Math.round(page.length / 1024) + ' KB');
 }
+if (!dry) EXT.prune();
