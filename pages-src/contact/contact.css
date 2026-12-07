@@ -169,3 +169,66 @@
 .dgc-done p { color: rgba(229, 231, 247, 0.58); }
 @media (max-width: 640px) { .dgc-chip span { padding: 0 14px; font-size: 12.5px; } .dgc-form .dgc-btn { flex: 1 1 100%; } }
 @media (prefers-reduced-motion: reduce) { .dgc-form .dgc-btn::before { animation: none; } }
+
+/* ===== two sections: 1. intro + compact form side by side, 2. our services cards ===== */
+.dgc-brief { padding-bottom: clamp(60px, 7vw, 100px); }
+.dgc-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: clamp(40px, 6vw, 96px); align-items: start; } /* top aligned: when picked pills wrap onto a new row, the columns stay still */
+.dgc-intro h1, .dgc-svc__head h2 { margin: 0; font-family: var(--sans); font-weight: 800; line-height: 1.075; letter-spacing: -.047em; color: var(--ink); }
+.dgc-intro h1 { font-size: clamp(38px, 4.2vw, 64px); }
+.dgc-intro h1 em, .dgc-svc__head h2 em { font-style: normal; background: linear-gradient(96deg, #b90073 0%, #d71987 30%, #ef3b9f 62%, #f17a9e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-bottom: .08em; }
+.dgc-lead { margin: 18px 0 0; max-width: 440px; color: var(--soft); font-size: 17px; }
+.dgc-next { display: grid; gap: 12px; margin: clamp(28px, 3.4vw, 40px) 0 0; padding: 0; list-style: none; max-width: 460px; }
+.dgc-next li { display: flex; gap: 16px; align-items: flex-start; padding: 16px 18px; border-radius: 18px; background: rgba(255, 255, 255, .78); box-shadow: inset 0 0 0 1px rgba(103, 0, 51, .08), 0 18px 36px -30px rgba(103, 0, 51, .45); }
+.dgc-next b { flex: 0 0 auto; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--btn); color: #fff; font: 800 13px/1 var(--mono); }
+.dgc-next span { display: grid; gap: 2px; color: var(--soft); font-size: 14px; line-height: 1.45; }
+.dgc-next strong { color: var(--ink); font-size: 15px; font-weight: 800; }
+/* "Τι κάνουμε": pills with what we do on every service page; a click ticks that service in the form */
+.dgc-do { max-width: 460px; margin-top: clamp(24px, 3vw, 34px); }
+.dgc-do__t { margin: 0 0 12px; font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--wine); }
+.dgc-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.dgc-tags button { padding: 7px 13px; border: 1px solid rgba(255, 7, 133, .26); border-radius: 999px; background: rgba(255, 255, 255, .85); color: var(--ink); font: 700 13px/1.2 var(--sans); cursor: pointer; transition: border-color .25s, transform .25s, box-shadow .25s; }
+.dgc-tags button:hover { border-color: transparent; background: var(--btn); color: #fff; transform: translateY(-1px); }
+.dgc-tags button:focus-visible { outline: 2px solid var(--mag); outline-offset: 3px; }
+.dgc-tags li { position: relative; }
+.dgc-tags button[aria-pressed="true"] { display: inline-flex; align-items: center; gap: 7px; border-color: transparent; background: var(--btn); color: #fff; box-shadow: 0 10px 22px -12px rgba(255, 7, 133, .8); }
+.dgc-tags button[aria-pressed="true"]::after { content: ""; width: 9px; height: 9px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 1.5l7 7M8.5 1.5l-7 7' stroke='%23e8e06a' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.dgc-tags.is-moving li { z-index: 1; }
+.dgc-tags li.is-lead { z-index: 2; }
+@media (max-width: 1033px) { .dgc-do { max-width: none; } }
+@media (prefers-reduced-motion: reduce) { .dgc-tags button { transition: none; } }
+.dgc-split .dgc-form { max-width: none; width: 100%; margin: 0; }
+.dgc-split .dgc-chip span { min-height: 34px; padding: 0 12px; font-size: 12.5px; }
+.dgc-split .dgc-chip span::before { width: 14px; height: 14px; }
+.dgc-split .dgc-fields { gap: 10px; }
+.dgc-split .dgc-f { gap: 6px; }
+.dgc-split .dgc-f input { height: 42px; }
+.dgc-split .dgc-f textarea { min-height: 72px; }
+
+.dgc-svc { position: relative; padding: clamp(50px, 6vw, 90px) 0 clamp(80px, 9vw, 130px); }
+.dgc-svc__head { margin-bottom: clamp(26px, 3.4vw, 44px); }
+.dgc-svc__head h2 { font-size: clamp(32px, 3.4vw, 54px); }
+.dgc-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.dgc-card { display: flex; flex-direction: column; border-radius: 22px; background: #fff; box-shadow: inset 0 0 0 1px rgba(103, 0, 51, .08), 0 22px 44px -34px rgba(103, 0, 51, .5); transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s; }
+.dgc-card:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px rgba(255, 7, 133, .28), 0 28px 50px -30px rgba(255, 7, 133, .45); }
+.dgc-card__link { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 14px 14px 4px; text-decoration: none; }
+.dgc-card__link img { display: block; width: 100%; aspect-ratio: 16 / 10; margin-bottom: 10px; border-radius: 14px; object-fit: cover; background: #f7eef2; }
+.dgc-card__link strong { color: var(--ink); font-size: 16px; font-weight: 800; line-height: 1.25; }
+.dgc-card__link span { color: var(--soft); font-size: 13.5px; line-height: 1.45; }
+.dgc-card__link:focus-visible, .dgc-card__pick:focus-visible { outline: 2px solid var(--mag); outline-offset: 3px; border-radius: 14px; }
+.dgc-card__pick { align-self: flex-start; margin: 12px 14px 16px; padding: 9px 16px; border: 0; border-radius: 999px; background: var(--btn); color: #fff; font: 700 13px/1 var(--sans); cursor: pointer; transition: filter .25s, transform .25s; }
+.dgc-card__pick:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.dgc-card.is-picked .dgc-card__pick { background: var(--yel); color: var(--ink); }
+.dgc-form.is-flash { animation: dgcFlash 1s ease; }
+@keyframes dgcFlash { 30% { box-shadow: 0 0 0 4px rgba(255, 7, 133, .35), 0 34px 88px rgba(0, 0, 0, .3); } }
+
+@media (max-width: 1180px) { .dgc-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1033px) {
+  .dgc-split { grid-template-columns: minmax(0, 1fr); }
+  .dgc-split .dgc-form { max-width: 620px; }
+  .dgc-next { max-width: none; }
+}
+@media (max-width: 560px) {
+  .dgc-cards { grid-template-columns: minmax(0, 1fr); }
+  .dgc-lead { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .dgc-card, .dgc-card__pick { transition: none; } .dgc-form.is-flash { animation: none; } }

@@ -61,6 +61,9 @@ const DGPF_CSS = read(W + 'services-src/dgpf.css') + `
 .dgp-form .dgpf-field input { height: 44px; }
 .dgp-form .dgpf-field textarea { min-height: 84px; padding: 12px 14px; }
 .dgp-form .dgpf-privacy { margin-top: 10px; }
+.dgp-form .dgpf-submit-shell { font-size: 13px; }
+.dgp-form .dgpf-submit-row .dgpf-submit, .dgp-form .dgpf-submit-row .dgpf-submit-overlay { min-height: 46px; padding: 10px 16px; letter-spacing: .06em; }
+.dgp-form .dgpf-submit-light { height: 1.5rem; }
 .dgp-form .dgpf-form-status:empty { display: none; }
 @media (max-width: 1033px) { .dgp-form .dgpf-form-wrap { max-width: none; justify-self: stretch; } }
 @media (max-width: 480px) { .dgp-form .dgpf-row { grid-template-columns: minmax(0, 1fr); } .dgp-form .dgpf-card { padding: 18px; } }
