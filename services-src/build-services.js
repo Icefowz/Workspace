@@ -6,6 +6,16 @@ const W = path.resolve(SRC, '..');
 const read = (f) => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
 const { categories, hideProjects = [] } = require(path.join(SRC, 'content.js'));
 
+/* service photos: the .jpg stays the original; the page uses a WebP copy next to it (about a third smaller), made here with ffmpeg
+   and remade whenever the .jpg is newer. Without ffmpeg (or if it fails) the page simply keeps the .jpg */
+const webpOf = (f) => {
+  const jpg = path.join(W, f), webp = jpg.replace(/\.jpe?g$/i, '.webp');
+  try {
+    if (!fs.existsSync(webp) || fs.statSync(webp).mtimeMs < fs.statSync(jpg).mtimeMs) require('child_process').execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', jpg, '-c:v', 'libwebp', '-quality', '80', '-compression_level', '6', webp], { stdio: 'ignore' });
+    if (fs.statSync(webp).size < fs.statSync(jpg).size) return f.replace(/\.jpe?g$/i, '.webp');
+  } catch (e) { /* keep the jpg */ }
+  return f;
+};
 const esc = (s) => String(s).replace(/&(?!amp;|lt;|gt;|quot;|#)/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const GO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
 const RIGHT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -237,8 +247,8 @@ function webHero(p, trail) {
   /* category and service pages show the two side picture cards; only category pages keep the "ΟΦΕΛΟΣ ΓΙΑ ΤΗΝ ΕΠΙΧΕΙΡΗΣΗ" note */
   const notes = (p.benefits || []).slice(0, 3).map((b) => esc(b.t)).join('<br>');
   /* side card photo: hero.photoCard / hero.miniCard, else assets/services/hero/<key>-1.jpg / -2.jpg (free Unsplash License photos), else the placeholder */
-  const autoPhoto = (n) => { const f = `assets/services/hero/${p.key}-${n}.jpg`; return fs.existsSync(path.join(W, f)) ? f : ''; };
-  const sideCard = (cls, img) => img
+  const autoPhoto = (n) => { const f = `assets/services/hero/${p.key}-${n}.jpg`; return fs.existsSync(path.join(W, f)) ? webpOf(f) : ''; };
+const sideCard = (cls, img) => img
     ? `<div class="${cls}" style="--dgw-photo: url('${esc(img)}');" role="img" aria-label="${esc(p.menuEl)}"></div>`
     : `<div class="${cls}" role="img" aria-label="${esc(p.menuEl)}"><span class="dgs-ph dgw-web-hero__ph" aria-hidden="true">${PH_SVG}</span></div>`;
   const cards = `
@@ -406,6 +416,8 @@ const head = (eye, h2, sub) => `      <header class="dgs-head" data-dgs-reveal><
 
 const plain = (s) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 const tagOf = (p) => p.projectTag || (p.parent && p.parent.projectTag);
+/* slider videos download nothing until their card comes to the front: no autoplay, preload none, the poster shows meanwhile (services.js plays the front one) */
+const lazyVideo = (m) => m.replace(/<video\b([^>]*)>/g, (t, a) => '<video' + a.replace(/\sautoplay\b/, '').replace(/\spreload="[^"]*"/, '') + ' preload="none">');
 /* projects for a page: the chosen ones first, then the rest with the same tag (main tag first) */
 function pickProjects(p, ctx) {
   const tag = tagOf(p);
@@ -416,7 +428,7 @@ function pickProjects(p, ctx) {
 }
 const imgOf = (x) => x.storyImage || (x.hero && x.hero.image) || '';
 /* scroll screen photo: assets/services/story/<key>.jpg (free Unsplash License photos), used instead of the svg illustrations when present */
-const storyPhoto = (k) => { const f = `assets/services/story/${k}.jpg`; return fs.existsSync(path.join(W, f)) ? f : ''; };
+const storyPhoto = (k) => { const f = `assets/services/story/${k}.jpg`; return fs.existsSync(path.join(W, f)) ? webpOf(f) : ''; };
 const STORY_ICONS =['target', 'bolt', 'chart', 'star', 'target', 'bolt'];
 
 /* the steps of the pinned scroll: every child service (category, one scroll per child), projects (service with projects) or chapters (service without projects) */
@@ -531,7 +543,7 @@ ${head('', used.length ? `Περισσότερα <em>projects</em>` : `Projects 
     </div>
     <div class="dgs-carousel" data-dgs-carousel data-dgs-focus>
       <div class="dgs-carousel__track" tabindex="0" aria-label="Projects">
-${list.map((x, i) => `        <article class="dgs-proj dgs-proj--slide${((x.cls || '').match(/dgw-c--(phone|logo|toplogo|erm)\b/g) || []).map((c) => ' ' + c.replace('dgw-c--', 'dgs-proj--')).join('')}" data-dg-nav-theme="dark"><div class="dgs-proj__m"${x.style ? ` style="${x.style}"` : ''}>${x.media.trim()}</div><a href="${x.href ? esc(x.href) : `projects.html?f=${esc(tag || '')}`}"><small>${x.eye}</small><h3>${x.title}</h3><span class="dgs-proj__info">${x.desc ? `<span class="dgs-proj__desc">${x.desc}</span>` : ''}<span class="dgs-proj__tags">${tags(x)}</span><span class="dgs-proj__go">Δείτε το project ${RIGHT}</span></span></a></article>`).join('\n')}
+${list.map((x, i) => `        <article class="dgs-proj dgs-proj--slide${((x.cls || '').match(/dgw-c--(phone|logo|toplogo|erm)\b/g) || []).map((c) => ' ' + c.replace('dgw-c--', 'dgs-proj--')).join('')}" data-dg-nav-theme="dark"><div class="dgs-proj__m"${x.style ? ` style="${x.style}"` : ''}>${lazyVideo(x.media.trim())}</div><a href="${x.href ? esc(x.href) : `projects.html?f=${esc(tag || '')}`}"><small>${x.eye}</small><h3>${x.title}</h3><span class="dgs-proj__info">${x.desc ? `<span class="dgs-proj__desc">${x.desc}</span>` : ''}<span class="dgs-proj__tags">${tags(x)}</span><span class="dgs-proj__go">Δείτε το project ${RIGHT}</span></span></a></article>`).join('\n')}
       </div>
     </div>
     <div class="dgs-wrap">
@@ -772,7 +784,18 @@ const SV_CSS = `
 @media (max-width: 1033px) { .dgs-sv .dgs-sv__icon { width: 84px; height: 84px; } }
 @media (prefers-reduced-motion: reduce) { .dgs-sv__orbit { animation: none; } }
 `;const CASE_CSS = '\n.dg-case__rs-highlight .dg-case__cta-row { display: flex; flex-wrap: wrap; gap: 12px; width: auto; max-width: 100%; margin: 18px 0 0; padding: 0; }\n.dg-case__rs-highlight .dg-case__cta-row .dgw-avenue__live-button { margin: 0; }\n/* second section background = the Avenue section of web-development.html (night gradient, pink glows, edge shade, ring reflection, drifting spheres) */\n.dgs-case { background: #07070d !important; }\n.dgs-case[data-dg-case][data-dg-case-version=\"4\"] .dg-case__pin { background: radial-gradient(720px circle at 50% 50%, rgba(239, 59, 159, .115), rgba(201, 0, 124, .055) 39%, transparent 69%), radial-gradient(circle at 82% 12%, rgba(239, 59, 159, .17), transparent 31%), radial-gradient(circle at 12% 82%, rgba(201, 0, 124, .12), transparent 38%), radial-gradient(circle at 66% 88%, rgba(143, 195, 212, .075), transparent 30%), linear-gradient(135deg, #07070d, #0b0710 47%, #130815 74%, #180917) !important; }\n.dgs-case[data-dg-case][data-dg-case-version=\"4\"] .dg-case__pin::after { background: linear-gradient(90deg, rgba(4, 3, 7, .66), transparent 27%, transparent 73%, rgba(13, 4, 12, .58)), linear-gradient(rgba(5, 3, 8, .24), transparent 22%, transparent 77%, rgba(5, 3, 8, .58)) !important; opacity: 1 !important; }\n.dgs-case[data-dg-case] .dg-case__pin::before, .dgs-case .dg-case__crystals, .dgs-case .dg-case__ambient-cube { display: none !important; }\n.dgs-case .dgs-story__spheres { z-index: 2; }\n/* the big ball on the dark section: stronger colour and a pink glow */\n.dgs-case .dgs-story__sphere--one { opacity: .72; filter: saturate(1.45) contrast(1.12) brightness(1.08) drop-shadow(0 0 70px rgba(239, 59, 159, .38)); }\n@media (max-width: 1033px) { .dgs-case .dgs-story__sphere--one { opacity: .4; } }\n.dgs-case__reflection { position: absolute; z-index: 2; left: 50%; top: 50%; width: min(72vw, 1220px); height: min(76vh, 760px); pointer-events: none; opacity: .1; transform: translate(-50%, -50%) rotate(-6deg); background: repeating-radial-gradient(transparent 0, transparent 36px, rgba(239, 59, 159, .07) 38px, rgba(239, 59, 159, .07) 39px, transparent 41px, transparent 70px); -webkit-mask-image: radial-gradient(#000 0, #000 34%, rgba(0, 0, 0, .45) 61%, transparent 84%); mask-image: radial-gradient(#000 0, #000 34%, rgba(0, 0, 0, .45) 61%, transparent 84%); }\n@media (max-width: 1033px) { .dgs-case__reflection { display: none; } }\n.dgs-case__mark { font-family: Manrope, sans-serif; font-size: clamp(15px, 1.1vw, 19px); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #fff; }\n.dg-case__screen-card > img, .dg-case__rs-screen > img, .dg-case__rs-mini-browser > img { width: 100%; height: 100%; object-fit: cover; }\n.dgs-case__fit img, .dgs-case__fit video { object-fit: contain !important; }\n.dg-case__screen-card > video, .dg-case__rs-screen > video, .dg-case__rs-mini-browser > video { display: block; width: 100%; height: 100%; object-fit: cover; }\n';
+/* the service styles/scripts go into assets/services/bundle/svc-<hash>.css|js instead of every page: pages with the same sections
+   share one file, the browser caches it across pages, and a change gives a new name so nobody keeps an old copy */
+const BUNDLE = path.join(W, 'assets/services/bundle'), bundles = new Set();
+const bundle = (ext, text) => {
+  if (ext === 'css') text = text.replace(/url\((['"]?)assets\//g, 'url($1../../../assets/'); /* paths in the css now start from assets/services/bundle/ */
+  const name = 'svc-' + require('crypto').createHash('sha1').update(text).digest('hex').slice(0, 10) + '.' + ext;
+  if (!bundles.has(name)) { fs.mkdirSync(BUNDLE, { recursive: true }); fs.writeFileSync(path.join(BUNDLE, name), text); bundles.add(name); }
+  return 'assets/services/bundle/' + name;
+};
 function page(sh, p, body) {
+  /* a url() inside a CSS variable is resolved from the stylesheet that uses it (now the bundle folder), so those paths start from the site root */
+  body = body.replace(/(--[\w-]+:\s*url\(\s*['"]?)assets\//g, '$1/assets/');
   const css = read(path.join(SRC, 'services.css')), js = read(path.join(SRC, 'services.js'));
   return `<!doctype html>
 <html lang="el">
@@ -781,9 +804,9 @@ function page(sh, p, body) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(p.seoTitle)}</title>
 <meta name="description" content="${esc(p.seoDesc)}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/manrope-200-800-greek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-200-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link href="assets/fonts/fonts.css" rel="stylesheet">
 <style>html{scroll-behavior:smooth}body{margin:0;background:#fffafb}</style>
 </head>
 <body>
@@ -792,17 +815,15 @@ ${sh.headerCss}
 ${sh.header}
 ${sh.headerJs}
 
-<!-- ===== Service page ===== -->
-<style>
-${css}${body.includes('data-dgw-web-hero') ? '\n/* ===== web-development.html hero (copied from pages-src/webdev/webdev.css at build time) ===== */\n' + webHeroCss() + HERO_PH_CSS + (body.includes('data-dgs-case') ? '\n/* ===== web-development.html SUGARTIA section (copied from webdev.css) ===== */\n' + webHeroCss(/dg-case|dgw-avenue__live-button|dgw-quote/) + CASE_CSS : '') + (body.includes('data-dgs-sv') ? '\n/* ===== web-development.html services section (copied from webdev.css) ===== */\n' + webHeroCss(/dgw-services|dgw-avenue__live-button/) + SV_CSS : '') + (body.includes('dgpf-form') ? '\n/* ===== project request form (copied from the live website, dgpf.css) ===== */\n' + read(path.join(SRC, 'dgpf.css')) : '') : ''}</style>
+<!-- ===== Service page (styles and scripts in shared, cached files) ===== -->
+<link rel="stylesheet" href="${bundle('css', `${css}${body.includes('data-dgw-web-hero') ? '\n/* ===== web-development.html hero (copied from pages-src/webdev/webdev.css at build time) ===== */\n' + webHeroCss() + HERO_PH_CSS + (body.includes('data-dgs-case') ? '\n/* ===== web-development.html SUGARTIA section (copied from webdev.css) ===== */\n' + webHeroCss(/dg-case|dgw-avenue__live-button|dgw-quote/) + CASE_CSS : '') + (body.includes('data-dgs-sv') ? '\n/* ===== web-development.html services section (copied from webdev.css) ===== */\n' + webHeroCss(/dgw-services|dgw-avenue__live-button/) + SV_CSS : '') + (body.includes('dgpf-form') ? '\n/* ===== project request form (copied from the live website, dgpf.css) ===== */\n' + read(path.join(SRC, 'dgpf.css')) : '') : ''}`)}">
 ${body}
 
 <!-- ===== Shared footer (copied from index.html) ===== -->
 ${sh.footer}
 
-<script>
-${sh.svcJs}
-${js}${body.includes('data-dgw-web-hero') ? '\n' + read(path.join(SRC, 'hero-web.js')) : ''}${body.includes('data-dgs-case') ? '\n' + read(path.join(SRC, 'case-web.js')) : ''}${body.includes('data-dgs-sv') ? '\n' + read(path.join(SRC, 'services-web.js')) : ''}${body.includes('dgpf-form') ? '\n' + read(path.join(SRC, 'dgpf.js')) : ''}</script>
+<script src="${bundle('js', `${sh.svcJs}
+${js}${body.includes('data-dgw-web-hero') ? '\n' + read(path.join(SRC, 'hero-web.js')) : ''}${body.includes('data-dgs-case') ? '\n' + read(path.join(SRC, 'case-web.js')) : ''}${body.includes('data-dgs-sv') ? '\n' + read(path.join(SRC, 'services-web.js')) : ''}${body.includes('dgpf-form') ? '\n' + read(path.join(SRC, 'dgpf.js')) : ''}`)}"></script>
 ${sh.top}
 </body>
 </html>
@@ -826,4 +847,6 @@ for (const [f, html] of Object.entries(out)) {
   fs.writeFileSync(path.join(W, f), html);
   console.log(f, Math.round(html.length / 1024) + ' KB');
 }
+/* old bundle files that no page uses any more are build leftovers: remove them */
+for (const f of fs.readdirSync(BUNDLE)) if (!bundles.has(f)) fs.unlinkSync(path.join(BUNDLE, f));
 console.log('menu and page links updated in index.html, now rebuild the other pages so they get the new menu');

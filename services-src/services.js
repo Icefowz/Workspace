@@ -71,7 +71,7 @@
     var step = function () { var c = track.querySelector(".dgs-proj"); return c ? c.getBoundingClientRect().width + 22 : 300; };
     sec.querySelectorAll(".dgs-arrow").forEach(function (a) { a.addEventListener("click", function () { if (car.hasAttribute("data-dgs-focus")) { var cs = track.querySelectorAll(".dgs-proj"), now = [].indexOf.call(cs, track.querySelector(".dgs-proj.is-active")); var j = Math.max(0, Math.min(cs.length - 1, now + +a.getAttribute("data-dir"))); track.scrollTo({ left: cs[j].offsetLeft + cs[j].offsetWidth / 2 - track.clientWidth / 2, behavior: still ? "auto" : "smooth" }); return; } track.scrollBy({ left: step() * +a.getAttribute("data-dir"), behavior: still ? "auto" : "smooth" }); }); });
     var arrows = sec.querySelectorAll(".dgs-arrow");
-    var focus = car.hasAttribute("data-dgs-focus"), cards = [].slice.call(track.querySelectorAll(".dgs-proj")), fill = sec.querySelector("[data-dgs-focus-fill]"), active = -1;
+    var focus = car.hasAttribute("data-dgs-focus"), cards = [].slice.call(track.querySelectorAll(".dgs-proj")), fill = sec.querySelector("[data-dgs-focus-fill]"), active = -1, near = !("IntersectionObserver" in window);
     /* focus slider: the card nearest the centre is active (bigger, with its details); its video plays, the others pause */
     var centerOf = function (c) { return c.offsetLeft + c.offsetWidth / 2; };
     var setActive = function () {
@@ -79,14 +79,15 @@
       cards.forEach(function (c, i) { var d = Math.abs(centerOf(c) - mid); if (d < dist) { dist = d; best = i; } });
       if (fill) fill.style.width = (cards.length > 1 ? (best / (cards.length - 1)) * 100 : 100) + "%";
       if (best === active) return; active = best;
-      cards.forEach(function (c, i) { c.classList.toggle("is-active", i === best); c.querySelectorAll("video").forEach(function (v) { if (i === best && !still) v.play().catch(function () {}); else v.pause(); }); });
+      cards.forEach(function (c, i) { c.classList.toggle("is-active", i === best); c.querySelectorAll("video").forEach(function (v) { if (i === best && !still && near) v.play().catch(function () {}); else v.pause(); }); });
     };
     var go = function (i) { i = Math.max(0, Math.min(cards.length - 1, i)); track.scrollTo({ left: centerOf(cards[i]) - track.clientWidth / 2, behavior: still ? "auto" : "smooth" }); };
     if (focus) {
       var sraf = 0; track.addEventListener("scroll", function () { if (!sraf) sraf = requestAnimationFrame(function () { sraf = 0; setActive(); }); }, { passive: true });
       cards.forEach(function (c, i) { c.addEventListener("click", function (e) { if (i !== active) { e.preventDefault(); go(i); } }, true); });
-      /* paused videos at the sides show their first frame instead of an empty box */
-      track.querySelectorAll("video").forEach(function (v) { if (v.preload === "none" || !v.preload) v.preload = "metadata"; v.addEventListener("loadedmetadata", function () { if (v.paused && !v.currentTime) v.currentTime = 0.1; }, { once: true }); if (v.readyState < 1) v.load(); });
+      /* videos load only when their card is in front (play() fetches them); the others show their poster and download nothing.
+         The first play waits until the slider is near the screen, so a page opened at the top downloads no video at all */
+      if (!near) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { near = true; o.disconnect(); active = -1; setActive(); } }, { rootMargin: "300px 0px" }).observe(car);
       window.addEventListener("load", setActive); setActive();
     }
     /* more than 5 projects: the slider moves on its own (no arrows), also with the mouse over it; it only waits while a finger or the mouse drags it */

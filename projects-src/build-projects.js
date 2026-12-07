@@ -280,9 +280,9 @@ function page(p) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${strip(full(p))} | DigiGlow Media</title>
 <meta name="description" content="${attr(strip(p.intro))}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/manrope-200-800-greek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-200-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link href="assets/fonts/fonts.css" rel="stylesheet">
 <style>html{scroll-behavior:smooth}body{margin:0;background:#fffafb}</style>
 </head>
 <body>
