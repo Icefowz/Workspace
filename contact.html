@@ -1556,7 +1556,7 @@ body.dg-wd-menu-open::before {
                     <ul>
                       <li><a href="service-film-production-commercial-spots.html" data-dg-svc-link="film-spots"><span data-en="Commercial Spots">Παραγωγή Διαφημιστικών Spots</span></a></li>
                       <li><a href="service-film-production-exhibition-conference-videos.html" data-dg-svc-link="film-exhibitions"><span data-en="Videos for Exhibitions &amp; Conferences">Βίντεο για Εκθέσεις &amp; Συνέδρια</span></a></li>
-                      <li><a href="reels.html" data-dg-svc-link="reels"><span data-en="Social Media Content Production">Παραγωγή Περιεχομένου για Social Media</span></a></li>
+                      <li><a href="service-film-production-social-media-content.html" data-dg-svc-link="film-social"><span data-en="Social Media Content Production">Παραγωγή Περιεχομένου για Social Media</span></a></li>
                       <li><a href="service-film-production-photo-video-coverage.html" data-dg-svc-link="film-coverage"><span data-en="Photo &amp; Video Coverage">Φωτογραφική και Βιντεοληπτική Κάλυψη</span></a></li>
                     </ul>
                   </div>
@@ -1687,6 +1687,7 @@ body.dg-wd-menu-open::before {
       "film": { el: "Film Production", en: "Film Production", file: "service-film-production.html", elSlug: "service-film-production", enSlug: "service-film-production-en", elContact: "contact.html?service=reels", enContact: "contact.html?service=reels" },
       "film-spots": { el: "Παραγωγή Διαφημιστικών Spots", en: "Commercial Spots", file: "service-film-production-commercial-spots.html", elSlug: "service-film-production-commercial-spots", enSlug: "service-film-production-commercial-spots-en", elContact: "contact.html?service=reels", enContact: "contact.html?service=reels" },
       "film-exhibitions": { el: "Βίντεο για Εκθέσεις & Συνέδρια", en: "Videos for Exhibitions & Conferences", file: "service-film-production-exhibition-conference-videos.html", elSlug: "service-film-production-exhibition-conference-videos", enSlug: "service-film-production-exhibition-conference-videos-en", elContact: "contact.html?service=reels", enContact: "contact.html?service=reels" },
+      "film-social": { el: "Παραγωγή Περιεχομένου για Social Media", en: "Social Media Content Production", file: "service-film-production-social-media-content.html", elSlug: "service-film-production-social-media-content", enSlug: "service-film-production-social-media-content-en", elContact: "contact.html?service=reels", enContact: "contact.html?service=reels" },
       "film-coverage": { el: "Φωτογραφική και Βιντεοληπτική Κάλυψη", en: "Photo & Video Coverage", file: "service-film-production-photo-video-coverage.html", elSlug: "service-film-production-photo-video-coverage", enSlug: "service-film-production-photo-video-coverage-en", elContact: "contact.html?service=reels", enContact: "contact.html?service=reels" }
     };
     const pagePath = s => (s ? "/" + s + "/" : "/"); const isLocal = !/(^|\.)digiglowmedia\.gr$/.test(window.location.hostname);
@@ -2170,7 +2171,7 @@ body.dg-wd-menu-open::before {
 @media (prefers-reduced-motion: reduce) { .dgc-form .dgc-btn::before { animation: none; } }
 
 /* ===== intro (heading, lead, three steps) + compact form side by side ===== */
-.dgc-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.dgc-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 640px); gap: clamp(36px, 4.6vw, 72px); align-items: center; }
 .dgc-intro h1 { margin: 0; font-family: var(--sans); font-size: clamp(38px, 4.2vw, 64px); font-weight: 800; line-height: 1.075; letter-spacing: -.047em; color: var(--ink); }
 .dgc-intro h1 em { font-style: normal; background: linear-gradient(96deg, #b90073 0%, #d71987 30%, #ef3b9f 62%, #f17a9e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-bottom: .08em; }
 .dgc-lead { margin: 18px 0 0; max-width: 440px; color: var(--soft); font-size: 17px; }
@@ -2185,10 +2186,16 @@ body.dg-wd-menu-open::before {
 .dgc-split .dgc-form { max-width: none; width: 100%; margin: 0; }
 .dgc-split .dgc-chip span { min-height: 34px; padding: 0 12px; font-size: 12.5px; }
 .dgc-split .dgc-chip span::before { width: 14px; height: 14px; }
-.dgc-split .dgc-fields { gap: 10px; }
-.dgc-split .dgc-f { gap: 6px; }
-.dgc-split .dgc-f input { height: 42px; }
-.dgc-split .dgc-f textarea { min-height: 72px; }
+.dgc-split .dgc-fields { gap: 16px; }
+.dgc-split .dgc-f { gap: 8px; }
+.dgc-split .dgc-f input { height: 52px; font-size: 15px; }
+.dgc-split .dgc-f textarea { min-height: 130px; font-size: 15px; }
+/* bigger form card: more room inside, larger title, labels, consent and button */
+.dgc-split .dgc-form { padding: clamp(28px, 3.4vw, 52px); }
+.dgc-split .dgc-sec legend { font-size: clamp(22px, 1.9vw, 28px); margin-bottom: 6px; }
+.dgc-split .dgc-f span { font-size: 13.5px; }
+.dgc-split .dgc-consent { font-size: 14px; }
+.dgc-split .dgc-form .dgc-btn { min-height: 56px; padding: 14px 30px; font-size: 15px; }
 
 @media (max-width: 1033px) {
   .dgc-split { grid-template-columns: minmax(0, 1fr); }
@@ -2918,6 +2925,7 @@ body.dg-wd-menu-open::before {
     "film": { elSlug: "service-film-production", enSlug: "service-film-production-en", file: "service-film-production.html", contact: "contact.html?service=reels" },
     "film-spots": { elSlug: "service-film-production-commercial-spots", enSlug: "service-film-production-commercial-spots-en", file: "service-film-production-commercial-spots.html", contact: "contact.html?service=reels" },
     "film-exhibitions": { elSlug: "service-film-production-exhibition-conference-videos", enSlug: "service-film-production-exhibition-conference-videos-en", file: "service-film-production-exhibition-conference-videos.html", contact: "contact.html?service=reels" },
+    "film-social": { elSlug: "service-film-production-social-media-content", enSlug: "service-film-production-social-media-content-en", file: "service-film-production-social-media-content.html", contact: "contact.html?service=reels" },
     "film-coverage": { elSlug: "service-film-production-photo-video-coverage", enSlug: "service-film-production-photo-video-coverage-en", file: "service-film-production-photo-video-coverage.html", contact: "contact.html?service=reels" }
   };
 

@@ -123,7 +123,7 @@ module.exports = {
       seoDesc: 'Social media, Google και Meta Ads, SEO και email marketing από τη DigiGlow Media στη Θεσσαλονίκη',
       lead: 'Φέρνουμε την επιχείρησή σας μπροστά στους σωστούς ανθρώπους με social media, διαφημίσεις, SEO και email που μετράνε σε αποτελέσματα',
       hero: { image: 'assets/services/digital-marketing.svg', chips: ['Social media', 'Google/Meta Ads', 'SEO'],
-        /* the two small hero cards, free Unsplash License photos (Deng Xiang, Swello) */
+        /* the two small hero cards, free Unsplash License photos (Berke Citak, Swello) */
         photoCard: 'assets/services/hero-dm-analytics.jpg', miniCard: 'assets/services/hero-dm-phone.jpg' },
       servicesTitle: 'Τι κάνουμε στο',
       offersTitle: 'Αναλυτικά, τι μπορούμε να κάνουμε για εσάς',
@@ -900,6 +900,7 @@ module.exports = {
         {
           key: 'branding-ux',
           slug: 'ux-ui-design',
+          categoryForm: true, /* light form section like the category pages */
           menuEl: 'UX/UI Design',
           menuEn: 'UX/UI Design',
           title: 'UX/UI',
@@ -1182,6 +1183,7 @@ module.exports = {
           title: 'Διαφημιστικά',
           accent: 'Spots',
           projects: ['ProHome', 'Φαρμάκης'],
+          categoryForm: true, /* light form section like the category pages */
           seoTitle: 'Παραγωγή Διαφημιστικών Spots | DigiGlow Media',
           seoDesc: 'Ιδέα, σενάριο, γύρισμα και post production διαφημιστικών σποτ για TV, YouTube και social media',
           short: 'Διαφημιστικά σποτ για TV, YouTube και social media, από την ιδέα μέχρι το τελικό μοντάζ',
@@ -1260,16 +1262,53 @@ module.exports = {
           cta: { title: 'Ετοιμάζετε έκθεση ή συνέδριο;', text: 'Πείτε μας για τις οθόνες και τον χώρο και θα σας προτείνουμε video', button: 'Ζητήστε προσφορά' }
         },
         {
-          key: 'reels',
-          storyArt: 'assets/services/reels.svg', /* generated illustration used in the category scroll section */
-          page: 'reels.html',
-          storyImage: 'assets/web/prohome-loop-poster.jpg',
-          keepMap: true,
+          key: 'film-social',
+          slug: 'social-media-content',
           menuEl: 'Παραγωγή Περιεχομένου για Social Media',
           menuEn: 'Social Media Content Production',
+          title: 'Περιεχόμενο για',
+          accent: 'Social Media',
+          projectTag: 'reels',
+          categoryForm: true, /* light form section like the category pages */
+          tools: ['Sony', 'DJI', 'Premiere Pro', 'After Effects', 'DaVinci Resolve', 'Canva', 'Instagram', 'TikTok', 'YouTube', 'Meta', 'ChatGPT', 'Claude'],
+          story: [
+            { t: 'Βρίσκουμε την ιδέα', d: 'Hooks, trends και σενάρια φτιαγμένα για το κοινό σας και για κάθε πλατφόρμα' },
+            { t: 'Γυρίζουμε πολλά μαζί', d: 'Πολλά reels σε ένα γύρισμα, με κινητό ή κάμερα, στον χώρο σας ή σε studio' },
+            { t: 'Σταματάμε το scroll', d: 'Μοντάζ με ρυθμό, υπότιτλους και μουσική, έτοιμο για Reels, TikTok και Stories' }
+          ],
+          seoTitle: 'Παραγωγή Περιεχομένου για Social Media | DigiGlow Media',
+          seoDesc: 'Reels, TikToks και stories από τη DigiGlow Media, με ιδέες, σενάρια, γύρισμα και μοντάζ με υπότιτλους για κάθε πλατφόρμα',
           short: 'Reels, TikToks και stories που σταματούν το scroll, από το σενάριο μέχρι το μοντάζ',
           tags: ['Reels', 'TikTok', 'Stories'],
-          offers: ['Ιδέες και σενάρια για reels', 'Γυρίσματα με κινητό ή κάμερα', 'Reels με παρουσιαστή', 'Μοντάζ με υπότιτλους', 'TikToks και trends', 'Stories', 'UGC περιεχόμενο', 'Product reels', 'Πρόγραμμα δημοσιεύσεων']
+          offers: ['Ιδέες και σενάρια για reels', 'Γυρίσματα με κινητό ή κάμερα', 'Reels με παρουσιαστή', 'Μοντάζ με υπότιτλους', 'TikToks και trends', 'Stories', 'UGC περιεχόμενο', 'Product reels', 'Πρόγραμμα δημοσιεύσεων'],
+          lead: 'Γράφουμε, γυρίζουμε και μοντάρουμε κάθετα video που σταματούν το scroll και κάνουν το brand σας να φαίνεται κάθε μέρα',
+          hero: { image: 'assets/services/reels.svg', chips: ['Reels', 'TikTok', 'Stories'] },
+          includes: [
+            { t: 'Ιδέες και σενάρια', d: 'Hooks και σενάρια που κρατούν τον θεατή ως το τέλος' },
+            { t: 'Γύρισμα', d: 'Με κινητό ή κάμερα, στον χώρο σας ή σε studio' },
+            { t: 'Παρουσιαστής', d: 'Reels με παρουσιαστή, UGC creators ή εσάς μπροστά στην κάμερα' },
+            { t: 'Μοντάζ και υπότιτλοι', d: 'Γρήγορος ρυθμός, μουσική, υπότιτλοι και γραφικά' },
+            { t: 'Κάθετες εκδόσεις', d: 'Έτοιμα για Reels, TikTok, Stories και YouTube Shorts' },
+            { t: 'Πρόγραμμα δημοσιεύσεων', d: 'Τι ανεβαίνει, πότε και πού, για όλο τον μήνα' }
+          ],
+          benefitsTitle: 'Τι κερδίζετε',
+          benefits: [
+            { i: 'eye', t: 'Περισσότερες προβολές', d: 'Video που κρατούν το βλέμμα από το πρώτο δευτερόλεπτο' },
+            { i: 'clock', t: 'Συνέπεια', d: 'Περιεχόμενο για όλο τον μήνα από ένα γύρισμα' },
+            { i: 'heart', t: 'Κοινό που σας θυμάται', d: 'Ένα σταθερό στυλ που αναγνωρίζεται αμέσως' }
+          ],
+          steps: [
+            { t: 'Brief', d: 'Στόχος, κοινό και πλατφόρμες' },
+            { t: 'Ιδέες', d: 'Σενάρια και λίστα reels για τον μήνα' },
+            { t: 'Γύρισμα', d: 'Πολλά reels σε μία μέρα' },
+            { t: 'Μοντάζ', d: 'Κάθετα video έτοιμα για δημοσίευση' }
+          ],
+          faq: [
+            { q: 'Πόσα reels βγαίνουν από ένα γύρισμα;', a: 'Συνήθως 8 έως 15, ανάλογα με τα σενάρια και τον χώρο' },
+            { q: 'Χρειάζεται να εμφανιστώ εγώ στην κάμερα;', a: 'Όχι, μπορούμε να δουλέψουμε με παρουσιαστή, με τα προϊόντα σας ή με UGC creators' },
+            { q: 'Ανεβάζετε εσείς τα video;', a: 'Ναι, αν θέλετε φτιάχνουμε πρόγραμμα δημοσιεύσεων και ανεβάζουμε εμείς, μαζί με κείμενα και hashtags' }
+          ],
+          cta: { title: 'Θέλετε reels που σταματούν το scroll;', text: 'Πείτε μας για το brand σας και θα σας προτείνουμε ιδέες', button: 'Ζητήστε προσφορά' }
         },
         {
           key: 'film-coverage',

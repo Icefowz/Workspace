@@ -57,7 +57,71 @@ const ICON = {
   eye: '<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
   mic: '<rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/>',
   film: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7.5 5v14M16.5 5v14M3.5 9.5h4M3.5 14.5h4M16.5 9.5h4M16.5 14.5h4"/>',
-  star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9-4.3-4.1 5.9-.8z"/>'
+  star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 17l-5.2 2.7 1-5.9-4.3-4.1 5.9-.8z"/>',
+  /* extra line icons for the "Τι περιλαμβάνει" board */
+  refresh: '<path d="M19.5 12a7.5 7.5 0 0 1-13 5.1M4.5 12a7.5 7.5 0 0 1 13-5.1"/><path d="M17.5 3.5v3.4h-3.4M6.5 20.5v-3.4h3.4"/>',
+  database: '<ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/>',
+  server: '<rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01M12 7.5h4M12 16.5h4"/>',
+  key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 7l2.5 2.5M14 9l2 2"/>',
+  pin: '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+  layout: '<rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M3.5 9h17M10 9v11"/>',
+  calendar: '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>',
+  building: '<path d="M4.5 20.5V6l7-2.5V20.5M11.5 8.5l8 2.5v9.5M3 20.5h18M7.5 9h1.5M7.5 12.5h1.5M7.5 16h1.5M14.5 13.5h2M14.5 17h2"/>',
+  ticket: '<path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h14a1.5 1.5 0 0 1 1.5 1.5v2.2a2.4 2.4 0 0 0 0 4.6v2.2A1.5 1.5 0 0 1 19 18H5a1.5 1.5 0 0 1-1.5-1.5v-2.2a2.4 2.4 0 0 0 0-4.6z"/><path d="M14.5 6v12" stroke-dasharray="2 2"/>',
+  headset: '<path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><rect x="3.5" y="13" width="4" height="6" rx="1.6"/><rect x="16.5" y="13" width="4" height="6" rx="1.6"/><path d="M18.5 19c0 1.4-1.6 2-4 2h-2"/>',
+  bulb: '<path d="M9 17.5h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
+  chat: '<path d="M4.5 6.5a2.5 2.5 0 0 1 2.5-2.5h10a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0a1 1 0 0 1-1-1z"/><path d="M8.5 9h7M8.5 12h4.5"/>',
+  share: '<circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/>',
+  doc: '<path d="M6 3.5h8l4.5 4.5v12.5H6z"/><path d="M13.5 3.5V8.5h5M9 12.5h6M9 16h6"/>',
+  list: '<path d="M9.5 6.5h10M9.5 12h10M9.5 17.5h10"/><circle cx="5" cy="6.5" r="1.1"/><circle cx="5" cy="12" r="1.1"/><circle cx="5" cy="17.5" r="1.1"/>',
+  send: '<path d="M20.5 3.5L10 14M20.5 3.5l-6.5 17-4-6.5-6.5-4z"/>',
+  book: '<path d="M4.5 5.5c2.5-1.4 5-1.4 7.5 0v14c-2.5-1.4-5-1.4-7.5 0zM12 5.5c2.5-1.4 5-1.4 7.5 0v14c-2.5-1.4-5-1.4-7.5 0z"/>',
+  puzzle: '<path d="M4.5 8.5h3.5a2 2 0 1 1 4 0h3.5V12a2 2 0 1 1 0 4v3.5H12a2 2 0 1 0-4 0H4.5V16a2 2 0 1 0 0-4z"/>',
+  tag: '<path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8" cy="8" r="1.4"/>',
+  map: '<path d="M3.5 6.5l5.5-2.5 6 2.5 5.5-2.5v13.5l-5.5 2.5-6-2.5-5.5 2.5zM9 4v13.5M15 6.5V20"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+  route: '<circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="6" r="2.4"/><path d="M8.4 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.6"/>',
+  funnel: '<path d="M3.5 4.5h17l-6.5 8v6l-4 2v-8z"/>',
+  grid: '<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>',
+  globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5S9.6 5.8 12 3.5z"/>',
+  type: '<path d="M5 7V4.5h14V7M12 4.5v15M9 19.5h6"/>',
+  box: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>',
+  monitor: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8.5 20.5h7M12 16v4.5"/>',
+  mobile: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+  printer: '<path d="M7 8.5V3.5h10v5M7 17H5a1.5 1.5 0 0 1-1.5-1.5v-5.5A1.5 1.5 0 0 1 5 8.5h14a1.5 1.5 0 0 1 1.5 1.5v5.5A1.5 1.5 0 0 1 19 17h-2"/><path d="M7 14h10v6.5H7z"/>',
+  sitemap: '<rect x="9" y="3.5" width="6" height="4.5" rx="1"/><rect x="3" y="16" width="6" height="4.5" rx="1"/><rect x="15" y="16" width="6" height="4.5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>',
+  cursor: '<path d="M5 3.5l13.5 6-5.8 2-2 5.8z"/><path d="M13 13l6 6"/>',
+  layers: '<path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12l8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/>',
+  scissors: '<circle cx="6.5" cy="6.5" r="2.8"/><circle cx="6.5" cy="17.5" r="2.8"/><path d="M8.8 8.2L20 18M8.8 15.8L20 6"/>',
+  bus: '<rect x="4.5" y="3.5" width="15" height="14" rx="3"/><path d="M4.5 11h15M8 17.5v3M16 17.5v3M8 14.2h.01M16 14.2h.01"/>',
+  play: '<circle cx="12" cy="12" r="8.5"/><path d="M10 8.5v7l5.5-3.5z"/>',
+  spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
+  video: '<rect x="3" y="6.5" width="13" height="11" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z"/>',
+  pen: '<path d="M12 20.5l-7-7L12 3.5l7 10z"/><circle cx="12" cy="12.5" r="1.6"/><path d="M12 3.5v7.4"/>'
+};
+/* "Τι περιλαμβάνει" board: one icon per item title (an item can also set its own with icon: 'name'); unknown titles fall back to the check mark */
+const INC_ICON = {
+  'Ενημερώσεις': 'refresh', 'Backups': 'database', 'Ασφάλεια': 'shield', 'Hosting': 'server', 'Παρακολούθηση': 'eye', 'Αλλαγές περιεχομένου': 'edit',
+  'Στρατηγική και στόχευση': 'target', 'Ρύθμιση tracking': 'cursor', 'Δημιουργικά': 'palette', 'Στήσιμο καμπανιών': 'megaphone', 'Βελτιστοποίηση': 'bolt', 'Αναφορές': 'chart',
+  'SEO audit': 'search', 'Λέξεις κλειδιά': 'key', 'Τεχνικό SEO': 'code', 'Περιεχόμενο': 'edit', 'Local SEO': 'pin',
+  'Στρατηγική': 'compass', 'Templates': 'layout', 'Αυτοματισμοί': 'bolt', 'Λίστα επαφών': 'users', 'Κείμενα': 'edit',
+  'Σχεδιασμός και budget': 'calendar', 'Χώρος και προμηθευτές': 'building', 'Ομιλητές και πρόγραμμα': 'mic', 'Εγγραφές και badges': 'ticket', 'Σκηνικό και περίπτερα': 'layers', 'Συντονισμός': 'headset',
+  'Ιδέα και concept': 'bulb', 'Σκηνικό και branding': 'palette', 'Προσκλήσεις': 'mail', 'Κάλυψη': 'camera',
+  'Audit επικοινωνίας': 'search', 'Κεντρικό μήνυμα': 'chat', 'Κοινά': 'users', 'Κανάλια': 'share', 'Πλάνο': 'calendar', 'Κρίσεις': 'shield',
+  'Ιστορίες': 'book', 'Δελτία τύπου': 'doc', 'Media list': 'list', 'Follow up': 'send', 'Συνεντεύξεις': 'mic', 'Αναφορά': 'chart',
+  'Επιχειρηματικό μοντέλο': 'puzzle', 'Όραμα και στόχοι': 'target', 'KPIs': 'chart', 'Τιμολόγηση': 'tag', 'Ευκαιρίες': 'bulb', 'Roadmap': 'map',
+  'Personas': 'user', 'Τοποθέτηση': 'compass', 'Customer journey': 'route', 'Κανάλια και budget': 'share', 'Funnel': 'funnel', 'Dashboard': 'grid',
+  'Αγορά': 'globe', 'Ανταγωνιστές': 'eye', 'Πελάτες': 'users', 'Αναζητήσεις': 'search', 'SWOT': 'grid', 'Προτάσεις': 'bulb',
+  'Λογότυπο': 'pen', 'Χρώματα': 'palette', 'Τυπογραφία': 'type', 'Εφαρμογές': 'box', 'Social templates': 'layout', 'Brand guidelines': 'book',
+  'Έντυπα': 'doc', 'Συσκευασίες': 'box', 'Social media': 'heart', 'Παρουσιάσεις': 'monitor', 'Digital': 'mobile', 'Έτοιμα για εκτύπωση': 'printer',
+  'Έρευνα και ανάλυση': 'search', 'Αρχιτεκτονική πληροφορίας': 'sitemap', 'Wireframes': 'layout', 'UI design': 'cursor', 'Διαδραστικά prototypes': 'mobile', 'Design system': 'layers',
+  'Σενάριο': 'edit', 'Παραγωγή': 'camera', 'Post production': 'scissors', 'Εκδόσεις': 'layers', 'Αγορά χρόνου': 'clock',
+  'Επιλογή θέσεων': 'pin', 'Δημιουργικό': 'palette', 'Ψηφιακές οθόνες': 'monitor', 'Μέσα μεταφοράς': 'bus',
+  'Ιδέα': 'bulb', 'Χώρος και άδειες': 'pin', 'Κατασκευές': 'box', 'Ομάδα': 'users', 'Συλλογή επαφών': 'list',
+  'Concept': 'bulb', 'Σενάριο και storyboard': 'edit', 'Casting και χώροι': 'users', 'Γύρισμα': 'film',
+  'Loops για περίπτερα': 'refresh', 'Οθόνες LED': 'monitor', 'Εισαγωγές': 'play', 'Motion graphics': 'spark', 'Aftermovie': 'film', 'Social cuts': 'mobile',
+  'Ιδέες και σενάρια': 'bulb', 'Παρουσιαστής': 'mic', 'Μοντάζ και υπότιτλοι': 'scissors', 'Κάθετες εκδόσεις': 'mobile', 'Πρόγραμμα δημοσιεύσεων': 'calendar',
+  'Πλάνο κάλυψης': 'calendar', 'Φωτογράφιση': 'camera', 'Βιντεοσκόπηση': 'video', 'Επεξεργασία': 'scissors'
 };
 const SVC_ICON = { 'wd-sites': 'code', 'branding-ux': 'palette', 'wd-support': 'shield', 'reels': 'film', 'dm-ads': 'target', 'dm-seo': 'search', 'dm-email': 'mail', 'events-conf': 'users', 'events-corporate': 'star', 'pr-strategy': 'megaphone', 'pr-media': 'mic', 'strategy-business': 'compass', 'strategy-marketing': 'chart', 'strategy-research': 'search', 'branding-identity': 'palette', 'branding-graphic': 'edit', 'offline-tv': 'film', 'offline-outdoor': 'eye', 'offline-promo': 'heart', 'film-spots': 'film', 'film-exhibitions': 'star', 'film-coverage': 'camera' };
 /* 3D icons (3dicons.co, CC0) in assets/services/icons, one per service; a service can set its own with icon3d: 'name' */
@@ -359,7 +423,7 @@ const STORY_ICONS =['target', 'bolt', 'chart', 'star', 'target', 'bolt'];
 function storySteps(p, ctx) {
   if (p.children) {
     const list = (p.storyChildren ? p.storyChildren.map((k) => p.children.find((c) => c.key === k)) : p.children).filter(Boolean);
-    return list.map((ch, i) => ({ eye: p.menuEl, title: esc(ch.menuEl), text: ch.short, media: `<img src="${esc(storyPhoto(ch.key) || ch.storyArt || (ch.hero && ch.hero.image) || imgOf(ch) || p.hero.image)}" alt="" loading="lazy" decoding="async">`, chips: (ch.tags || []).slice(0, 2), primary: ch.file ? ['Δείτε την υπηρεσία', ch.file] : null, icon: STORY_ICONS[i] }));
+    return list.map((ch, i) => ({ eye: p.menuEl, title: esc(ch.menuEl), text: ch.short, media: `<img src="${esc(storyPhoto(`${p.key}-${ch.key}`) || storyPhoto(ch.key) || ch.storyArt || (ch.hero && ch.hero.image) || imgOf(ch) || p.hero.image)}" alt="" loading="lazy" decoding="async">`, chips: (ch.tags || []).slice(0, 2), primary: ch.file ? ['Δείτε την υπηρεσία', ch.file] : null, icon: STORY_ICONS[i] }));
   }
   if (!(p.hide || []).includes('projects') && !p.story) {
     const list = pickProjects(p, ctx).slice(0, 3);
@@ -420,20 +484,24 @@ ${kids.map((ch, i) => `      <article class="dgw-services__card dgw-services__ca
     </div>
   </div>
 </section>`;
-  },  includes: (p) => `  <section class="dgs-sec" id="dgs-next" data-dg-nav-theme="light">
+  },  includes: (p) => {
+    /* items read as numbered steps down the left column, then the right one; each gets its own icon (INC_ICON) */
+    const n = p.includes.length, rows = Math.ceil(n / 2);
+    return `  <section class="dgs-sec" id="dgs-next" data-dg-nav-theme="light">
     <div class="dgs-wrap">
 ${head('Τι περιλαμβάνει', `Όλα όσα <em>χρειάζεστε</em>`)}
       <div class="dgs-board" data-dgs-reveal>
         <div class="dgs-board__top">
-          <p class="dgs-board__count"><b>${p.includes.length}</b><span>παραδοτέα σε ένα ολοκληρωμένο πακέτο</span></p>
+          <p class="dgs-board__count"><b>${n}</b><span>παραδοτέα σε ένα ολοκληρωμένο πακέτο<small>Μία ομάδα και ένα σημείο επικοινωνίας, από την αρχή ως το τέλος</small></span></p>
           <!--CTA-->
         </div>
-        <ul class="dgs-board__list">
-${p.includes.map((x) => `          <li class="dgs-board__item"><b class="dgs-board__i">${icon('check')}</b><div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div></li>`).join('\n')}
+        <ul class="dgs-board__list" style="--rows: ${rows}">
+${p.includes.map((x, i) => `          <li class="dgs-board__item${i === rows - 1 || i === n - 1 ? ' dgs-board__item--end' : ''}"><b class="dgs-board__i">${icon(x.icon || INC_ICON[x.t] || 'check')}</b><div><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div></li>`).join('\n')}
         </ul>
       </div>
     </div>
-  </section>`,
+  </section>`;
+  },
   tools: (p) => {
     const list = p.tools || (p.parent && p.parent.tools) || [];
     if (!list.length) return '';
@@ -497,7 +565,7 @@ ${p.faq.map((f, i) => `        <details data-dgs-reveal style="--i:${i}"${i === 
   /* category pages: the whole project request section of the live website; service pages: their own CTA section
      (text on the left) with the same live request card on the right (dgpf.css, dgpf.js) */
   cta: (p, ctx) => {
-    if (p.children) return dgpfForm(p);
+    if (p.children || p.categoryForm) return dgpfForm(p); /* a service page can use the category form with categoryForm: true */
     return `  <section class="dgs-sec" id="dgs-form">
     <div class="dgs-wrap">
       <div class="${ctx.dark ? '' : 'dgs-band '}dgs-cta" data-dg-nav-theme="dark" data-dgs-reveal>
@@ -545,8 +613,9 @@ function render(p, kind, ctx) {
   let k = 0;
   for (const s of order) {
     if (!SECTIONS[s]) throw new Error('unknown section ' + s);
-    /* sections alternate dark/light, but the form (cta) section is always dark so every service page has the same form background */
-    ctx.dark = s === 'cta' ? true : k % 2 === 0;
+    /* sections alternate dark/light, but the form (cta) section is always dark so every service page has the same form background;
+       a page can ask for a white FAQ section above the form with faqLight: true */
+    ctx.dark = s === 'cta' ? true : s === 'faq' && p.faqLight ? false : k % 2 === 0;
     ctx.hasProj = !!(ctx.hasProj || (ctx.used && ctx.used.length)); /* projects shown in the pinned scroll */
     let html = SECTIONS[s](p, ctx);
     if (!html) continue;

@@ -1556,7 +1556,7 @@ body.dg-wd-menu-open::before {
                     <ul>
                       <li><a href="service-film-production-commercial-spots.html" data-dg-svc-link="film-spots"><span data-en="Commercial Spots">Παραγωγή Διαφημιστικών Spots</span></a></li>
                       <li><a href="service-film-production-exhibition-conference-videos.html" data-dg-svc-link="film-exhibitions"><span data-en="Videos for Exhibitions &amp; Conferences">Βίντεο για Εκθέσεις &amp; Συνέδρια</span></a></li>
-                      <li><a href="reels.html" data-dg-svc-link="reels"><span data-en="Social Media Content Production">Παραγωγή Περιεχομένου για Social Media</span></a></li>
+                      <li><a href="service-film-production-social-media-content.html" data-dg-svc-link="film-social"><span data-en="Social Media Content Production">Παραγωγή Περιεχομένου για Social Media</span></a></li>
                       <li><a href="service-film-production-photo-video-coverage.html" data-dg-svc-link="film-coverage"><span data-en="Photo &amp; Video Coverage">Φωτογραφική και Βιντεοληπτική Κάλυψη</span></a></li>
                     </ul>
                   </div>
@@ -1687,6 +1687,7 @@ body.dg-wd-menu-open::before {
       "film": { el: "Film Production", en: "Film Production", file: "service-film-production.html", elSlug: "service-film-production", enSlug: "service-film-production-en", elContact: "contact.html?service=reels", enContact: "contact.html?service=reels" },
       "film-spots": { el: "Παραγωγή Διαφημιστικών Spots", en: "Commercial Spots", file: "service-film-production-commercial-spots.html", elSlug: "service-film-production-commercial-spots", enSlug: "service-film-production-commercial-spots-en", elContact: "contact.html?service=reels", enContact: "contact.html?service=reels" },
       "film-exhibitions": { el: "Βίντεο για Εκθέσεις & Συνέδρια", en: "Videos for Exhibitions & Conferences", file: "service-film-production-exhibition-conference-videos.html", elSlug: "service-film-production-exhibition-conference-videos", enSlug: "service-film-production-exhibition-conference-videos-en", elContact: "contact.html?service=reels", enContact: "contact.html?service=reels" },
+      "film-social": { el: "Παραγωγή Περιεχομένου για Social Media", en: "Social Media Content Production", file: "service-film-production-social-media-content.html", elSlug: "service-film-production-social-media-content", enSlug: "service-film-production-social-media-content-en", elContact: "contact.html?service=reels", enContact: "contact.html?service=reels" },
       "film-coverage": { el: "Φωτογραφική και Βιντεοληπτική Κάλυψη", en: "Photo & Video Coverage", file: "service-film-production-photo-video-coverage.html", elSlug: "service-film-production-photo-video-coverage", enSlug: "service-film-production-photo-video-coverage-en", elContact: "contact.html?service=reels", enContact: "contact.html?service=reels" }
     };
     const pagePath = s => (s ? "/" + s + "/" : "/"); const isLocal = !/(^|\.)digiglowmedia\.gr$/.test(window.location.hostname);
@@ -2482,8 +2483,36 @@ body.dg-wd-menu-open::before {
   .dgs-board__list { grid-template-columns: 1fr; }
   .dgs-board__top { flex-direction: column; align-items: flex-start; }
 }
-@media (prefers-reduced-motion: reduce) { .dgs-board__i, .dgs-board__item h3 { transition: none; } }.dgs-board__item:last-child, .dgs-board__item:nth-last-child(2):nth-child(odd) { border-bottom: 0; padding-bottom: 4px; }
-@media (max-width: 760px) { .dgs-board__item:nth-last-child(2):nth-child(odd) { border-bottom: 1px solid rgba(255, 255, 255, .1); padding-bottom: clamp(20px, 2.2vw, 28px); } }
+@media (prefers-reduced-motion: reduce) { .dgs-board__i, .dgs-board__item h3 { transition: none; } }
+/* steps read down the left column, then the right; the last row of each column has no line under it */
+.dgs-board__list { grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 3), auto); }
+.dgs-board__item--end { border-bottom: 0; padding-bottom: 4px; }
+@media (max-width: 760px) {
+  .dgs-board__list { grid-auto-flow: row; grid-template-rows: none; }
+  .dgs-board__item--end { border-bottom: 1px solid rgba(255, 255, 255, .1); padding-bottom: clamp(20px, 2.2vw, 28px); }
+  .dgs-board__item:last-child { border-bottom: 0; padding-bottom: 4px; }
+}
+/* second, softer glow at the bottom left so both halves of the card carry colour */
+.dgs-board::after { content: ""; position: absolute; left: -14%; bottom: -46%; width: 52%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255, 7, 133, .22), rgba(255, 7, 133, 0) 65%); pointer-events: none; z-index: 0; }
+.dgs-board > * { z-index: 1; }
+/* short line under the count */
+.dgs-board__count span small { display: block; max-width: 380px; margin-top: 8px; font-size: 13px; line-height: 1.45; color: rgba(255, 255, 255, .55); }
+.dgs-board__count span { max-width: 400px; }
+/* hover (mouse only): a soft highlight behind the row and the icon lifts */
+.dgs-board__item { position: relative; }
+.dgs-board__item::before { content: ""; position: absolute; inset: 6px -16px; border-radius: 18px; background: rgba(255, 255, 255, .055); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.dgs-board__item > * { position: relative; }
+@media (hover: hover) and (pointer: fine) {
+  .dgs-board__item:hover::before { opacity: 1; }
+  .dgs-board__item:hover .dgs-board__i { transform: translateY(-4px) rotate(-6deg); box-shadow: 0 8px 0 #a39c3a, 0 18px 28px -10px rgba(232, 224, 106, .6); }
+}
+@media (hover: none) { .dgs-board__item:hover .dgs-board__i { transform: none; } .dgs-board__item:hover h3 { color: #fff; } }
+/* the site's cursor trail is pink on pink here and runs over the text, so it fades out while the mouse is over the card */
+.dg-trail { transition: opacity .25s; }
+body:has(.dgs-board:hover) .dg-trail { opacity: 0; }
+/* jumping to this section keeps the title clear of the fixed menu */
+.dgs-sec#dgs-next { scroll-margin-top: 110px; }
+@media (prefers-reduced-motion: reduce) { .dgs-board__item::before { transition: none; } }
 
 .dgs-story__spheres { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .dgs-story__sphere { position: absolute; display: block; height: auto; filter: saturate(1.04) contrast(1.02) drop-shadow(0 30px 70px rgba(201, 0, 124, .13)); }
@@ -4452,16 +4481,16 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
       <header class="dgs-head" data-dgs-reveal><div><p class="dgs-eye">Τι περιλαμβάνει</p><h2 class="dgs-h2">Όλα όσα <em>χρειάζεστε</em></h2></div></header>
       <div class="dgs-board" data-dgs-reveal>
         <div class="dgs-board__top">
-          <p class="dgs-board__count"><b>6</b><span>παραδοτέα σε ένα ολοκληρωμένο πακέτο</span></p>
+          <p class="dgs-board__count"><b>6</b><span>παραδοτέα σε ένα ολοκληρωμένο πακέτο<small>Μία ομάδα και ένα σημείο επικοινωνίας, από την αρχή ως το τέλος</small></span></p>
           <div class="dgs-sec-cta dgs-sec-cta--left"><a class="dgs-btn dgs-quote" href="#dgs-form">Ζητήστε προσφορά</a></div>
         </div>
-        <ul class="dgs-board__list">
-          <li class="dgs-board__item"><b class="dgs-board__i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b><div><h3>Σχεδιασμός και budget</h3><p>Στόχοι, πρόγραμμα και ξεκάθαρο κόστος από την αρχή</p></div></li>
-          <li class="dgs-board__item"><b class="dgs-board__i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b><div><h3>Χώρος και προμηθευτές</h3><p>Επιλογή χώρου, τεχνικός εξοπλισμός, catering και μεταφορές</p></div></li>
-          <li class="dgs-board__item"><b class="dgs-board__i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b><div><h3>Ομιλητές και πρόγραμμα</h3><p>Επικοινωνία με τους ομιλητές και πρόγραμμα ανά ώρα</p></div></li>
-          <li class="dgs-board__item"><b class="dgs-board__i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b><div><h3>Εγγραφές και badges</h3><p>Online εγγραφές, badges και γρήγορη υποδοχή</p></div></li>
-          <li class="dgs-board__item"><b class="dgs-board__i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b><div><h3>Σκηνικό και περίπτερα</h3><p>Σχεδιασμός σκηνικού, περιπτέρων και σήμανσης</p></div></li>
-          <li class="dgs-board__item"><b class="dgs-board__i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b><div><h3>Συντονισμός</h3><p>Η ομάδα μας στον χώρο από το στήσιμο μέχρι το κλείσιμο</p></div></li>
+        <ul class="dgs-board__list" style="--rows: 3">
+          <li class="dgs-board__item"><b class="dgs-board__i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg></b><div><h3>Σχεδιασμός και budget</h3><p>Στόχοι, πρόγραμμα και ξεκάθαρο κόστος από την αρχή</p></div></li>
+          <li class="dgs-board__item"><b class="dgs-board__i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 20.5V6l7-2.5V20.5M11.5 8.5l8 2.5v9.5M3 20.5h18M7.5 9h1.5M7.5 12.5h1.5M7.5 16h1.5M14.5 13.5h2M14.5 17h2"/></svg></b><div><h3>Χώρος και προμηθευτές</h3><p>Επιλογή χώρου, τεχνικός εξοπλισμός, catering και μεταφορές</p></div></li>
+          <li class="dgs-board__item dgs-board__item--end"><b class="dgs-board__i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg></b><div><h3>Ομιλητές και πρόγραμμα</h3><p>Επικοινωνία με τους ομιλητές και πρόγραμμα ανά ώρα</p></div></li>
+          <li class="dgs-board__item"><b class="dgs-board__i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h14a1.5 1.5 0 0 1 1.5 1.5v2.2a2.4 2.4 0 0 0 0 4.6v2.2A1.5 1.5 0 0 1 19 18H5a1.5 1.5 0 0 1-1.5-1.5v-2.2a2.4 2.4 0 0 0 0-4.6z"/><path d="M14.5 6v12" stroke-dasharray="2 2"/></svg></b><div><h3>Εγγραφές και badges</h3><p>Online εγγραφές, badges και γρήγορη υποδοχή</p></div></li>
+          <li class="dgs-board__item"><b class="dgs-board__i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12l8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/></svg></b><div><h3>Σκηνικό και περίπτερα</h3><p>Σχεδιασμός σκηνικού, περιπτέρων και σήμανσης</p></div></li>
+          <li class="dgs-board__item dgs-board__item--end"><b class="dgs-board__i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><rect x="3.5" y="13" width="4" height="6" rx="1.6"/><rect x="16.5" y="13" width="4" height="6" rx="1.6"/><path d="M18.5 19c0 1.4-1.6 2-4 2h-2"/></svg></b><div><h3>Συντονισμός</h3><p>Η ομάδα μας στον χώρο από το στήσιμο μέχρι το κλείσιμο</p></div></li>
         </ul>
       </div>
     </div>
@@ -5277,6 +5306,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
     "film": { elSlug: "service-film-production", enSlug: "service-film-production-en", file: "service-film-production.html", contact: "contact.html?service=reels" },
     "film-spots": { elSlug: "service-film-production-commercial-spots", enSlug: "service-film-production-commercial-spots-en", file: "service-film-production-commercial-spots.html", contact: "contact.html?service=reels" },
     "film-exhibitions": { elSlug: "service-film-production-exhibition-conference-videos", enSlug: "service-film-production-exhibition-conference-videos-en", file: "service-film-production-exhibition-conference-videos.html", contact: "contact.html?service=reels" },
+    "film-social": { elSlug: "service-film-production-social-media-content", enSlug: "service-film-production-social-media-content-en", file: "service-film-production-social-media-content.html", contact: "contact.html?service=reels" },
     "film-coverage": { elSlug: "service-film-production-photo-video-coverage", enSlug: "service-film-production-photo-video-coverage-en", file: "service-film-production-photo-video-coverage.html", contact: "contact.html?service=reels" }
   };
 

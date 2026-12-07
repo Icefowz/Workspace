@@ -1556,7 +1556,7 @@ body.dg-wd-menu-open::before {
                     <ul>
                       <li><a href="service-film-production-commercial-spots.html" data-dg-svc-link="film-spots"><span data-en="Commercial Spots">Παραγωγή Διαφημιστικών Spots</span></a></li>
                       <li><a href="service-film-production-exhibition-conference-videos.html" data-dg-svc-link="film-exhibitions"><span data-en="Videos for Exhibitions &amp; Conferences">Βίντεο για Εκθέσεις &amp; Συνέδρια</span></a></li>
-                      <li><a href="reels.html" data-dg-svc-link="reels"><span data-en="Social Media Content Production">Παραγωγή Περιεχομένου για Social Media</span></a></li>
+                      <li><a href="service-film-production-social-media-content.html" data-dg-svc-link="film-social"><span data-en="Social Media Content Production">Παραγωγή Περιεχομένου για Social Media</span></a></li>
                       <li><a href="service-film-production-photo-video-coverage.html" data-dg-svc-link="film-coverage"><span data-en="Photo &amp; Video Coverage">Φωτογραφική και Βιντεοληπτική Κάλυψη</span></a></li>
                     </ul>
                   </div>
@@ -1687,6 +1687,7 @@ body.dg-wd-menu-open::before {
       "film": { el: "Film Production", en: "Film Production", file: "service-film-production.html", elSlug: "service-film-production", enSlug: "service-film-production-en", elContact: "contact.html?service=reels", enContact: "contact.html?service=reels" },
       "film-spots": { el: "Παραγωγή Διαφημιστικών Spots", en: "Commercial Spots", file: "service-film-production-commercial-spots.html", elSlug: "service-film-production-commercial-spots", enSlug: "service-film-production-commercial-spots-en", elContact: "contact.html?service=reels", enContact: "contact.html?service=reels" },
       "film-exhibitions": { el: "Βίντεο για Εκθέσεις & Συνέδρια", en: "Videos for Exhibitions & Conferences", file: "service-film-production-exhibition-conference-videos.html", elSlug: "service-film-production-exhibition-conference-videos", enSlug: "service-film-production-exhibition-conference-videos-en", elContact: "contact.html?service=reels", enContact: "contact.html?service=reels" },
+      "film-social": { el: "Παραγωγή Περιεχομένου για Social Media", en: "Social Media Content Production", file: "service-film-production-social-media-content.html", elSlug: "service-film-production-social-media-content", enSlug: "service-film-production-social-media-content-en", elContact: "contact.html?service=reels", enContact: "contact.html?service=reels" },
       "film-coverage": { el: "Φωτογραφική και Βιντεοληπτική Κάλυψη", en: "Photo & Video Coverage", file: "service-film-production-photo-video-coverage.html", elSlug: "service-film-production-photo-video-coverage", enSlug: "service-film-production-photo-video-coverage-en", elContact: "contact.html?service=reels", enContact: "contact.html?service=reels" }
     };
     const pagePath = s => (s ? "/" + s + "/" : "/"); const isLocal = !/(^|\.)digiglowmedia\.gr$/.test(window.location.hostname);
@@ -2482,8 +2483,36 @@ body.dg-wd-menu-open::before {
   .dgs-board__list { grid-template-columns: 1fr; }
   .dgs-board__top { flex-direction: column; align-items: flex-start; }
 }
-@media (prefers-reduced-motion: reduce) { .dgs-board__i, .dgs-board__item h3 { transition: none; } }.dgs-board__item:last-child, .dgs-board__item:nth-last-child(2):nth-child(odd) { border-bottom: 0; padding-bottom: 4px; }
-@media (max-width: 760px) { .dgs-board__item:nth-last-child(2):nth-child(odd) { border-bottom: 1px solid rgba(255, 255, 255, .1); padding-bottom: clamp(20px, 2.2vw, 28px); } }
+@media (prefers-reduced-motion: reduce) { .dgs-board__i, .dgs-board__item h3 { transition: none; } }
+/* steps read down the left column, then the right; the last row of each column has no line under it */
+.dgs-board__list { grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 3), auto); }
+.dgs-board__item--end { border-bottom: 0; padding-bottom: 4px; }
+@media (max-width: 760px) {
+  .dgs-board__list { grid-auto-flow: row; grid-template-rows: none; }
+  .dgs-board__item--end { border-bottom: 1px solid rgba(255, 255, 255, .1); padding-bottom: clamp(20px, 2.2vw, 28px); }
+  .dgs-board__item:last-child { border-bottom: 0; padding-bottom: 4px; }
+}
+/* second, softer glow at the bottom left so both halves of the card carry colour */
+.dgs-board::after { content: ""; position: absolute; left: -14%; bottom: -46%; width: 52%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255, 7, 133, .22), rgba(255, 7, 133, 0) 65%); pointer-events: none; z-index: 0; }
+.dgs-board > * { z-index: 1; }
+/* short line under the count */
+.dgs-board__count span small { display: block; max-width: 380px; margin-top: 8px; font-size: 13px; line-height: 1.45; color: rgba(255, 255, 255, .55); }
+.dgs-board__count span { max-width: 400px; }
+/* hover (mouse only): a soft highlight behind the row and the icon lifts */
+.dgs-board__item { position: relative; }
+.dgs-board__item::before { content: ""; position: absolute; inset: 6px -16px; border-radius: 18px; background: rgba(255, 255, 255, .055); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.dgs-board__item > * { position: relative; }
+@media (hover: hover) and (pointer: fine) {
+  .dgs-board__item:hover::before { opacity: 1; }
+  .dgs-board__item:hover .dgs-board__i { transform: translateY(-4px) rotate(-6deg); box-shadow: 0 8px 0 #a39c3a, 0 18px 28px -10px rgba(232, 224, 106, .6); }
+}
+@media (hover: none) { .dgs-board__item:hover .dgs-board__i { transform: none; } .dgs-board__item:hover h3 { color: #fff; } }
+/* the site's cursor trail is pink on pink here and runs over the text, so it fades out while the mouse is over the card */
+.dg-trail { transition: opacity .25s; }
+body:has(.dgs-board:hover) .dg-trail { opacity: 0; }
+/* jumping to this section keeps the title clear of the fixed menu */
+.dgs-sec#dgs-next { scroll-margin-top: 110px; }
+@media (prefers-reduced-motion: reduce) { .dgs-board__item::before { transition: none; } }
 
 .dgs-story__spheres { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .dgs-story__sphere { position: absolute; display: block; height: auto; filter: saturate(1.04) contrast(1.02) drop-shadow(0 30px 70px rgba(201, 0, 124, .13)); }
@@ -4547,7 +4576,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
               </div>
               <div class="dg-case__screen">
                 <div class="dg-case__screen-stage">
-                  <div class="dg-case__screen-card" data-screen-frame="0"><img src="assets/services/story/reels.jpg" alt="" loading="lazy" decoding="async"></div>
+                  <div class="dg-case__screen-card" data-screen-frame="0"><img src="assets/services/story/dm-reels.jpg" alt="" loading="lazy" decoding="async"></div>
                   <div class="dg-case__screen-card" data-screen-frame="1"><img src="assets/services/story/dm-ads.jpg" alt="" loading="lazy" decoding="async"></div>
                   <div class="dg-case__screen-card" data-screen-frame="2"><img src="assets/services/story/dm-seo.jpg" alt="" loading="lazy" decoding="async"></div>
                   <div class="dg-case__screen-card" data-screen-frame="3"><img src="assets/services/story/dm-email.jpg" alt="" loading="lazy" decoding="async"></div>
@@ -4575,7 +4604,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
             <span class="dg-case__rs-address">digiglowmedia.gr</span>
             <span class="dg-case__rs-live">DIGIGLOW</span>
           </div>
-          <div class="dg-case__rs-screen"><img src="assets/services/story/reels.jpg" alt="" loading="lazy" decoding="async"></div>
+          <div class="dg-case__rs-screen"><img src="assets/services/story/dm-reels.jpg" alt="" loading="lazy" decoding="async"></div>
         </div>
       </div>
       <div class="dg-case__rs-highlights">
@@ -5524,6 +5553,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
     "film": { elSlug: "service-film-production", enSlug: "service-film-production-en", file: "service-film-production.html", contact: "contact.html?service=reels" },
     "film-spots": { elSlug: "service-film-production-commercial-spots", enSlug: "service-film-production-commercial-spots-en", file: "service-film-production-commercial-spots.html", contact: "contact.html?service=reels" },
     "film-exhibitions": { elSlug: "service-film-production-exhibition-conference-videos", enSlug: "service-film-production-exhibition-conference-videos-en", file: "service-film-production-exhibition-conference-videos.html", contact: "contact.html?service=reels" },
+    "film-social": { elSlug: "service-film-production-social-media-content", enSlug: "service-film-production-social-media-content-en", file: "service-film-production-social-media-content.html", contact: "contact.html?service=reels" },
     "film-coverage": { elSlug: "service-film-production-photo-video-coverage", enSlug: "service-film-production-photo-video-coverage-en", file: "service-film-production-photo-video-coverage.html", contact: "contact.html?service=reels" }
   };
 
