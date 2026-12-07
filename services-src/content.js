@@ -49,7 +49,7 @@ module.exports = {
       children: [
         {
           key: 'wd-sites',
-          storyArt: 'assets/services/web-development.svg', /* generated illustration used in the category scroll section */
+          storyArt: 'assets/services/story-websites-eshops.jpg', /* photo in the category scroll section (was web-development.svg) */
           page: 'web-development.html',
           storyImage: 'assets/web/mpatsiolas-mockup.webp',
           menuEl: 'Κατασκευή Ιστοσελίδων & Eshops',
@@ -61,6 +61,7 @@ module.exports = {
         },
         {
           key: 'wd-support',
+          storyArt: 'assets/services/story-support-maintenance.jpg', /* photo in the category scroll section */
           slug: 'support-maintenance',
           menuEl: 'Τεχνική Υποστήριξη & Συντήρηση',
           menuEn: 'Technical Support & Maintenance',
@@ -121,7 +122,9 @@ module.exports = {
       seoTitle: 'Digital Marketing | DigiGlow Media',
       seoDesc: 'Social media, Google και Meta Ads, SEO και email marketing από τη DigiGlow Media στη Θεσσαλονίκη',
       lead: 'Φέρνουμε την επιχείρησή σας μπροστά στους σωστούς ανθρώπους με social media, διαφημίσεις, SEO και email που μετράνε σε αποτελέσματα',
-      hero: { image: 'assets/services/digital-marketing.svg', chips: ['Social media', 'Google/Meta Ads', 'SEO'] },
+      hero: { image: 'assets/services/digital-marketing.svg', chips: ['Social media', 'Google/Meta Ads', 'SEO'],
+        /* the two small hero cards, free Unsplash License photos (Deng Xiang, Swello) */
+        photoCard: 'assets/services/hero-dm-analytics.jpg', miniCard: 'assets/services/hero-dm-phone.jpg' },
       servicesTitle: 'Τι κάνουμε στο',
       offersTitle: 'Αναλυτικά, τι μπορούμε να κάνουμε για εσάς',
       /* the 3 cards after the scroll section: what the CEO gets (different from the services in the scroll) */

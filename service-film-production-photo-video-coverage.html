@@ -2298,6 +2298,8 @@ body.dg-wd-menu-open::before {
 .dgs .dgs-btn.dgs-quote::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .5) 50%, transparent 70%); transform: translateX(-130%); animation: dgsSweep 3.8s ease-in-out 2.6s infinite; pointer-events: none; }
 @keyframes dgsSweep { 0% { transform: translateX(-130%); } 40%, 100% { transform: translateX(130%); } }
 @media (prefers-reduced-motion: reduce) { .dgs .dgs-btn.dgs-quote::after { animation: none; display: none; } }
+/* on dark sections the gradient quote button keeps white text (the white button rule above set it to wine) */
+.dgs-dark .dgs-sec-cta .dgs-btn.dgs-quote, .dgs-dark .dgs-more--cta .dgs-btn.dgs-quote { color: #fff !important; }
 /* category services: equal cards with each service's picture (replaces the bento) */
 .dgs-svcs { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 20px; }
 .dgs-svc { position: relative; display: flex; flex-direction: column; border-radius: 26px; overflow: hidden; background: #fff; color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1px rgba(103, 0, 51, .08), 0 6px 0 rgba(103, 0, 51, .06), 0 24px 50px -36px rgba(103, 0, 51, .45); transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
@@ -2651,6 +2653,7 @@ body.dg-wd-menu-open::before {
 .dgs-faq--fill details[open] { box-shadow: inset 0 0 0 1.5px var(--yel), 0 24px 46px -28px rgba(255, 7, 133, .6); }
 .dgs-faq--fill details summary { color: #fff; }
 .dgs-faq--fill details p { color: rgba(255, 255, 255, .78); }
+
 /* ===== web-development.html hero (copied from pages-src/webdev/webdev.css at build time) ===== */
 .dgw-web-hero, .dgw-web-hero *{box-sizing: border-box;}
 .dgw-web-hero{--dgw-ink: #1d121c; --dgw-copy: #625661; position: relative; isolation: isolate; width: 100%; min-height: 100svh; height: 100svh; overflow: hidden; padding: clamp(110px, 12vh, 170px) clamp(24px, 3vw, 48px) clamp(30px, 4vh, 52px); color: var(--dgw-ink); font-family: Manrope, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; background: radial-gradient(circle at 89% 12%, rgba(239, 59, 159, 0.18), transparent 28%), radial-gradient(circle at 96% 51%, rgba(185, 0, 115, 0.12), transparent 31%), radial-gradient(circle at 10% 19%, rgba(217, 35, 135, 0.1), transparent 31%), radial-gradient(circle at 61% 100%, rgba(244, 122, 168, 0.1), transparent 34%), linear-gradient(118deg, rgb(255, 249, 248) 0%, rgb(255, 255, 255) 42%, rgb(255, 249, 252) 66%, rgb(255, 240, 246) 100%);}
@@ -4299,6 +4302,8 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
           <strong>Θέλετε κάλυψη για το επόμενο event σας;</strong>
         </div>
       </div>
+      <div class="dgw-web-hero__photo-card" style="--dgw-photo: url('assets/services/hero/film-coverage-1.jpg');" role="img" aria-label="Φωτογραφική και Βιντεοληπτική Κάλυψη"></div>
+      <div class="dgw-web-hero__mini-card" style="--dgw-photo: url('assets/services/hero/film-coverage-2.jpg');" role="img" aria-label="Φωτογραφική και Βιντεοληπτική Κάλυψη"></div>
     </div>
   </div>
   <div class="dgw-web-hero__scroll-guide" aria-hidden="true">
@@ -4367,9 +4372,9 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
               </div>
               <div class="dg-case__screen">
                 <div class="dg-case__screen-stage">
-                  <div class="dg-case__screen-card" data-screen-frame="0"><img src="assets/services/story-analysis.svg" alt="" loading="lazy" decoding="async"></div>
-                  <div class="dg-case__screen-card" data-screen-frame="1"><img src="assets/services/photo-video-coverage.svg" alt="" loading="lazy" decoding="async"></div>
-                  <div class="dg-case__screen-card" data-screen-frame="2"><img src="assets/services/story-results.svg" alt="" loading="lazy" decoding="async"></div>
+                  <div class="dg-case__screen-card" data-screen-frame="0"><img src="assets/services/story/film-coverage-1.jpg" alt="" loading="lazy" decoding="async"></div>
+                  <div class="dg-case__screen-card" data-screen-frame="1"><img src="assets/services/story/film-coverage.jpg" alt="" loading="lazy" decoding="async"></div>
+                  <div class="dg-case__screen-card" data-screen-frame="2"><img src="assets/services/story/film-coverage-3.jpg" alt="" loading="lazy" decoding="async"></div>
                 </div>
               </div>
             </div>
@@ -4394,7 +4399,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
             <span class="dg-case__rs-address">digiglowmedia.gr</span>
             <span class="dg-case__rs-live">DIGIGLOW</span>
           </div>
-          <div class="dg-case__rs-screen"><img src="assets/services/story-analysis.svg" alt="" loading="lazy" decoding="async"></div>
+          <div class="dg-case__rs-screen"><img src="assets/services/story/film-coverage-1.jpg" alt="" loading="lazy" decoding="async"></div>
         </div>
       </div>
       <div class="dg-case__rs-highlights">
@@ -4412,7 +4417,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
           <div class="dg-case__rs-highlight-media dg-case__rs-highlight-media--browser" data-dg-rs-reveal="media-right">
             <div class="dg-case__rs-mini-browser">
               <div class="dg-case__rs-mini-bar"><span><i></i><i></i><i></i></span><em>digiglowmedia.gr</em></div>
-              <img src="assets/services/photo-video-coverage.svg" alt="" loading="lazy" decoding="async">
+              <img src="assets/services/story/film-coverage.jpg" alt="" loading="lazy" decoding="async">
             </div>
           </div>
         </article>
@@ -4430,7 +4435,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
           <div class="dg-case__rs-highlight-media dg-case__rs-highlight-media--browser" data-dg-rs-reveal="media-left">
             <div class="dg-case__rs-mini-browser">
               <div class="dg-case__rs-mini-bar"><span><i></i><i></i><i></i></span><em>digiglowmedia.gr</em></div>
-              <img src="assets/services/story-results.svg" alt="" loading="lazy" decoding="async">
+              <img src="assets/services/story/film-coverage-3.jpg" alt="" loading="lazy" decoding="async">
             </div>
           </div>
         </article>

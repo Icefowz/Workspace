@@ -2169,32 +2169,19 @@ body.dg-wd-menu-open::before {
 @media (max-width: 640px) { .dgc-chip span { padding: 0 14px; font-size: 12.5px; } .dgc-form .dgc-btn { flex: 1 1 100%; } }
 @media (prefers-reduced-motion: reduce) { .dgc-form .dgc-btn::before { animation: none; } }
 
-/* ===== two sections: 1. intro + compact form side by side, 2. our services cards ===== */
-.dgc-brief { padding-bottom: clamp(60px, 7vw, 100px); }
-.dgc-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: clamp(40px, 6vw, 96px); align-items: start; } /* top aligned: when picked pills wrap onto a new row, the columns stay still */
-.dgc-intro h1, .dgc-svc__head h2 { margin: 0; font-family: var(--sans); font-weight: 800; line-height: 1.075; letter-spacing: -.047em; color: var(--ink); }
-.dgc-intro h1 { font-size: clamp(38px, 4.2vw, 64px); }
-.dgc-intro h1 em, .dgc-svc__head h2 em { font-style: normal; background: linear-gradient(96deg, #b90073 0%, #d71987 30%, #ef3b9f 62%, #f17a9e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-bottom: .08em; }
+/* ===== intro (heading, lead, three steps) + compact form side by side ===== */
+.dgc-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.dgc-intro h1 { margin: 0; font-family: var(--sans); font-size: clamp(38px, 4.2vw, 64px); font-weight: 800; line-height: 1.075; letter-spacing: -.047em; color: var(--ink); }
+.dgc-intro h1 em { font-style: normal; background: linear-gradient(96deg, #b90073 0%, #d71987 30%, #ef3b9f 62%, #f17a9e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; padding-bottom: .08em; }
 .dgc-lead { margin: 18px 0 0; max-width: 440px; color: var(--soft); font-size: 17px; }
-.dgc-next { display: grid; gap: 12px; margin: clamp(28px, 3.4vw, 40px) 0 0; padding: 0; list-style: none; max-width: 460px; }
+.dgc-next { display: grid; gap: 42px; margin: clamp(28px, 3.4vw, 40px) 0 0; padding: 0; list-style: none; max-width: 460px; }
 .dgc-next li { display: flex; gap: 16px; align-items: flex-start; padding: 16px 18px; border-radius: 18px; background: rgba(255, 255, 255, .78); box-shadow: inset 0 0 0 1px rgba(103, 0, 51, .08), 0 18px 36px -30px rgba(103, 0, 51, .45); }
 .dgc-next b { flex: 0 0 auto; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--btn); color: #fff; font: 800 13px/1 var(--mono); }
 .dgc-next span { display: grid; gap: 2px; color: var(--soft); font-size: 14px; line-height: 1.45; }
 .dgc-next strong { color: var(--ink); font-size: 15px; font-weight: 800; }
-/* "Τι κάνουμε": pills with what we do on every service page; a click ticks that service in the form */
-.dgc-do { max-width: 460px; margin-top: clamp(24px, 3vw, 34px); }
-.dgc-do__t { margin: 0 0 12px; font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--wine); }
-.dgc-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.dgc-tags button { padding: 7px 13px; border: 1px solid rgba(255, 7, 133, .26); border-radius: 999px; background: rgba(255, 255, 255, .85); color: var(--ink); font: 700 13px/1.2 var(--sans); cursor: pointer; transition: border-color .25s, transform .25s, box-shadow .25s; }
-.dgc-tags button:hover { border-color: transparent; background: var(--btn); color: #fff; transform: translateY(-1px); }
-.dgc-tags button:focus-visible { outline: 2px solid var(--mag); outline-offset: 3px; }
-.dgc-tags li { position: relative; }
-.dgc-tags button[aria-pressed="true"] { display: inline-flex; align-items: center; gap: 7px; border-color: transparent; background: var(--btn); color: #fff; box-shadow: 0 10px 22px -12px rgba(255, 7, 133, .8); }
-.dgc-tags button[aria-pressed="true"]::after { content: ""; width: 9px; height: 9px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 1.5l7 7M8.5 1.5l-7 7' stroke='%23e8e06a' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
-.dgc-tags.is-moving li { z-index: 1; }
-.dgc-tags li.is-lead { z-index: 2; }
-@media (max-width: 1033px) { .dgc-do { max-width: none; } }
-@media (prefers-reduced-motion: reduce) { .dgc-tags button { transition: none; } }
+/* arrows between the steps, in order: 01 down to 02 down to 03, centred under each card */
+.dgc-next li { position: relative; }
+.dgc-next li:not(:last-child)::after { content: ""; position: absolute; left: 50%; margin-left: -9px; top: calc(100% + 8px); width: 18px; height: 26px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 26' fill='none' stroke='%23ff0785' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3v19M3 16l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat; pointer-events: none; }
 .dgc-split .dgc-form { max-width: none; width: 100%; margin: 0; }
 .dgc-split .dgc-chip span { min-height: 34px; padding: 0 12px; font-size: 12.5px; }
 .dgc-split .dgc-chip span::before { width: 14px; height: 14px; }
@@ -2203,106 +2190,39 @@ body.dg-wd-menu-open::before {
 .dgc-split .dgc-f input { height: 42px; }
 .dgc-split .dgc-f textarea { min-height: 72px; }
 
-.dgc-svc { position: relative; padding: clamp(50px, 6vw, 90px) 0 clamp(80px, 9vw, 130px); }
-.dgc-svc__head { margin-bottom: clamp(26px, 3.4vw, 44px); }
-.dgc-svc__head h2 { font-size: clamp(32px, 3.4vw, 54px); }
-.dgc-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-.dgc-card { display: flex; flex-direction: column; border-radius: 22px; background: #fff; box-shadow: inset 0 0 0 1px rgba(103, 0, 51, .08), 0 22px 44px -34px rgba(103, 0, 51, .5); transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s; }
-.dgc-card:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px rgba(255, 7, 133, .28), 0 28px 50px -30px rgba(255, 7, 133, .45); }
-.dgc-card__link { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 14px 14px 4px; text-decoration: none; }
-.dgc-card__link img { display: block; width: 100%; aspect-ratio: 16 / 10; margin-bottom: 10px; border-radius: 14px; object-fit: cover; background: #f7eef2; }
-.dgc-card__link strong { color: var(--ink); font-size: 16px; font-weight: 800; line-height: 1.25; }
-.dgc-card__link span { color: var(--soft); font-size: 13.5px; line-height: 1.45; }
-.dgc-card__link:focus-visible, .dgc-card__pick:focus-visible { outline: 2px solid var(--mag); outline-offset: 3px; border-radius: 14px; }
-.dgc-card__pick { align-self: flex-start; margin: 12px 14px 16px; padding: 9px 16px; border: 0; border-radius: 999px; background: var(--btn); color: #fff; font: 700 13px/1 var(--sans); cursor: pointer; transition: filter .25s, transform .25s; }
-.dgc-card__pick:hover { filter: brightness(1.12); transform: translateY(-1px); }
-.dgc-card.is-picked .dgc-card__pick { background: var(--yel); color: var(--ink); }
-.dgc-form.is-flash { animation: dgcFlash 1s ease; }
-@keyframes dgcFlash { 30% { box-shadow: 0 0 0 4px rgba(255, 7, 133, .35), 0 34px 88px rgba(0, 0, 0, .3); } }
-
-@media (max-width: 1180px) { .dgc-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 1033px) {
   .dgc-split { grid-template-columns: minmax(0, 1fr); }
   .dgc-split .dgc-form { max-width: 620px; }
   .dgc-next { max-width: none; }
 }
-@media (max-width: 560px) {
-  .dgc-cards { grid-template-columns: minmax(0, 1fr); }
-  .dgc-lead { font-size: 16px; }
-}
-@media (prefers-reduced-motion: reduce) { .dgc-card, .dgc-card__pick { transition: none; } .dgc-form.is-flash { animation: none; } }
+@media (max-width: 560px) { .dgc-lead { font-size: 16px; } }
 </style>
 <main class="dgc" data-dg-nav-theme="light">
   <div class="dgc-bg" aria-hidden="true"><span class="dgc-orb dgc-orb--1"></span><span class="dgc-orb dgc-orb--2"></span><span class="dgc-orb dgc-orb--3"></span></div>
 
-  <!-- 1. INTRO + PROJECT BRIEF -->
+  <!-- INTRO + PROJECT BRIEF -->
   <section class="dgc-brief" id="dgc-brief" aria-labelledby="dgc-brief-t">
     <div class="dgc-wrap dgc-split">
       <div class="dgc-intro" data-dgc-reveal>
         <p class="dgc-eye">Επικοινωνία</p>
         <h1 id="dgc-brief-t">Πείτε μας για <em>το έργο σας</em></h1>
-        <p class="dgc-lead">Θα σας απαντήσουμε μέσα σε μία εργάσιμη ημέρα</p>
+        <p class="dgc-lead">Τρία απλά βήματα από το πρώτο μήνυμα μέχρι την πρόταση, χωρίς κόστος και χωρίς καμία δέσμευση</p>
         <ol class="dgc-next" aria-label="Τι γίνεται μετά">
-          <li><b>01</b><span><strong>Μας στέλνετε το brief</strong>Λίγες ερωτήσεις, λιγότερο από ένα λεπτό</span></li>
-          <li><b>02</b><span><strong>Μια σύντομη κλήση γνωριμίας</strong>Μιλάμε για τους στόχους και τις ανάγκες σας</span></li>
-          <li><b>03</b><span><strong>Πρόταση και προσφορά</strong>Ένα ξεκάθαρο πλάνο, προσαρμοσμένο σε εσάς</span></li>
+          <li><b>01</b><span><strong>Μας λέτε τι χρειάζεστε</strong>Μια σύντομη φόρμα σε λιγότερο από ένα λεπτό, και τα στοιχεία σας μένουν μόνο σε εμάς</span></li>
+          <li><b>02</b><span><strong>Γνωριζόμαστε σε μια σύντομη κλήση</strong>Μέσα σε μία εργάσιμη ημέρα σας καλεί ένας άνθρωπος της ομάδας μας για να ακούσει τους στόχους σας</span></li>
+          <li><b>03</b><span><strong>Παίρνετε πρόταση και προσφορά</strong>Ένα ξεκάθαρο πλάνο με χρόνους και κόστος, χωρίς κρυφές χρεώσεις, και αποφασίζετε εσείς με την ησυχία σας</span></li>
         </ol>
-        <div class="dgc-do">
-          <p class="dgc-do__t">Τι κάνουμε</p>
-          <ul class="dgc-tags" aria-label="Τι κάνουμε">
-            <li><button type="button" data-dgc-tag="Web Development">Websites</button></li>
-            <li><button type="button" data-dgc-tag="Web Development">Eshops</button></li>
-            <li><button type="button" data-dgc-tag="Web Development">Support &amp; Συντήρηση</button></li>
-            <li><button type="button" data-dgc-tag="Digital Marketing">Social Media</button></li>
-            <li><button type="button" data-dgc-tag="Digital Marketing">Google &amp; Meta Ads</button></li>
-            <li><button type="button" data-dgc-tag="Digital Marketing">SEO</button></li>
-            <li><button type="button" data-dgc-tag="Digital Marketing">Email Marketing</button></li>
-            <li><button type="button" data-dgc-tag="Branding &amp; Design">Λογότυπο</button></li>
-            <li><button type="button" data-dgc-tag="Branding &amp; Design">Εταιρική ταυτότητα</button></li>
-            <li><button type="button" data-dgc-tag="Branding &amp; Design">Graphic Design</button></li>
-            <li><button type="button" data-dgc-tag="Branding &amp; Design">UX/UI</button></li>
-            <li><button type="button" data-dgc-tag="Film Production">Διαφημιστικά σποτ</button></li>
-            <li><button type="button" data-dgc-tag="Film Production">Reels</button></li>
-            <li><button type="button" data-dgc-tag="Film Production">Φωτογράφιση &amp; Video</button></li>
-            <li><button type="button" data-dgc-tag="Event Management">Συνέδρια &amp; Εκθέσεις</button></li>
-            <li><button type="button" data-dgc-tag="Event Management">Εταιρικά events</button></li>
-            <li><button type="button" data-dgc-tag="Offline Advertising">TV &amp; Ραδιόφωνο</button></li>
-            <li><button type="button" data-dgc-tag="Offline Advertising">Υπαίθρια διαφήμιση</button></li>
-            <li><button type="button" data-dgc-tag="Offline Advertising">Brand activations</button></li>
-            <li><button type="button" data-dgc-tag="PR &amp; Communication">Δελτία τύπου</button></li>
-            <li><button type="button" data-dgc-tag="PR &amp; Communication">Media relations</button></li>
-            <li><button type="button" data-dgc-tag="Business &amp; Marketing Strategy">Business Strategy</button></li>
-            <li><button type="button" data-dgc-tag="Business &amp; Marketing Strategy">Έρευνα αγοράς</button></li>
-          </ul>
-        </div>
       </div>
 
       <form class="dgc-form" data-dgc-form novalidate data-dgc-reveal style="--i:1">
         <div class="dgc-form__bar" aria-hidden="true"><div class="dgc-form__dots"><span></span><span></span><span></span></div><div class="dgc-form__meta">PROJECT_REQUEST.DG</div></div>
 
-        <fieldset class="dgc-sec" data-q="services">
-          <legend>Τι χρειάζεστε;</legend>
-          <p class="dgc-hint">Διαλέξτε όσα θέλετε</p>
-          <div class="dgc-chips">
-            <label class="dgc-chip"><input type="checkbox" name="services[]" value="Web Development"><span>Web Development</span></label>
-            <label class="dgc-chip"><input type="checkbox" name="services[]" value="Digital Marketing"><span>Digital Marketing</span></label>
-            <label class="dgc-chip"><input type="checkbox" name="services[]" value="Branding & Design"><span>Branding &amp; Design</span></label>
-            <label class="dgc-chip"><input type="checkbox" name="services[]" value="Film Production"><span>Film Production</span></label>
-            <label class="dgc-chip"><input type="checkbox" name="services[]" value="Event Management"><span>Event Management</span></label>
-            <label class="dgc-chip"><input type="checkbox" name="services[]" value="Offline Advertising"><span>Offline Advertising</span></label>
-            <label class="dgc-chip"><input type="checkbox" name="services[]" value="PR & Communication"><span>PR &amp; Communication</span></label>
-            <label class="dgc-chip"><input type="checkbox" name="services[]" value="Business & Marketing Strategy"><span>Business &amp; Marketing Strategy</span></label>
-            <label class="dgc-chip"><input type="checkbox" name="services[]" value="Κάτι άλλο"><span>Κάτι άλλο</span></label>
-          </div>
-        </fieldset>
-
         <fieldset class="dgc-sec">
           <legend>Τα στοιχεία σας</legend>
           <div class="dgc-fields">
-            <label class="dgc-f"><span>Ονοματεπώνυμο *</span><input type="text" name="name" autocomplete="name" required></label>
+            <label class="dgc-f dgc-f--full"><span>Ονοματεπώνυμο *</span><input type="text" name="name" autocomplete="name" required></label>
             <label class="dgc-f"><span>Email *</span><input type="email" name="email" autocomplete="email" required></label>
             <label class="dgc-f"><span>Τηλέφωνο *</span><input type="tel" name="phone" autocomplete="tel" required></label>
-            <label class="dgc-f"><span>Επιχείρηση</span><input type="text" name="company" autocomplete="organization"></label>
             <label class="dgc-f dgc-f--full"><span>Πείτε μας λίγα λόγια για το έργο</span><textarea name="message" rows="3"></textarea></label>
           </div>
           <label class="dgc-consent"><input type="checkbox" name="consent" required><span>Συμφωνώ με την επεξεργασία των στοιχείων μου σύμφωνα με την <a href="/privacy-policy/">Πολιτική Απορρήτου</a> *</span></label>
@@ -2311,7 +2231,7 @@ body.dg-wd-menu-open::before {
 
         <div class="dgc-nav">
           <p class="dgc-err" data-dgc-err role="alert"></p>
-          <button type="submit" class="dgc-btn" data-dgc-send>Αποστολή brief<span aria-hidden="true">→</span></button>
+          <button type="submit" class="dgc-btn" data-dgc-send>Αποστολή Μηνύματος<span aria-hidden="true">→</span></button>
         </div>
 
         <div class="dgc-done" data-dgc-done hidden>
@@ -2321,26 +2241,6 @@ body.dg-wd-menu-open::before {
           <button type="button" class="dgc-back" data-dgc-again>Νέο μήνυμα</button>
         </div>
       </form>
-    </div>
-  </section>
-
-  <!-- 2. OUR SERVICES -->
-  <section class="dgc-svc" aria-labelledby="dgc-svc-t">
-    <div class="dgc-wrap">
-      <div class="dgc-svc__head" data-dgc-reveal>
-        <p class="dgc-eye">Υπηρεσίες</p>
-        <h2 id="dgc-svc-t">Οι υπηρεσίες <em>μας</em></h2>
-      </div>
-      <ul class="dgc-cards">
-        <li class="dgc-card" data-dgc-reveal style="--i:0"><a class="dgc-card__link" href="service-web-development.html"><img src="assets/services/web-development.svg" alt="" loading="lazy" decoding="async"><strong>Web Development</strong><span>Websites και eshops που φέρνουν πελάτες</span></a><button type="button" class="dgc-card__pick" data-dgc-pick="Web Development">Θέλω αυτό</button></li>
-        <li class="dgc-card" data-dgc-reveal style="--i:1"><a class="dgc-card__link" href="service-digital-marketing.html"><img src="assets/services/digital-marketing.svg" alt="" loading="lazy" decoding="async"><strong>Digital Marketing</strong><span>Social media, διαφημίσεις, SEO και email</span></a><button type="button" class="dgc-card__pick" data-dgc-pick="Digital Marketing">Θέλω αυτό</button></li>
-        <li class="dgc-card" data-dgc-reveal style="--i:2"><a class="dgc-card__link" href="service-branding.html"><img src="assets/services/branding-design.svg" alt="" loading="lazy" decoding="async"><strong>Branding &amp; Design</strong><span>Λογότυπο, εταιρική ταυτότητα και design</span></a><button type="button" class="dgc-card__pick" data-dgc-pick="Branding & Design">Θέλω αυτό</button></li>
-        <li class="dgc-card" data-dgc-reveal style="--i:3"><a class="dgc-card__link" href="service-film-production.html"><img src="assets/services/film-production.svg" alt="" loading="lazy" decoding="async"><strong>Film Production</strong><span>Διαφημιστικά σποτ, εταιρικά video και reels</span></a><button type="button" class="dgc-card__pick" data-dgc-pick="Film Production">Θέλω αυτό</button></li>
-        <li class="dgc-card" data-dgc-reveal style="--i:4"><a class="dgc-card__link" href="service-event-management.html"><img src="assets/services/event-management.svg" alt="" loading="lazy" decoding="async"><strong>Event Management</strong><span>Συνέδρια, εκθέσεις και εταιρικά events</span></a><button type="button" class="dgc-card__pick" data-dgc-pick="Event Management">Θέλω αυτό</button></li>
-        <li class="dgc-card" data-dgc-reveal style="--i:5"><a class="dgc-card__link" href="service-offline-advertising.html"><img src="assets/services/offline-advertising.svg" alt="" loading="lazy" decoding="async"><strong>Offline Advertising</strong><span>Τηλεόραση, ραδιόφωνο, υπαίθρια και activations</span></a><button type="button" class="dgc-card__pick" data-dgc-pick="Offline Advertising">Θέλω αυτό</button></li>
-        <li class="dgc-card" data-dgc-reveal style="--i:6"><a class="dgc-card__link" href="service-pr-communication.html"><img src="assets/services/pr-communication.svg" alt="" loading="lazy" decoding="async"><strong>PR &amp; Communication</strong><span>Δελτία τύπου, media και σωστά μηνύματα</span></a><button type="button" class="dgc-card__pick" data-dgc-pick="PR & Communication">Θέλω αυτό</button></li>
-        <li class="dgc-card" data-dgc-reveal style="--i:7"><a class="dgc-card__link" href="service-business-marketing-strategy.html"><img src="assets/services/business-marketing-strategy.svg" alt="" loading="lazy" decoding="async"><strong>Business &amp; Marketing Strategy</strong><span>Στόχοι, δεδομένα και πλάνο ανάπτυξης</span></a><button type="button" class="dgc-card__pick" data-dgc-pick="Business & Marketing Strategy">Θέλω αυτό</button></li>
-      </ul>
     </div>
   </section>
 </main>
@@ -3150,31 +3050,10 @@ body.dg-wd-menu-open::before {
   form.addEventListener("focusin", function (e) { if (/^(text|email|tel)$/.test(e.target.type) || e.target.tagName === "TEXTAREA") form.classList.add("is-typing"); });
   form.addEventListener("focusout", function () { form.classList.remove("is-typing"); });
 
-  form.addEventListener("click", function (e) {
-    var r = e.target; if (r.type !== "radio") return;
-    if (r.dataset.on) { r.checked = false; delete r.dataset.on; return; }
-    form.querySelectorAll('[name="' + r.name + '"]').forEach(function (o) { delete o.dataset.on; });
-    r.dataset.on = "1";
-  });
-  form.addEventListener("reset", function () { form.querySelectorAll("[data-on]").forEach(function (o) { delete o.dataset.on; }); });
-  function vals(name) { return [].slice.call(form.querySelectorAll('[name="' + name + '"]:checked')).map(function (i) { return i.value; }); }
-  var CHECKS = [
-    ["services", function () { return vals("services[]").length > 0; }, "Διαλέξτε τουλάχιστον μία υπηρεσία"]
-  ];
-  form.addEventListener("change", function (e) { if (e.target.type === "radio" || e.target.type === "checkbox") { err.textContent = ""; var s = e.target.closest(".dgc-sec"); if (s) s.classList.remove("is-bad"); } });
+  form.addEventListener("change", function (e) { if (e.target.type === "checkbox") err.textContent = ""; });
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    form.querySelectorAll(".dgc-sec.is-bad").forEach(function (s) { s.classList.remove("is-bad"); });
-    for (var k = 0; k < CHECKS.length; k++) {
-      if (!CHECKS[k][1]()) {
-        var sec = form.querySelector('[data-q="' + CHECKS[k][0] + '"]');
-        sec.classList.add("is-bad"); err.textContent = CHECKS[k][2];
-        sec.scrollIntoView({ behavior: "smooth", block: "center" });
-        var first = sec.querySelector("input"); if (first) first.focus({ preventScroll: true });
-        return;
-      }
-    }
     var name = form.querySelector('[name="name"]'), email = form.querySelector('[name="email"]'), phone = form.querySelector('[name="phone"]'), consent = form.querySelector('[name="consent"]');
     [name, email, phone].forEach(function (f) { f.closest(".dgc-f").classList.remove("is-bad"); });
     if (!name.value.trim()) { name.closest(".dgc-f").classList.add("is-bad"); err.textContent = "Συμπληρώστε το ονοματεπώνυμό σας"; name.focus(); return; }
@@ -3189,69 +3068,13 @@ body.dg-wd-menu-open::before {
     fetch(url, { method: "POST", body: new FormData(form) }).then(function (r) { if (!r.ok) throw 0; finish(); }).catch(function () { form.classList.remove("is-sending"); err.textContent = "Κάτι πήγε στραβά. Δοκιμάστε ξανά ή καλέστε μας στο +30 231 607 0788"; });
   });
   form.querySelector("[data-dgc-again]").addEventListener("click", function () { form.reset(); form.classList.remove("is-done"); done.hidden = true; err.textContent = ""; });
-  /* ?service= from the service pages ticks the matching service (keys = contactService in services-src/content.js) */
-  var W = "Web Development", DM = "Digital Marketing";
-  var pre = { web: W, eshop: W, support: W, hosting: W, social: DM, ads: DM, dm: DM, branding: "Branding & Design", reels: "Film Production", events: "Event Management", offline: "Offline Advertising", pr: "PR & Communication", strategy: "Business & Marketing Strategy" }[new URLSearchParams(window.location.search).get("service")];
-  function pick(v) { form.querySelectorAll('input[name="services[]"]').forEach(function (c) { if (c.value === v && !c.checked) { c.checked = true; c.dispatchEvent(new Event("change", { bubbles: true })); } }); }
-  if (pre) pick(pre);
-
-  /* section 2: "Θέλω αυτό" on a service card ticks it in the form and scrolls back up to it */
-  var cards = root.querySelectorAll("[data-dgc-pick]");
-  function syncCards() { cards.forEach(function (b) { var c = form.querySelector('input[name="services[]"][value="' + b.getAttribute("data-dgc-pick") + '"]'); b.closest(".dgc-card").classList.toggle("is-picked", !!(c && c.checked)); b.textContent = c && c.checked ? "Επιλέχθηκε" : "Θέλω αυτό"; }); }
-  cards.forEach(function (b) {
-    b.addEventListener("click", function () {
-      if (form.classList.contains("is-done")) form.querySelector("[data-dgc-again]").click();
-      pick(b.getAttribute("data-dgc-pick"));
-      form.scrollIntoView({ behavior: "smooth", block: "center" });
-      form.classList.remove("is-flash"); void form.offsetWidth; form.classList.add("is-flash");
-    });
-  });
-  /* "Τι κάνουμε" pills: a click selects the pill and moves it to the front, after the ones already selected (1st click = 1st place, 2nd = next to it ...);
-     a second click unselects it and it slides back to its own place. Selected pills tick their service in the form and are sent as "needs" */
-  var ul = root.querySelector(".dgc-tags");
-  if (ul) {
-    var lis = [].slice.call(ul.children), chosen = [], byPill = {};
-    var still = window.matchMedia("(prefers-reduced-motion: reduce)");
-    lis.forEach(function (li, i) { li.dataset.i = i; li.firstElementChild.setAttribute("aria-pressed", "false"); });
-    var needs = document.createElement("input"); needs.type = "hidden"; needs.name = "needs"; form.appendChild(needs);
-    var reorder = function (lead) {
-      var first = lis.map(function (li) { return li.getBoundingClientRect(); });
-      var rest = lis.filter(function (li) { return chosen.indexOf(li) < 0; }).sort(function (a, b) { return a.dataset.i - b.dataset.i; });
-      chosen.concat(rest).forEach(function (li) { ul.appendChild(li); });
-      needs.value = chosen.map(function (li) { return li.textContent.trim(); }).join(", ");
-      if (still.matches) return;
-      var moved = [];
-      lis.forEach(function (li, k) {
-        var l = li.getBoundingClientRect(), dx = first[k].left - l.left, dy = first[k].top - l.top;
-        if (!dx && !dy) return;
-        li.style.transition = "none"; li.style.transform = "translate(" + dx + "px," + dy + "px)"; moved.push(li);
-      });
-      if (!moved.length) return;
-      ul.classList.add("is-moving"); lead.classList.add("is-lead");
-      void ul.offsetWidth;
-      moved.forEach(function (li) { li.style.transition = "transform " + (li === lead ? ".6s" : ".5s") + " cubic-bezier(.2, .8, .2, 1)"; li.style.transform = ""; });
-      clearTimeout(reorder.t);
-      reorder.t = setTimeout(function () { ul.classList.remove("is-moving"); lis.forEach(function (li) { li.style.transition = ""; li.classList.remove("is-lead"); }); }, 650);
-    };
-    lis.forEach(function (li) {
-      var t = li.firstElementChild, svc = t.getAttribute("data-dgc-tag");
-      t.addEventListener("click", function () {
-        if (form.classList.contains("is-done")) form.querySelector("[data-dgc-again]").click();
-        var on = chosen.indexOf(li) < 0;
-        if (on) chosen.push(li); else chosen.splice(chosen.indexOf(li), 1);
-        t.setAttribute("aria-pressed", String(on));
-        var box = form.querySelector('input[name="services[]"][value="' + svc + '"]');
-        if (on) { if (box && !box.checked) { byPill[svc] = true; pick(svc); } }
-        else if (byPill[svc] && !chosen.some(function (x) { return x.firstElementChild.getAttribute("data-dgc-tag") === svc; })) { delete byPill[svc]; if (box) { box.checked = false; box.dispatchEvent(new Event("change", { bubbles: true })); } }
-        reorder(li);
-        if (on) { form.classList.remove("is-flash"); void form.offsetWidth; form.classList.add("is-flash"); }
-      });
-    });
-    form.addEventListener("reset", function () { chosen = []; byPill = {}; lis.forEach(function (li) { li.firstElementChild.setAttribute("aria-pressed", "false"); }); setTimeout(function () { reorder(lis[0]); }, 0); });
-  }
-  form.addEventListener("change", syncCards);
-  form.addEventListener("reset", function () { setTimeout(syncCards, 0); });
-  syncCards();
+  /* ?service= from the "Ζητήστε προσφορά" links of the service pages (keys = contactService in services-src/content.js):
+     sent with the form as a hidden "service" field, so you know which page the visitor came from */
+  var svc = {
+    web: "Web Development", support: "Τεχνική Υποστήριξη & Συντήρηση", social: "Digital Marketing", ads: "Google/Meta Ads", dm: "Digital Marketing",
+    branding: "Branding & Design", reels: "Film Production", events: "Event Management", offline: "Offline Advertising", pr: "PR & Communication", strategy: "Business & Marketing Strategy"
+  }[new URLSearchParams(window.location.search).get("service")];
+  if (svc) { var hid = document.createElement("input"); hid.type = "hidden"; hid.name = "service"; hid.value = svc; form.appendChild(hid); }
   if (!/(^|\.)digiglowmedia\.gr$/.test(location.hostname)) document.querySelectorAll("[data-dgc-file]").forEach(function (a) { a.href = a.getAttribute("data-dgc-file"); });
 })();
 

@@ -170,11 +170,17 @@ function webHero(p, trail) {
   const chips = (p.hero.chips || []).slice(0, 3);
   /* service pages: breadcrumb (Αρχική › category › service) above the title; category pages pass no trail */
   const nav = trail ? `      ${crumbs(trail).replace('class="dgs-crumbs"', 'class="dgs-crumbs dgw-web-hero__crumbs"')}\n` : '';
-  /* category pages keep the two side picture cards and the "ΟΦΕΛΟΣ ΓΙΑ ΤΗΝ ΕΠΙΧΕΙΡΗΣΗ" note; service pages show only the centre card */
+  /* category and service pages show the two side picture cards; only category pages keep the "ΟΦΕΛΟΣ ΓΙΑ ΤΗΝ ΕΠΙΧΕΙΡΗΣΗ" note */
   const notes = (p.benefits || []).slice(0, 3).map((b) => esc(b.t)).join('<br>');
-  const extras = trail ? '' : `
-      <div class="dgw-web-hero__photo-card" role="img" aria-label="${esc(p.menuEl)}"><span class="dgs-ph dgw-web-hero__ph" aria-hidden="true">${PH_SVG}</span></div>
-      <div class="dgw-web-hero__mini-card" role="img" aria-label="${esc(p.menuEl)}"><span class="dgs-ph dgw-web-hero__ph" aria-hidden="true">${PH_SVG}</span></div>
+  /* side card photo: hero.photoCard / hero.miniCard, else assets/services/hero/<key>-1.jpg / -2.jpg (free Unsplash License photos), else the placeholder */
+  const autoPhoto = (n) => { const f = `assets/services/hero/${p.key}-${n}.jpg`; return fs.existsSync(path.join(W, f)) ? f : ''; };
+  const sideCard = (cls, img) => img
+    ? `<div class="${cls}" style="--dgw-photo: url('${esc(img)}');" role="img" aria-label="${esc(p.menuEl)}"></div>`
+    : `<div class="${cls}" role="img" aria-label="${esc(p.menuEl)}"><span class="dgs-ph dgw-web-hero__ph" aria-hidden="true">${PH_SVG}</span></div>`;
+  const cards = `
+      ${sideCard('dgw-web-hero__photo-card', p.hero.photoCard || autoPhoto(1))}
+      ${sideCard('dgw-web-hero__mini-card', p.hero.miniCard || autoPhoto(2))}`;
+  const extras = trail ? cards : `${cards}
       <div class="dgw-web-hero__floating-note">
         <small>ΟΦΕΛΟΣ ΓΙΑ ΤΗΝ ΕΠΙΧΕΙΡΗΣΗ</small>
         <strong>${notes}</strong>
@@ -345,13 +351,15 @@ function pickProjects(p, ctx) {
   return [...new Set([...chosen, ...byTag])];
 }
 const imgOf = (x) => x.storyImage || (x.hero && x.hero.image) || '';
-const STORY_ICONS = ['target', 'bolt', 'chart', 'star', 'target', 'bolt'];
+/* scroll screen photo: assets/services/story/<key>.jpg (free Unsplash License photos), used instead of the svg illustrations when present */
+const storyPhoto = (k) => { const f = `assets/services/story/${k}.jpg`; return fs.existsSync(path.join(W, f)) ? f : ''; };
+const STORY_ICONS =['target', 'bolt', 'chart', 'star', 'target', 'bolt'];
 
 /* the steps of the pinned scroll: every child service (category, one scroll per child), projects (service with projects) or chapters (service without projects) */
 function storySteps(p, ctx) {
   if (p.children) {
     const list = (p.storyChildren ? p.storyChildren.map((k) => p.children.find((c) => c.key === k)) : p.children).filter(Boolean);
-    return list.map((ch, i) => ({ eye: p.menuEl, title: esc(ch.menuEl), text: ch.short, media: `<img src="${esc(ch.storyArt || (ch.hero && ch.hero.image) || imgOf(ch) || p.hero.image)}" alt="" loading="lazy" decoding="async">`, chips: (ch.tags || []).slice(0, 2), primary: ch.file ? ['Δείτε την υπηρεσία', ch.file] : null, icon: STORY_ICONS[i] }));
+    return list.map((ch, i) => ({ eye: p.menuEl, title: esc(ch.menuEl), text: ch.short, media: `<img src="${esc(storyPhoto(ch.key) || ch.storyArt || (ch.hero && ch.hero.image) || imgOf(ch) || p.hero.image)}" alt="" loading="lazy" decoding="async">`, chips: (ch.tags || []).slice(0, 2), primary: ch.file ? ['Δείτε την υπηρεσία', ch.file] : null, icon: STORY_ICONS[i] }));
   }
   if (!(p.hide || []).includes('projects') && !p.story) {
     const list = pickProjects(p, ctx).slice(0, 3);
@@ -362,7 +370,8 @@ function storySteps(p, ctx) {
   }
   const ch = p.story || [];
   const imgs = ['assets/services/story-analysis.svg', p.hero.image, 'assets/services/story-results.svg'];
-  return ch.slice(0, 3).map((s, i) => ({ eye: '', title: esc(s.t), text: s.d, media: `<img src="${esc(s.image || imgs[i])}" alt="" loading="lazy" decoding="async">`, chips: s.chips || [], primary: null, icon: STORY_ICONS[i] }));
+  const photos = [storyPhoto(p.key + '-1'), storyPhoto(p.key), storyPhoto(p.key + '-3')];
+  return ch.slice(0, 3).map((s, i) => ({ eye: '', title: esc(s.t), text: s.d, media: `<img src="${esc(s.image || photos[i] || imgs[i])}" alt="" loading="lazy" decoding="async">`, chips: s.chips || [], primary: null, icon: STORY_ICONS[i] }));
 }
 
 const SECTIONS = {
@@ -536,7 +545,8 @@ function render(p, kind, ctx) {
   let k = 0;
   for (const s of order) {
     if (!SECTIONS[s]) throw new Error('unknown section ' + s);
-    ctx.dark = k % 2 === 0;
+    /* sections alternate dark/light, but the form (cta) section is always dark so every service page has the same form background */
+    ctx.dark = s === 'cta' ? true : k % 2 === 0;
     ctx.hasProj = !!(ctx.hasProj || (ctx.used && ctx.used.length)); /* projects shown in the pinned scroll */
     let html = SECTIONS[s](p, ctx);
     if (!html) continue;

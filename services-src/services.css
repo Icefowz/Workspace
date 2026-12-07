@@ -299,6 +299,8 @@
 .dgs .dgs-btn.dgs-quote::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .5) 50%, transparent 70%); transform: translateX(-130%); animation: dgsSweep 3.8s ease-in-out 2.6s infinite; pointer-events: none; }
 @keyframes dgsSweep { 0% { transform: translateX(-130%); } 40%, 100% { transform: translateX(130%); } }
 @media (prefers-reduced-motion: reduce) { .dgs .dgs-btn.dgs-quote::after { animation: none; display: none; } }
+/* on dark sections the gradient quote button keeps white text (the white button rule above set it to wine) */
+.dgs-dark .dgs-sec-cta .dgs-btn.dgs-quote, .dgs-dark .dgs-more--cta .dgs-btn.dgs-quote { color: #fff !important; }
 /* category services: equal cards with each service's picture (replaces the bento) */
 .dgs-svcs { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 20px; }
 .dgs-svc { position: relative; display: flex; flex-direction: column; border-radius: 26px; overflow: hidden; background: #fff; color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1px rgba(103, 0, 51, .08), 0 6px 0 rgba(103, 0, 51, .06), 0 24px 50px -36px rgba(103, 0, 51, .45); transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
