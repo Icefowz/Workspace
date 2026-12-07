@@ -5518,7 +5518,18 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
       track.querySelectorAll("video").forEach(function (v) { if (v.preload === "none" || !v.preload) v.preload = "metadata"; v.addEventListener("loadedmetadata", function () { if (v.paused && !v.currentTime) v.currentTime = 0.1; }, { once: true }); if (v.readyState < 1) v.load(); });
       window.addEventListener("load", setActive); setActive();
     }
-    var fit = function () { var none = focus ? cards.length < 2 : track.scrollWidth <= track.clientWidth + 2; arrows.forEach(function (a) { a.hidden = none; }); track.classList.toggle("is-static", none); };
+    /* more than 5 projects: the slider moves on its own (no arrows), also with the mouse over it; it only waits while a finger or the mouse drags it */
+    var auto = focus && cards.length > 5 && !still;
+    if (auto) {
+      var hold = false, timer = 0, at = -1, was = -1;
+      /* keeps its own position, and follows the active card again after a drag or a click */
+      var tick = function () { clearTimeout(timer); timer = setTimeout(function () { if (!hold && !down) { if (active !== was) { at = was = active; } at = at >= cards.length - 1 ? 0 : at + 1; go(at); } tick(); }, 3500); };
+      track.addEventListener("touchstart", function () { hold = true; }, { passive: true });
+      track.addEventListener("touchend", function () { hold = false; tick(); }, { passive: true });
+      window.addEventListener("pointerup", function () { tick(); });
+      tick();
+    }
+    var fit = function () { var none = auto || (focus ? cards.length < 2 : track.scrollWidth <= track.clientWidth + 2); arrows.forEach(function (a) { a.hidden = none; }); track.classList.toggle("is-static", focus ? cards.length < 2 : none); };
     fit(); window.addEventListener("resize", fit); window.addEventListener("load", fit);
     var down = false, sx = 0, sl = 0, moved = false;
     track.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse") return; down = true; moved = false; sx = e.clientX; sl = track.scrollLeft; });
