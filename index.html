@@ -6343,10 +6343,26 @@ function dgnMain() {
   }
 
   var grain = q(".dgn-grain"); seen(root, function (v) { grain.style.display = v ? "" : "none"; });
-  if (G) { if (document.readyState === "complete") setTimeout(function () { ScrollTrigger.refresh(); }, 150); else window.addEventListener("load", function () { ScrollTrigger.refresh(); }); }
+  if (G) { var dgnReady = function () { ScrollTrigger.refresh(); if (window.dgnRestoreY) window.dgnRestoreY(); }; if (document.readyState === "complete") setTimeout(dgnReady, 150); else window.addEventListener("load", dgnReady); }
   if (/debug/.test(location.hash)) setTimeout(function () { var d = document.createElement("pre"); d.style.cssText = "position:fixed;left:10px;bottom:10px;z-index:99999;max-width:90vw;max-height:40vh;overflow:auto;padding:12px;background:#000;color:#0f0;font:12px monospace;white-space:pre-wrap"; d.textContent = "GL " + GL + "  GSAP " + G + "  hero3D " + root.classList.contains("dgn-gl") + "  width " + window.innerWidth + "\n" + ((window.__dgnErr || []).join("\n") || "no errors"); document.body.appendChild(d); }, 4000);
 })();
 }
+/* reload keeps your place (2026-12-08): the browser used to restore the scroll position before the pinned 3D sections stretch the page,
+   so a reload from the team area landed in the tunnel. Now the page restores it itself, right after ScrollTrigger has built the pins,
+   and only on a reload or back/forward visit (a normal visit still starts at the top) */
+(function () {
+  var nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || {}, again = nav.type === "reload" || nav.type === "back_forward", K = "dgn-y:" + location.pathname, y = 0, done = false;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  try { if (again) y = +sessionStorage.getItem(K) || 0; sessionStorage.removeItem(K); } catch (e) {}
+  window.addEventListener("pagehide", function () { try { sessionStorage.setItem(K, String(Math.round(window.scrollY))); } catch (e) {} });
+  window.dgnRestoreY = function () {
+    if (done) return; done = true;
+    if (!y || location.hash) return;
+    window.scrollTo({ top: Math.min(y, document.documentElement.scrollHeight - window.innerHeight), behavior: "instant" });
+    if (window.ScrollTrigger) ScrollTrigger.update();
+  };
+  window.addEventListener("load", function () { setTimeout(window.dgnRestoreY, 2500); }); /* fallback if the 3D libraries could not load */
+})();
 var dgnLibs = [["https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js", function () { return !!(window.THREE); }], ["https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js", function () { return !!(window.THREE && THREE.RoomEnvironment); }],["https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js", function () { return !!(window.gsap); }], ["https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js", function () { return !!(window.ScrollTrigger); }], ["https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js", function () { return !!(window.ScrambleTextPlugin); }]];
 (function dgnLoad(i) {
   if (i >= dgnLibs.length) { dgnMain(); return; }
