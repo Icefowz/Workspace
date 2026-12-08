@@ -682,3 +682,21 @@ body:has(.dgs-board:hover) .dg-trail { opacity: 0; }
 .dgs-faq--fill details[open] { box-shadow: inset 0 0 0 1.5px var(--yel), 0 24px 46px -28px rgba(255, 7, 133, .6); }
 .dgs-faq--fill details summary { color: #fff; }
 .dgs-faq--fill details p { color: rgba(255, 255, 255, .78); }
+
+/* pages without projects (.dgs-merge from build-services.js): the FAQ and the form below share the form's background in one piece;
+   the balls belong to the form section, so the FAQ part has none */
+.dgs-merge { position: relative; isolation: isolate; }
+.dgs-merge--light { background: radial-gradient(circle at 10% 18%, rgba(195, 45, 129, .065), transparent 30%), radial-gradient(circle at 86% 40%, rgba(222, 70, 154, .07), transparent 30%), linear-gradient(180deg, #fbfbff 0%, #f8f5ff 52%, #fff7fb 100%); }
+.dgs-merge--light > .dgs-sec, .dgs-merge--light > .dgpf-section { background: transparent; }
+.dgs-merge--light > .dgpf-section::before { display: none; }
+/* the form's top ball is not cut at the form's edge: it continues up behind the FAQ, clipped only by the page sides */
+.dgs-merge--light { overflow: hidden; overflow: clip; }
+.dgs-merge--light > .dgpf-section { overflow: visible; z-index: 0; }
+.dgs-merge--light > .dgs-sec { z-index: 1; }
+.dgs-merge--dark { background: linear-gradient(160deg, #07090d 0%, #3a0020 38%, #670033 66%, #ff0785 100%); color: #fff; }
+.dgs-merge--dark::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle at 85% 6%, rgba(232, 224, 106, .12), transparent 26%), radial-gradient(circle at 6% 96%, rgba(255, 7, 133, .22), transparent 36%); }
+.dgs-merge--dark > .dgs-dark { background: transparent; }
+.dgs-merge--dark > .dgs-dark::before { display: none; }
+/* the two parts sit closer together, as one section */
+.dgs-merge > .dgs-sec:first-child { padding-bottom: clamp(24px, 3vw, 48px); }
+.dgs-merge > .dgs-sec:last-child { padding-top: clamp(24px, 3vw, 48px); }

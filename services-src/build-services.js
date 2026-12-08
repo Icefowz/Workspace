@@ -568,7 +568,7 @@ ${card(c, 'Όλη η κατηγορία', c.menuEl, sibs.length)}
   </section>`;
   },
   faq: (p, ctx) => `  <section class="dgs-sec" data-dg-nav-theme="light">
-    <div class="dgs-wrap dgs-faq${ctx.hasProj ? '' : ' dgs-faq--fill'}">
+    <div class="dgs-wrap dgs-faq${ctx.hasProj || ctx.merge === 'dark' ? '' : ' dgs-faq--fill'}">
 ${head('Συχνές ερωτήσεις', `Ό,τι πρέπει <em>να γνωρίζετε</em>`).replace('class="dgs-head"', 'class="dgs-head" style="margin:0"')}
       <div class="dgs-faq__list">
 ${p.faq.map((f, i) => `        <details data-dgs-reveal style="--i:${i}"${i === 0 ? ' open' : ''}><summary>${esc(f.q)}<i class="dgs-plus" aria-hidden="true"></i></summary><p>${esc(f.a)}</p></details>`).join('\n')}
@@ -623,15 +623,22 @@ function render(p, kind, ctx) {
   ctx.used = null; ctx.hasProj = false;
   /* category and service pages share the web-development.html hero */
   const parts = [webHero(p, kind === 'category' ? null : trail.filter((x) => x.t !== 'Υπηρεσίες'))];
-  let k = 0;
-  for (const s of order) {
+  let k = 0, mergeAt = -1;
+  ctx.merge = null;
+  for (const [n, s] of order.entries()) {
     if (!SECTIONS[s]) throw new Error('unknown section ' + s);
     /* sections alternate dark/light, but the form (cta) section is always dark so every service page has the same form background;
        a page can ask for a white FAQ section above the form with faqLight: true */
     ctx.dark = s === 'cta' ? true : s === 'faq' && p.faqLight ? false : k % 2 === 0;
     ctx.hasProj = !!(ctx.hasProj || (ctx.used && ctx.used.length)); /* projects shown in the pinned scroll */
+    /* pages without projects: the FAQ and the form below it share one background, the form's (light category form or dark form),
+       wrapped in .dgs-merge; the balls stay in the form only */
+    ctx.merge = s === 'faq' && !ctx.hasProj && order[n + 1] === 'cta' ? (p.children || p.categoryForm ? 'light' : 'dark') : null;
+    if (ctx.merge) ctx.dark = ctx.merge === 'dark';
     let html = SECTIONS[s](p, ctx);
     if (!html) continue;
+    if (ctx.merge) { mergeAt = parts.length; html = `<div class="dgs-merge dgs-merge--${ctx.merge}">\n` + html; }
+    if (s === 'cta' && mergeAt >= 0) { html += '\n</div>'; mergeAt = -1; }
     if (s === 'projects') ctx.hasProj = true; /* the FAQ gets the gradient fill only on pages without projects */
     if (!['cta', 'story', 'tools'].includes(s) && !html.includes('data-dgs-sv')) html = addCta(s, html);
     parts.push(html.replace(/<section class="dgs-sec([^"]*)"([^>]*)>/, (m, cls, rest) => `<section class="dgs-sec${cls}${ctx.dark ? ' dgs-dark' : ''}"${rest.replace(/\s*data-dg-nav-theme="[^"]*"/, '')} data-dg-nav-theme="${ctx.dark ? 'dark' : 'light'}">`));
