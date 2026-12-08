@@ -650,7 +650,7 @@ function render(p, kind, ctx) {
     parts.push(html.replace(/<section class="dgs-sec([^"]*)"([^>]*)>/, (m, cls, rest) => `<section class="dgs-sec${cls}${ctx.dark ? ' dgs-dark' : ''}"${rest.replace(/\s*data-dg-nav-theme="[^"]*"/, '')} data-dg-nav-theme="${ctx.dark ? 'dark' : 'light'}">`));
     k++;
   }
-  return `<main class="dgs" style="--cat:${esc(c.color || '#ff0785')}">\n${parts.filter(Boolean).join('\n\n')}\n</main>`;
+  return `<main class="dgs"${p.quoteGrad ? ' data-dgs-quote="grad"' : ''} style="--cat:${esc(c.color || '#ff0785')}">\n${parts.filter(Boolean).join('\n\n')}\n</main>`;
 }
 
 const HERO_PH_CSS = '\n.dgw-web-hero__ph { position: absolute; inset: 0; z-index: 0; border-radius: inherit; }\n.dgw-web-hero__video-card .dgw-web-hero__ph { background: repeating-linear-gradient(135deg, #1b0f1a 0 14px, #140a13 14px 28px) !important; }\n.dgw-web-hero__video-card .dgw-web-hero__ph svg { width: 64px; height: 64px; stroke: rgba(255, 255, 255, .22); }\n.dgw-web-hero__photo-card, .dgw-web-hero__mini-card { overflow: hidden; }\n';

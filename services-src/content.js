@@ -590,6 +590,7 @@ module.exports = {
     {
       key: 'strategy',
       noPages: true, /* its services keep their content on this category page but have no pages and no menu items */
+      quoteGrad: true, /* this page only: the "Ζητήστε προσφορά" buttons in the scroll slider get the black pink gradient */
       slug: 'service-business-marketing-strategy',
       menuEl: 'Business & Marketing Strategy',
       menuEn: 'Business & Marketing Strategy',

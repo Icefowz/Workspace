@@ -5461,6 +5461,23 @@ function dgnMain() {
   var lite = window.matchMedia("(max-width: 1033px)").matches;
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var GL = typeof THREE !== "undefined";
+  /* fast scroll smoothing (2026-12-08): while the visitor is still on the hero, prepare each 3D scene's shaders and images on the GPU
+     (renderer.compile + initTexture) so the first fast scroll into a scene does not stutter; runs in idle time, twice (images load async) */
+  function whenIdle(f, delay) { var go = function () { setTimeout(function () { (window.requestIdleCallback || function (g) { return setTimeout(g, 1); })(f, { timeout: 3000 }); }, delay); }; if (document.readyState === "complete") go(); else window.addEventListener("load", go, { once: true }); }
+  var warmN = 0;
+  function warmGL(rr, sc, ca) {
+    var gap = 900 * warmN++; /* one scene per quiet moment, not all at once */
+    var go = function () {
+      try {
+        rr.compile(sc, ca);
+        var up = function (v) { if (v && v.isTexture && v.image && !v.isRenderTargetTexture) { try { rr.initTexture(v); } catch (e) {} } };
+        sc.traverse(function (o) { (o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []).forEach(function (m) { for (var k in m) up(m[k]); if (m.uniforms) for (var u in m.uniforms) up(m.uniforms[u] && m.uniforms[u].value); }); });
+      } catch (e) {}
+    };
+    whenIdle(go, 1200 + gap); whenIdle(go, 5200 + gap);
+  }
+  /* fonts used further down the page (JetBrains Mono labels) are fetched early so they do not swap in mid scroll */
+  if (document.fonts && document.fonts.load) whenIdle(function () { ["400", "700"].forEach(function (w) { document.fonts.load(w + ' 16px "JetBrains Mono"', "Aa Αα 01").catch(function () {}); }); }, 600);
   var G = typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined";
   var motion = G;
   var heavy = motion && !lite;
@@ -5833,6 +5850,7 @@ function dgnMain() {
       if (!cv.width || !cv.height) return; /* section hidden (e.g. ≤1033px): nothing to draw into */
       r.render(scene, cam);
     }
+    warmGL(r, scene, cam);
     var dR = { p: new THREE.Vector3(), a: new THREE.Vector3(), b: new THREE.Vector3(), tg: new THREE.Vector3(), n: new THREE.Vector3(), x: new THREE.Vector3(), y: new THREE.Vector3(), up: new THREE.Vector3(0, 1, 0), zA: new THREE.Vector3(0, 0, 1), yA: new THREE.Vector3(0, 1, 0), m: new THREE.Matrix4(), q: new THREE.Quaternion(), qs: new THREE.Quaternion(), qr: new THREE.Quaternion(), e: new THREE.Euler(), lp: -1, sp: 0, dir: 1, init: false };
     DJ.dS = scene; DJ.dEnv = roomEnv;
     function dRail(v, pos) {
@@ -6030,6 +6048,7 @@ function dgnMain() {
       }
       if (!lite) tr.render(ts, tc);
     }
+    warmGL(tr, ts, tc);
     function tsize() { var w = tun.clientWidth, h = tun.clientHeight; tr.setSize(w, h, false); tc.aspect = w / Math.max(1, h); tc.updateProjectionMatrix(); tdm.uniforms.uPR.value = Math.min(DPR, 1.5) * h / 900; }
     var tredraw = function () {};
     var timgs = SRC.filter(function (s) { return !s.v; });
@@ -6251,6 +6270,7 @@ function dgnMain() {
       wasOn = dvis;
     }
     window.__df = dframe;
+    warmGL(dr, dsc, dcam);
     /* sleep the D loop once the visitor is a screen past the team section; wake on scroll back */
     var dSleep = false, D_SLEEP_J = 5;
     function dloop(now) { try { dframe((now - dt0) / 1000); } catch (e) { dbg(e); return; } if (J > D_SLEEP_J && jt() > D_SLEEP_J && !wasOn) { dSleep = true; return; } requestAnimationFrame(dloop); }
