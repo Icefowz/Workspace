@@ -363,6 +363,7 @@ module.exports = {
           title: 'Συνέδρια',
           accent: '& Εκθέσεις',
           projects: ['TechSaloniki', 'Techstars', 'Maxus'],
+          faqDark: true, /* this page only: the Q&A gets the dark background, the form below stays light */
           tools: ['Canva', 'Figma', 'Illustrator', 'InDesign', 'Photoshop', 'Blender', 'Notion', 'Trello', 'Miro', 'Eventbrite', 'Google Forms', 'Google Sheets', 'Mailchimp', 'Zoom', 'ChatGPT', 'Claude'],
           seoTitle: 'Διοργάνωση Συνεδρίων & Εκθέσεων | DigiGlow Media',
           seoDesc: 'Οργάνωση συνεδρίων, εκθέσεων και εταιρικών events, από τον χώρο και τους ομιλητές μέχρι τις εγγραφές και το σκηνικό',

@@ -135,7 +135,7 @@ const INC_ICON = {
   'Πλάνο κάλυψης': 'calendar', 'Φωτογράφιση': 'camera', 'Βιντεοσκόπηση': 'video', 'Επεξεργασία': 'scissors'
 };
 const SVC_ICON = { 'wd-sites': 'code', 'branding-ux': 'palette', 'wd-support': 'shield', 'reels': 'film', 'dm-ads': 'target', 'dm-seo': 'search', 'dm-email': 'mail', 'events-conf': 'users', 'events-corporate': 'star', 'pr-strategy': 'megaphone', 'pr-media': 'mic', 'strategy-business': 'compass', 'strategy-marketing': 'chart', 'strategy-research': 'search', 'branding-identity': 'palette', 'branding-graphic': 'edit', 'offline-tv': 'film', 'offline-outdoor': 'eye', 'offline-promo': 'heart', 'film-spots': 'film', 'film-exhibitions': 'star', 'film-coverage': 'camera' };
-/* 3D icons (3dicons.co, CC0) in assets/services/icons, one per service; a service can set its own with icon3d: 'name' */
+/* 3D icons in assets/services/icons (our own Three.js renders, each object with its real materials, 2026-12-08), one per service; a service can set its own with icon3d: 'name' */
 const SVC_3D = { 'wd-sites': 'computer', 'branding-ux': 'color-palette', 'wd-support': 'shield', 'reels': 'play', 'dm-ads': 'target', 'dm-seo': 'zoom', 'dm-email': 'mail', 'events-conf': 'calendar', 'events-corporate': 'trophy', 'pr-strategy': 'megaphone', 'pr-media': 'mic', 'strategy-business': 'chess', 'strategy-marketing': 'chart', 'strategy-research': 'lab', 'branding-identity': 'crown', 'branding-graphic': 'paint-brush', 'offline-tv': 'video-camera', 'offline-outdoor': 'map-pin', 'offline-promo': 'gift', 'film-spots': 'video-camera', 'film-exhibitions': 'picture', 'film-coverage': 'camera' };
 const icon = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n] || ICON.star}</svg>`;const pagesList = [];
 for (const c of categories) {
@@ -581,7 +581,7 @@ ${p.faq.map((f, i) => `        <details data-dgs-reveal style="--i:${i}"${i === 
     if (p.children || p.categoryForm) return dgpfForm(p); /* a service page can use the category form with categoryForm: true */
     return `  <section class="dgs-sec" id="dgs-form">
     <div class="dgs-wrap">
-      <div class="${ctx.dark ? '' : 'dgs-band '}dgs-cta" data-dg-nav-theme="dark" data-dgs-reveal>
+      <div class="${ctx.lightCta ? 'dgs-cta--light ' : ctx.dark ? '' : 'dgs-band '}dgs-cta" data-dg-nav-theme="${ctx.lightCta ? 'light' : 'dark'}" data-dgs-reveal>
         <div class="dgpf-orb dgpf-orb--top-right" aria-hidden="true"><img src="${GLOBE}" alt=""></div>
         <div class="dgpf-orb dgpf-orb--bottom-right" aria-hidden="true"><img src="${GLOBE}" alt=""></div>
         <div class="dgpf-orb dgpf-orb--left" aria-hidden="true"><img src="${GLOBE}" alt=""></div>
@@ -633,11 +633,17 @@ function render(p, kind, ctx) {
     ctx.hasProj = !!(ctx.hasProj || (ctx.used && ctx.used.length)); /* projects shown in the pinned scroll */
     /* pages without projects: the FAQ and the form below it share one background, the form's (light category form or dark form),
        wrapped in .dgs-merge; the balls stay in the form only */
-    ctx.merge = s === 'faq' && !ctx.hasProj && order[n + 1] === 'cta' ? (p.children || p.categoryForm ? 'light' : 'dark') : null;
-    if (ctx.merge) ctx.dark = ctx.merge === 'dark';
+    /* the FAQ and the form below it are always one light section with the balls (2026-12-08);
+       a page with faqDark: true keeps the form light but gives only the FAQ the dark background */
+    const darkFaq = p.faqDark && order.includes('faq') && order[order.indexOf('faq') + 1] === 'cta';
+    ctx.merge = s === 'faq' && order[n + 1] === 'cta' && !darkFaq ? 'light' : (s === 'cta' && darkFaq ? 'light' : null);
+    if (s === 'faq' && darkFaq) ctx.dark = true;
+    if (ctx.merge) ctx.dark = false;
+    ctx.lightCta = s === 'cta' && (mergeAt >= 0 || darkFaq); /* service page form inside a light merge: light text, no dark band */
+    if (ctx.lightCta) ctx.dark = false;
     let html = SECTIONS[s](p, ctx);
     if (!html) continue;
-    if (ctx.merge) { mergeAt = parts.length; html = `<div class="dgs-merge dgs-merge--${ctx.merge}">\n` + html; }
+    if (ctx.merge) { mergeAt = parts.length; html = `<div class="dgs-merge dgs-merge--${ctx.merge}${s === 'cta' ? ' dgs-merge--solo' : ''}">\n` + html; }
     if (s === 'cta' && mergeAt >= 0) { html += '\n</div>'; mergeAt = -1; }
     if (s === 'projects') ctx.hasProj = true; /* the FAQ gets the gradient fill only on pages without projects */
     if (!['cta', 'story', 'tools'].includes(s) && !html.includes('data-dgs-sv')) html = addCta(s, html);

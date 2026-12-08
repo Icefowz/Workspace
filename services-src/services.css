@@ -698,5 +698,15 @@ body:has(.dgs-board:hover) .dg-trail { opacity: 0; }
 .dgs-merge--dark > .dgs-dark { background: transparent; }
 .dgs-merge--dark > .dgs-dark::before { display: none; }
 /* the two parts sit closer together, as one section */
-.dgs-merge > .dgs-sec:first-child { padding-bottom: clamp(24px, 3vw, 48px); }
-.dgs-merge > .dgs-sec:last-child { padding-top: clamp(24px, 3vw, 48px); }
+.dgs-merge:not(.dgs-merge--solo) > .dgs-sec:first-child { padding-bottom: clamp(24px, 3vw, 48px); }
+.dgs-merge:not(.dgs-merge--solo) > .dgs-sec:last-child { padding-top: clamp(24px, 3vw, 48px); }
+/* service page form inside the light merge: dark text on the light background, the request card stays dark */
+.dgs-cta--light .dgs-eye { color: #c32d81; }
+.dgs-cta--light .dgs-h2 { color: #11122f; }
+.dgs-cta--light .dgs-cta__txt p:not(.dgs-eye) { color: #5b5f78; }
+.dgs-cta--light .dgs-cta__alt a { color: #11122f; border-bottom-color: rgba(17, 18, 47, .22); }
+.dgs-cta--light .dgs-cta__alt a:hover { color: #c32d81; border-color: #c32d81; }
+/* balls placed like the category form: one behind the card's top right corner, one under its bottom right corner, one at the far left */
+.dgs-cta--light > .dgpf-orb--top-right { top: -190px; right: -200px; }
+.dgs-cta--light > .dgpf-orb--bottom-right { width: clamp(150px, 14vw, 230px); left: auto; right: -90px; bottom: -110px; }
+.dgs-cta--light > .dgpf-orb--left { width: clamp(110px, 10vw, 170px); left: -150px; top: 44%; bottom: auto; }
