@@ -137,12 +137,19 @@ function sample(p, w, i) {
 /* gallery: every photo of the project from the old site (content.js "gallery"), under the samples of "Η δουλειά μας" */
 const GALLERY_CSS = `
 .dgp-gallery { margin-top: clamp(48px, 6vw, 80px); padding-top: clamp(32px, 4vw, 48px); border-top: 1px solid rgba(255, 255, 255, 0.1); }
-.dgp-gallery__t { font-size: clamp(22px, 2vw, 30px); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: clamp(20px, 2.4vw, 30px); }
+.dgp-gallery__t { font-size: clamp(22px, 2vw, 30px); font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; }
+.dgp .dgp-gallery__t { margin-bottom: clamp(20px, 2.4vw, 30px); } /* .dgp h3 { margin: 0 } was winning, so the title sat on the pictures */
 .dgp-gallery__grid { columns: 3; column-gap: 14px; }
 .dgp-gallery__grid figure { break-inside: avoid; margin: 0 0 14px; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); background: #1b1219; }
-.dgp-gallery__grid img, .dgp-gallery__grid video { display: block; width: 100%; height: auto; }
+.dgp-gallery__grid img, .dgp-gallery__grid video { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 1033px) { .dgp-gallery__grid { columns: 2; } }
 @media (max-width: 768px) { .dgp-gallery__grid { column-gap: 10px; } .dgp-gallery__grid figure { margin-bottom: 10px; border-radius: 14px; } }
+/* with the script on, the grid becomes 3 (or 2) real columns that it fills item by item; without it, CSS columns show everything */
+.dgp-gallery__grid.is-mas { columns: auto; display: flex; align-items: flex-start; gap: 14px; }
+.dgp-gallery__col { flex: 1 1 0; min-width: 0; }
+.dgp-gallery__grid figure[hidden] { display: none; }
+@media (max-width: 768px) { .dgp-gallery__grid.is-mas { gap: 10px; } }
+.dgp-gallery__more { display: flex; justify-content: center; margin-top: clamp(14px, 2vw, 26px); }
 /* 3D tilt: the picture under the cursor tilts toward it, with a soft glare that follows the cursor (mouse devices only;
    the angles and glare position come from the gallery tilt script in project.html as --rx, --ry, --gx, --gy) */
 @media (hover: hover) and (pointer: fine) {
@@ -153,16 +160,47 @@ const GALLERY_CSS = `
 }
 @media (prefers-reduced-motion: reduce) { .dgp-gallery__grid figure { transform: none !important; } .dgp-gallery__grid figure::after { display: none; } }
 `;
+/* pixel size of a gallery picture (WebP, JPEG or PNG header), so the page knows each item's shape before it loads */
+function imgSize(rel) {
+  try {
+    const b = fs.readFileSync(path.join(__dirname, '..', rel));
+    if (b.toString('ascii', 0, 4) === 'RIFF' && b.toString('ascii', 8, 12) === 'WEBP') {
+      const t = b.toString('ascii', 12, 16);
+      if (t === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+      if (t === 'VP8L') { const n = b.readUInt32LE(21); return [1 + (n & 0x3fff), 1 + ((n >> 14) & 0x3fff)]; }
+      if (t === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+    }
+    if (b[0] === 0x89 && b.toString('ascii', 1, 4) === 'PNG') return [b.readUInt32BE(16), b.readUInt32BE(20)];
+    if (b[0] === 0xff && b[1] === 0xd8) {
+      for (let i = 2; i < b.length - 9;) {
+        if (b[i] !== 0xff) { i++; continue; }
+        const m = b[i + 1];
+        if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+        i += 2 + b.readUInt16BE(i + 2);
+      }
+    }
+  } catch (e) { /* missing file: the item just has no size hint */ }
+  return null;
+}
+/* gallery: one masonry; the gallery script in project.html shows 6 items, then 6 more per "Δείτε περισσότερα",
+   always putting the next item in the shortest column, so the columns stay even and nothing already shown moves */
 function gallery(p) {
   if (!p.gallery || !p.gallery.length) return '';
+  const fig = (g, media) => {
+    const s = imgSize(g.video ? g.poster : g.img);
+    return `          <figure${s ? ` style="aspect-ratio: ${s[0]} / ${s[1]}"` : ''}>${media}</figure>`;
+  };
   return `
       <div class="dgp-gallery" data-dgp-reveal>
         <h3 class="dgp-gallery__t">Περισσότερα <span class="dgp-grad">από το έργο</span></h3>
         <div class="dgp-gallery__grid">
-${p.gallery.map((g) => (g.video
-    ? `          <figure><video src="${g.video}" poster="${g.poster}" muted loop playsinline autoplay preload="none" aria-label="${attr(g.alt)}"></video></figure>`
-    : `          <figure><img src="${g.img}" alt="${attr(g.alt)}" loading="lazy" decoding="async"></figure>`)).join('\n')}
-        </div>
+${p.gallery.map((g, i) => (g.video
+    /* no autoplay: the gallery script plays a video only while it is on screen. Past the first 6 the poster waits in
+       data-poster (browsers fetch a poster even for a hidden video) and the script sets it when its batch opens */
+    ? fig(g, `<video src="${g.video}" ${i < 6 || p.gallery.length <= 6 ? 'poster' : 'data-poster'}="${g.poster}" muted loop playsinline preload="none" aria-label="${attr(g.alt)}"></video>`)
+    : fig(g, `<img src="${g.img}" alt="${attr(g.alt)}" loading="lazy" decoding="async">`))).join('\n')}
+        </div>${p.gallery.length > 6 ? `
+        <div class="dgp-gallery__more"><button type="button" class="dgp-btn" data-dgp-more>Δείτε περισσότερα</button></div>` : ''}
       </div>`;
 }
 

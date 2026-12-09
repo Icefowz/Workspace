@@ -57,6 +57,46 @@
       panels.forEach(function (p) { vo.observe(p); });
     } else { visible.all = true; run(); }
   }
+  /* gallery: a masonry of 3 columns (2 under 1034px) that shows 6 items, and 6 more on every "Δείτε περισσότερα";
+     each item goes into the column that is shortest at that moment (worked out from its width and height in the
+     figure's aspect-ratio), so the columns stay even and the items already shown never move; the button goes away
+     after the last one. A video plays only while it is on screen and pauses when it leaves, so they never all play together */
+  root.querySelectorAll(".dgp-gallery").forEach(function (gal) {
+    var grid = gal.querySelector(".dgp-gallery__grid"), more = gal.querySelector("[data-dgp-more]");
+    var figs = [].slice.call(grid.children), shown = more ? 6 : figs.length, cols = [], hs = [], n = 0;
+    var narrow = window.matchMedia ? matchMedia("(max-width: 1033px)") : null;
+    function tall(f) { var m = /([\d.]+)\s*\/\s*([\d.]+)/.exec(f.style.aspectRatio || ""); return m ? m[2] / m[1] : 1; }
+    function place(from, to) {
+      for (var i = from; i < to && i < figs.length; i++) {
+        var k = 0; for (var c = 1; c < n; c++) if (hs[c] < hs[k] - 0.01) k = c;
+        var v = figs[i].querySelector("video[data-poster]"); /* the poster of a video in a closed batch loads only now */
+        if (v) { v.poster = v.getAttribute("data-poster"); v.removeAttribute("data-poster"); }
+        figs[i].hidden = false; cols[k].appendChild(figs[i]); hs[k] += tall(figs[i]) + 0.04; /* 0.04 ≈ the gap under a figure */
+      }
+    }
+    function layout() {
+      var want = narrow && narrow.matches ? 2 : 3;
+      if (want === n) return;
+      figs.forEach(function (f) { grid.appendChild(f); f.hidden = true; });
+      cols.forEach(function (c) { c.remove(); });
+      cols = []; hs = []; n = want;
+      for (var c = 0; c < n; c++) { var d = document.createElement("div"); d.className = "dgp-gallery__col"; grid.appendChild(d); cols.push(d); hs.push(0); }
+      grid.classList.add("is-mas");
+      place(0, shown);
+    }
+    layout();
+    if (narrow) { if (narrow.addEventListener) narrow.addEventListener("change", layout); else if (narrow.addListener) narrow.addListener(layout); }
+    if (more) more.addEventListener("click", function () {
+      place(shown, shown + 6); shown = Math.min(shown + 6, figs.length);
+      if (shown >= figs.length) more.parentNode.remove();
+    });
+    var vids = gal.querySelectorAll("video");
+    if (!("IntersectionObserver" in window)) { vids.forEach(function (v) { v.autoplay = true; }); return; }
+    var vo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else if (!v.paused) v.pause(); });
+    }, { threshold: 0.4 });
+    vids.forEach(function (v) { vo.observe(v); });
+  });
   /* gallery 3D tilt: the picture under the cursor tilts toward it (up to 7 degrees) and a soft glare follows the cursor;
      mouse devices only, nothing with "reduce motion"; the look is in the gallery CSS (--rx, --ry, --gx, --gy, .is-tilt) */
   if (!calm && window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches) {
