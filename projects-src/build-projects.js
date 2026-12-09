@@ -105,7 +105,8 @@ function sample(p, w, i) {
     const im = w.imgs || [p.hero];
     const pick = (k) => im[k % im.length];
     const mid = w.video
-      ? `<figure><video src="${w.video}" poster="${pick(1)}" muted loop playsinline autoplay preload="none" aria-label="${attr(w.alt)}" style="width:100%;height:100%;object-fit:cover;display:block"></video></figure>`
+      /* no autoplay (it downloads the whole video at once, even in a hidden tab): the work script plays it only while its sample is shown and on screen */
+      ? `<figure><video src="${w.video}" poster="${pick(1)}" muted loop playsinline preload="none" data-dgp-play aria-label="${attr(w.alt)}" style="width:100%;height:100%;object-fit:cover;display:block"></video></figure>`
       : `<figure><img src="${pick(1)}" alt="${attr(w.alt)}" loading="lazy"><span class="dgp-play" aria-hidden="true"></span></figure>`;
     fig = `<div class="dgp-reel">
             <figure><img src="${pick(0)}" alt="" loading="lazy"></figure>

@@ -482,6 +482,18 @@
       panels.forEach(function (p) { vo.observe(p); });
     } else { visible.all = true; run(); }
   }
+  /* sample videos: download and play only while their sample is the one shown and it is on screen; pause when the
+     tab changes or the visitor scrolls away (a hidden sample counts as off screen, so tab changes need no extra code) */
+  var sv = root.querySelectorAll("video[data-dgp-play]");
+  if (sv.length) {
+    if (!("IntersectionObserver" in window)) sv.forEach(function (v) { v.autoplay = true; });
+    else {
+      var so = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { var v = e.target; if (e.isIntersecting) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else if (!v.paused) v.pause(); });
+      }, { threshold: 0.3 });
+      sv.forEach(function (v) { so.observe(v); });
+    }
+  }
   /* gallery: a masonry of 3 columns (2 under 1034px) that shows 6 items, and 6 more on every "Δείτε περισσότερα";
      each item goes into the column that is shortest at that moment (worked out from its width and height in the
      figure's aspect-ratio), so the columns stay even and the items already shown never move; the button goes away
