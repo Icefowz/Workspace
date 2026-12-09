@@ -1617,7 +1617,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
   color: #ffffff;
   font: inherit;
   font-size: 13px;
-  background: linear-gradient(145deg, rgba(25, 25, 29, 0.98), rgba(15, 15, 19, 0.98)) padding-box, linear-gradient(120deg, rgba(255,255,255,.10), rgba(255,255,255,.045)) border-box;
+  background: linear-gradient(145deg, rgba(25, 25, 29, 0.98), rgba(15, 15, 19, 0.98)) padding-box, linear-gradient(120deg, rgba(255,255,255,.22), rgba(255,255,255,.12)) border-box;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
   transition: transform .26s cubic-bezier(.22,.61,.36,1), box-shadow .28s ease, color .24s ease;
   position: relative;
@@ -1645,7 +1645,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
 
 .dgpf-field input::placeholder,
 .dgpf-field textarea::placeholder {
-  color: rgba(222, 225, 246, 0.38);
+  color: rgba(222, 225, 246, 0.62);
   transition: color .24s ease, transform .24s ease;
 }
 
@@ -1662,7 +1662,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
 
 .dgpf-field input:focus::placeholder,
 .dgpf-field textarea:focus::placeholder {
-  color: rgba(232, 229, 255, 0.27);
+  color: rgba(232, 229, 255, 0.45);
 }
 
 @keyframes dgpfFieldBorderFlow {
@@ -1678,7 +1678,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
   align-items: start;
   gap: 10px;
   margin-top: 1px;
-  color: rgba(229, 231, 247, 0.58);
+  color: rgba(229, 231, 247, 0.76);
   font-size: 11px;
   line-height: 1.48;
   cursor: pointer;
@@ -1980,7 +1980,7 @@ a.dgw-quote:hover, a.dgw-quote:focus-visible{ background: #e8e06a; color: #17101
   align-items: center;
   justify-content: center;
   gap: 7px;
-  color: rgba(225, 228, 244, 0.40);
+  color: rgba(225, 228, 244, 0.62);
   font-size: 10px;
   line-height: 1.4;
 }

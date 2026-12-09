@@ -50,7 +50,7 @@
 .dgp-intro { margin: 24px 0 26px; max-width: 40ch; font-size: clamp(17px, 1.3vw, 20px); color: rgba(255, 255, 255, 0.78); }
 .dgp-tags { display: flex; flex-wrap: wrap; gap: 10px; }
 .dgp-tag { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05); font-size: 14px; font-weight: 600; text-decoration: none; transition: border-color 0.25s, transform 0.25s, background 0.25s; }
-.dgp-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--mag); }
+.dgp-tag::before { content: "#"; color: var(--mag); font-weight: 700; line-height: 1; }
 .dgp-tag:hover { border-color: rgba(255, 7, 133, 0.7); background: rgba(255, 7, 133, 0.1); transform: translateY(-1px); }
 
 .dgp-stage { position: relative; aspect-ratio: 1.25; }.dgp-browser { position: absolute; left: 0; top: 4%; width: 88%; border-radius: 16px; overflow: hidden; background: #1b1219; box-shadow: 0 50px 90px -40px rgba(255, 7, 133, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.1); transform: rotate(-2deg); }
