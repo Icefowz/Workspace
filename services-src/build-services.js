@@ -135,7 +135,7 @@ const INC_ICON = {
   'Πλάνο κάλυψης': 'calendar', 'Φωτογράφιση': 'camera', 'Βιντεοσκόπηση': 'video', 'Επεξεργασία': 'scissors'
 };
 const SVC_ICON = { 'wd-sites': 'code', 'branding-ux': 'palette', 'wd-support': 'shield', 'reels': 'film', 'dm-ads': 'target', 'dm-seo': 'search', 'dm-email': 'mail', 'events-conf': 'users', 'events-corporate': 'star', 'pr-strategy': 'megaphone', 'pr-media': 'mic', 'strategy-business': 'compass', 'strategy-marketing': 'chart', 'strategy-research': 'search', 'branding-identity': 'palette', 'branding-graphic': 'edit', 'offline-tv': 'film', 'offline-outdoor': 'eye', 'offline-promo': 'heart', 'film-spots': 'film', 'film-exhibitions': 'star', 'film-coverage': 'camera' };
-/* 3D icons in assets/services/icons (our own Three.js renders, each object with its real materials, 2026-12-08), one per service; a service can set its own with icon3d: 'name' */
+/* 3D icons in assets/services/icons (our own Blender Cycles renders, 512 px .avif + .webp fallback, each object with its real materials and a baked contact shadow, 2026-12-08), one per service; a service can set its own with icon3d: 'name' */
 const SVC_3D = { 'wd-sites': 'computer', 'branding-ux': 'color-palette', 'wd-support': 'shield', 'reels': 'play', 'dm-ads': 'target', 'dm-seo': 'zoom', 'dm-email': 'mail', 'events-conf': 'calendar', 'events-corporate': 'trophy', 'pr-strategy': 'megaphone', 'pr-media': 'mic', 'strategy-business': 'chess', 'strategy-marketing': 'chart', 'strategy-research': 'lab', 'branding-identity': 'crown', 'branding-graphic': 'paint-brush', 'offline-tv': 'video-camera', 'offline-outdoor': 'map-pin', 'offline-promo': 'gift', 'film-spots': 'video-camera', 'film-exhibitions': 'picture', 'film-coverage': 'camera' };
 const icon = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n] || ICON.star}</svg>`;const pagesList = [];
 for (const c of categories) {
@@ -466,7 +466,7 @@ const SECTIONS = {
     const TOPS = { 1: [30], 2: [24, 50], 3: [23, 41, 67], 4: [17, 35, 55, 73] };
     const tops = TOPS[n] || kids.map((k, i) => 17 + i * (60 / Math.max(1, n - 1)));
     const route = 'M1320 800 C1160 790 1010 760 860 760 C790 760 740 845 740 955 C740 1080 760 1160 760 1260 C760 1370 705 1430 620 1430 C565 1430 545 1360 505 1320 C465 1280 210 1320 90 1360 C10 1387 -45 1430 -50 1510 C-60 1660 -20 1790 80 1860 C250 1975 520 1995 700 1985 C750 1980 780 1920 830 1920 C960 1920 1120 1920 1300 1920';
-    const pic = (ch) => (ch.icon3d || SVC_3D[ch.key]) ? `<img src="assets/services/icons/${esc(ch.icon3d || SVC_3D[ch.key])}.webp" alt="" width="240" height="240" loading="eager" decoding="async">` : `<svg viewBox="0 0 24 24">${ICON[ch.icon || SVC_ICON[ch.key]] || ICON.star}</svg>`;
+    const pic = (ch) => (ch.icon3d || SVC_3D[ch.key]) ? `<picture><source type="image/avif" srcset="assets/services/icons/${esc(ch.icon3d || SVC_3D[ch.key])}.avif"><img src="assets/services/icons/${esc(ch.icon3d || SVC_3D[ch.key])}.webp" alt="" width="512" height="512" loading="eager" decoding="async"></picture>` : `<svg viewBox="0 0 24 24">${ICON[ch.icon || SVC_ICON[ch.key]] || ICON.star}</svg>`;
     return `<section class="dgw-services dgs-sv dgs-sv--n${n}" id="dgs-next" data-dg-nav-theme="light" data-dgw-services="" data-dgs-sv="" aria-labelledby="dgw-services-title">
   <div class="dgw-services__pin">
     <div class="dgw-services__light" aria-hidden="true"></div>
@@ -791,7 +791,9 @@ const SV_CSS = `
 /* service 3D icon in the same glass circle as the web-dev performance icon */
 .dgs-sv .dgs-sv__icon { width: clamp(96px, 8vw, 116px); }
 .dgs-sv__glass { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(239, 59, 159, .22); background: radial-gradient(circle at 35% 24%, rgba(255, 255, 255, .96), rgba(255, 244, 250, .72) 42%, rgba(245, 184, 220, .32) 72%, rgba(239, 59, 159, .15)); box-shadow: 0 16px 38px rgba(190, 24, 120, .2), 0 0 28px rgba(239, 59, 159, .13), inset 0 1px 0 rgba(255, 255, 255, .92); }
-.dgs-sv__glass > img { width: 74%; height: 74%; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(80, 0, 40, .3)); }
+.dgs-sv__glass > picture { display: contents; }
+/* Blender render with its own contact shadow: bigger than before and lifted so the top breaks out of the ball */
+.dgs-sv__glass img { position: relative; top: -18%; width: 108%; height: 108%; max-width: none; object-fit: contain; }
 .dgs-sv__glass > svg { width: 46%; height: 46%; fill: none; stroke: #d52b8b; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .dgs-sv__orbit { position: absolute; inset: -9px; border-radius: 50%; border: 1.5px dashed rgba(239, 59, 159, .3); animation: dgsIconSpin 18s linear infinite; }
 .dgs-sv__orbit::after { content: ""; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #ef3b9f; box-shadow: 0 0 10px #ef3b9f; }

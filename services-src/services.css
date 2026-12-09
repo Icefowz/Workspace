@@ -638,7 +638,7 @@ body:has(.dgs-board:hover) .dg-trail { opacity: 0; }
 .dgs-band::before { content: ""; position: absolute; right: -120px; bottom: -160px; z-index: -1; width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(circle, rgba(232, 224, 106, .22), transparent 66%); }
 .dgs-band .dgs-eye { color: var(--yel); }
 .dgs-band .dgs-h2 { color: #fff; }
-.dgs-cta { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+.dgs-cta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(420px, .92fr); gap: clamp(32px, 5vw, 78px); align-items: start; } /* same columns as the category form (.dgpf-inner), so the card has the same size */
 .dgs-cta__txt p:not(.dgs-eye) { max-width: 440px; margin: 18px 0 26px; color: rgba(255, 255, 255, .78); }
 .dgs-cta__alt { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .dgs-cta__alt a { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .25); padding-bottom: 2px; transition: border-color .25s, color .25s; }

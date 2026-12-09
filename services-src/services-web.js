@@ -53,7 +53,7 @@
     const intro = services.querySelector('.dgw-services__intro');
     const cards = [...services.querySelectorAll('.dgw-services__card')];
     const glasses = cards.map(card => card.querySelector('.dgs-sv__glass'));
-    const pics = cards.map(card => card.querySelector('.dgs-sv__glass > img, .dgs-sv__glass > svg'));
+    const pics = cards.map(card => card.querySelector('.dgs-sv__glass img, .dgs-sv__glass > svg'));
     /* an icon counts as ready only when it is downloaded AND decoded (ready to paint); until then its glass ball stays hidden,
        so a slow PC never shows an empty ball. When it becomes ready, the ball shows at the current scroll state */
     const painted = pics.map(pic => !pic || pic.tagName !== 'IMG');
