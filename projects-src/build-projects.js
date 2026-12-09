@@ -34,15 +34,14 @@ const tpl = read(S + 'project.html');
 const style = tpl.match(/<style>[\s\S]*?<\/style>/)[0];
 const script = tpl.match(/<script[^>]*>[\s\S]*?<\/script>/)[0];
 
-/* the Projects page cards: image, tags and short text for "Συναφή έργα" */
+/* the Projects page cards: image, tags and short text for "Συναφή έργα" (cards.js); the cards use the
+   900 px copies and the gallery the 720 px copies from make-small.js when they are up to date */
+const { cards, cardOf, cardPicture, GALLERY_W, galleryPicture } = require('./cards.js');
 const BODY = W + 'pages-src/projects/body.html';
-const cards = [...read(BODY).matchAll(/<article class="dgw-c[^"]*" data-c="([^"]*)"[^>]*>([\s\S]*?)<\/article>/g)].map(([, c, h]) => ({
-  tags: c.split(/\s+/).filter(Boolean),
-  eye: ((h.match(/<p class="dgw-c__eye">([^<]+)/) || [])[1] || '').trim(),
-  img: (h.match(/(?:poster|src)="([^"]+\.(?:webp|jpe?g|png))"/) || [])[1] || '',
-  desc: ((h.match(/<\/h2><p>([\s\S]*?)<\/p>/) || h.match(/<p>([\s\S]*?)<\/p>/) || [])[1] || ''),
-}));
-const cardOf = (p) => cards.find((c) => c.eye === p.eye) || { tags: [], img: p.hero, desc: '' };
+const stale = PROJECTS.filter((p) => cardPicture(p) !== `assets/projects/cards/${p.slug}.webp`).map((p) => p.slug);
+if (stale.length) console.log(`card pictures at full size for ${stale.join(', ')}, run node projects-src/make-small.js (needs sharp) for the small copies`);
+const staleG = PROJECTS.filter((p) => (p.gallery || []).some((g) => g.img && !galleryPicture(g.img) && (imgSize(g.img) || [0])[0] > GALLERY_W)).map((p) => p.slug);
+if (staleG.length) console.log(`gallery pictures without a ${GALLERY_W} px copy in ${staleG.join(', ')}, run node projects-src/make-small.js (needs sharp)`);
 
 /* the form card = the request card of the service pages (dgpf: admin-ajax + Turnstile), cut from a built category page so it stays identical.
    It sits inside the project page's own "ask" section (title and text from content.js). The tag shows the project,
@@ -183,6 +182,13 @@ function imgSize(rel) {
   } catch (e) { /* missing file: the item just has no size hint */ }
   return null;
 }
+/* srcset for a gallery picture: its 720 px copy and the full picture; a column is a third of the page
+   (half under 1034px), so the browser picks the copy on laptops and big screens and the full one where it needs it */
+function gallerySet(img) {
+  const small = galleryPicture(img), s = imgSize(img);
+  if (!small || !s) return '';
+  return ` srcset="${small} ${GALLERY_W}w, ${img} ${s[0]}w" sizes="(max-width: 1033px) 50vw, 33vw"`;
+}
 /* gallery: one masonry; the gallery script in project.html shows 6 items, then 6 more per "Δείτε περισσότερα",
    always putting the next item in the shortest column, so the columns stay even and nothing already shown moves */
 function gallery(p) {
@@ -199,7 +205,7 @@ ${p.gallery.map((g, i) => (g.video
     /* no autoplay: the gallery script plays a video only while it is on screen. Past the first 6 the poster waits in
        data-poster (browsers fetch a poster even for a hidden video) and the script sets it when its batch opens */
     ? fig(g, `<video src="${g.video}" ${i < 6 || p.gallery.length <= 6 ? 'poster' : 'data-poster'}="${g.poster}" muted loop playsinline preload="none" aria-label="${attr(g.alt)}"></video>`)
-    : fig(g, `<img src="${g.img}" alt="${attr(g.alt)}" loading="lazy" decoding="async">`))).join('\n')}
+    : fig(g, `<img src="${g.img}"${gallerySet(g.img)} alt="${attr(g.alt)}" loading="lazy" decoding="async">`))).join('\n')}
         </div>${p.gallery.length > 6 ? `
         <div class="dgp-gallery__more"><button type="button" class="dgp-btn" data-dgp-more>Δείτε περισσότερα</button></div>` : ''}
       </div>`;
@@ -301,7 +307,7 @@ ${requestForm(p)}
       </div>
       <div class="dgp-more" data-dgp-reveal>
 ${related(p).map((x) => `        <a href="${fileOf(x)}">
-          <img src="${cardOf(x).img || x.hero}" alt="" loading="lazy" decoding="async">
+          <img src="${cardPicture(x)}" alt="" loading="lazy" decoding="async">
           <div><h3>${full(x)}</h3><p>${cardOf(x).desc}</p></div>
         </a>`).join('\n')}
       </div>
