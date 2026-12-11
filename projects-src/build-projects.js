@@ -325,7 +325,7 @@ const EVENT_CSS = `
 .dge-seq--tall { grid-template-columns: minmax(0, 1fr) minmax(0, .82fr); max-width: 820px; } /* portrait photos: a narrower row, so they are not taller than the screen */
 .dge-seq img { display: block; width: 100%; height: auto; border-radius: clamp(10px, 1.4vw, 20px); box-shadow: 0 34px 70px -40px rgba(103, 0, 51, .45), 0 0 0 1px var(--line); }
 .dgp .dge-seq figcaption { margin-top: 12px; color: var(--ink); font: 700 15px/1.4 var(--sans); }
-.dge-dialog { width: auto; max-width: min(92vw, 900px); padding: 0; border: 1px solid rgba(255, 255, 255, .28); border-radius: 17px; background: #17101a; overflow: visible; }
+.dge-dialog { width: fit-content; max-width: min(92vw, 900px); padding: 0; border: 1px solid rgba(255, 255, 255, .28); border-radius: 17px; background: #17101a; overflow: visible; }
 .dge-dialog::backdrop { background: rgba(11, 7, 10, .85); }
 .dge-dialog video { display: block; max-width: min(92vw, 900px); max-height: 86svh; width: auto; height: auto; border-radius: 16px; }
 .dge-close { position: absolute; top: -16px; right: -16px; z-index: 2; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #e8e06a; color: #07090d; font: 700 16px/1 var(--sans); cursor: pointer; }
