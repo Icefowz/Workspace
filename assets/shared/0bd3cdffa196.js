@@ -190,7 +190,7 @@
         root.dataset.theme = nextTheme;
       }
       /* fixed transparent header: text colour follows the section under it (white on dark, dark on light) */
-      if (hdBar) { const t = scrollTop < 36 ? topTheme() : hdThemeHere(); if (hdBar.dataset.theme !== t) { hdBar.dataset.theme = t; hdLogoFor(t); } }
+      if (hdBar) { const t = scrollTop < 36 ? topTheme() : hdThemeHere(); if (hdBar.dataset.theme !== t) { hdBar.dataset.theme = t; hdLogoFor(t); } hdBar.classList.toggle("is-tint", scrollTop >= 36 && !!document.querySelector(".dgp")); } /* tint only on single project pages (.dgp) */
       /* hide the header once the footer reaches it (on every page that has the shared footer) */
       if (hdBar) {
         footEl = footEl || document.querySelector(".dg-web-footer-v2");

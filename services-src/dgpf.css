@@ -1106,6 +1106,12 @@
     font-size: 16px;
   }
 
+  /* at 16px the placeholder wraps to 3 or 4 lines on a phone; taller so none of it is cut */
+  .dgpf-field textarea {
+    min-height: 132px;
+    line-height: 1.45;
+  }
+
   .dgpf-contours {
     width: 360px;
     height: 360px;

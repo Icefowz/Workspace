@@ -1108,6 +1108,12 @@
     font-size: 16px;
   }
 
+  /* at 16px the placeholder wraps to 3 or 4 lines on a phone; taller so none of it is cut */
+  .dgpf-field textarea {
+    min-height: 132px;
+    line-height: 1.45;
+  }
+
   .dgpf-contours {
     width: 360px;
     height: 360px;
@@ -1172,6 +1178,7 @@
 .dgp-form .dgpf-field label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .dgp-form .dgpf-field input { height: 44px; }
 .dgp-form .dgpf-field textarea { min-height: 84px; padding: 12px 14px; }
+@media (max-width: 768px) { .dgp-form .dgpf-field textarea { min-height: 132px; } } /* phones use 16px text, so the placeholder needs 4 lines */
 .dgp-form .dgpf-privacy { margin-top: 10px; }
 .dgp-form .dgpf-submit-shell { font-size: 13px; }
 .dgp-form .dgpf-submit-row .dgpf-submit, .dgp-form .dgpf-submit-row .dgpf-submit-overlay { min-height: 46px; padding: 10px 16px; letter-spacing: .06em; }

@@ -129,7 +129,7 @@
 .dgp-chan span { font-size: 13px; color: var(--soft); }
 
 .dgp-ask { padding-top: 0; }
-.dgp-form { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 64px); padding: clamp(26px, 4vw, 56px); border-radius: 30px; background: linear-gradient(135deg, #ff0785, #670033 50%, #07090d); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 40px 80px -40px rgba(103, 0, 51, 0.75); }
+.dgp-form { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 64px); padding: clamp(26px, 4vw, 56px); border-radius: 30px; background: linear-gradient(135deg, #07090d, #670033 50%, #ff0785); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 40px 80px -40px rgba(103, 0, 51, 0.75); }
 .dgp-form h2 { color: #fff; font-size: clamp(28px, 3vw, 46px); }
 .dgp-form > div > p { margin-top: 16px; color: rgba(255, 255, 255, 0.75); max-width: 38ch; }
 .dgp-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -249,7 +249,11 @@
 /* the form section now starts after the dark band: give it its own top space */
 .dgp .dgp-ask { padding-top: clamp(70px, 9vw, 130px); }
 /* the dark band a bit darker: deeper wine in the middle, less bright pink at the bottom right (was #670033 / #ff0785) */
-.dgp .dgp-band { background: linear-gradient(135deg, #07090d 0%, #4e0027 55%, #c9006a 100%); }
+/* the dark band = the dark background of the Reels page: near black with a pink glow on the left and a softer one on the right */
+.dgp .dgp-band { background-color: #0b0208; background-image: radial-gradient(ellipse 78% 90% at 8% 48%, rgba(255, 7, 133, .5) 0%, rgba(145, 0, 70, .24) 42%, transparent 72%), radial-gradient(ellipse 68% 80% at 100% 38%, rgba(255, 114, 180, .36) 0%, rgba(92, 0, 48, .24) 45%, transparent 72%), linear-gradient(110deg, #050204 0%, #260014 34%, #0d050a 58%, #3a001e 100%); }
+@media (max-width: 1033px) {
+  .dgp .dgp-band { background-image: radial-gradient(ellipse 90% 46% at 0% 50%, rgba(255, 7, 133, .5) 0%, rgba(145, 0, 70, .24) 48%, transparent 78%), radial-gradient(ellipse 82% 44% at 100% 50%, rgba(255, 114, 180, .34) 0%, rgba(92, 0, 48, .22) 48%, transparent 78%), linear-gradient(90deg, #260014 0%, #0d050a 58%, #3a001e 100%); }
+}
 
 /* breadcrumb in the hero = the one of the service pages (Αρχική › Projects › project) */
 .dgp-crumbs { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 22px; font: 600 13.5px/1.4 var(--sans); color: rgba(29, 18, 28, 0.58); }

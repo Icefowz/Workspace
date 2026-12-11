@@ -1187,6 +1187,12 @@ body.dg-wd-menu-open::before {
 .dg-wd-nav.dg-hd .dg-wd-nav__bar,
 .dg-wd-nav.dg-hd[data-theme] .dg-wd-nav__bar { border-color: transparent !important; background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 .dg-wd-nav.dg-hd[data-theme="light"] { --dg-nav-fg: #17132d; --dg-nav-muted: rgba(23, 19, 45, .56); }
+/* tinted bar once the page is scrolled (is-tint, set by the header script on single project pages only), so the menu reads over photos and dark boxes:
+   near white behind dark text, deep wine behind white text; no blur (light on slow PCs); none at the very top */
+.dg-wd-nav.dg-hd .dg-wd-nav__bar { isolation: isolate; }
+.dg-wd-nav.dg-hd .dg-wd-nav__bar::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: rgba(255, 250, 251, .92); box-shadow: 0 12px 30px -20px rgba(23, 19, 45, .45); opacity: 0; transition: opacity .35s ease, background-color .35s ease, box-shadow .35s ease; }
+.dg-wd-nav.dg-hd[data-theme="dark"] .dg-wd-nav__bar::before { background: rgba(22, 6, 15, .9); box-shadow: 0 12px 30px -20px rgba(0, 0, 0, .7); }
+.dg-wd-nav.dg-hd.is-tint .dg-wd-nav__bar::before { opacity: 1; }
 .dg-hd .dg-wd-nav__bar,
 .dg-hd.is-drop .dg-wd-nav__bar {
   position: relative;
